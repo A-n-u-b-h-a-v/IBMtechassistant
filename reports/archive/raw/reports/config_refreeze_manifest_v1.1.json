@@ -1,0 +1,53 @@
+{
+  "manifest_version": "v1.1",
+  "refrozen_at": "2026-12-05T22:03:50Z",
+  "task_id": "TASK-READY-01",
+  "prompt_version": "grounded_qa_v1",
+  "prompt_sha256": "15781106c3ab289ba6ee2bbdac0c53baee416023e88ed5f5d4b2faafb2a1f91f",
+  "selected_generator": {
+    "model_id": "sensenova-6.8-flash-lite",
+    "accepted_response_models": [
+      "sensenova/sensenova-6.8-flash-lite"
+    ],
+    "max_tokens": 1024,
+    "temperature": 0.0,
+    "seed": 42,
+    "applies_to_conditions": [
+      "closed_book",
+      "oracle_context",
+      "v0_naive",
+      "v1_baseline"
+    ]
+  },
+  "provisional_judge": {
+    "model_id": "gemma-4-31b",
+    "accepted_response_models": [
+      "google/gemma-4-31b-it"
+    ],
+    "max_tokens": 2048,
+    "temperature": 0.0,
+    "seed": 42,
+    "full_calibration_pending_task": "TASK-READY-04"
+  },
+  "historical_v1_configs_sha256": {
+    "configs/llm_pin.v1.yaml": "31c70410782a4102e09b9269417b5d208f6bf267b51fd91085836c0b4cbfab61",
+    "configs/judge_pin.v1.yaml": "af75adf99247267cf7ff9d173b9110259ac3e26f47ad6297cb01b5f6583e0ec9",
+    "configs/v0_naive.v1.yaml": "577af2b7b3ae0c41dd35116eae8ef0dfe1d19af5a76ed5339e7eea532ce5a109",
+    "configs/v1_baseline.v1.yaml": "35d41d8958054d59aeec100574f7a4d69fb4b0494c29f19c2f7fc36df2437edc",
+    "configs/eval.v1.historical.yaml": "f0b26ae40f42827eaed5271a222101711f3232d5a30426bae8ec19a57770314b"
+  },
+  "active_v1_1_configs_sha256": {
+    "configs/llm_pin.yaml": "ae479cb9667a1bea015b3a7830b24839bdbd15afeec931f9d4096bd3f99ca240",
+    "configs/judge_pin.yaml": "71a2e5caa1cc0d8475cbe71664f7a666376cc594eb01af6d5479979a03fe0d45",
+    "configs/v0_naive.yaml": "d0d23aaf976b18c20c4ba10ae97f1b4349de42765adf32634e5a5e462e9bd9f7",
+    "configs/v1_baseline.yaml": "3bf158f825416c2c609dbd319ed810f97dbf64d8c137d88f9d976c11e15d759f",
+    "configs/eval.v1.yaml": "069cacd1c7653e7f7c2fcbcb1dcbb97f622b179b8d9b8755ea13dd874a798ca4"
+  },
+  "supporting_reports_sha256": {
+    "reports/llm_feasibility.json": "62581195a312069830d3dcaa009c7891f5f9cb0bacad4eb720432bdd20190fb6",
+    "reports/generation_reliability_v1.json": "9d1a458eed341e1f40aaf6e74241c2214b4aa5c5f93f29d898c31c54f3f74a0b",
+    "reports/judge_calibration_v1.json": "81666c21871adf1721a7442e3a76e0bd112d2154c420c841e6905e403f0933d6",
+    "reports/judge_calibration_gemma4_smoke_v1.json": "b77c97a5401e3e5a86bee8a13c2ec73460602a1d87bfe5f6d0ebbc72312215d7",
+    "reports/sustainability_pilot_sensenova_v1.json": "c09adc049b3c759efeb194b89a713495c7f6abe432933ebea64e604a98f7c98e"
+  }
+}

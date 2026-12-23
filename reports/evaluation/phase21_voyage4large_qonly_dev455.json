@@ -1,0 +1,184 @@
+{
+  "experiment": "phase21_voyage4large_qonly_dev455",
+  "collection": "techqa_wholedoc_v3_1024d",
+  "split": "dev455 (306 answerable; zero validation, zero held_out)",
+  "voyage_api_ops": {
+    "api_calls": 10,
+    "cache_hits": 0,
+    "total_tokens_reported": 25805,
+    "mean_batch_latency_ms": 2113.4
+  },
+  "validation_accessed": false,
+  "held_out_accessed": false,
+  "reindexed": false,
+  "baseline_parity_vs_phase18": {
+    "r24_match": true,
+    "h8_match": true,
+    "mrr8_match": true
+  },
+  "summary": {
+    "voyage_4_nano_q": {
+      "dense_r8_hits": 217,
+      "dense_r8": 0.7092,
+      "dense_r24_hits": 248,
+      "dense_r24": 0.8105,
+      "dense_r48_hits": 264,
+      "dense_r48": 0.8627,
+      "dense_r100_hits": 272,
+      "dense_r100": 0.8889,
+      "mean_gold_cos": 0.6897,
+      "pool_hits": 262,
+      "pool_recall": 0.8562,
+      "rrf_r24_hits": 254,
+      "rrf_r24": 0.8301,
+      "dedup1_hit@1": 0.5196,
+      "dedup1_hit@8": 0.7418,
+      "dedup1_mrr@8": 0.5974
+    },
+    "voyage_4_large_q": {
+      "dense_r8_hits": 231,
+      "dense_r8": 0.7549,
+      "dense_r24_hits": 259,
+      "dense_r24": 0.8464,
+      "dense_r48_hits": 268,
+      "dense_r48": 0.8758,
+      "dense_r100_hits": 276,
+      "dense_r100": 0.902,
+      "mean_gold_cos": 0.6615,
+      "pool_hits": 272,
+      "pool_recall": 0.8889,
+      "rrf_r24_hits": 263,
+      "rrf_r24": 0.8595,
+      "dedup1_hit@1": 0.5261,
+      "dedup1_hit@8": 0.7516,
+      "dedup1_mrr@8": 0.601
+    }
+  },
+  "transitions": {
+    "dense24_gained": [
+      "DEV_Q013",
+      "DEV_Q132",
+      "DEV_Q253",
+      "DEV_Q258",
+      "TRAIN_Q048",
+      "TRAIN_Q083",
+      "TRAIN_Q085",
+      "TRAIN_Q209",
+      "TRAIN_Q283",
+      "TRAIN_Q291",
+      "TRAIN_Q333",
+      "TRAIN_Q366",
+      "TRAIN_Q411",
+      "TRAIN_Q465",
+      "TRAIN_Q469"
+    ],
+    "dense24_lost": [
+      "TRAIN_Q042",
+      "TRAIN_Q125",
+      "TRAIN_Q260",
+      "TRAIN_Q402"
+    ],
+    "r24_gained": [
+      "DEV_Q013",
+      "DEV_Q149",
+      "TRAIN_Q017",
+      "TRAIN_Q083",
+      "TRAIN_Q085",
+      "TRAIN_Q209",
+      "TRAIN_Q291",
+      "TRAIN_Q366",
+      "TRAIN_Q450",
+      "TRAIN_Q465",
+      "TRAIN_Q469"
+    ],
+    "r24_lost": [
+      "DEV_Q210",
+      "TRAIN_Q402"
+    ],
+    "pool_gained": [
+      "DEV_Q013",
+      "DEV_Q132",
+      "TRAIN_Q085",
+      "TRAIN_Q283",
+      "TRAIN_Q291",
+      "TRAIN_Q333",
+      "TRAIN_Q366",
+      "TRAIN_Q411",
+      "TRAIN_Q465",
+      "TRAIN_Q469"
+    ],
+    "pool_lost": [],
+    "h8_gained": [
+      "TRAIN_Q015",
+      "TRAIN_Q048",
+      "TRAIN_Q083",
+      "TRAIN_Q154",
+      "TRAIN_Q209",
+      "TRAIN_Q319",
+      "TRAIN_Q372",
+      "TRAIN_Q373",
+      "TRAIN_Q433"
+    ],
+    "h8_lost": [
+      "DEV_Q210",
+      "TRAIN_Q042",
+      "TRAIN_Q097",
+      "TRAIN_Q260",
+      "TRAIN_Q339",
+      "TRAIN_Q402"
+    ]
+  },
+  "dev60_five_misses": [
+    {
+      "question_id": "DEV_Q067",
+      "gold_doc": "swg21615427.txt",
+      "nano_dense_rank": null,
+      "large_dense_rank": null,
+      "nano_r24_rank": null,
+      "large_r24_rank": null,
+      "nano_pool_rank": null,
+      "large_pool_rank": null
+    },
+    {
+      "question_id": "TRAIN_Q033",
+      "gold_doc": "swg21591076.txt",
+      "nano_dense_rank": null,
+      "large_dense_rank": null,
+      "nano_r24_rank": null,
+      "large_r24_rank": null,
+      "nano_pool_rank": null,
+      "large_pool_rank": null
+    },
+    {
+      "question_id": "TRAIN_Q121",
+      "gold_doc": "swg21514810.txt",
+      "nano_dense_rank": null,
+      "large_dense_rank": null,
+      "nano_r24_rank": null,
+      "large_r24_rank": null,
+      "nano_pool_rank": null,
+      "large_pool_rank": null
+    },
+    {
+      "question_id": "TRAIN_Q352",
+      "gold_doc": "swg21425772.txt",
+      "nano_dense_rank": null,
+      "large_dense_rank": 65,
+      "nano_r24_rank": null,
+      "large_r24_rank": null,
+      "nano_pool_rank": null,
+      "large_pool_rank": null
+    },
+    {
+      "question_id": "TRAIN_Q478",
+      "gold_doc": "swg21634612.txt",
+      "nano_dense_rank": null,
+      "large_dense_rank": 83,
+      "nano_r24_rank": null,
+      "large_r24_rank": null,
+      "nano_pool_rank": null,
+      "large_pool_rank": null
+    }
+  ],
+  "total_wall_s": 396.44
+}

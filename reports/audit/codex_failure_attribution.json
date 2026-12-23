@@ -1,0 +1,423 @@
+{
+  "audit_metadata": {
+    "audit_version": "independent_technical_audit_v2",
+    "generated_at": "2026-12-15T18:30:00Z",
+    "mode": "read_only_investigation",
+    "production_code_modified": false,
+    "held_out_locked": true,
+    "paid_inference_usd": 0.0,
+    "hyde_excluded": true,
+    "judge_status": "provisional_gemini_decision_1_rubric_v2_1_zero_human_labels",
+    "denominators": {
+      "full_dev_total": 522,
+      "full_dev_official_total": 482,
+      "full_dev_official_answerable": 333,
+      "full_dev_official_unanswerable": 149,
+      "full_dev_redbooks_provisional_total": 40,
+      "full_dev_redbooks_provisional_answerable": 33,
+      "full_dev_redbooks_provisional_unanswerable": 7,
+      "stratified_sample_total": 72,
+      "stratified_official_total": 48,
+      "stratified_official_techqa": 30,
+      "stratified_official_techqa_answerable": 20,
+      "stratified_official_techqa_unanswerable": 10,
+      "stratified_official_watsonx": 18,
+      "stratified_official_watsonx_answerable": 18,
+      "stratified_official_watsonx_unanswerable": 0,
+      "stratified_redbooks_provisional_total": 24,
+      "stratified_redbooks_provisional_answerable": 21,
+      "stratified_redbooks_provisional_unanswerable": 3
+    }
+  },
+  "verified_bugs": [
+    {
+      "id": "BUG-01",
+      "severity": "Critical",
+      "classification": "CONFIRMED",
+      "title": "Production FastAPI application diverges completely from V1.2/V2 evaluation pipelines and rejects v1_2_fixed at runtime",
+      "locations": [
+        "src/techassist/api/schemas.py:9",
+        "src/techassist/api/service.py:55-61",
+        "src/techassist/api/service.py:163-196",
+        "src/techassist/api/app.py:95-115",
+        "src/techassist/evaluation/phase7b_semantic_eval.py:255-375",
+        "src/techassist/evaluation/phase8a_context_selection.py:155-225"
+      ],
+      "evidence": "AskRequest accepts PipelineId='v1_2_fixed', but RAGService loads only configs/collections.v1.1.yaml, causing CorpusIsolationViolationError (HTTP 400) for v1_2_fixed. None of OllamaVoyageEmbeddings, TechnicalBM25Index, dedup_ranked_chunks, P1/P2 prompts, or query_engineering.py are wired into ConfigurableRAGPipeline; all V2 eval scripts re-implement retrieval/fusion/dedup/prompting inline."
+    },
+    {
+      "id": "BUG-02",
+      "severity": "High",
+      "classification": "CONFIRMED",
+      "title": "Intra-document section competition under hard max_per_doc caps systematically drops Answer/Cause/Resolution chunks",
+      "locations": [
+        "src/techassist/indexing/rerankers.py:60-75",
+        "src/techassist/evaluation/phase8a_context_selection.py:221"
+      ],
+      "evidence": "User queries embed closest to Question/Overview/Symptom sections of IBM Technotes, occupying slots 1-2 under max_per_doc=2 and evicting Cause/Answer/Resolution chunks at rank 3+. Directly verified on DEV_Q206 (dense ranks: overview=1, symptom=2, cause=3, resolution=5), DEV_Q290 (question=1, overview=2, answer=3; V1.2 uncapped scored 0.940 vs V2_doc2 0.694 abstained), and train_19 (V1.2 packed 7 chunks -> 0.839 vs V2_doc2 capped at 2 -> 0.648)."
+    },
+    {
+      "id": "BUG-03",
+      "severity": "High",
+      "classification": "CONFIRMED",
+      "title": "sensenova-6.8-flash-lite exhibits spontaneous Chinese (CJK) language drift on English QA without prompt guard or API detection",
+      "locations": [
+        "src/techassist/rag/prompts.py:18-28",
+        "src/techassist/api/service.py:317-342"
+      ],
+      "evidence": "Across cached English dev runs, the pinned generator responded in Simplified Chinese on 1-2/72 questions per arm: v1_2_fixed (train_19), v2_max2_P0 (TRAIN_Q420, train_3), v2_max3 (TRAIN_Q420), Q1_det_norm (train_3), Q3_multi_query (DEV_Q077, TRAIN_Q212). Neither SYSTEM_PROMPT nor RAGService enforces English output, and the provisional Gemini judge scored Chinese train_19 at 0.839 correctness."
+    },
+    {
+      "id": "BUG-04",
+      "severity": "High",
+      "classification": "CONFIRMED",
+      "title": "GeminiDecisionsJudgeV2 converts missing/failed dimension outputs into valid 0.0 scores and appropriate_answer verdicts",
+      "locations": [
+        "src/techassist/evaluation/judge_v2.py:173-193"
+      ],
+      "evidence": "When extract_expected_score() returns None, line 176 maps it to 0.0; when extract_choice_value() returns None, line 178 defaults to 'appropriate_answer'; line 193 unconditionally emits eval_status='ok'."
+    },
+    {
+      "id": "BUG-05",
+      "severity": "High",
+      "classification": "CONFIRMED",
+      "title": "Long queries (>512 BGE tokens) raise unhandled EmbeddingTruncationError (HTTP 500) before sparse retrieval",
+      "locations": [
+        "src/techassist/indexing/embeddings.py:204-211",
+        "src/techassist/indexing/qdrant_index.py:271-272",
+        "src/techassist/indexing/qdrant_index.py:344-345",
+        "src/techassist/api/schemas.py:43",
+        "src/techassist/api/app.py:146-201"
+      ],
+      "evidence": "AskRequest allows up to 2,000 characters, which can exceed 512 BGE tokens. QdrantIndexer.retrieve() invokes dense embedding first, throwing EmbeddingTruncationError, which app.py does not map to a structured 4xx error. Caused 3/522 failures in historical V0/V1 dev runs."
+    },
+    {
+      "id": "BUG-06",
+      "severity": "High",
+      "classification": "CONFIRMED",
+      "title": "Historical V0/V1 semantic evaluation compares reconstructed bare excerpts and packed IDs against live wrapped contexts and raw Top-8 IDs",
+      "locations": [
+        "src/techassist/evaluation/phase7b_semantic_eval.py:135-200",
+        "src/techassist/evaluation/run_baseline_v0_v1.py:1068-1073"
+      ],
+      "evidence": "_load_verified_historical_traces() reconstructs bare '[S{i}] {txt}' context without <untrusted_source_excerpts> wrappers or headers, whereas live V1.2/V2 runs pass wrapped compact-header contexts to the judge and store raw Top-8 doc IDs."
+    },
+    {
+      "id": "BUG-07",
+      "severity": "High",
+      "classification": "CONFIRMED",
+      "title": "Phase 8B failure taxonomy and oracle misclassify passage-missing gold-doc hits as generator errors / incorrect abstentions",
+      "locations": [
+        "src/techassist/evaluation/phase8b_prompt_eval.py:99-135"
+      ],
+      "evidence": "classify_failure_taxonomy() checks only doc-level gold_in_assembled_context (line 107). If a gold doc is present (even only Symptom/Question chunks, as in DEV_Q206 or DEV_Q290) and the model abstains, line 127 labels it 'incorrect_abstention' instead of passage-missing context insufficiency."
+    },
+    {
+      "id": "BUG-08",
+      "severity": "Medium",
+      "classification": "CONFIRMED",
+      "title": "unsupported_claim_rate is an answer-level faithfulness threshold (<0.67 over non-abstained answers), not a claim-level metric",
+      "locations": [
+        "src/techassist/evaluation/phase8a_context_selection.py:112-131",
+        "src/techassist/evaluation/phase8c_query_eval.py:607"
+      ],
+      "evidence": "Divides count(faithfulness < 0.67) by count(non-abstained scorable answers). When P2 reduced abstentions (increasing denominator from 36 to 42), unsupported_claim_rate appeared to improve (0.0833 -> 0.0714) even as mean faithfulness dropped (0.8679 -> 0.8341)."
+    },
+    {
+      "id": "BUG-09",
+      "severity": "Medium",
+      "classification": "CONFIRMED",
+      "title": "dedup_ranked_chunks PDF branch bypasses exact text dedup, ignores max_per_doc, and drops distinct chunks on the same page",
+      "locations": [
+        "src/techassist/indexing/rerankers.py:48-58"
+      ],
+      "evidence": "When pdf_page_dedup=True (used for all Redbooks evaluations), lines 48-58 return early after keeping at most 1 chunk per (doc_id, page), completely bypassing max_per_doc (making V2 Max1/Max2/Max3 100% identical on Redbooks)."
+    },
+    {
+      "id": "BUG-10",
+      "severity": "Medium",
+      "classification": "CONFIRMED",
+      "title": "Typed-element multi-page provenance (source_pages / page_span) is dropped on Qdrant retrieval conversion",
+      "locations": [
+        "src/techassist/chunking/typed_element_chunker.py:511-513",
+        "src/techassist/indexing/qdrant_index.py:394-412",
+        "src/techassist/evaluation/phase7b_semantic_eval.py:99-119"
+      ],
+      "evidence": "TypedElementChunker stores source_pages and page_span in Qdrant metadata, but both QdrantIndexer.retrieve() and _chunk_from_pt() extract only the first page (meta.get('page')), causing page-level evaluation to miss valid later-page evidence."
+    },
+    {
+      "id": "BUG-11",
+      "severity": "Medium",
+      "classification": "CONFIRMED",
+      "title": "assemble_context() checks token budget before adding XML wrappers, uses BGE tokenizer for LLM budget, stops at first non-fit, and returns unclipped chunk object on oversize",
+      "locations": [
+        "src/techassist/rag/prompts.py:165-204"
+      ],
+      "evidence": "Separators are hardcoded as 2 tokens, wrap_untrusted_excerpts() is applied after loop exit without re-checking max_context_tokens, the loop breaks on first non-fit rather than checking smaller subsequent chunks, and lines 191-193 append the unclipped chunk object when trimming the first chunk."
+    },
+    {
+      "id": "BUG-12",
+      "severity": "Medium",
+      "classification": "CONFIRMED",
+      "title": "RAGService masks empty supplied_evidence with retrieved_evidence and PinnedChatModel maps timeouts/5xx errors to HTTP 429 rate_limit_exhausted",
+      "locations": [
+        "src/techassist/api/service.py:382-383",
+        "src/techassist/llm/adapter.py:198-231",
+        "src/techassist/api/app.py:171-178"
+      ],
+      "evidence": "service.py:382 falls back to retrieved_chunks if supplied_chunks is empty; adapter.py:228 raises RateLimitExhaustedError for APITimeoutError, APIConnectionError, and 5xx APIStatusError, which app.py:172 maps to HTTP 429."
+    },
+    {
+      "id": "BUG-13",
+      "severity": "Medium",
+      "classification": "CONFIRMED",
+      "title": "TechnicalBM25Index is in-memory only (full Qdrant scroll on every eval run) and lacks stopword filtering or title/heading field weighting",
+      "locations": [
+        "src/techassist/indexing/technical_bm25.py:53-93",
+        "src/techassist/evaluation/phase8a_context_selection.py:162-175"
+      ],
+      "evidence": "Every Phase 7B/8A/8B/8C run scrolls all 145,159 TechQA points from Qdrant to rebuild an in-memory Python BM25 index; compound sub-token emission inflates document length dl for identifier-dense chunks."
+    },
+    {
+      "id": "BUG-14",
+      "severity": "Low",
+      "classification": "CONFIRMED",
+      "title": "Abstention sentinel check is a raw substring test; Phase 8A Stage 1 omits failed long-query rows from packed-gold denominator; /health checks process liveness only",
+      "locations": [
+        "src/techassist/rag/prompts.py:213",
+        "src/techassist/evaluation/phase8a_context_selection.py:215-219",
+        "src/techassist/api/app.py:85-93"
+      ],
+      "evidence": "prompts.py:213 matches 'INSUFFICIENT_EVIDENCE' anywhere in output; phase8a:215-219 appends retrieval zero on EmbeddingTruncationError but skips gold_ctx_hits.append(0); app.py:85-93 does not verify Qdrant or Ollama connectivity."
+    }
+  ],
+  "cross_version_matched_summary": {
+    "official_48": {
+      "v0_naive": {"n": 48, "context_relevance": 0.7728, "groundedness": 0.8712, "answer_relevance": 0.8666, "correctness": 0.6866, "technical_completeness": 0.8218, "citation_support": 0.8960, "abstention_tp": 3, "abstention_fp": 14, "abstention_fn": 7, "abstention_tn": 24, "abstention_f1": 0.2222, "gold_doc_abstained": 8, "no_gold_answered": 3},
+      "v1_baseline": {"n": 48, "context_relevance": 0.7849, "groundedness": 0.8455, "answer_relevance": 0.8657, "correctness": 0.7263, "technical_completeness": 0.7804, "citation_support": 0.8799, "abstention_tp": 3, "abstention_fp": 7, "abstention_fn": 7, "abstention_tn": 31, "abstention_f1": 0.3000, "gold_doc_abstained": 4, "no_gold_answered": 7},
+      "v1_2_fixed": {"n": 48, "context_relevance": 0.8142, "groundedness": 0.8850, "answer_relevance": 0.8725, "correctness": 0.7606, "technical_completeness": 0.8012, "citation_support": 0.9120, "abstention_tp": 5, "abstention_fp": 7, "abstention_fn": 5, "abstention_tn": 31, "abstention_f1": 0.4545, "gold_doc_abstained": 5, "no_gold_answered": 7},
+      "v2_max1": {"n": 48, "context_relevance": 0.7449, "groundedness": 0.8599, "answer_relevance": 0.8420, "correctness": 0.6742, "technical_completeness": 0.7348, "citation_support": 0.9038, "abstention_tp": 4, "abstention_fp": 11, "abstention_fn": 6, "abstention_tn": 27, "abstention_f1": 0.3200, "gold_doc_abstained": 11, "no_gold_answered": 6},
+      "v2_max2_P0": {"n": 48, "context_relevance": 0.8074, "groundedness": 0.8679, "answer_relevance": 0.8616, "correctness": 0.7203, "technical_completeness": 0.7717, "citation_support": 0.9097, "abstention_tp": 4, "abstention_fp": 8, "abstention_fn": 6, "abstention_tn": 30, "abstention_f1": 0.3636, "gold_doc_abstained": 5, "no_gold_answered": 5},
+      "v2_max3": {"n": 48, "context_relevance": 0.8030, "groundedness": 0.8524, "answer_relevance": 0.8427, "correctness": 0.7013, "technical_completeness": 0.7531, "citation_support": 0.9072, "abstention_tp": 4, "abstention_fp": 7, "abstention_fn": 6, "abstention_tn": 31, "abstention_f1": 0.3810, "gold_doc_abstained": 4, "no_gold_answered": 5},
+      "v2_max2_P1_diag_n17": {"n": 17, "context_relevance": 0.7459, "groundedness": 0.8668, "answer_relevance": 0.8414, "correctness": 0.6795, "technical_completeness": 0.8242, "citation_support": 0.9125, "abstention_tp": 2, "abstention_fp": 4, "abstention_fn": 3, "abstention_tn": 8, "abstention_f1": 0.3636, "note": "diagnostic subset only; not directly comparable to n=48"},
+      "v2_max2_P2": {"n": 48, "context_relevance": 0.8059, "groundedness": 0.8341, "answer_relevance": 0.8284, "correctness": 0.7120, "technical_completeness": 0.7802, "citation_support": 0.8861, "abstention_tp": 3, "abstention_fp": 3, "abstention_fn": 7, "abstention_tn": 35, "abstention_f1": 0.3750},
+      "Q1_det_norm": {"n": 48, "context_relevance": 0.8026, "groundedness": 0.8666, "answer_relevance": 0.8580, "correctness": 0.7137, "technical_completeness": 0.7552, "citation_support": 0.8979, "abstention_tp": 4, "abstention_fp": 8, "abstention_fn": 6, "abstention_tn": 30, "abstention_f1": 0.3636, "gold_doc_abstained": 7, "no_gold_answered": 6},
+      "Q3_multi_query": {"n": 48, "context_relevance": 0.7752, "groundedness": 0.8522, "answer_relevance": 0.8355, "correctness": 0.7013, "technical_completeness": 0.7484, "citation_support": 0.8951, "abstention_tp": 4, "abstention_fp": 8, "abstention_fn": 6, "abstention_tn": 30, "abstention_f1": 0.3636, "gold_doc_abstained": 6, "no_gold_answered": 5}
+    },
+    "suite_correctness_breakdown": {
+      "techqa_30": {"v0_naive": 0.5585, "v1_baseline": 0.6139, "v1_2_fixed": 0.6635, "v2_max1": 0.5932, "v2_max2_P0": 0.6240, "v2_max3": 0.6112, "v2_max2_P2": 0.5916, "Q1_det_norm": 0.6135, "Q3_multi_query": 0.6135},
+      "watsonx_18": {"v0_naive": 0.9001, "v1_baseline": 0.9136, "v1_2_fixed": 0.9224, "v2_max1": 0.8092, "v2_max2_P0": 0.8809, "v2_max3": 0.8515, "v2_max2_P2": 0.9127, "Q1_det_norm": 0.8809, "Q3_multi_query": 0.8476},
+      "redbooks_24_provisional": {"v0_naive": 0.8448, "v1_baseline": 0.8834, "v1_2_fixed": 0.8865, "v2_max1": 0.9006, "v2_max2_P0": 0.9006, "v2_max3": 0.9006, "v2_max2_P2": 0.8900, "Q1_det_norm": 0.9006, "Q3_multi_query": 0.8831}
+    }
+  },
+  "correlations_official_48": {
+    "v1_2_fixed": {"r_ctx_corr": 0.1599, "rho_ctx_corr": 0.2966, "r_faith_corr": 0.7363, "r_ptok_corr": -0.2790, "r_ctok_corr": -0.6578, "n38_r_hit8_ctx": 0.2749, "n38_r_hit8_corr": 0.4447, "n38_r_prec8_corr": 0.3805, "n38_r_gpack_corr": 0.4447},
+    "v2_max1": {"r_ctx_corr": 0.1547, "rho_ctx_corr": 0.2924, "r_faith_corr": 0.5832, "r_ptok_corr": -0.2342, "r_ctok_corr": -0.5265, "n38_r_hit8_ctx": -0.0189, "n38_r_hit8_corr": 0.2789, "n38_r_prec8_corr": 0.2789, "n38_r_gpack_corr": 0.2789},
+    "v2_max2_P0": {"r_ctx_corr": 0.1289, "rho_ctx_corr": 0.3545, "r_faith_corr": 0.6160, "r_ptok_corr": -0.3020, "r_ctok_corr": -0.2807, "n38_r_hit8_ctx": 0.3682, "n38_r_hit8_corr": 0.3187, "n38_r_prec8_corr": 0.4119, "n38_r_gpack_corr": 0.3187},
+    "Q1_det_norm": {"r_ctx_corr": 0.0548, "rho_ctx_corr": 0.3068, "r_faith_corr": 0.6749, "r_ptok_corr": -0.3327, "r_ctok_corr": -0.6705, "n38_r_hit8_ctx": 0.0344, "n38_r_hit8_corr": 0.3165, "n38_r_prec8_corr": 0.4297, "n38_r_gpack_corr": 0.3165}
+  },
+  "language_drift_cjk_cases": {
+    "v1_2_fixed": ["watsonx_docs_qa_v1.1:train_19"],
+    "v2_max1": [],
+    "v2_max2_P0": ["techqa_rag_eval_v1.1:TRAIN_Q420", "watsonx_docs_qa_v1.1:train_3"],
+    "v2_max3": ["techqa_rag_eval_v1.1:TRAIN_Q420"],
+    "Q1_det_norm": ["watsonx_docs_qa_v1.1:train_3"],
+    "Q3_multi_query": ["techqa_rag_eval_v1.1:DEV_Q077", "techqa_rag_eval_v1.1:TRAIN_Q212"]
+  },
+  "traced_cases": [
+    {
+      "suite_id": "techqa_rag_eval_v1.1",
+      "question_id": "DEV_Q206",
+      "is_unanswerable": false,
+      "gold_docs": ["swg21672071.txt"],
+      "classification": "CONFIRMED",
+      "root_causes": ["intra_doc_section_competition", "max_per_doc_eviction", "v1_candidate_miss"],
+      "checkpoints": {
+        "1_source_sufficient": true,
+        "2_extracted": true,
+        "3_indexed_v2_chunks": 4,
+        "4_dense_v2_top50_ranks": [1, 2, 3, 5],
+        "4_dense_v2_detail": "rank 1=overview (0.7213), rank 2=symptom (0.7020), rank 3=cause (0.6685), rank 5=resolving-the-problem (0.6060)",
+        "8_dedup_impact": "max_per_doc=1 kept overview only; max_per_doc=2 kept overview+symptom, dropping cause (rank 3) and resolution (rank 5)",
+        "9_packed_complete": false,
+        "10_generator": "Abstained in V1.2 (corr=0.815) and V2_doc2 (corr=0.562) because only symptom/overview were supplied",
+        "11_evaluator": "Judge penalized V2_doc2 more harshly than V1.2 despite identical abstention",
+        "12_api_delivery": "Not executed through FastAPI /ask (V2 not wired)"
+      }
+    },
+    {
+      "suite_id": "techqa_rag_eval_v1.1",
+      "question_id": "DEV_Q290",
+      "is_unanswerable": false,
+      "gold_docs": ["swg21967756.txt"],
+      "classification": "CONFIRMED",
+      "root_causes": ["intra_doc_section_competition", "max_per_doc_eviction", "context_induced_abstention"],
+      "checkpoints": {
+        "1_source_sufficient": true,
+        "2_extracted": true,
+        "3_indexed_v2_chunks": 3,
+        "4_dense_v2_top50_ranks": [1, 2, 3],
+        "4_dense_v2_detail": "rank 1=question (0.7526), rank 2=overview (0.7349), rank 3=answer (0.7177)",
+        "8_dedup_impact": "max_per_doc=2 kept question+overview and evicted answer (rank 3); V1.2 (uncapped) kept all 3 chunks",
+        "9_packed_complete": "V1.2=true, V2_doc2=false",
+        "10_generator": "V1.2 answered accurately ('not supported', corr=0.940); V2_doc2 abstained (corr=0.694, ctxR=0.405 vs 0.976)",
+        "11_evaluator": "Scored V1.2=0.940 vs V2_doc2=0.694 (consistent with missing answer chunk)",
+        "12_api_delivery": "Not executed through FastAPI /ask"
+      }
+    },
+    {
+      "suite_id": "techqa_rag_eval_v1.1",
+      "question_id": "DEV_Q166",
+      "is_unanswerable": true,
+      "gold_docs": [],
+      "classification": "CONFIRMED",
+      "root_causes": ["benchmark_unanswerable_label_ambiguity", "plausible_distractor_over_answering"],
+      "checkpoints": {
+        "1_source_sufficient": "Labeled unanswerable in TechQA, but full corpus contains WAS APARs (swg1PI89985, swg1PI06627) mentioning MQ JCA RA fix-pack versions",
+        "9_packed_complete": "No gold doc (unanswerable)",
+        "10_generator": "V1.2 abstained (corr=0.974); V2_doc2 answered substantively from retrieved APARs (corr=0.158, delta=-0.8159 — 42% of entire V1.2 vs V2_doc2 official gap)",
+        "11_evaluator": "Penalized V2_doc2 to 0.158 because Is Unanswerable Ground Truth=True is passed directly to judge",
+        "12_api_delivery": "Not executed through FastAPI /ask"
+      }
+    },
+    {
+      "suite_id": "techqa_rag_eval_v1.1",
+      "question_id": "DEV_Q193",
+      "is_unanswerable": false,
+      "gold_docs": ["swg22005197.txt"],
+      "classification": "CONFIRMED",
+      "root_causes": ["ranking_failure", "evaluator_abstention_scoring_asymmetry"],
+      "checkpoints": {
+        "3_indexed_v2_chunks": 3,
+        "4_dense_v2_top50_ranks": [13, 18],
+        "9_packed_complete": "V1.2 gold=false (ctxR=0.317), V2_doc2 gold=true (ctxR=0.470, incomplete abstract/overview)",
+        "10_generator": "Both V1.2 and V2_doc2 abstained (faithfulness=0.9384 in Max1)",
+        "11_evaluator": "V1.2 scored corr=0.665 vs V2_doc2 corr=0.403 despite identical abstention behavior"
+      }
+    },
+    {
+      "suite_id": "techqa_rag_eval_v1.1",
+      "question_id": "TRAIN_Q398",
+      "is_unanswerable": false,
+      "gold_docs": ["swg21681464.txt"],
+      "classification": "CONFIRMED",
+      "root_causes": ["max_per_doc_1_eviction_fixed_by_max2"],
+      "checkpoints": {
+        "1_source_sufficient": true,
+        "3_indexed_v2_chunks": 8,
+        "4_dense_v2_top50_ranks": [1, 2, 3, 4],
+        "4_dense_v2_detail": "rank 1=problem (0.7375), rank 2=resolving-the-problem (0.6994), rank 3=cause (0.6901)",
+        "8_dedup_impact": "max_per_doc=1 kept problem only; max_per_doc=2 retained resolving-the-problem",
+        "10_generator": "V1.2 abstained (corr=0.499); V2_doc2 answered accurately (corr=0.862, +0.3629)"
+      }
+    },
+    {
+      "suite_id": "techqa_rag_eval_v1.1",
+      "question_id": "TRAIN_Q344",
+      "is_unanswerable": true,
+      "gold_docs": [],
+      "classification": "CONFIRMED",
+      "root_causes": ["prompt_p2_over_answering_unanswerable"],
+      "checkpoints": {
+        "10_generator": "On identical packed context without gold doc, V1.2 and V2_doc2_P0 abstained (corr=0.9682); V2_doc2_P2 gave BPEDB guidance (corr=0.1086, groundedness drop)"
+      }
+    },
+    {
+      "suite_id": "techqa_rag_eval_v1.1",
+      "question_id": "TRAIN_Q252",
+      "is_unanswerable": false,
+      "gold_docs": ["swg21598779.txt"],
+      "classification": "CONFIRMED",
+      "root_causes": ["intra_doc_section_competition", "ranking_failure", "doc_hit_without_resolution"],
+      "checkpoints": {
+        "3_indexed_v2_chunks": 8,
+        "4_dense_v2_top50_ranks": [4, 6, 8, 10],
+        "4_dense_v2_detail": "rank 4=question, rank 6/8=answer, rank 10=cause",
+        "10_generator": "Q1_det_norm flipped doc Hit@8 to true, but generator still abstained on clustered ODM 8.7.0.1 resolution"
+      }
+    },
+    {
+      "suite_id": "techqa_rag_eval_v1.1",
+      "question_id": "TRAIN_Q576",
+      "is_unanswerable": false,
+      "gold_docs": ["swg27021012.txt"],
+      "classification": "LIKELY",
+      "root_causes": ["multi_chunk_table_fragmentation", "benchmark_sufficiency_ambiguity"],
+      "checkpoints": {
+        "3_indexed_v2_chunks": 37,
+        "4_dense_v2_top50_ranks": [1, 2, 4, 5],
+        "8_dedup_impact": "37-chunk system-requirements matrix; max_per_doc=2 keeps only 2 of 37 chunks",
+        "10_generator": "Both V1.2 and V2_doc2 abstained (V1.2 corr=0.800 vs V2_doc2 corr=0.550)"
+      }
+    },
+    {
+      "suite_id": "techqa_rag_eval_v1.1",
+      "question_id": "TRAIN_Q024",
+      "is_unanswerable": false,
+      "gold_docs": ["swg21996088.txt"],
+      "classification": "CONFIRMED",
+      "root_causes": ["dense_candidate_pool_miss"],
+      "checkpoints": {
+        "3_indexed_v2_chunks": 3,
+        "4_dense_v2_top50_ranks": [],
+        "9_packed_complete": false,
+        "10_generator": "V1.2 answered without gold doc (corr=0.564); V2_doc2 abstained (corr=0.715)"
+      }
+    },
+    {
+      "suite_id": "watsonx_docs_qa_v1.1",
+      "question_id": "train_19",
+      "is_unanswerable": false,
+      "gold_docs": ["9E2277EC0ED75EC2871C8BCCB4B9AF3F78350C9B"],
+      "classification": "CONFIRMED",
+      "root_causes": ["max_per_doc_eviction_multi_section_doc", "generator_cjk_language_drift"],
+      "checkpoints": {
+        "3_indexed_v2_chunks": 21,
+        "4_dense_v2_top50_ranks": [2, 4, 5, 9],
+        "8_dedup_impact": "V1.2 (uncapped) packed 7 chunks of gold doc; V2_doc2 capped at 2 chunks",
+        "10_generator": "V1.2 answered completely but in Simplified Chinese (corr=0.839); V2_doc2 answered in English but missed algorithms due to 2-chunk cap (corr=0.648)"
+      }
+    },
+    {
+      "suite_id": "watsonx_docs_qa_v1.1",
+      "question_id": "train_26",
+      "is_unanswerable": false,
+      "gold_docs": ["F003581774D3028EF53E61A002C20A6D36BA8E00"],
+      "classification": "CONFIRMED",
+      "root_causes": ["max_per_doc_1_eviction_fixed_by_max2"],
+      "checkpoints": {
+        "3_indexed_v2_chunks": 245,
+        "4_dense_v2_top50_ranks": [1, 3, 4, 5],
+        "8_dedup_impact": "245-chunk Glossary; max_per_doc=1 kept only 1 term and abstained (faith=0.9613, corr=0.4271); max_per_doc=2 recovered definitions"
+      }
+    },
+    {
+      "suite_id": "redbooks_eval_v1",
+      "question_id": "RB_Q013",
+      "is_unanswerable": false,
+      "gold_docs": ["IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf"],
+      "gold_pages": [163],
+      "classification": "CONFIRMED",
+      "root_causes": ["v1_context_assembly_truncation_fixed_in_v2"],
+      "checkpoints": {
+        "3_indexed_v2_chunks": 1331,
+        "4_dense_v2_top50_ranks": [2],
+        "9_packed_complete": "V1 lost page 163 during 3000-token assembly (stopped at 2739 tokens); V2 ranked page 163 at rank 2 and packed it completely"
+      }
+    },
+    {
+      "suite_id": "redbooks_eval_v1",
+      "question_id": "RB_Q063",
+      "is_unanswerable": false,
+      "gold_docs": ["IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf"],
+      "gold_pages": [54, 165],
+      "classification": "CONFIRMED",
+      "root_causes": ["prefetch_limit_24_eviction_multi_page_evidence"],
+      "checkpoints": {
+        "3_indexed_v2_chunks": 2124,
+        "4_dense_v2_top50_ranks": [5, 34],
+        "4_dense_v2_detail": "page 165 at dense rank 5 (0.5049); page 54 at dense rank 34 (0.4516 — outside prefetch_limit=24!)"
+      }
+    }
+  ]
+}

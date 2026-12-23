@@ -1,0 +1,97 @@
+{
+  "generated_at_utc": "2026-12-20T16:32:53Z",
+  "rubric_version": "v2.1",
+  "rubric_sha256": "893f6adafc7ddea69483e7cdea6c664f6b8eadfca395a124f33a228e3ede1788",
+  "judge_model_id": "gemini-decision-1",
+  "provisional_notice": "LLM judge scores are provisional until validated against independent human labels.",
+  "live_calls": 54,
+  "cache_hits": 3,
+  "official_n48": {
+    "v1_2_fixed": {
+      "total_records": 48,
+      "scorable_ok": 48,
+      "status_counts": {
+        "ok": 48
+      },
+      "mean_scores": {
+        "context_relevance": 0.8243,
+        "faithfulness": 0.8653,
+        "relevance": 0.8577,
+        "correctness": 0.7177,
+        "technical_completeness": 0.7856,
+        "citation_support": 0.901
+      },
+      "low_faithfulness_non_abstained_rate": 0.0,
+      "low_faithfulness_denom": 39
+    },
+    "v2_doc2": {
+      "total_records": 48,
+      "scorable_ok": 48,
+      "status_counts": {
+        "ok": 48
+      },
+      "mean_scores": {
+        "context_relevance": 0.8002,
+        "faithfulness": 0.864,
+        "relevance": 0.8616,
+        "correctness": 0.7046,
+        "technical_completeness": 0.7745,
+        "citation_support": 0.8987
+      },
+      "low_faithfulness_non_abstained_rate": 0.0,
+      "low_faithfulness_denom": 37
+    }
+  },
+  "provisional_redbooks_n24": {
+    "v1_2_fixed": {
+      "total_records": 24,
+      "scorable_ok": 24,
+      "status_counts": {
+        "ok": 24
+      },
+      "mean_scores": {
+        "context_relevance": 0.8435,
+        "faithfulness": 0.9055,
+        "relevance": 0.9399,
+        "correctness": 0.8964,
+        "technical_completeness": 0.8743,
+        "citation_support": 0.9431
+      },
+      "low_faithfulness_non_abstained_rate": 0.0,
+      "low_faithfulness_denom": 21
+    },
+    "v2_doc2": {
+      "total_records": 24,
+      "scorable_ok": 24,
+      "status_counts": {
+        "ok": 24
+      },
+      "mean_scores": {
+        "context_relevance": 0.8453,
+        "faithfulness": 0.9085,
+        "relevance": 0.9363,
+        "correctness": 0.9003,
+        "technical_completeness": 0.8773,
+        "citation_support": 0.9425
+      },
+      "low_faithfulness_non_abstained_rate": 0.0,
+      "low_faithfulness_denom": 21
+    }
+  },
+  "paired_official_correctness": {
+    "n": 48,
+    "v1_2_mean_correctness": 0.7177,
+    "v2_mean_correctness": 0.7046,
+    "mean_delta_v2_minus_v1_2": -0.0131,
+    "v2_wins_gt_0_1": 4,
+    "v2_losses_lt_neg_0_1": 8
+  },
+  "paired_redbooks_correctness": {
+    "n": 24,
+    "v1_2_mean_correctness": 0.8964,
+    "v2_mean_correctness": 0.9003,
+    "mean_delta_v2_minus_v1_2": 0.0039,
+    "v2_wins_gt_0_1": 2,
+    "v2_losses_lt_neg_0_1": 0
+  }
+}

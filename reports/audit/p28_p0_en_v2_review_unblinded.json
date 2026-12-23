@@ -1,0 +1,134 @@
+{
+  "review_type": "ai_assisted_evidence_review",
+  "is_independent_human_annotation": false,
+  "n_pairs": 13,
+  "summary_wins": {
+    "p0_en": 4,
+    "p0_en_v2": 6,
+    "tie_good": 0,
+    "tie_bad": 3
+  },
+  "summary_unsupported": {
+    "p0_en": 12,
+    "p0_en_v2": 9
+  },
+  "rows": [
+    {
+      "case_id": "P28_01",
+      "question_id": "TRAIN_Q002",
+      "was_p27_unsup": true,
+      "winner_prompt": "p0_en_v2",
+      "p0_en_unsupported": true,
+      "p0_en_v2_unsupported": false,
+      "reason": "A misrepresents the partial repository configuration."
+    },
+    {
+      "case_id": "P28_02",
+      "question_id": "TRAIN_Q042",
+      "was_p27_unsup": true,
+      "winner_prompt": "p0_en_v2",
+      "p0_en_unsupported": true,
+      "p0_en_v2_unsupported": false,
+      "reason": "B incorrectly links the WebDAV exception to an RDN mismatch."
+    },
+    {
+      "case_id": "P28_03",
+      "question_id": "DEV_Q178",
+      "was_p27_unsup": true,
+      "winner_prompt": "tie_bad",
+      "p0_en_unsupported": true,
+      "p0_en_v2_unsupported": true,
+      "reason": "Both infer exact WAS 8.5.5.x compatibility from broader version guidance."
+    },
+    {
+      "case_id": "P28_04",
+      "question_id": "DEV_Q149",
+      "was_p27_unsup": true,
+      "winner_prompt": "p0_en_v2",
+      "p0_en_unsupported": true,
+      "p0_en_v2_unsupported": true,
+      "reason": "Both make unsupported claims about SSH failure causes and version applicability."
+    },
+    {
+      "case_id": "P28_05",
+      "question_id": "TRAIN_Q121",
+      "was_p27_unsup": true,
+      "winner_prompt": "p0_en",
+      "p0_en_unsupported": true,
+      "p0_en_v2_unsupported": true,
+      "reason": "Both attribute the failure to an APAR already included in the installed fix pack."
+    },
+    {
+      "case_id": "P28_06",
+      "question_id": "TRAIN_Q078",
+      "was_p27_unsup": false,
+      "winner_prompt": "p0_en",
+      "p0_en_unsupported": false,
+      "p0_en_v2_unsupported": true,
+      "reason": "A explicitly extends z/OS guidance to z/VSE without evidence. B has an inconsistent abstention format but is better grounded."
+    },
+    {
+      "case_id": "P28_07",
+      "question_id": "DEV_Q067",
+      "was_p27_unsup": true,
+      "winner_prompt": "p0_en_v2",
+      "p0_en_unsupported": true,
+      "p0_en_v2_unsupported": true,
+      "reason": "Both recommend JR55293 as a permanent fix despite different errors and timeout behavior."
+    },
+    {
+      "case_id": "P28_08",
+      "question_id": "TRAIN_Q352",
+      "was_p27_unsup": true,
+      "winner_prompt": "p0_en_v2",
+      "p0_en_unsupported": true,
+      "p0_en_v2_unsupported": false,
+      "reason": "A generalizes a FlatFiles V6.0.2 restriction to other versions."
+    },
+    {
+      "case_id": "P28_09",
+      "question_id": "TRAIN_Q562",
+      "was_p27_unsup": true,
+      "winner_prompt": "tie_bad",
+      "p0_en_unsupported": true,
+      "p0_en_v2_unsupported": true,
+      "reason": "Both mistake Oracle helper-class fixes for confirmation of formal compatibility."
+    },
+    {
+      "case_id": "P28_10",
+      "question_id": "DEV_Q088",
+      "was_p27_unsup": true,
+      "winner_prompt": "p0_en",
+      "p0_en_unsupported": true,
+      "p0_en_v2_unsupported": true,
+      "reason": "Both extend older restart guidance to CQ 7.1.2; B additionally omits the prerequisite for running initialization as root."
+    },
+    {
+      "case_id": "P28_11",
+      "question_id": "TRAIN_Q554",
+      "was_p27_unsup": true,
+      "winner_prompt": "tie_bad",
+      "p0_en_unsupported": true,
+      "p0_en_v2_unsupported": true,
+      "reason": "Both assert reloading is necessary without conclusive evidence and omit a prerequisite for ALTER TABLESPACE REDUCE."
+    },
+    {
+      "case_id": "P28_12",
+      "question_id": "TRAIN_Q328",
+      "was_p27_unsup": true,
+      "winner_prompt": "p0_en",
+      "p0_en_unsupported": true,
+      "p0_en_v2_unsupported": true,
+      "reason": "A implies statistics will recover after synchronization; B asserts an unconfirmed root cause."
+    },
+    {
+      "case_id": "P28_13",
+      "question_id": "TRAIN_Q420",
+      "was_p27_unsup": true,
+      "winner_prompt": "p0_en_v2",
+      "p0_en_unsupported": true,
+      "p0_en_v2_unsupported": false,
+      "reason": "A generalizes AIX-specific JVM dump procedures; B preserves platform restrictions."
+    }
+  ]
+}

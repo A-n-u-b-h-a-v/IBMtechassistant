@@ -1,0 +1,30 @@
+{
+  "task": "TASK-BASE-02",
+  "gate": "baseline-report-verify",
+  "kind": "command",
+  "attempt": "91b4bb70-6574-4bfd-be0f-f0dc1951b827",
+  "command": "uv run python -m techassist.evaluation.verify_report reports/baseline_v0_v1.json",
+  "started_at": "2026-12-13T02:08:22.848Z",
+  "observed_at": "2026-12-13T02:11:25.020Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "{\n  \"verified\": true,\n  \"report_path\": \"reports/baseline_v0_v1.json\",\n  \"stage1_total_dev\": 522,\n  \"stage2_sample_questions\": 72,\n  \"judge_completion_rate\": 0.3542,\n  \"infra_incidents\": 186,\n  \"cost_usd\": 0.0,\n  \"errors\": []\n}\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": null,
+    "dirty": null
+  },
+  "source_hash": "a3d639f4f5bbd503176ed3d76ba0fa2857b2b95d50385dce14080dddff7c9c26",
+  "before_hash": "a3d639f4f5bbd503176ed3d76ba0fa2857b2b95d50385dce14080dddff7c9c26",
+  "config_hash": "c317d6b41f940a0c7c3527e489e17ff2d620b39d548703e28ce099dce697bb96",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "abebe93ceef4a4af5e164e517b5ab7886a37a6ef9b083a3af90b32a851cc74a3"
+}

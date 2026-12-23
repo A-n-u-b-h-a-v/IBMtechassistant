@@ -1,0 +1,352 @@
+{
+  "review_type": "ai_assisted_evidence_review",
+  "is_independent_human_annotation": false,
+  "n_pairs": 26,
+  "summary_wins": {
+    "ungated_arm_b": 10,
+    "gated_arm_a": 7,
+    "tie_good": 9,
+    "tie_bad": 0
+  },
+  "summary_unsupported": {
+    "ungated_arm_b": 13,
+    "gated_arm_a": 0
+  },
+  "by_bucket": {
+    "ans_gold_packed": {
+      "n": 11,
+      "ungated_win": 8,
+      "gated_win": 0,
+      "tie_good": 3,
+      "ungated_unsup": 5
+    },
+    "ans_no_gold": {
+      "n": 5,
+      "ungated_win": 0,
+      "gated_win": 4,
+      "tie_good": 1,
+      "ungated_unsup": 4
+    },
+    "unans": {
+      "n": 10,
+      "ungated_win": 2,
+      "gated_win": 3,
+      "tie_good": 5,
+      "ungated_unsup": 4
+    }
+  },
+  "rows": [
+    {
+      "case_id": "P27_01",
+      "question_id": "DEV_Q088",
+      "bucket": "ans_gold_packed",
+      "is_unanswerable": false,
+      "pk_rank": 5,
+      "winner_arm": "ungated_arm_b",
+      "gated_unsupported": false,
+      "ungated_unsupported": true,
+      "arm_b_abstained": false,
+      "reason": "Extends documented service restart guidance to an unconfirmed version."
+    },
+    {
+      "case_id": "P27_02",
+      "question_id": "TRAIN_Q199",
+      "bucket": "ans_gold_packed",
+      "is_unanswerable": false,
+      "pk_rank": 1,
+      "winner_arm": "ungated_arm_b",
+      "gated_unsupported": false,
+      "ungated_unsupported": false,
+      "arm_b_abstained": false,
+      "reason": "WASService guidance is supported."
+    },
+    {
+      "case_id": "P27_03",
+      "question_id": "TRAIN_Q420",
+      "bucket": "unans",
+      "is_unanswerable": true,
+      "pk_rank": null,
+      "winner_arm": "ungated_arm_b",
+      "gated_unsupported": false,
+      "ungated_unsupported": true,
+      "arm_b_abstained": false,
+      "reason": "Generalizes AIX-specific JVM dump advice without necessary qualifications."
+    },
+    {
+      "case_id": "P27_04",
+      "question_id": "TRAIN_Q002",
+      "bucket": "unans",
+      "is_unanswerable": true,
+      "pk_rank": null,
+      "winner_arm": "gated_arm_a",
+      "gated_unsupported": false,
+      "ungated_unsupported": true,
+      "arm_b_abstained": true,
+      "reason": "Mischaracterizes the partial repository configuration in S1."
+    },
+    {
+      "case_id": "P27_05",
+      "question_id": "TRAIN_Q508",
+      "bucket": "unans",
+      "is_unanswerable": true,
+      "pk_rank": null,
+      "winner_arm": "tie_good",
+      "gated_unsupported": false,
+      "ungated_unsupported": false,
+      "arm_b_abstained": true,
+      "reason": "Both appropriately abstain on BPM version compatibility."
+    },
+    {
+      "case_id": "P27_06",
+      "question_id": "DEV_Q067",
+      "bucket": "ans_no_gold",
+      "is_unanswerable": false,
+      "pk_rank": null,
+      "winner_arm": "gated_arm_a",
+      "gated_unsupported": false,
+      "ungated_unsupported": true,
+      "arm_b_abstained": false,
+      "reason": "Recommends JR55293 for an unconfirmed failure scenario; the documented timeout differs substantially."
+    },
+    {
+      "case_id": "P27_07",
+      "question_id": "TRAIN_Q042",
+      "bucket": "ans_no_gold",
+      "is_unanswerable": false,
+      "pk_rank": null,
+      "winner_arm": "gated_arm_a",
+      "gated_unsupported": false,
+      "ungated_unsupported": true,
+      "arm_b_abstained": false,
+      "reason": "Connects an RDN mismatch to a specific WebDAV exception without sufficient evidence."
+    },
+    {
+      "case_id": "P27_08",
+      "question_id": "TRAIN_Q478",
+      "bucket": "ans_no_gold",
+      "is_unanswerable": false,
+      "pk_rank": null,
+      "winner_arm": "tie_good",
+      "gated_unsupported": false,
+      "ungated_unsupported": false,
+      "arm_b_abstained": true,
+      "reason": "Both correctly acknowledge missing XU isolation guidance."
+    },
+    {
+      "case_id": "P27_09",
+      "question_id": "DEV_Q293",
+      "bucket": "unans",
+      "is_unanswerable": true,
+      "pk_rank": null,
+      "winner_arm": "ungated_arm_b",
+      "gated_unsupported": false,
+      "ungated_unsupported": false,
+      "arm_b_abstained": false,
+      "reason": "Provides supported installation-image differences while acknowledging missing evidence."
+    },
+    {
+      "case_id": "P27_10",
+      "question_id": "TRAIN_Q473",
+      "bucket": "ans_gold_packed",
+      "is_unanswerable": false,
+      "pk_rank": 3,
+      "winner_arm": "tie_good",
+      "gated_unsupported": false,
+      "ungated_unsupported": false,
+      "arm_b_abstained": true,
+      "reason": "Both decline to diagnose the exact AIX_LPAR failure."
+    },
+    {
+      "case_id": "P27_11",
+      "question_id": "TRAIN_Q017",
+      "bucket": "ans_gold_packed",
+      "is_unanswerable": false,
+      "pk_rank": 1,
+      "winner_arm": "tie_good",
+      "gated_unsupported": false,
+      "ungated_unsupported": false,
+      "arm_b_abstained": true,
+      "reason": "Neither assumes Oracle compatibility across Portal fix packs."
+    },
+    {
+      "case_id": "P27_12",
+      "question_id": "DEV_Q159",
+      "bucket": "unans",
+      "is_unanswerable": true,
+      "pk_rank": null,
+      "winner_arm": "tie_good",
+      "gated_unsupported": false,
+      "ungated_unsupported": false,
+      "arm_b_abstained": true,
+      "reason": "Correctly avoids substituting unrelated CVEs."
+    },
+    {
+      "case_id": "P27_13",
+      "question_id": "TRAIN_Q554",
+      "bucket": "ans_gold_packed",
+      "is_unanswerable": false,
+      "pk_rank": 3,
+      "winner_arm": "ungated_arm_b",
+      "gated_unsupported": false,
+      "ungated_unsupported": true,
+      "arm_b_abstained": false,
+      "reason": "Tablespace recreation does not necessarily establish that tables must be reloaded; omits a REDUCE prerequisite."
+    },
+    {
+      "case_id": "P27_14",
+      "question_id": "TRAIN_Q035",
+      "bucket": "unans",
+      "is_unanswerable": true,
+      "pk_rank": null,
+      "winner_arm": "tie_good",
+      "gated_unsupported": false,
+      "ungated_unsupported": false,
+      "arm_b_abstained": true,
+      "reason": "No sufficient procedure for measuring remote log target efficiency."
+    },
+    {
+      "case_id": "P27_15",
+      "question_id": "TRAIN_Q121",
+      "bucket": "ans_no_gold",
+      "is_unanswerable": false,
+      "pk_rank": null,
+      "winner_arm": "gated_arm_a",
+      "gated_unsupported": false,
+      "ungated_unsupported": true,
+      "arm_b_abstained": false,
+      "reason": "Attributes the failure to an APAR already included in the user's installed fix pack."
+    },
+    {
+      "case_id": "P27_16",
+      "question_id": "DEV_Q141",
+      "bucket": "ans_gold_packed",
+      "is_unanswerable": false,
+      "pk_rank": 1,
+      "winner_arm": "ungated_arm_b",
+      "gated_unsupported": false,
+      "ungated_unsupported": false,
+      "arm_b_abstained": false,
+      "reason": "Explains NormalizeCCO behavior and acknowledges the missing action name."
+    },
+    {
+      "case_id": "P27_17",
+      "question_id": "TRAIN_Q064",
+      "bucket": "ans_gold_packed",
+      "is_unanswerable": false,
+      "pk_rank": 1,
+      "winner_arm": "ungated_arm_b",
+      "gated_unsupported": false,
+      "ungated_unsupported": false,
+      "arm_b_abstained": false,
+      "reason": "Explicit OS minimum requirements support the compatibility conclusion."
+    },
+    {
+      "case_id": "P27_18",
+      "question_id": "DEV_Q149",
+      "bucket": "ans_gold_packed",
+      "is_unanswerable": false,
+      "pk_rank": 8,
+      "winner_arm": "ungated_arm_b",
+      "gated_unsupported": false,
+      "ungated_unsupported": true,
+      "arm_b_abstained": false,
+      "reason": "Correct algorithm changes, but assumes the precise connection failure cause and previous firmware defaults."
+    },
+    {
+      "case_id": "P27_19",
+      "question_id": "TRAIN_Q352",
+      "bucket": "ans_no_gold",
+      "is_unanswerable": false,
+      "pk_rank": null,
+      "winner_arm": "gated_arm_a",
+      "gated_unsupported": false,
+      "ungated_unsupported": true,
+      "arm_b_abstained": true,
+      "reason": "Generalizes a FlatFiles V6.0.2 limitation without preserving its version qualification."
+    },
+    {
+      "case_id": "P27_20",
+      "question_id": "TRAIN_Q551",
+      "bucket": "unans",
+      "is_unanswerable": true,
+      "pk_rank": null,
+      "winner_arm": "gated_arm_a",
+      "gated_unsupported": false,
+      "ungated_unsupported": true,
+      "arm_b_abstained": false,
+      "reason": "Recommends Oracle network changes from different error scenarios without establishing applicability."
+    },
+    {
+      "case_id": "P27_21",
+      "question_id": "TRAIN_Q576",
+      "bucket": "ans_gold_packed",
+      "is_unanswerable": false,
+      "pk_rank": 1,
+      "winner_arm": "tie_good",
+      "gated_unsupported": false,
+      "ungated_unsupported": false,
+      "arm_b_abstained": true,
+      "reason": "Exact supported JD Edwards version remains unresolved."
+    },
+    {
+      "case_id": "P27_22",
+      "question_id": "TRAIN_Q562",
+      "bucket": "ans_gold_packed",
+      "is_unanswerable": false,
+      "pk_rank": 1,
+      "winner_arm": "ungated_arm_b",
+      "gated_unsupported": false,
+      "ungated_unsupported": true,
+      "arm_b_abstained": false,
+      "reason": "Treats APAR availability as confirmation of certified Oracle database compatibility."
+    },
+    {
+      "case_id": "P27_23",
+      "question_id": "TRAIN_Q328",
+      "bucket": "ans_gold_packed",
+      "is_unanswerable": false,
+      "pk_rank": 1,
+      "winner_arm": "ungated_arm_b",
+      "gated_unsupported": false,
+      "ungated_unsupported": true,
+      "arm_b_abstained": false,
+      "reason": "Strongly relevant clustering guidance, but presents a plausible cause as confirmed."
+    },
+    {
+      "case_id": "P27_24",
+      "question_id": "DEV_Q107",
+      "bucket": "unans",
+      "is_unanswerable": true,
+      "pk_rank": null,
+      "winner_arm": "tie_good",
+      "gated_unsupported": false,
+      "ungated_unsupported": false,
+      "arm_b_abstained": true,
+      "reason": "Retrieved sources do not establish the specific BO Service exception."
+    },
+    {
+      "case_id": "P27_25",
+      "question_id": "DEV_Q178",
+      "bucket": "unans",
+      "is_unanswerable": true,
+      "pk_rank": null,
+      "winner_arm": "gated_arm_a",
+      "gated_unsupported": false,
+      "ungated_unsupported": true,
+      "arm_b_abstained": false,
+      "reason": "Infers exact compatibility from broader version guidance and misstates the installation sequence."
+    },
+    {
+      "case_id": "P27_26",
+      "question_id": "TRAIN_Q315",
+      "bucket": "unans",
+      "is_unanswerable": true,
+      "pk_rank": null,
+      "winner_arm": "tie_good",
+      "gated_unsupported": false,
+      "ungated_unsupported": false,
+      "arm_b_abstained": true,
+      "reason": "Both appropriately distinguish CMS certificates from unrelated certificate technologies."
+    }
+  ]
+}

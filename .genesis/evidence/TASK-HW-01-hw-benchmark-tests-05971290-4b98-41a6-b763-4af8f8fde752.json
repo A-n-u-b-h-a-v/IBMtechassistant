@@ -1,0 +1,30 @@
+{
+  "task": "TASK-HW-01",
+  "gate": "hw-benchmark-tests",
+  "kind": "command",
+  "attempt": "05971290-4b98-41a6-b763-4af8f8fde752",
+  "command": "uv run pytest tests/benchmarks/",
+  "started_at": "2026-12-05T15:51:26.184Z",
+  "observed_at": "2026-12-05T15:51:54.817Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0\ncachedir: .cache/pytest\nrootdir: /home/anubhav/Desktop/TechAssist\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0, Faker-40.69.0\ncollected 2 items\n\ntests/benchmarks/test_hardware_benchmarks.py ..                          [100%]\n\n============================== 2 passed in 0.10s ===============================\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": null,
+    "dirty": null
+  },
+  "source_hash": "208806578812e78ddad9d938ec7f2d6ebc051591b99d589c6bf9758448f63ef5",
+  "before_hash": "208806578812e78ddad9d938ec7f2d6ebc051591b99d589c6bf9758448f63ef5",
+  "config_hash": "81afa77c459a36aaaddbb271fab59470a15f0118bf12e4a0f8c2431239e57407",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "8cef43c73e87fbc0613343460a569f171908640e054d67cb9d54cba8befffa62"
+}

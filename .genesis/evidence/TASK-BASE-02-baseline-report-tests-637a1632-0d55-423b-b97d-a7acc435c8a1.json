@@ -1,0 +1,30 @@
+{
+  "task": "TASK-BASE-02",
+  "gate": "baseline-report-tests",
+  "kind": "command",
+  "attempt": "637a1632-0d55-423b-b97d-a7acc435c8a1",
+  "command": "uv run pytest tests/evaluation/test_baseline_report.py",
+  "started_at": "2026-12-07T22:58:32.138Z",
+  "observed_at": "2026-12-07T23:01:19.461Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0\ncachedir: .cache/pytest\nrootdir: /home/anubhav/Desktop/TechAssist\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0, Faker-40.69.0, langsmith-0.16.8\ncollected 8 items\n\ntests/evaluation/test_baseline_report.py ........                        [100%]\n\n============================== 8 passed in 1.19s ===============================\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": null,
+    "dirty": null
+  },
+  "source_hash": "f21aeff182affe64a9ab418f95fe8b7f9402cb9499282218a4a209ae6364b3d3",
+  "before_hash": "f21aeff182affe64a9ab418f95fe8b7f9402cb9499282218a4a209ae6364b3d3",
+  "config_hash": "c317d6b41f940a0c7c3527e489e17ff2d620b39d548703e28ce099dce697bb96",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "8daaf5ef4ec86d56664e7a775f12bb5bc5cd8fd60e16edbcbf862b3ebef520d8"
+}

@@ -1,0 +1,536 @@
+{
+  "experiment": "phase13_gpt41_writer_shootout_val60",
+  "split": "validation",
+  "n_total": 60,
+  "n_ans": 40,
+  "n_unans": 20,
+  "collection": "techqa_wholedoc_v3_1024d",
+  "config": "wholedoc_doc1_6000 + gemini_rerank + sufficiency_gate(tau=0.35) + P0_en",
+  "prompt_version": "grounded_qa_v1_en",
+  "prompt_sha256": "f89481c661df9c02843a3e8bbd1078b85b2f35554579fc074054d90c188df433",
+  "arm2_model": "gpt-4.1",
+  "arm2_response_models_seen": [
+    "gpt-4.1"
+  ],
+  "estimated_total_usd_openai_ref_2_8_per_1m": 0.4129,
+  "held_out_accessed": false,
+  "src_modified": false,
+  "configs_modified": false,
+  "judge_free_metrics_primary": {
+    "v1_2_fixed_P0_en": {
+      "abstention": {
+        "tp": 11,
+        "fp": 10,
+        "fn": 9,
+        "tn": 30,
+        "precision": 0.5238,
+        "recall": 0.55,
+        "f1": 0.5366
+      },
+      "writer_caught_extra_unans_beyond_gate": null,
+      "mean_token_f1_ans_n40": 0.2716,
+      "citation_coverage_non_abst_ans": 1.0,
+      "non_abst_ans_count": 30,
+      "uncited_non_abst_ans_count": 0,
+      "invalid_citation_refs_total": 0,
+      "macro_citation_doc_precision": 0.6078,
+      "micro_citation_doc_precision": 0.5979,
+      "micro_citation_denom": 97,
+      "cjk_answer_count": 0,
+      "gen_p50_ms": 11545.36,
+      "gen_p95_ms": 38954.3,
+      "gen_calls_made": 60,
+      "rate_limit_429_hits": 5,
+      "errors": 0
+    },
+    "wholedoc_arm1_sensenova": {
+      "abstention": {
+        "tp": 16,
+        "fp": 9,
+        "fn": 4,
+        "tn": 31,
+        "precision": 0.64,
+        "recall": 0.8,
+        "f1": 0.7111
+      },
+      "writer_caught_extra_unans_beyond_gate": 0,
+      "mean_token_f1_ans_n40": 0.2775,
+      "citation_coverage_non_abst_ans": 1.0,
+      "non_abst_ans_count": 31,
+      "uncited_non_abst_ans_count": 0,
+      "invalid_citation_refs_total": 0,
+      "macro_citation_doc_precision": 0.5659,
+      "micro_citation_doc_precision": 0.3919,
+      "micro_citation_denom": 74,
+      "cjk_answer_count": 0,
+      "gen_p50_ms": 17333.19,
+      "gen_p95_ms": 56389.79,
+      "gen_calls_made": 35,
+      "rate_limit_429_hits": 6,
+      "errors": 0
+    },
+    "wholedoc_arm2_gpt41": {
+      "abstention": {
+        "tp": 16,
+        "fp": 9,
+        "fn": 4,
+        "tn": 31,
+        "precision": 0.64,
+        "recall": 0.8,
+        "f1": 0.7111
+      },
+      "writer_caught_extra_unans_beyond_gate": 0,
+      "mean_token_f1_ans_n40": 0.2681,
+      "citation_coverage_non_abst_ans": 1.0,
+      "non_abst_ans_count": 31,
+      "uncited_non_abst_ans_count": 0,
+      "invalid_citation_refs_total": 0,
+      "macro_citation_doc_precision": 0.6694,
+      "micro_citation_doc_precision": 0.5088,
+      "micro_citation_denom": 57,
+      "cjk_answer_count": 0,
+      "gen_p50_ms": 4976.15,
+      "gen_p95_ms": 7841.6,
+      "gen_calls_made": 35,
+      "rate_limit_429_hits": 0,
+      "errors": 0,
+      "estimated_total_usd_openai_ref_2_8_per_1m": 0.4129,
+      "prompt_tokens_total": 175587,
+      "completion_tokens_total": 7720,
+      "cached_tokens_total": 0
+    }
+  },
+  "provisional_judge_v2_1_secondary": {
+    "provisional_note": "Cross-family on writer (gpt-4.1 vs gemini-decision-1), but gemini-decision-1 still reranks & gates wholedoc_doc1_6000. Treat as provisional.",
+    "n_ok": 60,
+    "paired_gpt41_minus_sensenova_95ci": {
+      "context_relevance": {
+        "n": 60,
+        "base_mean": 0.764,
+        "cand_mean": 0.7634,
+        "delta": -0.0006,
+        "ci95": [
+          -0.0044,
+          0.0037
+        ],
+        "wins": 11,
+        "losses": 24,
+        "ties": 25
+      },
+      "faithfulness": {
+        "n": 60,
+        "base_mean": 0.9011,
+        "cand_mean": 0.8793,
+        "delta": -0.0217,
+        "ci95": [
+          -0.0349,
+          -0.0097
+        ],
+        "wins": 8,
+        "losses": 27,
+        "ties": 25
+      },
+      "relevance": {
+        "n": 60,
+        "base_mean": 0.8807,
+        "cand_mean": 0.8758,
+        "delta": -0.0048,
+        "ci95": [
+          -0.0168,
+          0.0098
+        ],
+        "wins": 10,
+        "losses": 25,
+        "ties": 25
+      },
+      "correctness": {
+        "n": 60,
+        "base_mean": 0.7805,
+        "cand_mean": 0.7704,
+        "delta": -0.0102,
+        "ci95": [
+          -0.0222,
+          0.0005
+        ],
+        "wins": 12,
+        "losses": 23,
+        "ties": 25
+      },
+      "technical_completeness": {
+        "n": 60,
+        "base_mean": 0.8523,
+        "cand_mean": 0.831,
+        "delta": -0.0213,
+        "ci95": [
+          -0.0529,
+          0.0076
+        ],
+        "wins": 11,
+        "losses": 24,
+        "ties": 25
+      },
+      "citation_support": {
+        "n": 60,
+        "base_mean": 0.9416,
+        "cand_mean": 0.89,
+        "delta": -0.0517,
+        "ci95": [
+          -0.0737,
+          -0.0303
+        ],
+        "wins": 4,
+        "losses": 31,
+        "ties": 25
+      },
+      "correctness_answerable_only": {
+        "n": 40,
+        "base_mean": 0.777,
+        "cand_mean": 0.7651,
+        "delta": -0.0119,
+        "ci95": [
+          -0.0247,
+          0.0017
+        ],
+        "wins": 11,
+        "losses": 20,
+        "ties": 9
+      }
+    },
+    "paired_gpt41_minus_v1_2_95ci": {
+      "context_relevance": {
+        "n": 60,
+        "base_mean": 0.6986,
+        "cand_mean": 0.7634,
+        "delta": 0.0648,
+        "ci95": [
+          0.0151,
+          0.1133
+        ],
+        "wins": 33,
+        "losses": 27,
+        "ties": 0
+      },
+      "faithfulness": {
+        "n": 60,
+        "base_mean": 0.8642,
+        "cand_mean": 0.8793,
+        "delta": 0.0151,
+        "ci95": [
+          -0.0159,
+          0.0484
+        ],
+        "wins": 27,
+        "losses": 33,
+        "ties": 0
+      },
+      "relevance": {
+        "n": 60,
+        "base_mean": 0.8808,
+        "cand_mean": 0.8758,
+        "delta": -0.005,
+        "ci95": [
+          -0.0395,
+          0.0277
+        ],
+        "wins": 26,
+        "losses": 34,
+        "ties": 0
+      },
+      "correctness": {
+        "n": 60,
+        "base_mean": 0.7451,
+        "cand_mean": 0.7704,
+        "delta": 0.0252,
+        "ci95": [
+          -0.0402,
+          0.0928
+        ],
+        "wins": 23,
+        "losses": 37,
+        "ties": 0
+      },
+      "technical_completeness": {
+        "n": 60,
+        "base_mean": 0.8138,
+        "cand_mean": 0.831,
+        "delta": 0.0172,
+        "ci95": [
+          -0.0277,
+          0.0619
+        ],
+        "wins": 26,
+        "losses": 33,
+        "ties": 1
+      },
+      "citation_support": {
+        "n": 60,
+        "base_mean": 0.9008,
+        "cand_mean": 0.89,
+        "delta": -0.0108,
+        "ci95": [
+          -0.0397,
+          0.0185
+        ],
+        "wins": 30,
+        "losses": 30,
+        "ties": 0
+      },
+      "correctness_answerable_only": {
+        "n": 40,
+        "base_mean": 0.8045,
+        "cand_mean": 0.7651,
+        "delta": -0.0394,
+        "ci95": [
+          -0.0966,
+          0.0125
+        ],
+        "wins": 16,
+        "losses": 24,
+        "ties": 0
+      }
+    }
+  },
+  "eyeball_pack_gpt41_vs_sensenova": {
+    "top_5_wins_gpt41_vs_sensenova": [
+      {
+        "question_id": "TRAIN_Q263",
+        "is_unanswerable": false,
+        "question": "Where can I get ITM 6.3.0 Fixpack 6 ?  Is it available now ?\n\nWhere can I get ITM 6.3.0 Fixpack 6 ? Is it available now ?",
+        "reference_doc_ids": [
+          "swg24040390.txt"
+        ],
+        "reference_answer": "6.3.0-TIV-ITM-FP0006 11 Dec 2015 English 999999999 FC [http://www.ibm.com/support/fixcentral/swg/quickorder?parent=ibm%7ETivoli&product=ibm/Tivoli/IBM+Tivoli+Monitoring&release=All&platform=All&function=fixId&fixids=6.3.0-TIV-ITM-FP0006&source=fc]",
+        "dCorr_gpt41_minus_sensenova": 0.1321,
+        "sensenova_corr": 0.745,
+        "gpt41_corr": 0.8771,
+        "dF1": 0.1378,
+        "sensenova_abstained": false,
+        "gpt41_abstained": false,
+        "sensenova_answer": "Yes, ITM 6.3.0 Fix Pack 6 (6.3.0-TIV-ITM-FP0006) is available. It is a cumulative fix pack that can be installed as either an upgrade or a fresh install [S1]. The downloadable files are listed in [S1], including tar.gz packages for Linux (x86, x86_64, System z), Unix, and a zip for 32-bit Windows.\n\nThe support document for this fix pack is at `http://www-01.ibm.com/support/docview.wss?uid=swg24040390`, as referenced in [S2], [S3], and [S4]. This document is the source for the downloadable files.\n\nNote: The provided excerpts do not explicitly state that this specific fix pack is downloaded via Fix Central (unlike other fix packs such as FP1, FP4, and FP7, which mention Fix Central in [S5], [S6], and [S8]). Therefore, we cannot confirm the exact download mechanism for FP6 from these sources alone.",
+        "gpt41_answer": "IBM Tivoli Monitoring 6.3.0 Fix Pack 6 (6.3.0-TIV-ITM-FP0006) is available for download. It is a cumulative fix pack for IBM Tivoli Monitoring version 6.3.0 and can be obtained as both an upgrade and a fresh install. The fix pack files are available for various platforms including Linux, Unix, and Windows. You can download it from IBM Fix Central or via the support document at: http://www-01.ibm.com/support/docview.wss?uid=swg24040390 [S1][S2][S3][S4].",
+        "doc_sections": [
+          "swg24040390.txt [Overview,ABSTRACT]",
+          "swg1IV72314.txt [Overview,ERROR DESCRIPTION,LOCAL FIX,PROBLEM SUMMARY]",
+          "swg1IV74120.txt [Overview,ERROR DESCRIPTION,LOCAL FIX,PROBLEM SUMMARY]",
+          "swg1IV70848.txt [Overview,ERROR DESCRIPTION,LOCAL FIX,PROBLEM SUMMARY]",
+          "swg24037653.txt [ABSTRACT]"
+        ]
+      },
+      {
+        "question_id": "TRAIN_Q292",
+        "is_unanswerable": true,
+        "question": "Cannot access Decision Center or Rule Execution Server console (ODM)\n\nAfter installing Decision Center and Decision Server, I try to access the Decision Center and Rule Execution Server (RES) consoles, and get a 'Page not found' error ",
+        "reference_doc_ids": [],
+        "reference_answer": "-",
+        "dCorr_gpt41_minus_sensenova": 0.0906,
+        "sensenova_corr": 0.2027,
+        "gpt41_corr": 0.2933,
+        "dF1": 0.0,
+        "sensenova_abstained": false,
+        "gpt41_abstained": false,
+        "sensenova_answer": "Based on the provided troubleshooting technote [S1], the “Page not found” error when accessing the Decision Center or Rule Execution Server (RES) console after installation can be resolved by checking the following:\n\n1. **Verify the application EAR files are deployed and started** on the application server console [S1].\n2. **Check the HTTP port number** used to access the console. For example, WebSphere Application Server defaults to port 9080, but the ODM profile may use a different port such as 9081 [S1].\n3. **Ensure the HTTP port is not already in use** by another process; stop the conflicting process if necessary [S1].\n4. **Examine the server logs** for JSP translation errors such as `JSPG0227E` or `SRVE0293E`. If present, ensure the `<WAS_install>/temp` and `<WAS_profile>/temp` directories have sufficient read/write privileges for the non-root user, and remove any JSP files compiled by another user [S1].\n5. **Check firewall settings** that may be blocking access to the consoles [S1].\n6. **Set the Class loader order to “Classes loaded with local class loader first (parent last)”** for:\n   - The **ILOG Rule Execution Server Console module** of the Rule Execution Server EAR [S1].\n   - The **teamserver module** of the Decision Center EAR [S1].\n7. **Review server logs (including FFDC logs)** for additional errors such as authentication issues [S1].\n8. **Restart the server** after making these changes and try accessing the consoles again [S1].\n\nIf the logs instead show a `NoSuchMethodError` involving `org/codehaus/jackson/map/ObjectMapper.setDateFormat`, this also points to the RES console class loader order not being set correctly, and the same “parent last” setting should be applied [S2].",
+        "gpt41_answer": "To resolve the 'Page not found' error when accessing the Decision Center or Rule Execution Server (RES) consoles after installation, follow these steps:\n\n1. Check in the application server console that the application EAR files for Decision Center and RES Management are deployed and started.\n2. Verify the HTTP port number in the application server administration console and ensure you are using the correct port to access the consoles.\n3. Ensure the HTTP port is not being used by another process.\n4. Examine server logs for errors, such as permission or JSP compilation issues. Make sure the <WAS_install>/temp and <WAS_profile>/temp directories have sufficient read/write privileges for the user running the server, and that no JSP files were compiled by another user.\n5. Check for and resolve any firewall settings that may block access to the consoles.\n6. Ensure the Class loader order property is set to \"Classes loaded with local class loader first (parent last)\" for both the ILOG Rule Execution Server Console module and the teamserver module of the Decision Center EAR.\n7. Review server logs (including FFDC logs) for additional errors, such as authentication issues, and address them as needed.\n8. After making these changes, restart the server and try accessing the consoles again.\n\nIf you encounter specific errors related to class loading or authentication, ensure the class loader order is set correctly and that application security is enabled with proper group-to-role mappings for users accessing the consoles. Do not map required roles to the \"Everyone\" special-subject; use specific groups or \"ALL_AUTHENTICATED\" as appropriate [S1][S2][S5][S7].",
+        "doc_sections": [
+          "swg21678244.txt [Overview,PROBLEM(ABSTRACT),RESOLVING THE PROBLEM]",
+          "swg21679681.txt [Overview,PROBLEM(ABSTRACT),CAUSE,RESOLVING THE PROBLEM]",
+          "swg21441414.txt [SYMPTOM]",
+          "swg21614572.txt [Overview,QUESTION,ANSWER,RELATED INFORMATION]",
+          "swg21672308.txt [Overview,PROBLEM(ABSTRACT),SYMPTOM,CAUSE]"
+        ]
+      },
+      {
+        "question_id": "TRAIN_Q222",
+        "is_unanswerable": false,
+        "question": "Composite Platform Installation Tool (CPIT) does not support IBM Tivoli Directory Server (ITDS) 6.3 on Red Hat Enterprise Linux\n\n\n\nWhen use the CPIT to install the FileNet P8 platform, the installation is not successful and the error occurs at ITDS installation, refer to the detailed error in cpit_install_stderr.txt:\n\nOUTPUT>========================================== OUTPUT>Setting Directories... OUTPUT>Mon Aug 11 08:20:00 SGT 2014 OUTPUT>/opt/IBM/cpit/decompressed/TDS/tdsV6.3/tds ERROR>./install_tds.bin: line 1956: warning: here-document at line 1956 delimited by end-of-file (wanted `/dev/null') OUTPUT>ERROR: /opt/IBM/ldap/V6.3/sbin/idsldif2db not found. TDS installation failed. Process completed with exit code: 1 ERROR in InvokeScripts-function - Terminate the remaining scripts. ***Aborting InvokeScripts-Install function.",
+        "reference_doc_ids": [
+          "swg21599258.txt"
+        ],
+        "reference_answer": "Tivoli Directory Server 6.3 installation using GUI installation program is not supported on RHEL 6.",
+        "dCorr_gpt41_minus_sensenova": 0.0547,
+        "sensenova_corr": 0.7726,
+        "gpt41_corr": 0.8273,
+        "dF1": 0.0476,
+        "sensenova_abstained": false,
+        "gpt41_abstained": false,
+        "sensenova_answer": "Yes. The CPIT installation failure with ITDS 6.3 on Red Hat Enterprise Linux is a supported-configuration issue, not a missing-file problem.\n\n- The error `idsldif2db not found` is a symptom of the underlying incompatibility: ITDS 6.3 does not support ISMP/GUI install on RHEL 6, and it does not support silent install using `install_tds.bin` (the ISMP/GUI installer) [S1].\n- On RHEL 6, Tivoli Directory Server 6.3 installation using the GUI installation program is not supported; native operating system utilities must be used instead [S2].\n- The recommended workaround in the provided evidence is to use RHEL 5, since ITDS 6.3 supports ISMP/GUI install on RHEL 5 [S1].\n- For RHEL 7 and above, ITDS 6.3 is not supported at all, and because CPIT 5.2.1 requires ITDS 6.3, running CPIT 5.2.1 on RHEL 7 is also not a supported configuration [S3].",
+        "gpt41_answer": "The Composite Platform Installation Tool (CPIT) does not support IBM Tivoli Directory Server (ITDS) 6.3 installation on Red Hat Enterprise Linux (RHEL) 6.1 because ITDS 6.3 does not support ISMP/GUI or silent installation using install_tds.bin on RHEL 6. This is due to RHEL 6 being released after ITDS 6.3, and the installer method used by CPIT is not compatible. To resolve this, you should use RHEL 5, which is supported for ISMP/GUI installs with ITDS 6.3. On RHEL 6, ITDS 6.3 must be installed using native operating system utilities, not the GUI or silent installer provided by CPIT [S1][S2].",
+        "doc_sections": [
+          "swg21683906.txt [Overview,PROBLEM(ABSTRACT),DIAGNOSING THE PROBLEM,RESOLVING THE PROBLEM]",
+          "swg21599258.txt [RESOLVING THE PROBLEM]",
+          "swg21998510.txt [Overview,QUESTION,ANSWER,RELATED INFORMATION]",
+          "swg21472808.txt [Overview,PROBLEM(ABSTRACT),SYMPTOM,CAUSE]",
+          "swg21632835.txt [Overview,PROBLEM(ABSTRACT),SYMPTOM,CAUSE]"
+        ]
+      },
+      {
+        "question_id": "TRAIN_Q475",
+        "is_unanswerable": false,
+        "question": "How can I fix blank pull down  \"Console Settings\" menu after successful install of JazzSM 1.2.1.1 and WebSphere 8.5.5.9?\n\nWebSphere version 8.5.5.9 didn't include jar files that were available in previous releases of WebSphere that are required by DASH for various tasks.",
+        "reference_doc_ids": [
+          "swg21981870.txt"
+        ],
+        "reference_answer": "The missing jar files are included in DASH 3.1.2.1 Cumulative Patch 5, which you can download from this site: \n\n\nhttp://www-933.ibm.com/support/fixcentral/swg/selectFixes?parent=ibm~Tivoli∏uct=ibm/Tivoli/Jazz+for+Service+Management&release=1.1&platform=All&function=all [http://www-933.ibm.com/support/fixcentral/swg/selectFixes?parent=ibm~Tivoli&product=ibm/Tivoli/Jazz+for+Service+Management&release=1.1&platform=All&function=all]",
+        "dCorr_gpt41_minus_sensenova": 0.0331,
+        "sensenova_corr": 0.7844,
+        "gpt41_corr": 0.8175,
+        "dF1": 0.0494,
+        "sensenova_abstained": false,
+        "gpt41_abstained": false,
+        "sensenova_answer": "The blank **Console Settings** menu after installing JazzSM 1.2.1.1 with WebSphere 8.5.5.9 is a known symptom caused by missing JAR files in WAS 8.5.5.9 that DASH requires [S2]. The fix is to install **DASH 3.1.2.1 Cumulative Patch 5**, which restores the missing JAR files [S2].  \n\nTo verify whether Cumulative Patch 5 is already installed, run:  \n`<JazzSM_HOME>/ui/bin/consolecli Version`  \nIf the patch is installed, the output will show the patch number [S2].  \n\nIf the issue persists after applying Cumulative Patch 5, additional library links may be needed (see APAR IV85410), and you may need to apply the corresponding fix or upgrade to DASH 3.1.3 [S4].",
+        "gpt41_answer": "To fix the blank \"Console Settings\" pull-down menu and missing icons in DASH after installing JazzSM 1.2.1.1 and WebSphere 8.5.5.9, you need to install DASH 3.1.2.1 Cumulative Patch 5. This patch includes the missing jar files required by DASH, which are not present in WebSphere 8.5.5.9. You can download the patch from IBM Fix Central. After installing the patch, verify its installation by running <JazzSM_HOME>/ui/bin/consolecli Version, which should show the patch number. The patch installation will restore the missing functionality in the Console Settings menu and main DASH window icons [S2][S5].\n\nIf you still experience issues, ensure that the classloader for the Dashboard Application Services Hub REST war is set to \"PARENT_LAST\" in the WebSphere administrative console, as described in the troubleshooting steps for similar navigation issues [S6].",
+        "doc_sections": [
+          "swg21979427.txt [Overview,PROBLEM(ABSTRACT),CAUSE,DIAGNOSING THE PROBLEM]",
+          "swg21981870.txt [Overview,PROBLEM(ABSTRACT),SYMPTOM,CAUSE]",
+          "swg21985085.txt [Overview,PROBLEM(ABSTRACT),CAUSE,RESOLVING THE PROBLEM]",
+          "swg21984598.txt [Overview,PROBLEM(ABSTRACT),CAUSE,DIAGNOSING THE PROBLEM]",
+          "swg21981746.txt [Overview,PROBLEM(ABSTRACT),CAUSE,DIAGNOSING THE PROBLEM]"
+        ]
+      },
+      {
+        "question_id": "TRAIN_Q069",
+        "is_unanswerable": false,
+        "question": "Why SSL handshake is failing after upgrading to 6.0 or above?\n\nAfter upgrading my datapower firmware to v6.0 or above, ssl handshake is failing, is there a reason for it? ",
+        "reference_doc_ids": [
+          "swg21632275.txt"
+        ],
+        "reference_answer": "Some legacy servers with non-compliant implementations of SSL may reject connection attempts when TLSv1.2 or TLSv1.1 are used. In these cases, the handshake fails without properly negotiating to a mutually agreeable protocol.",
+        "dCorr_gpt41_minus_sensenova": 0.0324,
+        "sensenova_corr": 0.9281,
+        "gpt41_corr": 0.9605,
+        "dF1": 0.1137,
+        "sensenova_abstained": false,
+        "gpt41_abstained": false,
+        "sensenova_answer": "The primary reason SSL handshakes fail after upgrading to firmware 6.0 or above is a change in the default SSL settings. Beginning in firmware version 6.0 and above, the Crypto profiles now have TLSv1.2 and TLSv1.1 enabled by default [S1]. \n\nWhen DataPower acts as an SSL client, this change affects the protocol version included in the Client Hello. If the remote server does not support TLSv1.2, it should normally negotiate down to the most secure supported protocol (e.g., TLSv1.1, TLSv1.0, SSLv3) if enabled. However, some legacy servers with non-compliant implementations of SSL may reject connection attempts when TLSv1.2 or TLSv1.1 are used. In these cases, the handshake fails without properly negotiating to a mutually agreeable protocol [S1].\n\nTo resolve this, you can either upgrade the SSL server to a version compliant with the SSL/TLS specifications, or, if required, disable TLSv1.2 and TLSv1.1 within the Crypto Profile to allow compatibility [S1]. You can do this by navigating to **Objects > Crypto Configuration > Crypto Profile** in the domain, selecting your specific profile, and adjusting the SSL protocol versions supported [S1].\n\nWhile other specific APARs exist that can cause handshake failures (e.g., IT08663 for handshake timeouts [S5], IT19882 for Secure Gateway Client errors [S6], IC94877 for large RSA keys [S7], and IC78949 for incoming handshake failures [S8]), the default TLS version change is the most common cause for the general \"after upgrading to 6.0\" scenario you described.",
+        "gpt41_answer": "After upgrading your DataPower firmware to version 6.0 or above, SSL handshake failures are likely due to changes in the default SSL/TLS protocol settings. Starting with firmware version 6.0, DataPower enables TLSv1.2 and TLSv1.1 by default in Crypto profiles. When DataPower acts as an SSL client, it includes these protocols in the Client Hello message. Some legacy servers with non-compliant SSL implementations may reject connections when TLSv1.2 or TLSv1.1 are used, causing the handshake to fail without properly negotiating a mutually supported protocol. To resolve this, you can either upgrade the SSL server to be compliant with modern SSL/TLS specifications or disable TLSv1.2 and TLSv1.1 in the Crypto Profile for compatibility with legacy servers [S1].",
+        "doc_sections": [
+          "swg21632275.txt [Overview,QUESTION,CAUSE,ANSWER]",
+          "swg21679453.txt [Overview,QUESTION,CAUSE,ANSWER]",
+          "swg21410851.txt [Overview,PROBLEM(ABSTRACT),CAUSE,RESOLVING THE PROBLEM]",
+          "swg21497539.txt [Overview,PROBLEM(ABSTRACT),SYMPTOM,CAUSE]",
+          "swg1IT08663.txt [Overview,ERROR DESCRIPTION,LOCAL FIX,PROBLEM SUMMARY]"
+        ]
+      }
+    ],
+    "top_5_regressions_gpt41_vs_sensenova": [
+      {
+        "question_id": "DEV_Q125",
+        "is_unanswerable": true,
+        "question": "Error when using profilePath parameter with BPMConfig to create a profile\n\nWhen creating a profile using the BPMConfig command and the -profilePath parameter to define a custom directory to store the profile data, the creation fails with the following error message if the directory already exists (even if it is empty):\ncom.ibm.bpm.config.BPMConfig.main(): The profile path <profile_path> must not exist. com.ibm.bpm.config.util.ConfigException: The profile path <profile_path> must not exist. at com.ibm.bpm.config.BPMConfig.createDmgrProfile(BPMConfig.java:1833) at com.ibm.bpm.config.BPMConfig.configureDeploymentEnvironment(BPMConfig.java:6\n...",
+        "reference_doc_ids": [],
+        "reference_answer": "-",
+        "dCorr_gpt41_minus_sensenova": -0.1936,
+        "sensenova_corr": 0.3808,
+        "gpt41_corr": 0.1872,
+        "dF1": 0.0,
+        "sensenova_abstained": false,
+        "gpt41_abstained": false,
+        "sensenova_answer": "The error is a known issue (APAR JR51714) with the `BPMConfig` command. When you specify a profile path (for example, via the `bpm.dmgr.profilePath` or `bpm.de.node.#.profilePath` properties in the configuration properties file) and that directory already exists, `BPMConfig` validation fails with:\n\n`The profile path <profilePath> must not exist`\n\neven if the directory is empty [S1][S5]. The reason is that `BPMConfig` requires the profile home folder to **not** exist; it will create the directory during profile creation [S1][S5].\n\n**Workaround:** Use a **non-existing** profile path. Create the parent directory, but do **not** create the final profile directory itself. For example, if you want the profile at `/usr/BPM850profiles/myProfile`, create `/usr/BPM850profiles` but do **not** create `/usr/BPM850profiles/myProfile`. The parent directory must exist and you must have write privileges to create the new directory [S5].\n\n**Fix:** A fix is available for IBM BPM V8.5.5.0 (`8.5.5.0-WS-BPM-IFJR51714`) that allows you to create profiles under an existing empty directory [S1]. If you cannot apply the fix, use the workaround above.",
+        "gpt41_answer": "When using the BPMConfig command with the -profilePath parameter to create a profile, the creation fails with the error \"The profile path <profile_path> must not exist\" if the specified directory already exists, even if it is empty. This is expected behavior: the profileHome (profilePath) directory must not exist prior to running the command. Only the parent directory should exist, and the user must have write privileges to create the new profile directory. To resolve the error, specify a profile path that does not already exist; BPMConfig will create the directory during profile creation. If you want to use a custom directory, ensure only the parent directory exists, not the final profile directory itself [S1][S5].",
+        "doc_sections": [
+          "swg1JR51714.txt [Overview,ERROR DESCRIPTION,LOCAL FIX,PROBLEM SUMMARY]",
+          "swg1JR47785.txt [Overview,ERROR DESCRIPTION,LOCAL FIX,PROBLEM SUMMARY]",
+          "swg1JR53173.txt [Overview,ERROR DESCRIPTION,LOCAL FIX,PROBLEM SUMMARY]",
+          "swg1JR47760.txt [Overview,ERROR DESCRIPTION,LOCAL FIX,PROBLEM SUMMARY]",
+          "swg21649807.txt [Overview,QUESTION,ANSWER,RELATED INFORMATION]"
+        ]
+      },
+      {
+        "question_id": "TRAIN_Q116",
+        "is_unanswerable": false,
+        "question": "Why does my upgrade to Portal 8001 CF14 fail with the following errors, ADMA5008E, ADMA0063E, ADMA5069E, WASX7017E?\n\nWhy does my upgrade to Portal 8001 CF14 fail with the following errors, ADMA5008E, ADMA0063E, ADMA5069E, WASX7017E?",
+        "reference_doc_ids": [
+          "swg21426787.txt"
+        ],
+        "reference_answer": "This exception can happen during ejbdeploy after the WebSphere Application Server has been upgraded, and old OSGI cache remains for the ejbdeploy tool. The OSGI class of the ejbdeploy tool contains class information within the deploytool folder and can become stale if the content inside deploytool has changed.",
+        "dCorr_gpt41_minus_sensenova": -0.1233,
+        "sensenova_corr": 0.9563,
+        "gpt41_corr": 0.833,
+        "dF1": -0.1662,
+        "sensenova_abstained": false,
+        "gpt41_abstained": false,
+        "sensenova_answer": "The errors **ADMA5008E**, **ADMA0063E**, **ADMA5069E**, and **WASX7017E** are a known symptom of a Portal upgrade failing during **ejbdeploy** with the underlying message **“Error is Platform not running”** [S3].  \n\nThe cause is a **stale OSGi cache for the ejbdeploy tool** that remains after the WebSphere Application Server has been upgraded. The OSGi class information inside the `deploytool` folder can become outdated if the contents of `deploytool` have changed [S3].\n\nTo resolve this, delete the contents of the following directories **except for the `config.ini` file, if it exists** (for WebSphere Application Server v8.0.x) [S3]:\n\n- `<profile root>/ejbdeploy/configuration`\n- `<AppServer root>/deploytool/itp/configuration`\n\nFor cluster environments, do this for **both** the DMGR profile and the node profile. Then re-attempt the Portal upgrade [S3].",
+        "gpt41_answer": "Your upgrade to Portal 8001 CF14 fails with errors ADMA5008E, ADMA0063E, ADMA5069E, and WASX7017E due to issues related to the EJBDeploy tool and stale or corrupt temporary directories. Specifically:\n\n- These errors can occur if the OSGI cache for the ejbdeploy tool is stale after a WebSphere Application Server upgrade. The deploytool folder may contain outdated class information, causing the EJBDeploy process to fail and resulting in the errors you see (ADMA5008E, ADMA0063E, ADMA5069E, WASX7017E) during the Portal upgrade process [S3].\n- Another possible cause is corrupt temp directories (such as dmgr_profile/wstemp and dmgr_profile/temp), which can prevent application installation and lead to similar errors [S5].\n\nTo resolve the problem:\n1. Delete the contents of the following directories (except for the config.ini file, if it exists):\n   - <profile root>/ejbdeploy/configuration\n   - <AppServer root>/deploytool/itp/configuration\n   - dmgr_profile/wstemp\n   - dmgr_profile/temp\n2. Restart the DMGR (Deployment Manager).\n3. Re-attempt the Portal upgrade [S3][S5].\n\nIf the DMGR is running as a non-root user, try stopping and restarting it as root before retrying the upgrade [S5].",
+        "doc_sections": [
+          "swg21696379.txt [SYMPTOM]",
+          "swg21696074.txt [Overview,PROBLEM,SYMPTOM,CAUSE]",
+          "swg21426787.txt [Overview,PROBLEM,SYMPTOM,CAUSE]",
+          "swg21903554.txt [SYMPTOM]",
+          "swg21681745.txt [Overview,PROBLEM,SYMPTOM,CAUSE]"
+        ]
+      },
+      {
+        "question_id": "TRAIN_Q422",
+        "is_unanswerable": false,
+        "question": "Help with Security Bulletin: Vulnerability in SSLv3 affects IID and WID (CVE-2014-3566)\n\nI need to understand details regarding Security Bulletin: Vulnerability in SSLv3 affects IBM Integration Designer and WebSphere Integration Developer (CVE-2014-3566). Where can I find this information? ",
+        "reference_doc_ids": [
+          "swg21689914.txt"
+        ],
+        "reference_answer": "CVE-ID: CVE-2014-3566 [http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2014-3566]\n\nDESCRIPTION: IBM Integration Designer and WebSphere Integration Developer could allow a remote attacker to obtain sensitive information, caused by a design error when using the SSLv3 protocol. A remote user with the ability to conduct a man-in-the-middle attack could exploit this vulnerability via a POODLE (Padding Oracle On Downgraded Legacy Encryption) attack to decrypt SSL sessions and access the plaintext of encrypted connections.\n\nCVSS Base Score: 4.3\nCVSS Temporal Score: See https://exchange.xforce.ibmcloud.com/vulnerabilities/97013 [https://exchange.xforce.ibmcloud.com/vulnerabilities/97013] for the current score\nCVSS Environmental Score*: Undefined\nCVSS Vector: (AV:N/AC:M/Au:N/C:P/I:N/A:N)",
+        "dCorr_gpt41_minus_sensenova": -0.0826,
+        "sensenova_corr": 0.8853,
+        "gpt41_corr": 0.8027,
+        "dF1": -0.0273,
+        "sensenova_abstained": false,
+        "gpt41_abstained": false,
+        "sensenova_answer": "The information you're looking for is documented in **IBM Security Bulletin: Vulnerability in SSLv3 affects IBM Integration Designer and WebSphere Integration Developer (CVE-2014-3566)** [S1]. Key details from that bulletin include:\n\n- **Vulnerability**: SSLv3 contains a vulnerability known as the **POODLE (Padding Oracle On Downgraded Legacy Encryption)** attack. IBM Integration Designer and WebSphere Integration Developer could allow a remote attacker to obtain sensitive information via a man-in-the-middle attack that decrypts SSL sessions and accesses plaintext of encrypted connections [S1].\n- **CVE ID**: CVE-2014-3566 [S1].\n- **CVSS Base Score**: 4.3, with vector (AV:N/AC:M/Au:N/C:P/I:N/A:N) [S1].\n- **Affected products**: Some versions and releases of IBM Integration Designer and WebSphere Integration Developer [S1].\n- **Remediation/Fixes**:\n  - IBM recommends reviewing your environment to identify areas that enable SSLv3 and disabling SSLv3 as the most immediate mitigation, after verifying no compatibility issues [S1].\n  - Update **Installation Manager to version 1.8 or later** [S1].\n  - For server-side components, an additional fix **JR51720** is required for:\n    - WebSphere Integration Developer V7.5.1.2\n    - IBM Integration Designer V8.0.1.3\n    - IBM Integration Designer V8.5.5.0 [S1]\n- **Workaround**: If you cannot or do not want to install the fix, you can disable SSLv3 via manual configuration as described in the \"Workarounds and Mitigations\" section of the related bulletin for IBM WebSphere Application Server (CVE-2014-3566) [S1].\n- **Publication date**: Original version published 2014-11-14 [S1].\n\nThe bulletin also notes that other related products are affected and provides cross-reference information for WebSphere Integration Developer versions (e.g., 7.0.0.5, 7.0.0.4, 7.0.0.3, 7.0.0.2, 7.0.0.1, 7.0, 6.2.0.3, 6.2.0.2, 6.2.0.1, 6.2, 6.1.2) on Linux and Windows [S1].",
+        "gpt41_answer": "Details regarding the Security Bulletin for the vulnerability in SSLv3 affecting IBM Integration Designer (IID) and WebSphere Integration Developer (WID) (CVE-2014-3566) can be found in IBM Security Bulletin swg21689914. The vulnerability, known as the POODLE attack, allows a remote attacker to obtain sensitive information by exploiting a design error in the SSLv3 protocol. A man-in-the-middle attacker could decrypt SSL sessions and access the plaintext of encrypted connections.\n\nAffected products include certain versions of IBM Integration Designer and WebSphere Integration Developer. IBM recommends reviewing your environment to identify areas where SSLv3 is enabled and disabling SSLv3 as an immediate mitigation action. You should verify that disabling SSLv3 does not cause compatibility issues.\n\nTo fully mitigate the vulnerability for server-side components, a specific fix (JR51720) is required for:\n- WebSphere Integration Developer V7.5.1.2\n- IBM Integration Designer V8.0.1.3\n- IBM Integration Designer V8.5.5.0\n\nIf you cannot install the recommended fix, you can manually disable SSLv3 as described in the \"Workarounds and Mitigations\" section of the related WebSphere Application Server security bulletin (swg21687173).\n\nFor more information and links to fixes, see the IBM Security Bulletin: Vulnerability in SSLv3 affects IBM Integration Designer and WebSphere Integration Developer (CVE-2014-3566) [S1].",
+        "doc_sections": [
+          "swg21689914.txt [Overview,SUMMARY,REFERENCES,RELATED INFORMATION]",
+          "swg21689730.txt [Overview,SUMMARY,REFERENCES,RELATED INFORMATION]",
+          "swg21687638.txt [Overview,SUMMARY]",
+          "swg21689726.txt [Overview,SUMMARY,REFERENCES,RELATED INFORMATION]",
+          "swg21687980.txt [Overview,SUMMARY,REFERENCES,RELATED INFORMATION]"
+        ]
+      },
+      {
+        "question_id": "TRAIN_Q477",
+        "is_unanswerable": false,
+        "question": "On 30th June, could the Leap Second cause Linux to freeze and impact my MQ?\n\nOn 30th June, could the Leap Second cause Linux to freeze and impact my MQ? ",
+        "reference_doc_ids": [
+          "swg21602521.txt"
+        ],
+        "reference_answer": "In the past, the addition of leap seconds caused some systems running older Linux kernels to fail. IBM MQ and WebSphere MQ queue managers running on these systems generated repeated FDC files showing Probe Id XY348010 or XC272003 from xcsCreateThread, with error code xecP_E_NO_RESOURCE. Other FDCs are also possible.",
+        "dCorr_gpt41_minus_sensenova": -0.0778,
+        "sensenova_corr": 0.9307,
+        "gpt41_corr": 0.8529,
+        "dF1": -0.1969,
+        "sensenova_abstained": false,
+        "gpt41_abstained": false,
+        "sensenova_answer": "Yes, based on [S1], the leap second on 30 June could cause high CPU usage/spins on Linux systems running kernel versions 2.6.22 through 3.5-rc7, which can impact IBM MQ and WebSphere MQ queue managers. This impact manifests as repeated FDC files showing Probe Id XY348010 or XC272003 from xcsCreateThread, with error code xecP_E_NO_RESOURCE [S1]. The workaround is to run `date -s \"$(LC_ALL=C date)\"` as root [S1]. Other excerpts do not apply to MQ.",
+        "gpt41_answer": "Yes, the Leap Second on 30th June could cause Linux to freeze and impact IBM MQ if your system is running older Linux kernels (specifically versions 2.6.22 through 3.5-rc7) without appropriate patches. Past leap second insertions, including the 30 June 2016 event, have caused some Linux systems to exhibit unexplained high CPU usage and futex lockups, which can affect IBM MQ and WebSphere MQ queue managers. These issues may result in repeated FDC files and resource errors. It is recommended to check your Linux kernel version and apply necessary patches or workarounds to avoid such problems. If you encounter high CPU usage, a workaround is to reset the system time as root using: date -s \"$(LC_ALL=C date)\" [S1].",
+        "doc_sections": [
+          "swg21602521.txt [Overview,ABSTRACT]",
+          "ssg1S1005265.txt [Overview,PROBLEM(ABSTRACT),SYMPTOM,CAUSE]",
+          "swg21961159.txt [Overview,PROBLEM(ABSTRACT),RESOLVING THE PROBLEM]",
+          "swg21959738.txt [Overview,ABSTRACT]",
+          "isg3T1022416.txt [Overview,ABSTRACT]"
+        ]
+      },
+      {
+        "question_id": "DEV_Q090",
+        "is_unanswerable": false,
+        "question": "RTW eclipse license error\n\n I get a RTW eclipse license error on IM stating server is available, but license is not available. License is imported fine on license key admin and RPT floating license and RIT floating license shows on the  pc end on license key admin 8.1.3, but not showing on IM. \n\nRTW 8.5\n\nWhat to do? ",
+        "reference_doc_ids": [
+          "swg21608473.txt"
+        ],
+        "reference_answer": "Navigate to IBM Rational License Key Center [http://www-01.ibm.com/software/rational/support/licensing/] website. \n    \n    \n    \n 2. Return and generate the license [https://www-304.ibm.com/support/docview.wss?uid=swg21308308] file for IBM Rational Test Workbench Floating License. \n    \n    \n    \n 3. Download and Import the license file again.\n    \n    \n    \n 4. Click on Start > IBM Rational > LMTools > Start/Stop/Reread tab to stop and start the license server.\n    \n    \n    \n 5. Next, click on Start > IBM Rational > LMTools > Server Status to perform status enquiry and look for 'Users of ibmrit' line.\n    \n    \n    \n 6. Reactivate [http://www-01.ibm.com/support/docview.wss?uid=swg21403623] the floating license for Rational Integration Tester using Rational Installation Manager.",
+        "dCorr_gpt41_minus_sensenova": -0.0775,
+        "sensenova_corr": 0.8189,
+        "gpt41_corr": 0.7414,
+        "dF1": -0.0852,
+        "sensenova_abstained": false,
+        "gpt41_abstained": false,
+        "sensenova_answer": "Based on the provided sources, this is a known RTW 8.5 floating-license issue. The license server is serving the RPT/RIT licenses, but RTW 8.5 cannot pick them because the product offering specifies an incorrect version [S5].\n\n**Recommended fix:**\n- Upgrade RTW to **8.5.0.1 or later** (ideally **8.5.0.2 or later**) [S1][S4][S5], then re-apply the floating license from Installation Manager [S1].\n\n**If you cannot upgrade:**\n- Regenerate the RTW license, download `plugin.xml` and `offering.xml`, overwrite the existing files in the IM Shared Resources Directory `\\plugins\\com.ibm.rational.rtw.product` directory, and restart RTWec with `eclipse.exe -clean` [S4].\n\n**Also verify the license file itself:**\n- Regenerate the RTW floating license from the Rational License Key Center, re-import it, stop/start the license server, perform a status enquiry, and reactivate the floating license in IM [S2].",
+        "gpt41_answer": "The RTW Eclipse license error you are experiencing with RTW 8.5 is likely due to a version mismatch or incorrect license configuration. Here are the recommended steps to resolve this issue:\n\n1. Update Rational Test Workbench to version 8.5.0.2 or later, as earlier versions may not properly pick up the licenses. After updating, apply the licenses from the Installation Manager [S1].\n2. If you are using RTW Eclipse Client 8.5 and the license is valid but not recognized, regenerate the RTW license and ensure it matches the product version. If you remain on version 8.5 (not 8.5.0.1 or later), you may need to overwrite the plugin.xml and offering.xml files in the Installation Manager Shared Resources Directory with the correct versions, then restart RTWec with the eclipse.exe -clean option [S4].\n3. The license check failure is a known issue in RTW 8.5 due to an incorrect version specified in the product offering. Applying the fix pack (8.5.0.1 or later) resolves this problem [S5].\n4. If the license server is available but does not serve the required license keys, regenerate and re-import the license file for IBM Rational Test Workbench Floating License, then restart the license server and reactivate the floating license in Installation Manager [S2].\n\nIn summary, update RTW to at least 8.5.0.2, regenerate and re-import the correct license file, and apply any necessary fix packs. If you are still on RTW 8.5, follow the steps to update plugin.xml and offering.xml as described above [S1][S4][S5][S2].",
+        "doc_sections": [
+          "swg21670973.txt [Overview,PROBLEM(ABSTRACT),SYMPTOM,CAUSE]",
+          "swg21608473.txt [Overview,PROBLEM(ABSTRACT),SYMPTOM,CAUSE]",
+          "swg21610274.txt [Overview,PROBLEM(ABSTRACT),SYMPTOM,CAUSE]",
+          "swg21657050.txt [Overview,PROBLEM(ABSTRACT),SYMPTOM,CAUSE]",
+          "swg1PM95038.txt [Overview,ERROR DESCRIPTION,LOCAL FIX,PROBLEM SUMMARY]"
+        ]
+      }
+    ]
+  },
+  "total_wall_s": 748.51
+}

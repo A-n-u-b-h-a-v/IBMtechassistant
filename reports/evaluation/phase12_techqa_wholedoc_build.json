@@ -1,0 +1,49 @@
+{
+  "experiment": "phase12_techqa_wholedoc_build",
+  "collection_name": "techqa_wholedoc_v3_1024d",
+  "cost_usd": 0.0,
+  "held_out_accessed": false,
+  "frozen_configs_touched": false,
+  "existing_collections_unchanged": true,
+  "policy": {
+    "max_bge_tokens": 1600,
+    "overlap_tokens": 160,
+    "greedy_section_packing": true,
+    "batch_size": 8
+  },
+  "chunk_stats": {
+    "total_docs": 28481,
+    "total_chunks": 44160,
+    "qdrant_points_count": 44160,
+    "single_chunk_docs": 23783,
+    "single_chunk_doc_pct": 83.5,
+    "overlap_fallback_sections": 2450,
+    "chunks_over_1600_bge_tokens": 0,
+    "chunk_tokens_p50": 556.0,
+    "chunk_tokens_p90": 1301.0,
+    "chunk_tokens_p99": 1565.0,
+    "chunk_tokens_max": 1600
+  },
+  "verification": {
+    "nan_or_zero_vectors": 0,
+    "payload_schema": {
+      "metadata.doc_id": "data_type=<PayloadSchemaType.KEYWORD: 'keyword'> params=None points=44160"
+    },
+    "dev_gold_unique_docs_in_qdrant": "199/199",
+    "dev_gold_answerable_covered": "306/306",
+    "target_answer_sections_preserved_in_chunks": "143/143",
+    "max_observed_voyage_single_longest_chunk_tokens": 1671,
+    "max_observed_voyage_batch_avg_tokens": 1459.1,
+    "voyage_num_ctx": 2048,
+    "truncation_headroom_longest_chunk": 377
+  },
+  "timing_and_memory": {
+    "embed_and_upsert_wall_s": 6039.0,
+    "embed_and_upsert_wall_min": 100.65,
+    "total_wall_min": 103.0,
+    "bm25_cold_load_s_measured": 31.15,
+    "bm25_rss_before_mib": 506.0,
+    "bm25_rss_after_mib": 1758.5,
+    "bm25_rss_delta_mib_measured": 1252.5
+  }
+}

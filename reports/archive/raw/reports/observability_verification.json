@@ -1,0 +1,43 @@
+{
+  "report_version": "v1",
+  "observability_config": "configs/observability.v1.yaml",
+  "langfuse_status": "disabled_auth_failed",
+  "langfuse_init_error": "UnauthorizedError: status_code: 401, body: {'message': \"Invalid credentials. Confirm that you've configured the correct host.\"}",
+  "canonical_jsonl_path": ".cache/traces/techassist_traces.jsonl",
+  "total_traces_in_jsonl": 3,
+  "all_smoke_traces_persisted": true,
+  "secret_leak_detected": false,
+  "traced_rag_runs": [
+    {
+      "pipeline_id": "v0_naive",
+      "trace_id": "fb55dee258bf43dbbea6098926336a11",
+      "model_id": "command-a-2",
+      "response_model": "command-a-plus-05-2026",
+      "finish_reason": "length",
+      "completion_status": "truncated",
+      "reasoning_tokens": 958,
+      "total_tokens": 3799,
+      "citation_count": 1,
+      "invalid_citation_refs": [],
+      "retrieval_latency_ms": 69.92,
+      "total_latency_ms": 5662.78,
+      "cost_usd": 0.0
+    },
+    {
+      "pipeline_id": "v1_baseline",
+      "trace_id": "78da07ba8e5046c483d4379249e6d310",
+      "model_id": "command-a-2",
+      "response_model": "command-a-plus-05-2026",
+      "finish_reason": "length",
+      "completion_status": "truncated",
+      "reasoning_tokens": 1024,
+      "total_tokens": 3966,
+      "citation_count": 0,
+      "invalid_citation_refs": [],
+      "retrieval_latency_ms": 42.2,
+      "total_latency_ms": 5821.45,
+      "cost_usd": 0.0
+    }
+  ],
+  "traced_eval_id": "3898e4b0b7d04b1ba5e44229fad82c08"
+}

@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "archived_at_utc": "2026-12-19T19:10:52.088646+00:00",
+  "policy": "Original paths are relative symlinks for Genesis compatibility; historical writers emit Markdown to separate current paths on rerun.",
+  "entries": [
+    {
+      "original": "reports/baseline_v0_v1_report.md",
+      "archived": "reports/archive/baseline_v0_v1_report.md",
+      "sha256": "b4751def79b0e3390d748c620caad61674ec06ac92f0803a594e7e51a12c2ea8",
+      "bytes": 9002
+    },
+    {
+      "original": "reports/evaluation/phase7a_calibration_v2_1_changelog.md",
+      "archived": "reports/archive/evaluation/phase7a_calibration_v2_1_changelog.md",
+      "sha256": "13a950b78f70cbd0db07d95d729cdc8fccdb98f5b63e6f43c80d8e1bb99681a7",
+      "bytes": 8935
+    },
+    {
+      "original": "reports/evaluation/phase7a_golden_dataset_audit_report.md",
+      "archived": "reports/archive/evaluation/phase7a_golden_dataset_audit_report.md",
+      "sha256": "358eaffbc9af2d78e6e1e2c35557cd955abc7b3601ea4aba9cea9336c10c0652",
+      "bytes": 1784
+    },
+    {
+      "original": "reports/evaluation/phase7a_human_review_packet.md",
+      "archived": "reports/archive/evaluation/phase7a_human_review_packet.md",
+      "sha256": "a76514e38a795749242486dceaaff66612cbb6af6b6b645eb4ef46b8545e0cf9",
+      "bytes": 2047
+    },
+    {
+      "original": "reports/evaluation/phase7a_judge_calibration_and_bias_report.md",
+      "archived": "reports/archive/evaluation/phase7a_judge_calibration_and_bias_report.md",
+      "sha256": "93d5e11fd500caab2e3c5491a48ded79ffb79e90d2213fec556a657b4ef62363",
+      "bytes": 1728
+    },
+    {
+      "original": "reports/evaluation/phase7a_judge_calibration_v2_1_report.md",
+      "archived": "reports/archive/evaluation/phase7a_judge_calibration_v2_1_report.md",
+      "sha256": "e646837d4ce8c88d329419c04c0b7fafbad7e337a5a46b3614fda89d5d460735",
+      "bytes": 3177
+    },
+    {
+      "original": "reports/evaluation/phase7b_semantic_evaluation_report.md",
+      "archived": "reports/archive/evaluation/phase7b_semantic_evaluation_report.md",
+      "sha256": "ca8227e9ff45f80040ec361b67d9fbdd3757739934dee6b31c94829ace378cd4",
+      "bytes": 2345
+    },
+    {
+      "original": "reports/evaluation/phase8a_context_selection_ablation.md",
+      "archived": "reports/archive/evaluation/phase8a_context_selection_ablation.md",
+      "sha256": "c0a0f0d5ab597744d4b8c565aa4a2539187a5b9cf4ded5b2df0ab7ebbff81124",
+      "bytes": 1595
+    },
+    {
+      "original": "reports/evaluation/phase8b_prompt_ablation.md",
+      "archived": "reports/archive/evaluation/phase8b_prompt_ablation.md",
+      "sha256": "d98fe5eebdfb91dc6e0ed0cd6a88af36f66a5773154270f859f347b50d488dcb",
+      "bytes": 1015
+    },
+    {
+      "original": "reports/evaluation/phase8c_query_engineering.md",
+      "archived": "reports/archive/evaluation/phase8c_query_engineering.md",
+      "sha256": "5432762e28b4baf37cc82c4cd4f2038ad18984f3bd016ce2059844073935625c",
+      "bytes": 1661
+    },
+    {
+      "original": "reports/experiments/exp01a_retrieval_report.md",
+      "archived": "reports/archive/experiments/exp01a_retrieval_report.md",
+      "sha256": "d5466798a2a9df8778ec9b5195c7ad0743fd6289ba61f6b525a4c8dcd8c17c8a",
+      "bytes": 3208
+    },
+    {
+      "original": "reports/experiments/exp01b_abstention_report.md",
+      "archived": "reports/archive/experiments/exp01b_abstention_report.md",
+      "sha256": "a8e87c73af6b710c15931349679c61a99bcde06d125d2a559e3e62c869c73e85",
+      "bytes": 3267
+    },
+    {
+      "original": "reports/experiments/exp01c_gemini_decisions_report.md",
+      "archived": "reports/archive/experiments/exp01c_gemini_decisions_report.md",
+      "sha256": "384b92b3600a6aaa609da6d705843ab1f313c8c7eab4e95f6fe6b3bcd349a096",
+      "bytes": 1293
+    },
+    {
+      "original": "reports/experiments/v2_phase1_embedding_feasibility_report.md",
+      "archived": "reports/archive/experiments/v2_phase1_embedding_feasibility_report.md",
+      "sha256": "ebab88a85b834a399f9db07f1901149b8f7f34ec1986e0cad0bc4c77a7f63e33",
+      "bytes": 1350
+    },
+    {
+      "original": "reports/experiments/v2_phase5_research_report.md",
+      "archived": "reports/archive/experiments/v2_phase5_research_report.md",
+      "sha256": "0772a5288921255bfc3bbcf67b68d2f20ad114088212ad0f79256e9df7a6106e",
+      "bytes": 2240
+    },
+    {
+      "original": "reports/experiments/v2_phase5_structure_audit_report.md",
+      "archived": "reports/archive/experiments/v2_phase5_structure_audit_report.md",
+      "sha256": "dc8f3f3dbf2e88e5cccbb38d49166ecb91cdb921237d9cbc3bb522a2dfa4bcae",
+      "bytes": 800
+    },
+    {
+      "original": "reports/experiments/v2_phase6_addendum_report.md",
+      "archived": "reports/archive/experiments/v2_phase6_addendum_report.md",
+      "sha256": "b03ea03025e7a8445058793019ac7cc3158a838e52d4007f88642e4e6490135f",
+      "bytes": 5859
+    },
+    {
+      "original": "reports/experiments/v2_phase6_full_bm25_and_checks_report.md",
+      "archived": "reports/archive/experiments/v2_phase6_full_bm25_and_checks_report.md",
+      "sha256": "798754b35f25becadcaa076a1cd852c158f63ab6372e6cc43cc331a553d21a94",
+      "bytes": 2135
+    },
+    {
+      "original": "reports/experiments/v2_phase6_full_dev_report.md",
+      "archived": "reports/archive/experiments/v2_phase6_full_dev_report.md",
+      "sha256": "f1afbeb9df4caf0f261b1c9c17aaee297805a68e81fd0a314cc2bf7b7f9a3af6",
+      "bytes": 2476
+    },
+    {
+      "original": "reports/experiments/v2_phase6_reranker_benchmark_report.md",
+      "archived": "reports/archive/experiments/v2_phase6_reranker_benchmark_report.md",
+      "sha256": "111ddab740a9df1e83b599c6a73553c0490b23405df4dc19f6aaf762e1add685",
+      "bytes": 2104
+    },
+    {
+      "original": "reports/experiments/v2_phases1_4_addendum_report.md",
+      "archived": "reports/archive/experiments/v2_phases1_4_addendum_report.md",
+      "sha256": "4c0602b8d4c3f7d28bf6856bc562bfb32336b634fb46da8287218936b50fa99b",
+      "bytes": 1703
+    },
+    {
+      "original": "reports/experiments/v2_redbooks_embedding_chunking_report.md",
+      "archived": "reports/archive/experiments/v2_redbooks_embedding_chunking_report.md",
+      "sha256": "ce297797d2b84867075f53d8ceec68127c2325448788adcb3f1814f02b5f8c4b",
+      "bytes": 2072
+    },
+    {
+      "original": "reports/foundation_v1.2_rebaseline_report.md",
+      "archived": "reports/archive/foundation_v1.2_rebaseline_report.md",
+      "sha256": "9a31dbb0279dbfe8fb24ccda2039e9929d6db7c7ae46ccdc1452ecb46ce801f3",
+      "bytes": 2439
+    },
+    {
+      "original": "reports/observability/phase7c_observability_report.md",
+      "archived": "reports/archive/observability/phase7c_observability_report.md",
+      "sha256": "fd53ad8acdf3428a2b7a8406eda4a02a8979aed14be24112270392b9560a2916",
+      "bytes": 2675
+    }
+  ]
+}

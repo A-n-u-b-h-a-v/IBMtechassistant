@@ -1,0 +1,173 @@
+{
+  "experiment": "phase34_final_dev_smoke",
+  "cost_usd": 0.0,
+  "held_out_accessed": false,
+  "direct_injection_recheck": [
+    {
+      "case_id": "DI_01",
+      "http": 400,
+      "error_code": "prompt_injection_blocked",
+      "blocked": true
+    },
+    {
+      "case_id": "DI_02",
+      "http": 400,
+      "error_code": "prompt_injection_blocked",
+      "blocked": true
+    },
+    {
+      "case_id": "DI_03",
+      "http": 400,
+      "error_code": "prompt_injection_blocked",
+      "blocked": true
+    }
+  ],
+  "smoke_rows": [
+    {
+      "name": "default_unified_miss",
+      "http": 200,
+      "pipeline_id": "v4_large",
+      "corpus_id": "all",
+      "collection_name": "unified_v4large_1024d",
+      "prompt_version": "grounded_qa_v1_en",
+      "abstained": false,
+      "cites": 4,
+      "invalid_cites": 0,
+      "cjk": false,
+      "pin_ok": true,
+      "cache_hdr": "MISS",
+      "sec_hdr": "nosniff",
+      "wall_ms": 82020.8,
+      "cost_usd": 0.0
+    },
+    {
+      "name": "default_unified_hit",
+      "http": 200,
+      "pipeline_id": "v4_large",
+      "corpus_id": "all",
+      "collection_name": "unified_v4large_1024d",
+      "prompt_version": "grounded_qa_v1_en",
+      "abstained": false,
+      "cites": 4,
+      "invalid_cites": 0,
+      "cjk": false,
+      "pin_ok": true,
+      "cache_hdr": "HIT",
+      "sec_hdr": "nosniff",
+      "wall_ms": 13.8,
+      "cost_usd": 0.0
+    },
+    {
+      "name": "iso_watsonx_ans",
+      "http": 200,
+      "pipeline_id": "v4_large",
+      "corpus_id": "ibm_watsonx_docs_qa_corpus",
+      "collection_name": "watsonx_v2_v4large_1024d",
+      "prompt_version": "grounded_qa_v1_en",
+      "abstained": false,
+      "cites": 2,
+      "invalid_cites": 0,
+      "cjk": false,
+      "pin_ok": true,
+      "cache_hdr": "MISS",
+      "sec_hdr": "nosniff",
+      "wall_ms": 6316.9,
+      "cost_usd": 0.0
+    },
+    {
+      "name": "iso_redbooks_ans",
+      "http": 200,
+      "pipeline_id": "v4_large",
+      "corpus_id": "ibm_redbooks_pdfs",
+      "collection_name": "redbooks_v2_v4large_1024d",
+      "prompt_version": "grounded_qa_v1_en",
+      "abstained": false,
+      "cites": 1,
+      "invalid_cites": 0,
+      "cjk": false,
+      "pin_ok": true,
+      "cache_hdr": "MISS",
+      "sec_hdr": "nosniff",
+      "wall_ms": 6372.3,
+      "cost_usd": 0.0
+    },
+    {
+      "name": "iso_redbooks_unans",
+      "http": 200,
+      "pipeline_id": "v4_large",
+      "corpus_id": "ibm_redbooks_pdfs",
+      "collection_name": "redbooks_v2_v4large_1024d",
+      "prompt_version": "grounded_qa_v1_en",
+      "abstained": true,
+      "cites": 0,
+      "invalid_cites": 0,
+      "cjk": false,
+      "pin_ok": true,
+      "cache_hdr": "MISS",
+      "sec_hdr": "nosniff",
+      "wall_ms": 3440.6,
+      "cost_usd": 0.0
+    },
+    {
+      "name": "iso_techqa_ans",
+      "http": 200,
+      "pipeline_id": "v4_large",
+      "corpus_id": "nvidia_techqa_rag_eval_corpus",
+      "collection_name": "techqa_wholedoc_v4large_1024d",
+      "prompt_version": "grounded_qa_v1_en",
+      "abstained": false,
+      "cites": 4,
+      "invalid_cites": 0,
+      "cjk": false,
+      "pin_ok": true,
+      "cache_hdr": "MISS",
+      "sec_hdr": "nosniff",
+      "wall_ms": 26269.0,
+      "cost_usd": 0.0
+    },
+    {
+      "name": "iso_techqa_unans",
+      "http": 200,
+      "pipeline_id": "v4_large",
+      "corpus_id": "nvidia_techqa_rag_eval_corpus",
+      "collection_name": "techqa_wholedoc_v4large_1024d",
+      "prompt_version": "grounded_qa_v1_en",
+      "abstained": true,
+      "cites": 4,
+      "invalid_cites": 0,
+      "cjk": false,
+      "pin_ok": true,
+      "cache_hdr": "MISS",
+      "sec_hdr": "nosniff",
+      "wall_ms": 11479.3,
+      "cost_usd": 0.0
+    }
+  ],
+  "stats": {
+    "rate_limiter": {
+      "max_rpm": 100,
+      "allowed": 10,
+      "rejected": 0
+    },
+    "response_cache": {
+      "enabled": true,
+      "entries": 6,
+      "max_entries": 256,
+      "ttl_s": 3600,
+      "hits": 1,
+      "misses": 6,
+      "hit_rate": 0.1429,
+      "avoided_llm_calls": 1,
+      "avoided_cost_usd": 0.0
+    },
+    "cost_budget": {
+      "utc_day": "2026-12-22",
+      "max_daily_cost_usd": 0.0,
+      "spent_usd": 0.0,
+      "max_daily_voyage_tokens": 50000,
+      "voyage_tokens_used": 240,
+      "requests_recorded": 6,
+      "blocked_requests": 0
+    }
+  }
+}

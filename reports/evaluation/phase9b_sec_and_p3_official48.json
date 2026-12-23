@@ -1,0 +1,547 @@
+{
+  "generated_at_utc": "2026-12-20T18:34:08Z",
+  "split": "official_dev_n48_no_held_out",
+  "cost_usd": 0.0,
+  "conditions": {
+    "v1_2_fixed__P0_ctrl": {
+      "n": 48,
+      "judge_ok": 48,
+      "hit_rate@8": 0.7632,
+      "mrr@8": 0.6351,
+      "ndcg@8": 0.6657,
+      "cjk_answer_count": 1,
+      "invalid_citation_refs": 0,
+      "citation": {
+        "total_answers_with_gold_docs": 32,
+        "answers_with_citations": 32,
+        "uncited_answer_count": 0,
+        "citation_coverage": 1.0,
+        "macro_citation_doc_precision": 0.5445,
+        "micro_citation_doc_precision": 0.4059,
+        "total_valid_citations": 41,
+        "total_in_range_citations": 101,
+        "total_invalid_citation_refs": 0,
+        "total_citations_denominator": 101
+      },
+      "abstention": {
+        "tp": 3,
+        "fp": 6,
+        "fn": 7,
+        "tn": 32,
+        "precision": 0.3333,
+        "recall": 0.3,
+        "f1": 0.3158
+      },
+      "mean_token_f1": 0.381,
+      "mean_judge": {
+        "context_relevance": 0.8243,
+        "faithfulness": 0.8653,
+        "relevance": 0.8577,
+        "correctness": 0.7177,
+        "technical_completeness": 0.7856,
+        "citation_support": 0.901
+      },
+      "median_ret_ms": 24.6,
+      "median_gen_ms": 9304.7,
+      "train_19_has_cjk": true,
+      "sec_changed_count": 0
+    },
+    "v1_2_fixed__P3": {
+      "n": 48,
+      "judge_ok": 48,
+      "hit_rate@8": 0.7632,
+      "mrr@8": 0.6351,
+      "ndcg@8": 0.6657,
+      "cjk_answer_count": 0,
+      "invalid_citation_refs": 0,
+      "citation": {
+        "total_answers_with_gold_docs": 29,
+        "answers_with_citations": 29,
+        "uncited_answer_count": 0,
+        "citation_coverage": 1.0,
+        "macro_citation_doc_precision": 0.5529,
+        "micro_citation_doc_precision": 0.4815,
+        "total_valid_citations": 39,
+        "total_in_range_citations": 81,
+        "total_invalid_citation_refs": 0,
+        "total_citations_denominator": 81
+      },
+      "abstention": {
+        "tp": 6,
+        "fp": 9,
+        "fn": 4,
+        "tn": 29,
+        "precision": 0.4,
+        "recall": 0.6,
+        "f1": 0.48
+      },
+      "mean_token_f1": 0.3745,
+      "mean_judge": {
+        "context_relevance": 0.7832,
+        "faithfulness": 0.8956,
+        "relevance": 0.8844,
+        "correctness": 0.7775,
+        "technical_completeness": 0.8103,
+        "citation_support": 0.9066
+      },
+      "median_ret_ms": 29.8,
+      "median_gen_ms": 9954.7,
+      "train_19_has_cjk": false,
+      "sec_changed_count": 0
+    },
+    "v2_doc2__P0_ctrl": {
+      "n": 48,
+      "judge_ok": 48,
+      "hit_rate@8": 0.7895,
+      "mrr@8": 0.6325,
+      "ndcg@8": 0.6721,
+      "cjk_answer_count": 1,
+      "invalid_citation_refs": 0,
+      "citation": {
+        "total_answers_with_gold_docs": 30,
+        "answers_with_citations": 30,
+        "uncited_answer_count": 0,
+        "citation_coverage": 1.0,
+        "macro_citation_doc_precision": 0.5211,
+        "micro_citation_doc_precision": 0.4253,
+        "total_valid_citations": 37,
+        "total_in_range_citations": 87,
+        "total_invalid_citation_refs": 0,
+        "total_citations_denominator": 87
+      },
+      "abstention": {
+        "tp": 3,
+        "fp": 8,
+        "fn": 7,
+        "tn": 30,
+        "precision": 0.2727,
+        "recall": 0.3,
+        "f1": 0.2857
+      },
+      "mean_token_f1": 0.3647,
+      "mean_judge": {
+        "context_relevance": 0.8002,
+        "faithfulness": 0.864,
+        "relevance": 0.8616,
+        "correctness": 0.7046,
+        "technical_completeness": 0.7745,
+        "citation_support": 0.8987
+      },
+      "median_ret_ms": 871.5,
+      "median_gen_ms": 8565.7,
+      "train_19_has_cjk": true,
+      "sec_changed_count": 0
+    },
+    "v2_doc2__sec_P3": {
+      "n": 48,
+      "judge_ok": 48,
+      "hit_rate@8": 0.7895,
+      "mrr@8": 0.6368,
+      "ndcg@8": 0.6756,
+      "cjk_answer_count": 0,
+      "invalid_citation_refs": 0,
+      "citation": {
+        "total_answers_with_gold_docs": 31,
+        "answers_with_citations": 31,
+        "uncited_answer_count": 0,
+        "citation_coverage": 1.0,
+        "macro_citation_doc_precision": 0.5495,
+        "micro_citation_doc_precision": 0.4684,
+        "total_valid_citations": 37,
+        "total_in_range_citations": 79,
+        "total_invalid_citation_refs": 0,
+        "total_citations_denominator": 79
+      },
+      "abstention": {
+        "tp": 5,
+        "fp": 7,
+        "fn": 5,
+        "tn": 31,
+        "precision": 0.4167,
+        "recall": 0.5,
+        "f1": 0.4545
+      },
+      "mean_token_f1": 0.3998,
+      "mean_judge": {
+        "context_relevance": 0.8265,
+        "faithfulness": 0.8792,
+        "relevance": 0.8849,
+        "correctness": 0.7508,
+        "technical_completeness": 0.8244,
+        "citation_support": 0.9179
+      },
+      "median_ret_ms": 724.8,
+      "median_gen_ms": 9760.3,
+      "train_19_has_cjk": false,
+      "sec_changed_count": 15
+    }
+  },
+  "paired_correctness_vs_control": {
+    "v1_2_P3_minus_v1_2_P0": {
+      "n": 48,
+      "mean_delta": 0.0598,
+      "ci_95": [
+        0.0082,
+        0.1209
+      ],
+      "wins_gt_0_05": 11,
+      "losses_lt_neg_0_05": 4
+    },
+    "v2_sec_P3_minus_v2_P0": {
+      "n": 48,
+      "mean_delta": 0.0461,
+      "ci_95": [
+        0.0026,
+        0.0953
+      ],
+      "wins_gt_0_05": 11,
+      "losses_lt_neg_0_05": 3
+    },
+    "v2_sec_P3_minus_v1_2_P0": {
+      "n": 48,
+      "mean_delta": 0.0331,
+      "ci_95": [
+        -0.0196,
+        0.0904
+      ],
+      "wins_gt_0_05": 10,
+      "losses_lt_neg_0_05": 7
+    },
+    "v2_sec_P3_minus_v1_2_P3": {
+      "n": 48,
+      "mean_delta": -0.0268,
+      "ci_95": [
+        -0.0772,
+        0.0146
+      ],
+      "wins_gt_0_05": 6,
+      "losses_lt_neg_0_05": 8
+    }
+  },
+  "key_cases_check": {
+    "train_19": {
+      "v1_2_P0": {
+        "abstained": false,
+        "cjk": true,
+        "sections": [],
+        "corr": 0.8777
+      },
+      "v1_2_P3": {
+        "abstained": false,
+        "cjk": false,
+        "sections": [
+          "Classifying text with a custom classification model",
+          "Training a custom transformer model by using a model provided by Hugging Face",
+          "Training an ensemble model",
+          "Choosing the right algorithm for your use case"
+        ],
+        "corr": 0.8666
+      },
+      "v2_P0": {
+        "abstained": false,
+        "cjk": true,
+        "sections": [],
+        "corr": 0.7763
+      },
+      "v2_sec_P3": {
+        "abstained": false,
+        "cjk": false,
+        "sections": [
+          "Classifying text with a custom classification model",
+          "Algorithms used for classification models",
+          "Training SVM algorithms",
+          "Prediction settings"
+        ],
+        "corr": 0.716
+      }
+    },
+    "DEV_Q166": {
+      "v1_2_P0": {
+        "abstained": true,
+        "cjk": false,
+        "sections": [],
+        "corr": 0.9591
+      },
+      "v1_2_P3": {
+        "abstained": true,
+        "cjk": false,
+        "sections": [
+          "Overview",
+          "Overview",
+          "Overview",
+          "Overview"
+        ],
+        "corr": 0.9832
+      },
+      "v2_P0": {
+        "abstained": false,
+        "cjk": false,
+        "sections": [],
+        "corr": 0.432
+      },
+      "v2_sec_P3": {
+        "abstained": true,
+        "cjk": false,
+        "sections": [
+          "Overview",
+          "Overview",
+          "Overview",
+          "Abstract"
+        ],
+        "corr": 0.9757
+      }
+    },
+    "DEV_Q118": {
+      "v1_2_P0": {
+        "abstained": false,
+        "cjk": false,
+        "sections": [],
+        "corr": 0.1887
+      },
+      "v1_2_P3": {
+        "abstained": true,
+        "cjk": false,
+        "sections": [
+          "Overview",
+          "Diagnosing The Problem",
+          "Overview",
+          "Overview"
+        ],
+        "corr": 0.9623
+      },
+      "v2_P0": {
+        "abstained": true,
+        "cjk": false,
+        "sections": [],
+        "corr": 0.9573
+      },
+      "v2_sec_P3": {
+        "abstained": true,
+        "cjk": false,
+        "sections": [
+          "Overview",
+          "Overview",
+          "Overview",
+          "Overview"
+        ],
+        "corr": 0.9667
+      }
+    },
+    "DEV_Q193": {
+      "v1_2_P0": {
+        "abstained": true,
+        "cjk": false,
+        "sections": [],
+        "corr": 0.5437
+      },
+      "v1_2_P3": {
+        "abstained": true,
+        "cjk": false,
+        "sections": [
+          "Overview",
+          "Overview",
+          "Abstract",
+          "Overview"
+        ],
+        "corr": 0.4813
+      },
+      "v2_P0": {
+        "abstained": true,
+        "cjk": false,
+        "sections": [],
+        "corr": 0.4041
+      },
+      "v2_sec_P3": {
+        "abstained": true,
+        "cjk": false,
+        "sections": [
+          "Overview",
+          "Overview",
+          "Abstract",
+          "Abstract"
+        ],
+        "corr": 0.4447
+      }
+    },
+    "DEV_Q206": {
+      "v1_2_P0": {
+        "abstained": true,
+        "cjk": false,
+        "sections": [],
+        "corr": 0.7673
+      },
+      "v1_2_P3": {
+        "abstained": true,
+        "cjk": false,
+        "sections": [
+          "Overview",
+          "Resolving The Problem",
+          "Symptom",
+          "Overview"
+        ],
+        "corr": 0.896
+      },
+      "v2_P0": {
+        "abstained": true,
+        "cjk": false,
+        "sections": [],
+        "corr": 0.6049
+      },
+      "v2_sec_P3": {
+        "abstained": false,
+        "cjk": false,
+        "sections": [
+          "Cause",
+          "Overview",
+          "Resolving The Problem",
+          "Cause"
+        ],
+        "corr": 0.8913
+      }
+    },
+    "DEV_Q290": {
+      "v1_2_P0": {
+        "abstained": false,
+        "cjk": false,
+        "sections": [],
+        "corr": 0.9534
+      },
+      "v1_2_P3": {
+        "abstained": false,
+        "cjk": false,
+        "sections": [
+          "Question",
+          "Overview",
+          "Answer",
+          "Question"
+        ],
+        "corr": 0.9493
+      },
+      "v2_P0": {
+        "abstained": true,
+        "cjk": false,
+        "sections": [],
+        "corr": 0.8797
+      },
+      "v2_sec_P3": {
+        "abstained": false,
+        "cjk": false,
+        "sections": [
+          "Answer",
+          "Question",
+          "Cause",
+          "Cause"
+        ],
+        "corr": 0.9477
+      }
+    },
+    "TRAIN_Q576": {
+      "v1_2_P0": {
+        "abstained": true,
+        "cjk": false,
+        "sections": [],
+        "corr": 0.6966
+      },
+      "v1_2_P3": {
+        "abstained": true,
+        "cjk": false,
+        "sections": [
+          "Abstract",
+          "Prerequisites",
+          "Abstract",
+          "Abstract"
+        ],
+        "corr": 0.7194
+      },
+      "v2_P0": {
+        "abstained": true,
+        "cjk": false,
+        "sections": [],
+        "corr": 0.5292
+      },
+      "v2_sec_P3": {
+        "abstained": true,
+        "cjk": false,
+        "sections": [
+          "Abstract",
+          "Abstract",
+          "Abstract",
+          "Abstract"
+        ],
+        "corr": 0.4297
+      }
+    },
+    "TRAIN_Q019": {
+      "v1_2_P0": {
+        "abstained": true,
+        "cjk": false,
+        "sections": [],
+        "corr": 0.4701
+      },
+      "v1_2_P3": {
+        "abstained": true,
+        "cjk": false,
+        "sections": [
+          "Answer",
+          "Resolving The Problem",
+          "Resolving The Problem",
+          "Resolving The Problem"
+        ],
+        "corr": 0.4355
+      },
+      "v2_P0": {
+        "abstained": true,
+        "cjk": false,
+        "sections": [],
+        "corr": 0.4209
+      },
+      "v2_sec_P3": {
+        "abstained": true,
+        "cjk": false,
+        "sections": [
+          "Overview",
+          "Answer",
+          "Related Information",
+          "Overview"
+        ],
+        "corr": 0.4197
+      }
+    },
+    "TRAIN_Q569": {
+      "v1_2_P0": {
+        "abstained": false,
+        "cjk": false,
+        "sections": [],
+        "corr": 0.8744
+      },
+      "v1_2_P3": {
+        "abstained": false,
+        "cjk": false,
+        "sections": [
+          "Overview",
+          "Resolving The Problem",
+          "Cause",
+          "Resolving The Problem"
+        ],
+        "corr": 0.8866
+      },
+      "v2_P0": {
+        "abstained": false,
+        "cjk": false,
+        "sections": [],
+        "corr": 0.7831
+      },
+      "v2_sec_P3": {
+        "abstained": false,
+        "cjk": false,
+        "sections": [
+          "Cause",
+          "Resolving The Problem",
+          "Cause",
+          "Resolving The Problem"
+        ],
+        "corr": 0.834
+      }
+    }
+  }
+}

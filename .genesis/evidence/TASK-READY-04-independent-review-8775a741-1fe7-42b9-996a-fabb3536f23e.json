@@ -1,0 +1,13 @@
+{
+  "task": "TASK-READY-04",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "8775a741-1fe7-42b9-996a-fabb3536f23e",
+  "human": "anubhav",
+  "reason": "Explicit user approval of TASK-READY-04 evaluation infrastructure and methodology milestone with recorded provisional restrictions.",
+  "observed_at": "2026-12-07T13:22:53.283Z",
+  "source_hash": "f25a8d9a81ab3b22da3ef609e000ec7e6681ce5f808976a732c26282f7a92c9b",
+  "config_hash": "619e384c0bb124246fa11c97e2003119346c618299a21a2663ac212ff6dc21ec",
+  "reviewed_proofs": "c5d7c07352ef2d7ff141e28562e4d3f672608c62bf14ceba2d09af4857033c50",
+  "hash": "9f8f54dcacc2eaeb1bd18a184c771f765d7542ab1586b6fe370b40599f094064"
+}

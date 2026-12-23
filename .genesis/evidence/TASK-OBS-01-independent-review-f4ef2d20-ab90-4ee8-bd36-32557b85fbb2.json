@@ -1,0 +1,13 @@
+{
+  "task": "TASK-OBS-01",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "f4ef2d20-ab90-4ee8-bd36-32557b85fbb2",
+  "human": "anubhav",
+  "reason": "Approved TASK-OBS-01 as observability infrastructure milestone; recorded unresolved hosted Langfuse authentication.",
+  "observed_at": "2026-12-05T20:32:20.877Z",
+  "source_hash": "b78bfec41e44774cc383138496eca27e0bfc32e077752ccef7845c8882a74ce5",
+  "config_hash": "19910c6a73aa300d1a9aba421f66e49e551000471e3dbdcce965789d782329f2",
+  "reviewed_proofs": "c93d6f23dd357f51dc25deced43772ad705512de5f602480f5cf160bc27c03db",
+  "hash": "94c2c9fb4f6d9ee16b4113f196920c5549a62f6b35efd27a019fef576c520637"
+}

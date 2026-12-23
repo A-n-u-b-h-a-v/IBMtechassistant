@@ -1,0 +1,32 @@
+{
+  "report_version": "v1",
+  "generated_at": "2026-12-07T13:59:14Z",
+  "observability_config": "configs/observability.v1.yaml",
+  "canonical_jsonl_enabled": true,
+  "canonical_jsonl_path": ".cache/traces/techassist_traces.jsonl",
+  "local_jsonl_persisted": true,
+  "synthetic_secret_redacted_locally": true,
+  "secret_leak_detected": false,
+  "resolved_host": "https://jp.cloud.langfuse.com",
+  "credentials_present": {
+    "langfuse_public_key": true,
+    "langfuse_secret_key": true,
+    "langfuse_host_env": false,
+    "langfuse_base_url_env": true
+  },
+  "langfuse_status": "active_hosted",
+  "langfuse_init_error": null,
+  "projects_endpoint_http_status": 200,
+  "projects_count": 1,
+  "auth_probe_error": null,
+  "verification_trace_id": "af1befe2bda64243ad4a72bfba0241b1",
+  "remote_trace_verified": true,
+  "remote_trace_http_status": 200,
+  "remote_span_count": 2,
+  "remote_synthetic_secret_redacted": true,
+  "remote_secret_leak_detected": false,
+  "remote_error": null,
+  "observability_errors": [],
+  "llm_calls": 0,
+  "cost_usd": 0.0
+}

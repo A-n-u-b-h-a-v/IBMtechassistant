@@ -1,0 +1,34 @@
+{
+  "task": "TASK-LLM-01",
+  "gate": "llm-tests",
+  "kind": "command",
+  "attempt": "6bdb3e9a-2786-4abd-8e4e-3b07fa19c31a",
+  "command": "uv run pytest tests/llm/",
+  "started_at": "2026-12-05T16:34:07.286Z",
+  "observed_at": "2026-12-05T16:36:18.756Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0\ncachedir: .cache/pytest\nrootdir: /home/anubhav/Desktop/TechAssist\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0, Faker-40.69.0, langsmith-0.16.8\ncollected 5 items\n\ntests/llm/test_llm_adapter.py .....                                      [100%]\n\n============================== 5 passed in 0.85s ===============================\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": null,
+    "dirty": null
+  },
+  "source_hash": "b8373a4c27e3aabfd6391ea9699bfe32145223b12cc73c5d9f78f3ec0ef98f3c",
+  "before_hash": "b8373a4c27e3aabfd6391ea9699bfe32145223b12cc73c5d9f78f3ec0ef98f3c",
+  "config_hash": "3992e166d4d66b823f7ef9221ecfd28e14811b416faaed8063934f481e361a90",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {
+      "FREELLMAPI_API_KEY": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74",
+      "FREELLMAPI_BASE_URL": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74",
+      "OLLAMA_HOST": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74"
+    }
+  },
+  "hash": "e3da95dd4724ba141773c80d1dbe83e340679f9a6ead68968e8c3cd160fa2bc5"
+}

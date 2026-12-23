@@ -1,0 +1,30 @@
+{
+  "task": "TASK-BASE-01",
+  "gate": "baseline-config-freeze",
+  "kind": "command",
+  "attempt": "ddce67d0-bb82-4872-8f12-38d8b4282786",
+  "command": "uv run python -m techassist.rag.verify_baseline_config configs/v0_naive.yaml configs/v1_baseline.yaml",
+  "started_at": "2026-12-05T19:23:48.896Z",
+  "observed_at": "2026-12-05T19:25:27.636Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "{\n  \"status\": \"verified\",\n  \"prompt_version\": \"grounded_qa_v1\",\n  \"prompt_sha256\": \"7a0813d55d62590deb5b5c73fc3cdba49ecfeaf76eb5f8f547407e76a0a3805c\",\n  \"configs\": {\n    \"v0_naive\": {\n      \"config_path\": \"configs/v0_naive.yaml\",\n      \"config_sha256\": \"87f1ea6dcb8aede413ae05a4f56bbc8dd35a3cb0f929c1de3fa56bd7129f549f\",\n      \"ingestion_profile\": \"v0_control\",\n      \"chunking\": {\n        \"strategy\": \"fixed_token\",\n        \"chunk_size_tokens\": 448,\n        \"chunk_overlap_tokens\": 64,\n        \"hard_max_tokens\": 512,\n        \"preserve_boundaries\": false\n      },\n      \"retrieval\": {\n        \"mode\": \"dense\",\n        \"top_k\": 8,\n        \"prefetch_limit\": 8,\n        \"dense_vector_name\": \"dense\",\n        \"sparse_enabled\": false,\n        \"sparse_model_name\": null,\n        \"sparse_vector_name\": null,\n        \"fusion\": \"none\"\n      },\n      \"llm_model_id\": \"command-a-2\",\n      \"llm_pin_sha256\": \"a955c8b8fea6966676a9832e52e4d27971f5ba4fd5bcd3231c0c4bd01681c4d5\",\n      \"tokenizer_validation\": {\n        \"model_name\": \"BAAI/bge-small-en-v1.5\",\n        \"max_input_tokens\": 512,\n        \"special_tokens_overhead\": 2,\n        \"max_content_tokens\": 510,\n        \"chunk_size_tokens\": 448,\n        \"chunk_overlap_tokens\": 64,\n        \"effective_total_tokens\": 450,\n        \"headroom_tokens\": 62\n      }\n    },\n    \"v1_baseline\": {\n      \"config_path\": \"configs/v1_baseline.yaml\",\n      \"config_sha256\": \"6c6d09dce5b8bf1f7c684755d5d65f21fb87215373d179b73b12816ec98cbd36\",\n      \"ingestion_profile\": \"v1_baseline\",\n      \"chunking\": {\n        \"strategy\": \"boundary_aware\",\n        \"chunk_size_tokens\": 448,\n        \"chunk_overlap_tokens\": 64,\n        \"hard_max_tokens\": 512,\n        \"preserve_boundaries\": true\n      },\n      \"retrieval\": {\n        \"mode\": \"hybrid_rrf\",\n        \"top_k\": 8,\n        \"prefetch_limit\": 24,\n        \"dense_vector_name\": \"dense\",\n        \"sparse_enabled\": true,\n        \"sparse_model_name\": \"Qdrant/bm25\",\n        \"sparse_vector_name\": \"sparse\",\n        \"fusion\": \"rrf\"\n      },\n      \"llm_model_id\": \"command-a-2\",\n      \"llm_pin_sha256\": \"a955c8b8fea6966676a9832e52e4d27971f5ba4fd5bcd3231c0c4bd01681c4d5\",\n      \"tokenizer_validation\": {\n        \"model_name\": \"BAAI/bge-small-en-v1.5\",\n        \"max_input_tokens\": 512,\n        \"special_tokens_overhead\": 2,\n        \"max_content_tokens\": 510,\n        \"chunk_size_tokens\": 448,\n        \"chunk_overlap_tokens\": 64,\n        \"effective_total_tokens\": 450,\n        \"headroom_tokens\": 62\n      }\n    }\n  }\n}\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": null,
+    "dirty": null
+  },
+  "source_hash": "467f021e0709941d8d26cbaa4d56ff7fb09586b63d1b01d811c5bb8ceffd5944",
+  "before_hash": "467f021e0709941d8d26cbaa4d56ff7fb09586b63d1b01d811c5bb8ceffd5944",
+  "config_hash": "22a42ab93e77f3fadd9a5a5f10bd014b056a883d288e48a8a80a91f6f3855113",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "47cb94a203ecbd19fcd32750599b5dcdb9a41323990579b5b14b854711b0088a"
+}

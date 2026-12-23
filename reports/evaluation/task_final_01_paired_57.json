@@ -1,0 +1,134 @@
+{
+  "suite_id": "techqa_rag_eval_v1.1",
+  "n_mutual_pairs": 57,
+  "n_ans_mutual": 38,
+  "n_unans_mutual": 19,
+  "excluded_non_mutual_ids": {
+    "v1_2_only": [
+      "TRAIN_Q472"
+    ],
+    "v4_only": [
+      "TRAIN_Q530"
+    ],
+    "both_failed": [
+      "TRAIN_Q512"
+    ]
+  },
+  "v1_2_fixed_isolated": {
+    "n": 57,
+    "tp": 12,
+    "fp": 9,
+    "fn": 7,
+    "tn": 29,
+    "abst_precision": 0.5714,
+    "abst_recall": 0.6316,
+    "abst_f1": 0.6,
+    "answerable_keep_rate": 0.7632,
+    "token_f1_std": 0.2856,
+    "token_f1_strict": 0.2495,
+    "cit_cov": 1.0,
+    "invalid_cites": 0,
+    "macro_cit_prec": 0.6855,
+    "cjk_answers": 0,
+    "p_tok": 147445,
+    "c_tok": 55935,
+    "p50_tot_ms": 12607.73,
+    "p95_tot_ms": 32213.47,
+    "judge_v2_1_provisional": {
+      "context_relevance": 0.7031,
+      "correctness": 0.7629,
+      "faithfulness": 0.8678,
+      "relevance": 0.8873,
+      "technical_completeness": 0.8098,
+      "citation_support": 0.9054
+    }
+  },
+  "v4_large_unified": {
+    "n": 57,
+    "tp": 11,
+    "fp": 4,
+    "fn": 8,
+    "tn": 34,
+    "abst_precision": 0.7333,
+    "abst_recall": 0.5789,
+    "abst_f1": 0.6471,
+    "answerable_keep_rate": 0.8947,
+    "token_f1_std": 0.2949,
+    "token_f1_strict": 0.2805,
+    "cit_cov": 1.0,
+    "invalid_cites": 0,
+    "macro_cit_prec": 0.5707,
+    "cjk_answers": 0,
+    "p_tok": 308700,
+    "c_tok": 73282,
+    "p50_tot_ms": 20388.13,
+    "p95_tot_ms": 74891.5,
+    "judge_v2_1_provisional": {
+      "context_relevance": 0.775,
+      "correctness": 0.7814,
+      "faithfulness": 0.8647,
+      "relevance": 0.8997,
+      "technical_completeness": 0.8634,
+      "citation_support": 0.9064
+    }
+  },
+  "paired_cis_v4_minus_v12": {
+    "token_f1_strict": {
+      "n": 38,
+      "mean_diff": 0.031,
+      "ci_low": -0.0145,
+      "ci_high": 0.0882
+    },
+    "token_f1_std": {
+      "n": 38,
+      "mean_diff": 0.0093,
+      "ci_low": -0.0228,
+      "ci_high": 0.0461
+    },
+    "judge_v2_1_provisional": {
+      "context_relevance": {
+        "n": 57,
+        "mean_diff": 0.0719,
+        "ci_low": 0.0216,
+        "ci_high": 0.1232
+      },
+      "correctness": {
+        "n": 57,
+        "mean_diff": 0.0184,
+        "ci_low": -0.0579,
+        "ci_high": 0.0887
+      },
+      "faithfulness": {
+        "n": 57,
+        "mean_diff": -0.0031,
+        "ci_low": -0.0365,
+        "ci_high": 0.0324
+      },
+      "relevance": {
+        "n": 57,
+        "mean_diff": 0.0124,
+        "ci_low": -0.0213,
+        "ci_high": 0.0483
+      },
+      "technical_completeness": {
+        "n": 57,
+        "mean_diff": 0.0537,
+        "ci_low": 0.0052,
+        "ci_high": 0.1014
+      },
+      "citation_support": {
+        "n": 57,
+        "mean_diff": 0.001,
+        "ci_low": -0.025,
+        "ci_high": 0.0265
+      }
+    }
+  },
+  "paired_judge_corr_win_loss_tie": {
+    "v4_wins": 18,
+    "v1_2_wins": 11,
+    "ties": 28
+  },
+  "new_inference_calls": 0,
+  "held_out_questions_accessed": false
+}

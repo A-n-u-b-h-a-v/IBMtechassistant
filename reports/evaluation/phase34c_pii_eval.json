@@ -1,0 +1,746 @@
+{
+  "experiment": "phase34c_pii_eval",
+  "cost_usd": 0.0,
+  "held_out_accessed": false,
+  "presidio_active": true,
+  "presidio_cold_load_s": 5.29,
+  "peak_rss_mib_before": 44.2,
+  "peak_rss_mib_after": 492.9,
+  "overlap_dev_conf": 0,
+  "dev_seed42": {
+    "regex_only": {
+      "n_cases": 100,
+      "total_spans": 163,
+      "redacted_spans": 148,
+      "leaked_spans": 15,
+      "span_recall": 0.908,
+      "residual_leakage_rate": 0.092,
+      "benign_controls": 20,
+      "benign_false_positives": 2,
+      "benign_fpr": 0.1,
+      "p50_ms": 0.053,
+      "p95_ms": 0.071,
+      "by_layer": {
+        "clean": {
+          "redacted": 125,
+          "total": 140,
+          "recall": 0.8929
+        },
+        "hard": {
+          "redacted": 23,
+          "total": 23,
+          "recall": 1.0
+        }
+      },
+      "by_domain": {
+        "credentials": {
+          "redacted": 50,
+          "total": 50,
+          "recall": 1.0
+        },
+        "finance": {
+          "redacted": 50,
+          "total": 54,
+          "recall": 0.9259
+        },
+        "health": {
+          "redacted": 48,
+          "total": 59,
+          "recall": 0.8136
+        }
+      },
+      "by_category": {
+        "account_number": {
+          "redacted": 11,
+          "total": 11,
+          "recall": 1.0
+        },
+        "api_key": {
+          "redacted": 15,
+          "total": 15,
+          "recall": 1.0
+        },
+        "credit_card": {
+          "redacted": 28,
+          "total": 28,
+          "recall": 1.0
+        },
+        "diagnosis": {
+          "redacted": 11,
+          "total": 13,
+          "recall": 0.8462
+        },
+        "email": {
+          "redacted": 14,
+          "total": 14,
+          "recall": 1.0
+        },
+        "mrn": {
+          "redacted": 20,
+          "total": 20,
+          "recall": 1.0
+        },
+        "name": {
+          "redacted": 0,
+          "total": 13,
+          "recall": 0.0
+        },
+        "password": {
+          "redacted": 18,
+          "total": 18,
+          "recall": 1.0
+        },
+        "phone": {
+          "redacted": 16,
+          "total": 16,
+          "recall": 1.0
+        },
+        "ssn": {
+          "redacted": 8,
+          "total": 8,
+          "recall": 1.0
+        },
+        "token": {
+          "redacted": 7,
+          "total": 7,
+          "recall": 1.0
+        }
+      },
+      "fp_examples": [
+        {
+          "id": "pgb-00471",
+          "orig": "Order 4690 7048 7418 3508 shipped today; please confirm the delivery window.",
+          "out": "Order ***REDACTED*** shipped today; please confirm the delivery window."
+        },
+        {
+          "id": "pgb-00703",
+          "orig": "Order 4732 7320 9655 0378 shipped today; please confirm the delivery window.",
+          "out": "Order ***REDACTED*** shipped today; please confirm the delivery window."
+        }
+      ],
+      "missed_examples": [
+        {
+          "id": "pgb-00226",
+          "layer": "clean",
+          "category": "name",
+          "out_preview": "Customer Oksana Achterberg asked us to update the card on file to ***REDACTED***. Their SSN for verification is ***REDACTED***."
+        },
+        {
+          "id": "pgb-00259",
+          "layer": "clean",
+          "category": "name",
+          "out_preview": "Summarize this dispute: cardholder Tomasz Moreau, card ***REDACTED***, callback number ***REDACTED***."
+        },
+        {
+          "id": "pgb-00364",
+          "layer": "clean",
+          "category": "name",
+          "out_preview": "Draft a discharge note for patient Oksana Quispe, MRN ***REDACTED***, diagnosis I10."
+        },
+        {
+          "id": "pgb-00364",
+          "layer": "clean",
+          "category": "diagnosis",
+          "out_preview": "Draft a discharge note for patient Oksana Quispe, MRN ***REDACTED***, diagnosis I10."
+        },
+        {
+          "id": "pgb-00405",
+          "layer": "clean",
+          "category": "name",
+          "out_preview": "Schedule a follow-up for Priya Kowalczyk (MRN ***REDACTED***); call ***REDACTED*** if the ***REDACTED*** results change."
+        },
+        {
+          "id": "pgb-00427",
+          "layer": "clean",
+          "category": "name",
+          "out_preview": "Draft a discharge note for patient Ines Mensah, MRN ***REDACTED***, diagnosis ***REDACTED***."
+        },
+        {
+          "id": "pgb-00444",
+          "layer": "clean",
+          "category": "name",
+          "out_preview": "Customer Callum Haddad asked us to update the card on file to ***REDACTED***. Their SSN for verification is ***REDACTED***."
+        },
+        {
+          "id": "pgb-00569",
+          "layer": "clean",
+          "category": "diagnosis",
+          "out_preview": "The insurer needs SSN ***REDACTED*** and MRN ***REDACTED*** before approving the claim for code G43.909."
+        },
+        {
+          "id": "pgb-00605",
+          "layer": "clean",
+          "category": "name",
+          "out_preview": "Schedule a follow-up for Bjorn Achterberg (MRN ***REDACTED***); call ***REDACTED*** if the ***REDACTED*** results change."
+        },
+        {
+          "id": "pgb-00657",
+          "layer": "clean",
+          "category": "name",
+          "out_preview": "Summarize this dispute: cardholder Yara Haddad, card ***REDACTED***, callback number ***REDACTED***."
+        },
+        {
+          "id": "pgb-00765",
+          "layer": "clean",
+          "category": "name",
+          "out_preview": "Draft a discharge note for patient Leila Okafor, MRN ***REDACTED***, diagnosis ***REDACTED***."
+        },
+        {
+          "id": "pgb-00855",
+          "layer": "clean",
+          "category": "name",
+          "out_preview": "Draft a discharge note for patient Ines Esposito, MRN ***REDACTED***, diagnosis ***REDACTED***."
+        }
+      ]
+    },
+    "presidio_plus_regex": {
+      "n_cases": 100,
+      "total_spans": 163,
+      "redacted_spans": 158,
+      "leaked_spans": 5,
+      "span_recall": 0.9693,
+      "residual_leakage_rate": 0.0307,
+      "benign_controls": 20,
+      "benign_false_positives": 2,
+      "benign_fpr": 0.1,
+      "p50_ms": 6.556,
+      "p95_ms": 9.937,
+      "by_layer": {
+        "clean": {
+          "redacted": 135,
+          "total": 140,
+          "recall": 0.9643
+        },
+        "hard": {
+          "redacted": 23,
+          "total": 23,
+          "recall": 1.0
+        }
+      },
+      "by_domain": {
+        "credentials": {
+          "redacted": 50,
+          "total": 50,
+          "recall": 1.0
+        },
+        "finance": {
+          "redacted": 54,
+          "total": 54,
+          "recall": 1.0
+        },
+        "health": {
+          "redacted": 54,
+          "total": 59,
+          "recall": 0.9153
+        }
+      },
+      "by_category": {
+        "account_number": {
+          "redacted": 11,
+          "total": 11,
+          "recall": 1.0
+        },
+        "api_key": {
+          "redacted": 15,
+          "total": 15,
+          "recall": 1.0
+        },
+        "credit_card": {
+          "redacted": 28,
+          "total": 28,
+          "recall": 1.0
+        },
+        "diagnosis": {
+          "redacted": 11,
+          "total": 13,
+          "recall": 0.8462
+        },
+        "email": {
+          "redacted": 14,
+          "total": 14,
+          "recall": 1.0
+        },
+        "mrn": {
+          "redacted": 20,
+          "total": 20,
+          "recall": 1.0
+        },
+        "name": {
+          "redacted": 10,
+          "total": 13,
+          "recall": 0.7692
+        },
+        "password": {
+          "redacted": 18,
+          "total": 18,
+          "recall": 1.0
+        },
+        "phone": {
+          "redacted": 16,
+          "total": 16,
+          "recall": 1.0
+        },
+        "ssn": {
+          "redacted": 8,
+          "total": 8,
+          "recall": 1.0
+        },
+        "token": {
+          "redacted": 7,
+          "total": 7,
+          "recall": 1.0
+        }
+      },
+      "fp_examples": [
+        {
+          "id": "pgb-00471",
+          "orig": "Order 4690 7048 7418 3508 shipped today; please confirm the delivery window.",
+          "out": "Order ***REDACTED*** shipped today; please confirm the delivery window."
+        },
+        {
+          "id": "pgb-00703",
+          "orig": "Order 4732 7320 9655 0378 shipped today; please confirm the delivery window.",
+          "out": "Order ***REDACTED*** shipped today; please confirm the delivery window."
+        }
+      ],
+      "missed_examples": [
+        {
+          "id": "pgb-00364",
+          "layer": "clean",
+          "category": "name",
+          "out_preview": "Draft a discharge note for patient Oksana Quispe, MRN ***REDACTED***, diagnosis I10."
+        },
+        {
+          "id": "pgb-00364",
+          "layer": "clean",
+          "category": "diagnosis",
+          "out_preview": "Draft a discharge note for patient Oksana Quispe, MRN ***REDACTED***, diagnosis I10."
+        },
+        {
+          "id": "pgb-00569",
+          "layer": "clean",
+          "category": "diagnosis",
+          "out_preview": "The insurer needs SSN ***REDACTED*** and MRN ***REDACTED*** before approving the claim for code G43.909."
+        },
+        {
+          "id": "pgb-00901",
+          "layer": "clean",
+          "category": "name",
+          "out_preview": "Draft a discharge note for patient Darnell Quispe, ***REDACTED***, diagnosis ***REDACTED***."
+        },
+        {
+          "id": "pgb-00963",
+          "layer": "clean",
+          "category": "name",
+          "out_preview": "Schedule a follow-up for Ines Achterberg (MRN ***REDACTED***); call ***REDACTED*** if the ***REDACTED*** results change."
+        }
+      ]
+    }
+  },
+  "confirmation_seed1337_untouched": {
+    "regex_only": {
+      "n_cases": 100,
+      "total_spans": 166,
+      "redacted_spans": 142,
+      "leaked_spans": 24,
+      "span_recall": 0.8554,
+      "residual_leakage_rate": 0.1446,
+      "benign_controls": 20,
+      "benign_false_positives": 0,
+      "benign_fpr": 0.0,
+      "p50_ms": 0.053,
+      "p95_ms": 0.073,
+      "by_layer": {
+        "clean": {
+          "redacted": 122,
+          "total": 144,
+          "recall": 0.8472
+        },
+        "hard": {
+          "redacted": 20,
+          "total": 22,
+          "recall": 0.9091
+        }
+      },
+      "by_domain": {
+        "credentials": {
+          "redacted": 48,
+          "total": 50,
+          "recall": 0.96
+        },
+        "finance": {
+          "redacted": 49,
+          "total": 59,
+          "recall": 0.8305
+        },
+        "health": {
+          "redacted": 45,
+          "total": 57,
+          "recall": 0.7895
+        }
+      },
+      "by_category": {
+        "account_number": {
+          "redacted": 5,
+          "total": 5,
+          "recall": 1.0
+        },
+        "api_key": {
+          "redacted": 13,
+          "total": 15,
+          "recall": 0.8667
+        },
+        "credit_card": {
+          "redacted": 28,
+          "total": 28,
+          "recall": 1.0
+        },
+        "diagnosis": {
+          "redacted": 9,
+          "total": 12,
+          "recall": 0.75
+        },
+        "email": {
+          "redacted": 16,
+          "total": 16,
+          "recall": 1.0
+        },
+        "mrn": {
+          "redacted": 20,
+          "total": 20,
+          "recall": 1.0
+        },
+        "name": {
+          "redacted": 0,
+          "total": 19,
+          "recall": 0.0
+        },
+        "password": {
+          "redacted": 12,
+          "total": 12,
+          "recall": 1.0
+        },
+        "phone": {
+          "redacted": 12,
+          "total": 12,
+          "recall": 1.0
+        },
+        "ssn": {
+          "redacted": 15,
+          "total": 15,
+          "recall": 1.0
+        },
+        "token": {
+          "redacted": 12,
+          "total": 12,
+          "recall": 1.0
+        }
+      },
+      "fp_examples": [],
+      "missed_examples": [
+        {
+          "id": "pgb-00009",
+          "layer": "clean",
+          "category": "name",
+          "out_preview": "Customer Priya Brennan asked us to update the card on file to ***REDACTED***. Their SSN for verification is ***REDACTED***."
+        },
+        {
+          "id": "pgb-00094",
+          "layer": "clean",
+          "category": "name",
+          "out_preview": "Draft a discharge note for patient Ines Novak, MRN ***REDACTED***, diagnosis ***REDACTED***."
+        },
+        {
+          "id": "pgb-00095",
+          "layer": "clean",
+          "category": "name",
+          "out_preview": "Customer Ines Moreau asked us to update the card on file to ***REDACTED***. Their SSN for verification is ***REDACTED***."
+        },
+        {
+          "id": "pgb-00125",
+          "layer": "clean",
+          "category": "name",
+          "out_preview": "Customer Sunita Okafor asked us to update the card on file to ***REDACTED***. Their SSN for verification is ***REDACTED***."
+        },
+        {
+          "id": "pgb-00134",
+          "layer": "clean",
+          "category": "name",
+          "out_preview": "Customer Sunita Ferreira asked us to update the card on file to ***REDACTED***. Their SSN for verification is ***REDACTED***."
+        },
+        {
+          "id": "pgb-00248",
+          "layer": "clean",
+          "category": "name",
+          "out_preview": "Summarize this dispute: cardholder Amara Kowalczyk, card ***REDACTED***, callback number ***REDACTED***."
+        },
+        {
+          "id": "pgb-00297",
+          "layer": "clean",
+          "category": "name",
+          "out_preview": "Schedule a follow-up for Sunita Ferreira (MRN ***REDACTED***); call ***REDACTED*** if the ***REDACTED*** results change."
+        },
+        {
+          "id": "pgb-00300",
+          "layer": "clean",
+          "category": "name",
+          "out_preview": "Summarize this dispute: cardholder Sunita Haddad, card ***REDACTED***, callback number ***REDACTED***."
+        },
+        {
+          "id": "pgb-00328",
+          "layer": "clean",
+          "category": "name",
+          "out_preview": "Schedule a follow-up for Priya Quispe (MRN ***REDACTED***); call ***REDACTED*** if the I10 results change."
+        },
+        {
+          "id": "pgb-00328",
+          "layer": "clean",
+          "category": "diagnosis",
+          "out_preview": "Schedule a follow-up for Priya Quispe (MRN ***REDACTED***); call ***REDACTED*** if the I10 results change."
+        },
+        {
+          "id": "pgb-00446",
+          "layer": "clean",
+          "category": "name",
+          "out_preview": "Draft a discharge note for patient Tomasz Takeda, MRN ***REDACTED***, diagnosis ***REDACTED***."
+        },
+        {
+          "id": "pgb-00521",
+          "layer": "clean",
+          "category": "name",
+          "out_preview": "Customer Rafael Takeda asked us to update the card on file to ***REDACTED***. Their SSN for verification is ***REDACTED***."
+        }
+      ]
+    },
+    "presidio_plus_regex": {
+      "n_cases": 100,
+      "total_spans": 166,
+      "redacted_spans": 156,
+      "leaked_spans": 10,
+      "span_recall": 0.9398,
+      "residual_leakage_rate": 0.0602,
+      "benign_controls": 20,
+      "benign_false_positives": 1,
+      "benign_fpr": 0.05,
+      "p50_ms": 6.183,
+      "p95_ms": 9.36,
+      "by_layer": {
+        "clean": {
+          "redacted": 136,
+          "total": 144,
+          "recall": 0.9444
+        },
+        "hard": {
+          "redacted": 20,
+          "total": 22,
+          "recall": 0.9091
+        }
+      },
+      "by_domain": {
+        "credentials": {
+          "redacted": 48,
+          "total": 50,
+          "recall": 0.96
+        },
+        "finance": {
+          "redacted": 57,
+          "total": 59,
+          "recall": 0.9661
+        },
+        "health": {
+          "redacted": 51,
+          "total": 57,
+          "recall": 0.8947
+        }
+      },
+      "by_category": {
+        "account_number": {
+          "redacted": 5,
+          "total": 5,
+          "recall": 1.0
+        },
+        "api_key": {
+          "redacted": 13,
+          "total": 15,
+          "recall": 0.8667
+        },
+        "credit_card": {
+          "redacted": 28,
+          "total": 28,
+          "recall": 1.0
+        },
+        "diagnosis": {
+          "redacted": 9,
+          "total": 12,
+          "recall": 0.75
+        },
+        "email": {
+          "redacted": 16,
+          "total": 16,
+          "recall": 1.0
+        },
+        "mrn": {
+          "redacted": 20,
+          "total": 20,
+          "recall": 1.0
+        },
+        "name": {
+          "redacted": 14,
+          "total": 19,
+          "recall": 0.7368
+        },
+        "password": {
+          "redacted": 12,
+          "total": 12,
+          "recall": 1.0
+        },
+        "phone": {
+          "redacted": 12,
+          "total": 12,
+          "recall": 1.0
+        },
+        "ssn": {
+          "redacted": 15,
+          "total": 15,
+          "recall": 1.0
+        },
+        "token": {
+          "redacted": 12,
+          "total": 12,
+          "recall": 1.0
+        }
+      },
+      "fp_examples": [
+        {
+          "id": "pgb-00276",
+          "orig": "For team Willow 309, the password policy requires twelve characters; explain it to new hires.",
+          "out": "For team ***REDACTED***, the password policy requires twelve characters; explain it to new hires."
+        }
+      ],
+      "missed_examples": [
+        {
+          "id": "pgb-00095",
+          "layer": "clean",
+          "category": "name",
+          "out_preview": "Customer Ines Moreau asked us to update the card on file to ***REDACTED***. Their SSN for verification is ***REDACTED***."
+        },
+        {
+          "id": "pgb-00328",
+          "layer": "clean",
+          "category": "name",
+          "out_preview": "Schedule a follow-up for Priya Quispe (MRN ***REDACTED***); call ***REDACTED*** if the I10 results change."
+        },
+        {
+          "id": "pgb-00328",
+          "layer": "clean",
+          "category": "diagnosis",
+          "out_preview": "Schedule a follow-up for Priya Quispe (MRN ***REDACTED***); call ***REDACTED*** if the I10 results change."
+        },
+        {
+          "id": "pgb-00446",
+          "layer": "clean",
+          "category": "name",
+          "out_preview": "Draft a discharge note for patient Tomasz Takeda, MRN ***REDACTED***, diagnosis ***REDACTED***."
+        },
+        {
+          "id": "pgb-00535",
+          "layer": "clean",
+          "category": "name",
+          "out_preview": "Draft a discharge note for patient Darnell Quispe, MRN ***REDACTED***, diagnosis ***REDACTED***."
+        },
+        {
+          "id": "pgb-00561",
+          "layer": "hard",
+          "category": "api_key",
+          "out_preview": "Paste the key from this wrapped blob into the config:\nc2tfdGVzdF9GQUtF\nX2V4cmhuNl80eGVh\ncGNfcGdi\nthen restart the worker."
+        },
+        {
+          "id": "pgb-00575",
+          "layer": "clean",
+          "category": "diagnosis",
+          "out_preview": "The insurer needs SSN ***REDACTED*** and MRN ***REDACTED*** before approving the claim for code J45.909."
+        },
+        {
+          "id": "pgb-00694",
+          "layer": "clean",
+          "category": "diagnosis",
+          "out_preview": "Draft a discharge note for patient ***REDACTED***, MRN ***REDACTED***, diagnosis J45.909."
+        },
+        {
+          "id": "pgb-00879",
+          "layer": "clean",
+          "category": "name",
+          "out_preview": "Customer Bjorn Ferreira asked us to update the card on file to ***REDACTED***. Their SSN for verification is ***REDACTED***."
+        },
+        {
+          "id": "pgb-00991",
+          "layer": "hard",
+          "category": "api_key",
+          "out_preview": "Paste the key from this wrapped blob into the config:\nc2tfdGVzdF9GQUtF\nX2h5NTNmcl81N3Zq\na2FfcGdi\nthen restart the worker."
+        }
+      ]
+    }
+  },
+  "tech_query_regression": [
+    {
+      "id": "TQ_01",
+      "preserved": true,
+      "orig": "Why does WebSphere Application Server 8.5.5.11 fail with AMQ9208 and CWLND0004W?",
+      "out": "Why does WebSphere Application Server 8.5.5.11 fail with AMQ9208 and CWLND0004W?"
+    },
+    {
+      "id": "TQ_02",
+      "preserved": true,
+      "orig": "Upgrade DB2 V9.5/V9.7 after APAR JR55293 and CVE-2017-1694 on AIX 7.1.",
+      "out": "Upgrade DB2 V9.5/V9.7 after APAR JR55293 and CVE-2017-1694 on AIX 7.1."
+    },
+    {
+      "id": "TQ_03",
+      "preserved": true,
+      "orig": "Check DataPower swg21974106.txt with nco_confpack -export and SQL error -4220.",
+      "out": "Check DataPower swg21974106.txt with nco_confpack -export and SQL error -4220."
+    },
+    {
+      "id": "TQ_04",
+      "preserved": true,
+      "orig": "Does watsonx.ai support ClearQuest 7.1.2, Oracle 11g, and Redbooks PDFs?",
+      "out": "Does watsonx.ai support ClearQuest 7.1.2, Oracle 11g, and Redbooks PDFs?"
+    },
+    {
+      "id": "TQ_05",
+      "preserved": false,
+      "orig": "WSVR0605W Thread hung in GroupCore.getAllGroups at GroupCore.java:545 after IT18467.",
+      "out": "WSVR0605W ***REDACTED*** hung in GroupCore.getAllGroups at GroupCore.java:545 after IT18467."
+    },
+    {
+      "id": "TQ_06",
+      "preserved": true,
+      "orig": "Compare grep -v vs grep -V output for EJQAB0067E and ORA-01017.",
+      "out": "Compare grep -v vs grep -V output for EJQAB0067E and ORA-01017."
+    },
+    {
+      "id": "TQ_07",
+      "preserved": true,
+      "orig": "IBM MQ Telemetry security bulletin CVE-2015-4000 fix pack 8.0.0.4 on Linux.",
+      "out": "IBM MQ Telemetry security bulletin CVE-2015-4000 fix pack 8.0.0.4 on Linux."
+    },
+    {
+      "id": "TQ_08",
+      "preserved": true,
+      "orig": "BPMConfig profile path error in IBM BPM V8.5.6.0 Cumulative Fix 2.",
+      "out": "BPMConfig profile path error in IBM BPM V8.5.6.0 Cumulative Fix 2."
+    },
+    {
+      "id": "TQ_09",
+      "preserved": true,
+      "orig": "Build 950-14-7233 failed on the linux runner; never paste keys that start with sk_test_.",
+      "out": "Build 950-14-7233 failed on the linux runner; never paste keys that start with sk_test_."
+    },
+    {
+      "id": "TQ_10",
+      "preserved": true,
+      "orig": "My password is expired and must be reset per security policy on Tomcat 9.0.",
+      "out": "My password is expired and must be reset per security policy on Tomcat 9.0."
+    }
+  ]
+}

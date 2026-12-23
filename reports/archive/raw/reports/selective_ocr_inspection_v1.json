@@ -1,0 +1,458 @@
+{
+  "report_version": "v1",
+  "generated_at": "2026-12-05T22:53:38Z",
+  "audit_report_path": "reports/pdf_text_audit.json",
+  "audit_report_sha256": "e3df8b41872c718fe5109e41c2ff79667fb4755a1fb4f6fab1dbb992c4541bf8",
+  "total_candidates_inspected": 17,
+  "preserved_native_count": 16,
+  "selective_ocr_enabled_count": 1,
+  "verified_ocr_pages_by_doc": {
+    "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf": [
+      75
+    ],
+    "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf": [],
+    "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf": [],
+    "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf": [],
+    "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf": []
+  },
+  "preserved_native_pages_by_doc": {
+    "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf": [
+      5,
+      7,
+      8,
+      158
+    ],
+    "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf": [
+      7,
+      13
+    ],
+    "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf": [
+      5,
+      9
+    ],
+    "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf": [
+      7,
+      8,
+      9,
+      12,
+      16
+    ],
+    "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf": [
+      5,
+      9,
+      20
+    ]
+  },
+  "candidates": [
+    {
+      "doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+      "page_no": 5,
+      "audit_reason": "garbled_native_text",
+      "embedded_image_count": 0,
+      "image_coverage_ratio": 0.0,
+      "pymupdf_native": {
+        "non_ws_chars": 2071,
+        "alnum_chars": 765,
+        "alpha_chars": 673,
+        "alnum_ratio": 0.3694,
+        "line_count": 34,
+        "dot_leader_lines": 32,
+        "looks_like_toc_dot_leader": true,
+        "sample_text": "Contents\n\n\n\n\n              Figures  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  vii\n\n              Tables  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .xi\n\n             Examples. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xiii\n\n              Notices  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xv\n              Trademarks  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xvi\n\n              Preface  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . "
+      },
+      "docling_no_ocr": null,
+      "docling_ocr": null,
+      "decision": "preserve_native_text",
+      "apply_ocr": false,
+      "decision_rationale": "0 embedded images and intact Table-of-Contents dot-leader formatting; low alphanumeric ratio was caused by leader punctuation, not scan loss."
+    },
+    {
+      "doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+      "page_no": 7,
+      "audit_reason": "garbled_native_text",
+      "embedded_image_count": 0,
+      "image_coverage_ratio": 0.0,
+      "pymupdf_native": {
+        "non_ws_chars": 2576,
+        "alnum_chars": 995,
+        "alpha_chars": 760,
+        "alnum_ratio": 0.3863,
+        "line_count": 42,
+        "dot_leader_lines": 40,
+        "looks_like_toc_dot_leader": true,
+        "sample_text": "3.2.2 Buffer pools . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 103\n   3.2.3 Block based buffer pools. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 103\n   3.2.4 Prefetchers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 103\n   3.2.5 Page cleaners . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 104\n   3.2.6 Logs  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 105\n   3.2.7 Deadlock detector . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 105\n   3.2.8 Disks . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 106\n   3.2.9 Threading of Java UDFs"
+      },
+      "docling_no_ocr": null,
+      "docling_ocr": null,
+      "decision": "preserve_native_text",
+      "apply_ocr": false,
+      "decision_rationale": "0 embedded images and intact Table-of-Contents dot-leader formatting; low alphanumeric ratio was caused by leader punctuation, not scan loss."
+    },
+    {
+      "doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+      "page_no": 8,
+      "audit_reason": "garbled_native_text",
+      "embedded_image_count": 0,
+      "image_coverage_ratio": 0.0,
+      "pymupdf_native": {
+        "non_ws_chars": 1298,
+        "alnum_chars": 568,
+        "alpha_chars": 480,
+        "alnum_ratio": 0.4376,
+        "line_count": 21,
+        "dot_leader_lines": 20,
+        "looks_like_toc_dot_leader": true,
+        "sample_text": "5.3.1 Determining average session object size . . . . . . . . . . . . . . . . . . . . 314\n                    5.3.2 100K session object size with persistence . . . . . . . . . . . . . . . . . . . 315\n                    5.3.3 100K session object size with local caching . . . . . . . . . . . . . . . . . . 320\n                    5.3.4 30K session object size. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 325\n\n             Appendix A. Sample applications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 331\n               A.1 Trade 2 application . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 332\n               A.2 PiggyBank application. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 333\n          "
+      },
+      "docling_no_ocr": null,
+      "docling_ocr": null,
+      "decision": "preserve_native_text",
+      "apply_ocr": false,
+      "decision_rationale": "0 embedded images and intact Table-of-Contents dot-leader formatting; low alphanumeric ratio was caused by leader punctuation, not scan loss."
+    },
+    {
+      "doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+      "page_no": 75,
+      "audit_reason": "image_dominant_low_text",
+      "embedded_image_count": 2,
+      "image_coverage_ratio": 0.5129,
+      "pymupdf_native": {
+        "non_ws_chars": 136,
+        "alnum_chars": 132,
+        "alpha_chars": 121,
+        "alnum_ratio": 0.9706,
+        "line_count": 3,
+        "dot_leader_lines": 0,
+        "looks_like_toc_dot_leader": false,
+        "sample_text": "Figure 2-19  Servlet code using synchronization\n\n\n\n\n\nFigure 2-20  Servlet code avoiding synchronization\n\n\n\n                                               Chapter 2. Overview of WebSphere Application Server V4.0  49"
+      },
+      "docling_no_ocr": {
+        "non_ws_chars": 85,
+        "alnum_chars": 83,
+        "alpha_chars": 77,
+        "alnum_ratio": 0.9765,
+        "line_count": 2,
+        "dot_leader_lines": 0,
+        "looks_like_toc_dot_leader": false,
+        "sample_text": "Figure 2-19 Servlet code using synchronization\n\nFigure 2-20 Servlet code avoiding synchronization"
+      },
+      "docling_ocr": {
+        "non_ws_chars": 1222,
+        "alnum_chars": 1108,
+        "alpha_chars": 1085,
+        "alnum_ratio": 0.9067,
+        "line_count": 8,
+        "dot_leader_lines": 0,
+        "looks_like_toc_dot_leader": false,
+        "sample_text": "```\npublicclass BpAllBadThingsServletsV1a extends HttpServlet private int numberOfRows = 0; private javax.sql.DataSource ds - null; public void doGet(HttpServletRequest request, HttpServletResponse response> throws ScrvletException, 10Exception Connection conn -_null; ResultSet rs = null; PreparedStatenent pStmt = nul1; int startingRows; try C synchronized(this) Locks out Most of the SeruIetProcessing C start ingRows = numberOfRous ; String enployeeInformation - null; conn = ds.getConnection(\"db2admin\", \"db2admin\"); pStnt=conn.prepareStatement(\"select * frondb2admin.employee \"); rs - pStnt.cxccutcqucry<);\n```\n\nFigure 2-19 Servlet code using synchronization\n\n```\npublic classBpAllBadThingsServletsV1b extends HttpServlet private int numberOfRows = 0; private javax.sql.DataSource ds = null; pr"
+      },
+      "decision": "apply_selective_ocr_preserving_native_provenance",
+      "apply_ocr": true,
+      "decision_rationale": "Embedded images (2, coverage=0.51) carry additional readable text recovered by Docling OCR (+66 new words, alnum 1108 vs native 132)."
+    },
+    {
+      "doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+      "page_no": 158,
+      "audit_reason": "image_dominant_low_text",
+      "embedded_image_count": 1,
+      "image_coverage_ratio": 0.5199,
+      "pymupdf_native": {
+        "non_ws_chars": 66,
+        "alnum_chars": 64,
+        "alpha_chars": 57,
+        "alnum_ratio": 0.9697,
+        "line_count": 2,
+        "dot_leader_lines": 0,
+        "looks_like_toc_dot_leader": false,
+        "sample_text": "Figure 3-8 DB2 Control Center\n\n\n\n\n\n132   DB2 UDB/WebSphere Application Tuning Guide"
+      },
+      "docling_no_ocr": {
+        "non_ws_chars": 37,
+        "alnum_chars": 29,
+        "alpha_chars": 26,
+        "alnum_ratio": 0.7838,
+        "line_count": 2,
+        "dot_leader_lines": 0,
+        "looks_like_toc_dot_leader": false,
+        "sample_text": "Figure 3-8 DB2 Control Center\n\n<!-- image -->"
+      },
+      "docling_ocr": {
+        "non_ws_chars": 37,
+        "alnum_chars": 29,
+        "alpha_chars": 26,
+        "alnum_ratio": 0.7838,
+        "line_count": 2,
+        "dot_leader_lines": 0,
+        "looks_like_toc_dot_leader": false,
+        "sample_text": "Figure 3-8 DB2 Control Center\n\n<!-- image -->"
+      },
+      "decision": "preserve_native_text",
+      "apply_ocr": false,
+      "decision_rationale": "Native text is intact and superior or equivalent to OCR despite 1 embedded image(s) (native alnum=64, docling_no_ocr alnum=29, docling_ocr alnum=29, new_ocr_words=1)."
+    },
+    {
+      "doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+      "page_no": 7,
+      "audit_reason": "garbled_native_text",
+      "embedded_image_count": 0,
+      "image_coverage_ratio": 0.0,
+      "pymupdf_native": {
+        "non_ws_chars": 2264,
+        "alnum_chars": 929,
+        "alpha_chars": 815,
+        "alnum_ratio": 0.4103,
+        "line_count": 37,
+        "dot_leader_lines": 35,
+        "looks_like_toc_dot_leader": true,
+        "sample_text": "Contents\n\n\n\n\n              Contact an IBM Software Services Sales Specialist. . . . . . . . . . . . . . . . . . . iii\n\n              Notices  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xiii\n              Trademarks  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xiv\n\n              Preface  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xv\n             The team who wrote this book . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xv\n           Now you can become a published author, too!  . . . . . . . . . . . . . . . . . . . . . . . xviii\n            Comments welcome. . . . . . . . . . . ."
+      },
+      "docling_no_ocr": null,
+      "docling_ocr": null,
+      "decision": "preserve_native_text",
+      "apply_ocr": false,
+      "decision_rationale": "0 embedded images and intact Table-of-Contents dot-leader formatting; low alphanumeric ratio was caused by leader punctuation, not scan loss."
+    },
+    {
+      "doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+      "page_no": 13,
+      "audit_reason": "garbled_native_text",
+      "embedded_image_count": 0,
+      "image_coverage_ratio": 0.0,
+      "pymupdf_native": {
+        "non_ws_chars": 392,
+        "alnum_chars": 118,
+        "alpha_chars": 100,
+        "alnum_ratio": 0.301,
+        "line_count": 7,
+        "dot_leader_lines": 6,
+        "looks_like_toc_dot_leader": true,
+        "sample_text": "Related publications  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 263\nIBM Redbooks publications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 263\nOther publications  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 263\nOnline resources  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 264\nHelp from IBM  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 265\n\nIndex  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 267\n\n\n\n\n\n                                                                  Contents    xi"
+      },
+      "docling_no_ocr": null,
+      "docling_ocr": null,
+      "decision": "preserve_native_text",
+      "apply_ocr": false,
+      "decision_rationale": "0 embedded images and intact Table-of-Contents dot-leader formatting; low alphanumeric ratio was caused by leader punctuation, not scan loss."
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+      "page_no": 5,
+      "audit_reason": "garbled_native_text",
+      "embedded_image_count": 0,
+      "image_coverage_ratio": 0.0,
+      "pymupdf_native": {
+        "non_ws_chars": 3371,
+        "alnum_chars": 1459,
+        "alpha_chars": 1292,
+        "alnum_ratio": 0.4328,
+        "line_count": 47,
+        "dot_leader_lines": 45,
+        "looks_like_toc_dot_leader": true,
+        "sample_text": "Contents\n\n\n\n\n              Notices  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xvii\n              Trademarks  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  xviii\n\n              Preface  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xix\n             The team who wrote this book . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xix\n           Now you can become a published author, too!  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xxi\n            Comments welcome. . . . . . . . . . . . . "
+      },
+      "docling_no_ocr": null,
+      "docling_ocr": null,
+      "decision": "preserve_native_text",
+      "apply_ocr": false,
+      "decision_rationale": "0 embedded images and intact Table-of-Contents dot-leader formatting; low alphanumeric ratio was caused by leader punctuation, not scan loss."
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+      "page_no": 9,
+      "audit_reason": "garbled_native_text",
+      "embedded_image_count": 0,
+      "image_coverage_ratio": 0.0,
+      "pymupdf_native": {
+        "non_ws_chars": 3708,
+        "alnum_chars": 1637,
+        "alpha_chars": 1342,
+        "alnum_ratio": 0.4415,
+        "line_count": 52,
+        "dot_leader_lines": 51,
+        "looks_like_toc_dot_leader": true,
+        "sample_text": "8.3.3 Invoking commands interactively  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 349\n8.4 The wsadmin tool management objects . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 349\n   8.4.1 Help. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 350\n   8.4.2 AdminControl  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 351\n   8.4.3 AdminConfig . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 351\n   8.4.4 AdminApp . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 351\n   8.4.5 AdminTask  . . . . . . . . . . . . . . "
+      },
+      "docling_no_ocr": null,
+      "docling_ocr": null,
+      "decision": "preserve_native_text",
+      "apply_ocr": false,
+      "decision_rationale": "0 embedded images and intact Table-of-Contents dot-leader formatting; low alphanumeric ratio was caused by leader punctuation, not scan loss."
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+      "page_no": 7,
+      "audit_reason": "garbled_native_text",
+      "embedded_image_count": 0,
+      "image_coverage_ratio": 0.0,
+      "pymupdf_native": {
+        "non_ws_chars": 3854,
+        "alnum_chars": 1558,
+        "alpha_chars": 1295,
+        "alnum_ratio": 0.4043,
+        "line_count": 53,
+        "dot_leader_lines": 52,
+        "looks_like_toc_dot_leader": true,
+        "sample_text": "3.2.5 Proxy servers  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 69\n   3.2.6 Generic servers. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 71\n   3.2.7 The centralized installation manager  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 72\n   3.2.8 Intelligent runtime provisioning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 74\n   3.2.9 Intelligent Management. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 74\n   3.2.10 Batch processing  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 75\n3.3 Server configurations  . . . . . . . . . . . . "
+      },
+      "docling_no_ocr": null,
+      "docling_ocr": null,
+      "decision": "preserve_native_text",
+      "apply_ocr": false,
+      "decision_rationale": "0 embedded images and intact Table-of-Contents dot-leader formatting; low alphanumeric ratio was caused by leader punctuation, not scan loss."
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+      "page_no": 8,
+      "audit_reason": "garbled_native_text",
+      "embedded_image_count": 0,
+      "image_coverage_ratio": 0.0,
+      "pymupdf_native": {
+        "non_ws_chars": 3742,
+        "alnum_chars": 1505,
+        "alpha_chars": 1208,
+        "alnum_ratio": 0.4022,
+        "line_count": 52,
+        "dot_leader_lines": 51,
+        "looks_like_toc_dot_leader": true,
+        "sample_text": "4.7 The Liberty profile deployment topologies  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 109\n                   4.7.1 Example topology 1  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 111\n                   4.7.2 Example topology 2  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 111\n                   4.7.3 Example topology 3  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 112\n                   4.7.4 Example topology 4  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 112\n                   4.7.5 Example topology 5  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . "
+      },
+      "docling_no_ocr": null,
+      "docling_ocr": null,
+      "decision": "preserve_native_text",
+      "apply_ocr": false,
+      "decision_rationale": "0 embedded images and intact Table-of-Contents dot-leader formatting; low alphanumeric ratio was caused by leader punctuation, not scan loss."
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+      "page_no": 9,
+      "audit_reason": "garbled_native_text",
+      "embedded_image_count": 0,
+      "image_coverage_ratio": 0.0,
+      "pymupdf_native": {
+        "non_ws_chars": 3727,
+        "alnum_chars": 1263,
+        "alpha_chars": 970,
+        "alnum_ratio": 0.3389,
+        "line_count": 52,
+        "dot_leader_lines": 51,
+        "looks_like_toc_dot_leader": true,
+        "sample_text": "6.3.4 Interfaces  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 162\n   6.3.5 Endpoints  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 163\n   6.3.6 Batch database . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 164\n   6.3.7 Batch toolkit  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 164\n6.4 Batch workflow  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 165\n6.5 New features in WebSphere Application Server V8.5 for WebSphere Batch . . . . . . . 167\n   6.5.1 Parallel batch  . . . . . . . . . . . . . . ."
+      },
+      "docling_no_ocr": null,
+      "docling_ocr": null,
+      "decision": "preserve_native_text",
+      "apply_ocr": false,
+      "decision_rationale": "0 embedded images and intact Table-of-Contents dot-leader formatting; low alphanumeric ratio was caused by leader punctuation, not scan loss."
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+      "page_no": 12,
+      "audit_reason": "garbled_native_text",
+      "embedded_image_count": 0,
+      "image_coverage_ratio": 0.0,
+      "pymupdf_native": {
+        "non_ws_chars": 3848,
+        "alnum_chars": 1691,
+        "alpha_chars": 1342,
+        "alnum_ratio": 0.4394,
+        "line_count": 53,
+        "dot_leader_lines": 51,
+        "looks_like_toc_dot_leader": true,
+        "sample_text": "10.6 High availability . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 335\n                   10.6.1 Overview . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 335\n                   10.6.2 Hardware high availability . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 336\n                   10.6.3 Process high availability . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 337\n                   10.6.4 Data availability. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 337\n                   10.6.5 Clustering and failover techniques . . . . . . . . . . . . . . . . . ."
+      },
+      "docling_no_ocr": null,
+      "docling_ocr": null,
+      "decision": "preserve_native_text",
+      "apply_ocr": false,
+      "decision_rationale": "0 embedded images and intact Table-of-Contents dot-leader formatting; low alphanumeric ratio was caused by leader punctuation, not scan loss."
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+      "page_no": 16,
+      "audit_reason": "garbled_native_text",
+      "embedded_image_count": 0,
+      "image_coverage_ratio": 0.0,
+      "pymupdf_native": {
+        "non_ws_chars": 3800,
+        "alnum_chars": 1614,
+        "alpha_chars": 1327,
+        "alnum_ratio": 0.4247,
+        "line_count": 52,
+        "dot_leader_lines": 51,
+        "looks_like_toc_dot_leader": true,
+        "sample_text": "16.4.6 Jacl stabilized . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 568\n                   16.4.7 Application profiling. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 568\n               16.5 Planning checklist . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 569\n               16.6 Intelligent Management and WebSphere Batch on z/OS . . . . . . . . . . . . . . . . . . . . . 570\n                   16.6.1 Intelligent Management on z/OS. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 570\n                   16.6.2 WebSphere Batch on z/OS. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 570\n   "
+      },
+      "docling_no_ocr": null,
+      "docling_ocr": null,
+      "decision": "preserve_native_text",
+      "apply_ocr": false,
+      "decision_rationale": "0 embedded images and intact Table-of-Contents dot-leader formatting; low alphanumeric ratio was caused by leader punctuation, not scan loss."
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+      "page_no": 5,
+      "audit_reason": "garbled_native_text",
+      "embedded_image_count": 0,
+      "image_coverage_ratio": 0.0,
+      "pymupdf_native": {
+        "non_ws_chars": 3372,
+        "alnum_chars": 1499,
+        "alpha_chars": 1328,
+        "alnum_ratio": 0.4445,
+        "line_count": 47,
+        "dot_leader_lines": 45,
+        "looks_like_toc_dot_leader": true,
+        "sample_text": "Contents\n\n\n\n\n              Notices  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xix\n              Trademarks  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .xx\n\n              Preface  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xxi\n               Authors. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xxi\n           Now you can become a published author, too!  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xxiv\n            Comments welcome. . . . . . ."
+      },
+      "docling_no_ocr": null,
+      "docling_ocr": null,
+      "decision": "preserve_native_text",
+      "apply_ocr": false,
+      "decision_rationale": "0 embedded images and intact Table-of-Contents dot-leader formatting; low alphanumeric ratio was caused by leader punctuation, not scan loss."
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+      "page_no": 9,
+      "audit_reason": "garbled_native_text",
+      "embedded_image_count": 0,
+      "image_coverage_ratio": 0.0,
+      "pymupdf_native": {
+        "non_ws_chars": 3801,
+        "alnum_chars": 1599,
+        "alpha_chars": 1304,
+        "alnum_ratio": 0.4207,
+        "line_count": 53,
+        "dot_leader_lines": 52,
+        "looks_like_toc_dot_leader": true,
+        "sample_text": "8.2.1 Scripting environment properties file. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 322\n   8.2.2 Script profile file  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 323\n   8.2.3 Connected versus local mode. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 323\n8.3 Command and script invocation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 324\n   8.3.1 Invoking a single command (-c)  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 324\n   8.3.2 Running script files (-f)  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 324\n   8.3.3 Invoking commands interactively  . . . . . . . . . . . . . "
+      },
+      "docling_no_ocr": null,
+      "docling_ocr": null,
+      "decision": "preserve_native_text",
+      "apply_ocr": false,
+      "decision_rationale": "0 embedded images and intact Table-of-Contents dot-leader formatting; low alphanumeric ratio was caused by leader punctuation, not scan loss."
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+      "page_no": 20,
+      "audit_reason": "garbled_native_text",
+      "embedded_image_count": 0,
+      "image_coverage_ratio": 0.0,
+      "pymupdf_native": {
+        "non_ws_chars": 451,
+        "alnum_chars": 200,
+        "alpha_chars": 178,
+        "alnum_ratio": 0.4435,
+        "line_count": 6,
+        "dot_leader_lines": 5,
+        "looks_like_toc_dot_leader": true,
+        "sample_text": "Downloading and extracting the Web material . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1116\n\n              Related publications  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1117\n            IBM Redbooks . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1117\n               Online resources  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1117\n              Help from IBM  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1120\n\n\n\n\n\nxviii   WebSphere Application Server V8.5 Administration and Configuration Guide for the Full Profile"
+      },
+      "docling_no_ocr": null,
+      "docling_ocr": null,
+      "decision": "preserve_native_text",
+      "apply_ocr": false,
+      "decision_rationale": "0 embedded images and intact Table-of-Contents dot-leader formatting; low alphanumeric ratio was caused by leader punctuation, not scan loss."
+    }
+  ]
+}

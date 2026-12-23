@@ -1,0 +1,465 @@
+{
+  "experiment": "phase13_writer_shootout_val60",
+  "split": "validation",
+  "n_total": 60,
+  "n_ans": 40,
+  "n_unans": 20,
+  "collection": "techqa_wholedoc_v3_1024d",
+  "config": "wholedoc_doc1_6000 + gemini_rerank + sufficiency_gate(tau=0.35) + P0_en",
+  "prompt_version": "grounded_qa_v1_en",
+  "prompt_sha256": "f89481c661df9c02843a3e8bbd1078b85b2f35554579fc074054d90c188df433",
+  "cost_usd": 0.0,
+  "held_out_accessed": false,
+  "src_modified": false,
+  "configs_modified": false,
+  "gemini_writer_fallback_probe": {
+    "authorized_order": [
+      "gemini-3.7-flash",
+      "gemini-3.6-flash",
+      "gemini-3.5-flash",
+      "gemini-2.5-flash"
+    ],
+    "acceptance_gate": "HTTP 200, text == 'OK', latency < 10,000 ms, thinkingBudget=0",
+    "results": [
+      {
+        "model": "gemini-3.7-flash",
+        "http_status": 503,
+        "latency_ms": 3569.2,
+        "note": "UNAVAILABLE (high demand)"
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "http_status": 200,
+        "latency_ms": 26826.6,
+        "note": "OK but exceeded <10s latency gate (modelVersion=gemini-3.6-flash)"
+      },
+      {
+        "model": "gemini-3.5-flash",
+        "http_status": 503,
+        "latency_ms": 821.2,
+        "note": "UNAVAILABLE (high demand)"
+      },
+      {
+        "model": "gemini-2.5-flash",
+        "http_status": 404,
+        "latency_ms": 204.5,
+        "note": "Deprecated for new users; API suggests gemini-3.5-flash-lite"
+      }
+    ],
+    "winner": null,
+    "action_taken": "Ran Arm 1 (sensenova-6.8-flash-lite) only per explicit instruction; did not call gemini-3.6-flash (>10s) or unlisted substitute gemini-3.5-flash-lite without permission."
+  },
+  "arm2_status": "skipped_per_instruction_all_4_failed_or_exceeded_10s_gate",
+  "judge_free_metrics_primary": {
+    "v1_2_fixed_P0_en_saved_ref": {
+      "n_total": 60,
+      "n_ans": 40,
+      "n_unans": 20,
+      "abstention": {
+        "tp": 11,
+        "fp": 10,
+        "fn": 9,
+        "tn": 30,
+        "precision": 0.5238,
+        "recall": 0.55,
+        "f1": 0.5366
+      },
+      "writer_caught_extra_unans_beyond_gate": null,
+      "mean_token_f1_ans_n40": 0.2716,
+      "citation_coverage_non_abst_ans": 1.0,
+      "non_abst_ans_count": 30,
+      "uncited_non_abst_ans_count": 0,
+      "invalid_citation_refs_total": 0,
+      "macro_citation_doc_precision": 0.6078,
+      "micro_citation_doc_precision": 0.5979,
+      "micro_citation_denom": 97,
+      "cjk_answer_count": 0,
+      "generation_latency_non_skipped_p50_ms": 11545.36,
+      "generation_latency_non_skipped_p95_ms": 38954.3,
+      "generation_calls_made": 60,
+      "rate_limit_429_hits": 5,
+      "errors": 0
+    },
+    "wholedoc_doc1_6000_arm1_sensenova": {
+      "n_total": 60,
+      "n_ans": 40,
+      "n_unans": 20,
+      "abstention": {
+        "tp": 16,
+        "fp": 9,
+        "fn": 4,
+        "tn": 31,
+        "precision": 0.64,
+        "recall": 0.8,
+        "f1": 0.7111
+      },
+      "writer_caught_extra_unans_beyond_gate": 0,
+      "mean_token_f1_ans_n40": 0.2775,
+      "citation_coverage_non_abst_ans": 1.0,
+      "non_abst_ans_count": 31,
+      "uncited_non_abst_ans_count": 0,
+      "invalid_citation_refs_total": 0,
+      "macro_citation_doc_precision": 0.5659,
+      "micro_citation_doc_precision": 0.3919,
+      "micro_citation_denom": 74,
+      "cjk_answer_count": 0,
+      "generation_latency_non_skipped_p50_ms": 17333.19,
+      "generation_latency_non_skipped_p95_ms": 56389.79,
+      "generation_calls_made": 35,
+      "rate_limit_429_hits": 6,
+      "errors": 0
+    },
+    "wholedoc_retrieval_val60": {
+      "hit@1": 0.6,
+      "hit@8": 0.875,
+      "mrr@8": 0.7188,
+      "gold_answer_section_coverage": 0.5,
+      "mean_packed_tokens": 5142.9
+    }
+  },
+  "provisional_judge_v2_1_secondary": {
+    "provisional_and_potentially_circular": true,
+    "note": "gemini-decision-1 reranks & gates wholedoc_doc1_6000 AND judges both arms; treat as provisional & potentially circular. Arm 2 (Gemini writer) was not run.",
+    "n_ok": 60,
+    "paired_arm1_minus_v1_2_95ci": {
+      "context_relevance": {
+        "n": 60,
+        "base_mean": 0.6986,
+        "cand_mean": 0.764,
+        "delta": 0.0654,
+        "ci95": [
+          0.015,
+          0.1135
+        ],
+        "wins": 33,
+        "losses": 27,
+        "ties": 0
+      },
+      "faithfulness": {
+        "n": 60,
+        "base_mean": 0.8642,
+        "cand_mean": 0.9011,
+        "delta": 0.0369,
+        "ci95": [
+          0.0082,
+          0.0681
+        ],
+        "wins": 37,
+        "losses": 23,
+        "ties": 0
+      },
+      "relevance": {
+        "n": 60,
+        "base_mean": 0.8808,
+        "cand_mean": 0.8807,
+        "delta": -0.0002,
+        "ci95": [
+          -0.0355,
+          0.0327
+        ],
+        "wins": 27,
+        "losses": 33,
+        "ties": 0
+      },
+      "correctness": {
+        "n": 60,
+        "base_mean": 0.7451,
+        "cand_mean": 0.7805,
+        "delta": 0.0354,
+        "ci95": [
+          -0.0323,
+          0.1042
+        ],
+        "wins": 25,
+        "losses": 35,
+        "ties": 0
+      },
+      "technical_completeness": {
+        "n": 60,
+        "base_mean": 0.8138,
+        "cand_mean": 0.8523,
+        "delta": 0.0385,
+        "ci95": [
+          -0.0029,
+          0.0837
+        ],
+        "wins": 29,
+        "losses": 30,
+        "ties": 1
+      },
+      "citation_support": {
+        "n": 60,
+        "base_mean": 0.9008,
+        "cand_mean": 0.9416,
+        "delta": 0.0409,
+        "ci95": [
+          0.0191,
+          0.0644
+        ],
+        "wins": 45,
+        "losses": 15,
+        "ties": 0
+      },
+      "correctness_answerable_only": {
+        "n": 40,
+        "base_mean": 0.8045,
+        "cand_mean": 0.777,
+        "delta": -0.0275,
+        "ci95": [
+          -0.088,
+          0.0286
+        ],
+        "wins": 18,
+        "losses": 22,
+        "ties": 0
+      }
+    }
+  },
+  "eyeball_pack_arm1_vs_v1_2": {
+    "top_5_wins_arm1_vs_v1_2": [
+      {
+        "question_id": "DEV_Q308",
+        "is_unanswerable": true,
+        "question": "Suppose I can well describe my problem and my symptoms - what is the best way to find a matching solution or a known code fix (APAR)?\n\nSuppose I can well describe my problem and my symptoms - what is the best way to find a matching solution or a known code fix (APAR), in particular if I want to void opening a PMR.",
+        "reference_doc_ids": [],
+        "reference_answer": "-",
+        "dCorr_wholedoc_minus_v1_2": 0.843,
+        "v1_2_corr": 0.1179,
+        "wholedoc_corr": 0.9609,
+        "dF1": 0.0,
+        "v1_2_abstained": false,
+        "wholedoc_abstained": true,
+        "wholedoc_gated_out": true,
+        "wholedoc_gate_p": 0.285278,
+        "v1_2_answer": "The best way is to **collect MustGather data early, even before opening a PMR**. This helps support quickly determine whether your symptoms match a known problem (rediscovery), identify a non-defect issue, find a workaround, or speed up development of a code fix [S8]. This approach is especially useful if you want to avoid opening a PMR, because the collected data can be used to match your symptoms to an existing APAR or known fix [S8].",
+        "wholedoc_arm1_answer": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question for the exact product, component, version, or error/stack trace asked.",
+        "wholedoc_doc_sections": [
+          "swg21627054.txt [Overview,PROBLEM(ABSTRACT),RESOLVING THE PROBLEM]",
+          "swg21426569.txt [Overview,QUESTION,ANSWER]",
+          "swg24035532.txt [ABSTRACT]",
+          "swg21269260.txt [Overview,PROBLEM(ABSTRACT),CAUSE,RESOLVING THE PROBLEM]"
+        ]
+      },
+      {
+        "question_id": "TRAIN_Q077",
+        "is_unanswerable": true,
+        "question": "Why is the test suite execution failing from Decision Center?\n\nWhen executing a test suite from Decision Center the run may fail with an error message similar to:\n XU client error.\n GBRXU0448E: Plugin error.\n Unable to retrieve the engine manager.\n The parsing of the ruleset failed Problem occurred loading translation: Error when translating parameter \"inputParameter\": Cannot translate class \"sample.InputParameter\".\n\nWhat can be causing this error? ",
+        "reference_doc_ids": [],
+        "reference_answer": "-",
+        "dCorr_wholedoc_minus_v1_2": 0.7512,
+        "v1_2_corr": 0.1946,
+        "wholedoc_corr": 0.9458,
+        "dF1": 0.0,
+        "v1_2_abstained": false,
+        "wholedoc_abstained": true,
+        "wholedoc_gated_out": true,
+        "wholedoc_gate_p": 0.125479,
+        "v1_2_answer": "The failure is caused by an inability to translate the class `sample.InputParameter` during ruleset parsing. According to [S7], this type of error — \"Cannot translate class\" — is a known symptom of a class loading problem, often due to a Java version mismatch (e.g., `LinkageError JVMCFRE003 bad major version`) or a missing class in the runtime environment. To diagnose, check the ODM version and review the logs of the server hosting the Rule Execution Server (RES) [S7]. The exact error code `GBRXU0448E` is not explicitly covered in the provided excerpts, but the underlying cause is consistent with the evidence in [S7].",
+        "wholedoc_arm1_answer": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question for the exact product, component, version, or error/stack trace asked.",
+        "wholedoc_doc_sections": [
+          "swg1RS01263.txt [Overview,ERROR DESCRIPTION,LOCAL FIX,PROBLEM SUMMARY]",
+          "swg1RS02527.txt [Overview,ERROR DESCRIPTION]",
+          "swg21678239.txt [RESOLVING THE PROBLEM,RELATED INFORMATION]",
+          "swg21586334.txt [ANSWER]"
+        ]
+      },
+      {
+        "question_id": "DEV_Q255",
+        "is_unanswerable": true,
+        "question": "The BPM Messaging engine is not active after DB2 Fix Pack upgrade. How to resolve this problem?\n\nThe database used by BPM was recently upgraded to 10.1 Fix Pack 4.After the upgrade, the messaging engine cluster is not started up\n\nHow can I resolve this issue?",
+        "reference_doc_ids": [],
+        "reference_answer": "-",
+        "dCorr_wholedoc_minus_v1_2": 0.7478,
+        "v1_2_corr": 0.1575,
+        "wholedoc_corr": 0.9053,
+        "dF1": 0.0,
+        "v1_2_abstained": false,
+        "wholedoc_abstained": true,
+        "wholedoc_gated_out": true,
+        "wholedoc_gate_p": 0.106335,
+        "v1_2_answer": "The messaging engine failure after a database upgrade is typically caused by the upgrade process dropping the Messaging Engine tables. When the JVMs restart, the engine attempts to recreate them; if the **Create tables** option is not enabled or the database user lacks the required privileges, the engine cannot start [S7]. This can manifest as a `CWLLG1031E` exception in the cluster member `SystemOut.log` [S3] and exceptions in the FFDC log [S6].\n\nTo resolve the issue, follow the steps below based on the database user's privileges [S1]:\n\n**If the Messaging Engine database user has privileges to create tables:**\n1. In the WebSphere Administrative Console, navigate to **Service integration > Buses > bus_name > [Topology] Messaging engines > engine_name**.\n2. Click **Data store** and ensure the **Create tables** option is selected.\n3. Repeat for all messaging engines associated with the SIBus in your environment.\n4. Restart the JVMs [S1].\n\n**If the database user does not have privileges to create tables:**\n1. Generate the SQL files for the specific messaging engine database using the **Database Design Tool (DDT)** utility or the **sibDDLGenerator** command.\n2. Manually create the messaging engine tables before starting the JVMs [S1].",
+        "wholedoc_arm1_answer": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question for the exact product, component, version, or error/stack trace asked.",
+        "wholedoc_doc_sections": [
+          "swg21267119.txt [Overview,PROBLEM(ABSTRACT),RESOLVING THE PROBLEM]",
+          "swg21902168.txt [Overview,PROBLEM(ABSTRACT),DIAGNOSING THE PROBLEM,RESOLVING THE PROBLEM]",
+          "swg21590281.txt [Overview,PROBLEM(ABSTRACT),SYMPTOM,CAUSE]",
+          "swg21635822.txt [Overview,PROBLEM(ABSTRACT),SYMPTOM,CAUSE]"
+        ]
+      },
+      {
+        "question_id": "TRAIN_Q498",
+        "is_unanswerable": true,
+        "question": "How do I reduce the amount of CPU being consumed by Just In Time (JIT) compilation?\n\nMy Portal system is experiencing period bursts of high CPU. After reviewing some data, I've determined the primarily culprit behind these CPU bursts are Just In Time (JIT) compilation threads, similar to the following:\n\n 3XMTHREADINFO      \"JIT Compilation Thread-0\"                          \n J9VMThread:0x0000000040004F00, j9thread_t:0x0000010010122040, \n java/lang/Thread:0x00000007011CAA58, state:CW, prio=10                 \n 3XMJAVALTHREAD            (java/lang/Thread getId:0x4, isDaemon:true)  \n 3XMTHREADINFO1            (native thread ID:0x39100EF, native priority:0xB, native policy:UNKNOWN)                      \nWhy is this happening and how can I reduce the amount of CPU that JIT is using?\n",
+        "reference_doc_ids": [],
+        "reference_answer": "-",
+        "dCorr_wholedoc_minus_v1_2": 0.7474,
+        "v1_2_corr": 0.1807,
+        "wholedoc_corr": 0.9281,
+        "dF1": 0.0,
+        "v1_2_abstained": false,
+        "wholedoc_abstained": true,
+        "wholedoc_gated_out": true,
+        "wholedoc_gate_p": 0.272759,
+        "v1_2_answer": "The high CPU from JIT compilation occurs because the JIT compiler compiles methods that are frequently called, and the more frequently a method is called, the more aggressive the optimization becomes [S3][S6]. This compilation work is performed by JIT compilation threads, which can consume significant CPU during bursts of compilation.\n\nTo reduce JIT CPU usage, you can adjust the JIT behavior using generic JVM arguments:\n\n- **Lower the optimization level**: Use `-Xjit:optLevel=noOpt` to disable all optimizations while still allowing JIT to compile code. You can also target specific methods, e.g., `-Xjit:{java/lang/Math.max*}(optLevel=noOpt)`. The optimization levels from most aggressive to least expensive are `scorching`, `veryHot`, `hot`, `warm`, `cold`, `noOpt` [S3].\n- **Adjust the JIT threshold**: Use `-Xjit:count=VALUE`. The default is 1000. Increasing the value delays when JIT compiles a method, reducing the frequency of compilation. Note that setting `count=0` forces synchronous compilation of every method, which would increase JIT activity [S3].\n- **Exclude specific methods from JIT**: Use `-Xjit:exclude={...}` to prevent JIT from compiling those methods, e.g., `-Xjit:exclude={java/lang/Math.max*}` [S3][S6].\n- **Disable JIT entirely**: Append `-Xint` or `-Djava.compiler=NONE` to the JVM arguments. This eliminates JIT compilation but may degrade performance [S3][S6].\n\nFor WebSphere Application Server, these arguments can be appended to the **Generic JVM Arguments** in the administrative console (Servers > Application Servers > server_name > Java and Process Management > Process Definition > Java Virtual Machine) [S6].",
+        "wholedoc_arm1_answer": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question for the exact product, component, version, or error/stack trace asked.",
+        "wholedoc_doc_sections": [
+          "swg21294023.txt [RESOLVING THE PROBLEM,RELATED INFORMATION]",
+          "isg3T1024513.txt [ANSWER]",
+          "swg1IV88941.txt [Overview,ERROR DESCRIPTION,LOCAL FIX,PROBLEM SUMMARY]",
+          "swg1PM19671.txt [Overview,ERROR DESCRIPTION,LOCAL FIX,PROBLEM SUMMARY]"
+        ]
+      },
+      {
+        "question_id": "DEV_Q190",
+        "is_unanswerable": true,
+        "question": "Is it possible to use  Java large pages (-Xlp) parm with ITCAM?  Is this supported?\n\nIs it possible to use Java large pages (-Xlp) parm with ITCAM? Is this a supported feature?\n",
+        "reference_doc_ids": [],
+        "reference_answer": "-",
+        "dCorr_wholedoc_minus_v1_2": 0.6044,
+        "v1_2_corr": 0.2453,
+        "wholedoc_corr": 0.8497,
+        "dF1": 0.0,
+        "v1_2_abstained": false,
+        "wholedoc_abstained": true,
+        "wholedoc_gated_out": true,
+        "wholedoc_gate_p": 0.257348,
+        "v1_2_answer": "Yes, it is possible to use the Java large pages option (`-Xlp`) with ITCAM, and the provided evidence indicates it is a supported/expected configuration in the relevant ITCAM environment.\n\n- IBM APAR **PI08765** for **ITCAM 7.1 FP3** describes a native storage exhaustion problem that occurs when a 64-bit JVM on z/OS uses compressed references, has a heap smaller than 2 GB, and **large pages are NOT in use** (i.e., no `-Xlp` or no OS support for large pages). The local fix is to **enable large page support** so the Java heap goes above the bar [S1]. This directly shows that using large pages with ITCAM is the recommended/supported remedy for this issue.\n\n- `-Xlp` is a standard JVM command-line option for configuring large pages on Linux and z/OS [S3][S7]. On z/OS, the 64-bit SDK also supports `-Xlp:objectheap` for 2 GB nonpageable large pages [S7].\n\nCaveats from the provided excerpts:\n\n- On Linux, JVM detection bugs (APARs **IZ80980** and **IZ80981**) could cause `-Xlp` to fail with `JVMJ9GC032E`; the local fix was to avoid `-Xlp` until the JVM fix was applied [S2][S4]. This is a JVM issue, not an ITCAM-specific limitation.\n\n- Enabling HugePages with `-Xlp` may not increase performance, or may even decrease performance, for WebSphere Application Server [S8]. This is a performance consideration, not a supportability blocker.\n\nTherefore, `-Xlp` is usable with ITCAM and is supported, provided the operating system and JVM prerequisites for large pages are met.",
+        "wholedoc_arm1_answer": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question for the exact product, component, version, or error/stack trace asked.",
+        "wholedoc_doc_sections": [
+          "swg1PI08765.txt [Overview,ERROR DESCRIPTION,LOCAL FIX,PROBLEM SUMMARY]",
+          "swg21664088.txt [Overview,PROBLEM(ABSTRACT),SYMPTOM,CAUSE]",
+          "swg21633008.txt [Overview,PROBLEM(ABSTRACT),SYMPTOM,CAUSE]",
+          "swg21625018.txt [Overview,ABSTRACT]"
+        ]
+      }
+    ],
+    "top_5_regressions_arm1_vs_v1_2": [
+      {
+        "question_id": "TRAIN_Q543",
+        "is_unanswerable": false,
+        "question": "RHEL7.2: CF servers crashed when db2cluster -cm -list -alert command issued\n\nEnvironment: DB2 11.1 GA / RHEL7.2\n\nWhenever I execute \"db2cluster -cm -list -alert\", 0x80090030 logged in db2diag.log on member nodes. Finally CF servers become STOPPED status with high probability.\n\n  2016-09-12-15.51.35.731323+540 I362836576E602       LEVEL: Severe  \n  PID     : 22991                TID : 70366596624816 PROC : db2sysc 0  \n  INSTANCE: db2inst1             NODE : 000           DB   : SAMPLE\n  HOSTNAME: pscale00.ibm.com  \n  EDUID   : 112                  EDUNAME: db2LLMn2 (SAMPLE) 0  \n  FUNCTION: DB2 UDB, RAS/PD component, pdLogCaPrintf, probe:876  \n  DATA #1 : <preformatted>  \n  NotifyConn_t.wait (PsGetNotification:) failed: 0x80090030  \n  DATA #1 : <preformatted>  \n  If a CF return code is displayed above and you wish to get  \n  more information then please run the following command:  \n    \n  db2diag -cfrc <CF_errcode> ",
+        "reference_doc_ids": [
+          "swg21681093.txt"
+        ],
+        "reference_answer": "Add the following setting to file /etc/systemd/logind.conf\nRemoveIPC=no",
+        "dCorr_wholedoc_minus_v1_2": -0.5643,
+        "v1_2_corr": 0.8256,
+        "wholedoc_corr": 0.2613,
+        "dF1": 0.0685,
+        "v1_2_abstained": true,
+        "wholedoc_abstained": true,
+        "wholedoc_gated_out": true,
+        "wholedoc_gate_p": 0.103081,
+        "v1_2_answer": "INSUFFICIENT_EVIDENCE: The provided excerpts do not contain any reference to error code `0x80090030` or the specific symptom of CF servers crashing when `db2cluster -cm -list -alert` is issued on RHEL7.2 with DB2 11.1 GA. The excerpts cover different CF-related errors (e.g., `0x8006005a` in [S1], `-2146893782`/`0x8009002a` in [S2][S6], `mrb rc = 254` in [S3], and `0x80070053`/`0x80070050`/`0x400b0002` in [S4][S5]), but none match the reported `0x80090030` (`NotifyConn_t.wait (PsGetNotification:) failed`). Additional source material specifically addressing this error code and scenario is required.",
+        "wholedoc_arm1_answer": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question for the exact product, component, version, or error/stack trace asked.",
+        "wholedoc_doc_sections": [
+          "swg1IT18995.txt [Overview,ERROR DESCRIPTION,LOCAL FIX,PROBLEM SUMMARY]",
+          "swg1IT24602.txt [Overview,ERROR DESCRIPTION,LOCAL FIX,PROBLEM SUMMARY]",
+          "swg1IT17643.txt [Overview,ERROR DESCRIPTION,LOCAL FIX,PROBLEM SUMMARY]",
+          "swg1IT13054.txt [Overview,ERROR DESCRIPTION,LOCAL FIX,PROBLEM SUMMARY]"
+        ]
+      },
+      {
+        "question_id": "DEV_Q306",
+        "is_unanswerable": false,
+        "question": "Unable to view batches in DotEdit\n\n\n\nHi all,\n\nIs there any limitation to view batches in Dot Edit client application, because I am unable to see batches with QID more than 1119.\n\nAlso unable to see batches with status as \"Pending\". \n",
+        "reference_doc_ids": [
+          "swg21642839.txt"
+        ],
+        "reference_answer": "Backup the \\Datacap\\DotEdit\\apps.ini file. If the file does not exist, create a new one or copy it from \\Datacap\\tmweb.net. \n 2. Open it in notepad.exe or other editor. \n 3. Find the app to be modified (for example [APT]). If it does not exist, create a new section with the application name listed between square brackets. \n 4. Add a new line containing BatchLimit=xxx, where xxx is the number of batches to be displayed. \n 5. Save the file.",
+        "dCorr_wholedoc_minus_v1_2": -0.5179,
+        "v1_2_corr": 0.6947,
+        "wholedoc_corr": 0.1768,
+        "dF1": -0.197,
+        "v1_2_abstained": false,
+        "wholedoc_abstained": true,
+        "wholedoc_gated_out": true,
+        "wholedoc_gate_p": 0.227809,
+        "v1_2_answer": "The inability to see batches with QID greater than 1119 is most likely caused by the default batch display limit in DotEdit, which is **100 rows** [S1]. This limit can be increased by editing the `\\Datacap\\DotEdit\\apps.ini` file and adding a `BatchLimit=xxx` line under the appropriate application section, where `xxx` is the desired number of batches to display [S6]. Note that increasing this limit may slow down the batch list response time [S6].\n\nHowever, the provided excerpts do **not** contain any information about a QID-specific limit or about filtering batches by status (e.g., \"Pending\"). Therefore, there is **insufficient evidence** to explain why batches with status \"Pending\" are not visible. The excerpts only address the row-count limit and unrelated issues such as held batches from other stations [S3] and image overlay persistence [S5].",
+        "wholedoc_arm1_answer": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question for the exact product, component, version, or error/stack trace asked.",
+        "wholedoc_doc_sections": [
+          "swg21642839.txt [Overview,QUESTION,CAUSE,ANSWER]",
+          "swg1IO20053.txt [Overview,ERROR DESCRIPTION,LOCAL FIX,PROBLEM SUMMARY]",
+          "swg1IO26281.txt [Overview]",
+          "swg1IO26453.txt [Overview,ERROR DESCRIPTION,LOCAL FIX,PROBLEM SUMMARY]"
+        ]
+      },
+      {
+        "question_id": "TRAIN_Q368",
+        "is_unanswerable": false,
+        "question": "Does ITCAM for MQ monitoring agent (kmq) use SYSTEM.MQXR.COMMAND.QUEUE causing Unknown Object Name [2085] event?\n\n\n\nUsing the ITCAM MQ Monitoring agent, we have a situation that generates alerts when a 2085 event (object unknown) occurs. We have recently seen alerts for the queue SYSTEM.MQXR.COMMAND.QUEUE\nWe found following technote:\nUnknown Object Name [2085], SYSTEM.MQXR.COMMAND.QUEUE\nhttp://www-01.ibm.com/support/docview.wss?uid=swg21681687\n\nThis technote does not mention Tivoli monitoring product, and only mentions monitoring products such as Nastel and InfraRed360.\nDoes Tivoli monitoring agent for WebSphere MQ use the SYSTEM.MQXR.COMMAND.QUEUE? We are try to find out which application is causing the 2085 event.",
+        "reference_doc_ids": [
+          "swg21318303.txt"
+        ],
+        "reference_answer": "Use the runmqsc display connection command to find the process id (PID) and application name. \n\nUsing the above example of the queue Q1, this is the complete command to invoke under runmqsc: \n\n\ndisplay conn(*) where(objname eq Q1) all",
+        "dCorr_wholedoc_minus_v1_2": -0.3294,
+        "v1_2_corr": 0.7326,
+        "wholedoc_corr": 0.4032,
+        "dF1": -0.0417,
+        "v1_2_abstained": true,
+        "wholedoc_abstained": true,
+        "wholedoc_gated_out": true,
+        "wholedoc_gate_p": 0.132637,
+        "v1_2_answer": "INSUFFICIENT_EVIDENCE: The provided excerpts do not contain enough information to determine whether ITCAM for MQ monitoring agent (kmq) uses SYSTEM.MQXR.COMMAND.QUEUE causing the Unknown Object Name [2085] event.\n\nThe technote [S1] states that SYSTEM.MQXR.COMMAND.QUEUE is used by the MQ Telemetry component and by certain monitoring products such as Nastel and InfraRed360, but it does not mention ITCAM or the Tivoli monitoring agent. The APAR [S2] shows that the ITCAM MQ agent (kmq) can generate an \"unknown object name\" event, but for a different queue, KMQ.IRA.AGENT.QUEUE, not SYSTEM.MQXR.COMMAND.QUEUE. Therefore, there is no direct evidence in the provided sources linking ITCAM kmq to SYSTEM.MQXR.COMMAND.QUEUE.",
+        "wholedoc_arm1_answer": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question for the exact product, component, version, or error/stack trace asked.",
+        "wholedoc_doc_sections": [
+          "swg1IT20981.txt [Overview,ERROR DESCRIPTION,LOCAL FIX,PROBLEM SUMMARY]",
+          "swg21634448.txt [Overview,QUESTION,ANSWER]",
+          "swg21681687.txt [Overview,QUESTION,CAUSE,ANSWER]",
+          "swg21410391.txt [Overview,QUESTION,ANSWER]"
+        ]
+      },
+      {
+        "question_id": "TRAIN_Q453",
+        "is_unanswerable": false,
+        "question": "ICO's Roadmap of supporting next OpenStack versions\n\n\n\nHello,\n\nICO 2.5.0.2 is compatible with OpenStack kilo, is there a plan making it work with OpenStack Liberty/Mitika ?\n\nWould you share any information or link about the roadmap, please?\n\nThanks in advance.",
+        "reference_doc_ids": [
+          "swg2C1000132.txt"
+        ],
+        "reference_answer": "The current release of IBM Cloud Orchestrator will continue to bundle IBM Cloud Manager with OpenStack (ICMO), while future IBM Cloud Orchestrator releases will no longer bundle ICMO, as it has been announced that ICMO is at the end of market (see reference document below).",
+        "dCorr_wholedoc_minus_v1_2": -0.2795,
+        "v1_2_corr": 0.4911,
+        "wholedoc_corr": 0.2116,
+        "dF1": -0.1248,
+        "v1_2_abstained": true,
+        "wholedoc_abstained": true,
+        "wholedoc_gated_out": true,
+        "wholedoc_gate_p": 0.193776,
+        "v1_2_answer": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question.\n\nThe excerpts do not mention ICO 2.5.0.2 compatibility with OpenStack Kilo, nor any specific roadmap or plan for supporting OpenStack Liberty or Mitaka. [S6] only states that IBM Cloud Orchestrator will continue to be actively developed and that future releases will enable management of external OpenStack environments compliant with RefStack certification, but it does not provide version-specific compatibility details or a roadmap for Liberty/Mitaka. The other excerpts relate to storage driver support [S2][S3][S5] or ICO installation/service naming issues [S4][S7][S8], not the requested roadmap.",
+        "wholedoc_arm1_answer": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question for the exact product, component, version, or error/stack trace asked.",
+        "wholedoc_doc_sections": [
+          "swg2C1000132.txt [Overview,ABSTRACT]",
+          "swg2C1000243.txt [Overview,ABSTRACT,RELATED INFORMATION]",
+          "swg1ZZ00639.txt [Overview,ERROR DESCRIPTION,LOCAL FIX,PROBLEM SUMMARY]",
+          "swg2C1000347.txt [Overview,ABSTRACT]"
+        ]
+      },
+      {
+        "question_id": "DEV_Q007",
+        "is_unanswerable": false,
+        "question": "Which Socket Gateway should I be using with Netcool Omnibus (NOI) ?\n\nWhich Socket Gateway should I be using with Netcool Omnibus (NOI) ?\n\nThere are 2 versions of the gateway; nco-g-socket-java-2_0 and nco-g-socket-10_0 Users may be confused what version they should download or use ",
+        "reference_doc_ids": [
+          "swg21625776.txt"
+        ],
+        "reference_answer": "A new version of the Netcool/OMNIbus Socket Gateway will be available to download from August 6, 2015.",
+        "dCorr_wholedoc_minus_v1_2": -0.27,
+        "v1_2_corr": 0.6299,
+        "wholedoc_corr": 0.3599,
+        "dF1": 0.0171,
+        "v1_2_abstained": false,
+        "wholedoc_abstained": true,
+        "wholedoc_gated_out": true,
+        "wholedoc_gate_p": 0.118761,
+        "v1_2_answer": "Based on the provided excerpts, the Socket Gateway to use with Netcool/OMNIbus (NOI) is **nco-g-socket-java-2_0** [S1][S2].\n\n- For **Netcool/OMNIbus V8.1**, use part number **CN6I1EN** — a single package contains versions for all supported operating systems (AIX, Linux, Solaris, Windows, zLinux) [S1].\n- For **Netcool/OMNIbus V7.4.0**, use the OS-specific part numbers: **CN6GZEN** (AIX), **CN6H1EN** (HP-UX on Itanium), **CN6H2EN** (Linux), **CN6H3EN** (Linux for zSeries), **CN6H4EN** (Solaris), **CN6H5EN** (Windows) [S1][S4].\n\nThe provided excerpts do **not** contain information about the other gateway version, **nco-g-socket-10_0**, so I cannot confirm whether it is still supported or when it should be used. If you are specifically deciding between the two, the evidence only supports **nco-g-socket-java-2_0**.",
+        "wholedoc_arm1_answer": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question for the exact product, component, version, or error/stack trace asked.",
+        "wholedoc_doc_sections": [
+          "swg21625776.txt [Overview,ABSTRACT]",
+          "swg21971139.txt [Overview,QUESTION,ANSWER]",
+          "swg1IY94511.txt [Overview,ERROR DESCRIPTION,LOCAL FIX,PROBLEM SUMMARY]",
+          "swg21598876.txt [Overview,ABSTRACT]"
+        ]
+      }
+    ]
+  },
+  "total_wall_s": 2151.9
+}

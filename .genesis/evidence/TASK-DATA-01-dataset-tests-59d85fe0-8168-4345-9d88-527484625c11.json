@@ -1,0 +1,32 @@
+{
+  "task": "TASK-DATA-01",
+  "gate": "dataset-tests",
+  "kind": "command",
+  "attempt": "59d85fe0-8168-4345-9d88-527484625c11",
+  "command": "uv run pytest tests/datasets/",
+  "started_at": "2026-12-05T13:52:28.693Z",
+  "observed_at": "2026-12-05T13:52:48.986Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0\ncachedir: .cache/pytest\nrootdir: /home/anubhav/Desktop/TechAssist\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0\ncollected 7 items\n\ntests/datasets/test_models_and_splits.py ...                             [ 42%]\ntests/datasets/test_verify_manifests.py ....                             [100%]\n\n============================== 7 passed in 1.44s ===============================\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": null,
+    "dirty": null
+  },
+  "source_hash": "2cad4a3a5237c818a40f26a3ce18cedd0d49584fbb17752945643554b4f4b349",
+  "before_hash": "2cad4a3a5237c818a40f26a3ce18cedd0d49584fbb17752945643554b4f4b349",
+  "config_hash": "a2399914bf403271f33cf32dc40629a3bfea5eebedf50d889d1d0b8a7f85275b",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {
+      "HF_TOKEN": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74"
+    }
+  },
+  "hash": "7762a84c4714e60f0c21373916a164aad3eebea62c7263574643b84839ef7c55"
+}

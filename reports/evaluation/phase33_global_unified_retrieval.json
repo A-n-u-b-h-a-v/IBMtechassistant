@@ -1,0 +1,176 @@
+{
+  "experiment": "phase33_global_unified_retrieval",
+  "cost_usd": 0.0,
+  "held_out_accessed": false,
+  "shared_index_chunks": 56511,
+  "shared_index_warm_s": 79.97,
+  "corpora": {
+    "techqa_rag_eval_v1.1": {
+      "corpus_id": "nvidia_techqa_rag_eval_corpus",
+      "metric_type": "official_doc",
+      "isolated_parity_exact": true,
+      "isolated_new": {
+        "n": 306,
+        "hit_at_1": 0.5686,
+        "hit_at_1_count": 174,
+        "hit_at_8": 0.7974,
+        "hit_at_8_count": 244,
+        "mrr_at_8": 0.6417,
+        "rrf_recall_at_24": 0.8758,
+        "rrf_recall_at_24_count": 268,
+        "expected_corpus_top1_rate": 1.0,
+        "expected_corpus_top8_share": 1.0,
+        "p50_ms": 330.08,
+        "p95_ms": 582.47
+      },
+      "unified_phase32a": {
+        "n": 306,
+        "hit_at_1": 0.4804,
+        "hit_at_1_count": 147,
+        "hit_at_8": 0.6993,
+        "hit_at_8_count": 214,
+        "mrr_at_8": 0.5633,
+        "rrf_recall_at_24": 0.8007,
+        "rrf_recall_at_24_count": 245,
+        "expected_corpus_top1_rate": 0.7386,
+        "expected_corpus_top8_share": 0.5764,
+        "p50_ms": 469.06,
+        "p95_ms": 867.46
+      },
+      "unified_global_new": {
+        "n": 306,
+        "hit_at_1": 0.5654,
+        "hit_at_1_count": 173,
+        "hit_at_8": 0.7941,
+        "hit_at_8_count": 243,
+        "mrr_at_8": 0.639,
+        "rrf_recall_at_24": 0.8758,
+        "rrf_recall_at_24_count": 268,
+        "expected_corpus_top1_rate": 0.9837,
+        "expected_corpus_top8_share": 0.9788,
+        "p50_ms": 392.85,
+        "p95_ms": 734.51
+      },
+      "unified_delta": {
+        "hit_at_1": 0.085,
+        "hit_at_8": 0.0948,
+        "mrr_at_8": 0.0757,
+        "rrf_recall_at_24": 0.0751,
+        "expected_corpus_top1_rate": 0.2451,
+        "expected_corpus_top8_share": 0.4024
+      }
+    },
+    "watsonx_docs_qa_v1.1": {
+      "corpus_id": "ibm_watsonx_docs_qa_corpus",
+      "metric_type": "official_doc",
+      "isolated_parity_exact": true,
+      "isolated_new": {
+        "n": 27,
+        "hit_at_1": 0.7037,
+        "hit_at_1_count": 19,
+        "hit_at_8": 0.963,
+        "hit_at_8_count": 26,
+        "mrr_at_8": 0.7898,
+        "rrf_recall_at_24": 1.0,
+        "rrf_recall_at_24_count": 27,
+        "expected_corpus_top1_rate": 1.0,
+        "expected_corpus_top8_share": 1.0,
+        "p50_ms": 20.95,
+        "p95_ms": 200.51
+      },
+      "unified_phase32a": {
+        "n": 27,
+        "hit_at_1": 0.5556,
+        "hit_at_1_count": 15,
+        "hit_at_8": 0.8148,
+        "hit_at_8_count": 22,
+        "mrr_at_8": 0.6454,
+        "rrf_recall_at_24": 0.9259,
+        "rrf_recall_at_24_count": 25,
+        "expected_corpus_top1_rate": 0.6667,
+        "expected_corpus_top8_share": 0.5046,
+        "p50_ms": 204.38,
+        "p95_ms": 297.65
+      },
+      "unified_global_new": {
+        "n": 27,
+        "hit_at_1": 0.6667,
+        "hit_at_1_count": 18,
+        "hit_at_8": 0.963,
+        "hit_at_8_count": 26,
+        "mrr_at_8": 0.7615,
+        "rrf_recall_at_24": 1.0,
+        "rrf_recall_at_24_count": 27,
+        "expected_corpus_top1_rate": 0.963,
+        "expected_corpus_top8_share": 0.9398,
+        "p50_ms": 173.11,
+        "p95_ms": 262.12
+      },
+      "unified_delta": {
+        "hit_at_1": 0.1111,
+        "hit_at_8": 0.1482,
+        "mrr_at_8": 0.1161,
+        "rrf_recall_at_24": 0.0741,
+        "expected_corpus_top1_rate": 0.2963,
+        "expected_corpus_top8_share": 0.4352
+      }
+    },
+    "redbooks_eval_v1": {
+      "corpus_id": "ibm_redbooks_pdfs",
+      "metric_type": "provisional_page_span",
+      "isolated_parity_exact": true,
+      "isolated_new": {
+        "n": 33,
+        "hit_at_1": 0.4545,
+        "hit_at_1_count": 15,
+        "hit_at_8": 0.8485,
+        "hit_at_8_count": 28,
+        "mrr_at_8": 0.6222,
+        "rrf_recall_at_24": 0.9697,
+        "rrf_recall_at_24_count": 32,
+        "expected_corpus_top1_rate": 1.0,
+        "expected_corpus_top8_share": 1.0,
+        "p50_ms": 32.94,
+        "p95_ms": 101.36
+      },
+      "unified_phase32a": {
+        "n": 33,
+        "hit_at_1": 0.4242,
+        "hit_at_1_count": 14,
+        "hit_at_8": 0.8182,
+        "hit_at_8_count": 27,
+        "mrr_at_8": 0.5664,
+        "rrf_recall_at_24": 0.9394,
+        "rrf_recall_at_24_count": 31,
+        "expected_corpus_top1_rate": 0.7879,
+        "expected_corpus_top8_share": 0.6439,
+        "p50_ms": 294.29,
+        "p95_ms": 450.69
+      },
+      "unified_global_new": {
+        "n": 33,
+        "hit_at_1": 0.3939,
+        "hit_at_1_count": 13,
+        "hit_at_8": 0.8182,
+        "hit_at_8_count": 27,
+        "mrr_at_8": 0.5629,
+        "rrf_recall_at_24": 0.9697,
+        "rrf_recall_at_24_count": 32,
+        "expected_corpus_top1_rate": 0.9394,
+        "expected_corpus_top8_share": 0.8068,
+        "p50_ms": 269.69,
+        "p95_ms": 468.9
+      },
+      "unified_delta": {
+        "hit_at_1": -0.0303,
+        "hit_at_8": 0.0,
+        "mrr_at_8": -0.0035,
+        "rrf_recall_at_24": 0.0303,
+        "expected_corpus_top1_rate": 0.1515,
+        "expected_corpus_top8_share": 0.1629
+      }
+    }
+  },
+  "all_isolated_parity_exact": true,
+  "total_wall_s": 339.22
+}

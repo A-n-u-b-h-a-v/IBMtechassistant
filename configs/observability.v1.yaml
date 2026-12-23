@@ -1,0 +1,25 @@
+observability_version: v1
+dataset_version: v1.1
+eval_version: v1
+
+local_jsonl:
+  enabled: true
+  canonical: true
+  trace_path: .cache/traces/techassist_traces.jsonl
+
+langfuse:
+  enabled: true
+  mode: hosted_only_if_verified
+  self_hosted_enabled: false
+  timeout_s: 5
+  isolate_failures: true
+  redact_held_out_references: true
+
+security:
+  redact_credentials: true
+  untrusted_context_delimiters: true
+  prompt_injection_scan_enabled: true
+
+limitations:
+  - "Hosted LLM APIs may update backend weights behind pinned model identifiers; every trace records requested_model, response_model, temperature, max_tokens, seed, token usage, finish_reason, and completion_status."
+  - "Self-hosted Langfuse is disabled on this 7.1 GiB CPU host per DECISION-557e95b3; structured local JSONL remains the canonical source of telemetry truth."

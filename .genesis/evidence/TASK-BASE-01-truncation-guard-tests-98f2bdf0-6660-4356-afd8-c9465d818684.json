@@ -1,0 +1,30 @@
+{
+  "task": "TASK-BASE-01",
+  "gate": "truncation-guard-tests",
+  "kind": "command",
+  "attempt": "98f2bdf0-6660-4356-afd8-c9465d818684",
+  "command": "uv run pytest tests/chunking/test_truncation_guard.py",
+  "started_at": "2026-12-05T19:21:44.214Z",
+  "observed_at": "2026-12-05T19:23:02.255Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0\ncachedir: .cache/pytest\nrootdir: /home/anubhav/Desktop/TechAssist\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0, Faker-40.69.0, langsmith-0.16.8\ncollected 5 items\n\ntests/chunking/test_truncation_guard.py .....                            [100%]\n\n============================== 5 passed in 1.48s ===============================\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": null,
+    "dirty": null
+  },
+  "source_hash": "467f021e0709941d8d26cbaa4d56ff7fb09586b63d1b01d811c5bb8ceffd5944",
+  "before_hash": "467f021e0709941d8d26cbaa4d56ff7fb09586b63d1b01d811c5bb8ceffd5944",
+  "config_hash": "22a42ab93e77f3fadd9a5a5f10bd014b056a883d288e48a8a80a91f6f3855113",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "a6659f03bcc16c533cd74afdc11bf8ca2f6217e08bd664e1c32111772f86cc79"
+}

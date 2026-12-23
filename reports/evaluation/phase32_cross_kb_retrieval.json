@@ -1,0 +1,106 @@
+{
+  "experiment": "phase32_cross_kb_retrieval",
+  "cost_usd": 0.0,
+  "held_out_accessed": false,
+  "new_voyage_tokens": 190,
+  "bm25_enhanced_versions": true,
+  "corpora": {
+    "techqa_rag_eval_v1.1": {
+      "corpus_id": "nvidia_techqa_rag_eval_corpus",
+      "metric_type": "official_doc",
+      "isolated": {
+        "n": 306,
+        "hit_at_1": 0.5686,
+        "hit_at_1_count": 174,
+        "hit_at_8": 0.7974,
+        "hit_at_8_count": 244,
+        "mrr_at_8": 0.6417,
+        "rrf_recall_at_24": 0.8758,
+        "rrf_recall_at_24_count": 268,
+        "expected_corpus_top1_rate": 1.0,
+        "expected_corpus_top8_share": 1.0,
+        "p50_ms": 365.55,
+        "p95_ms": 689.23
+      },
+      "unified_all": {
+        "n": 306,
+        "hit_at_1": 0.4804,
+        "hit_at_1_count": 147,
+        "hit_at_8": 0.6993,
+        "hit_at_8_count": 214,
+        "mrr_at_8": 0.5633,
+        "rrf_recall_at_24": 0.8007,
+        "rrf_recall_at_24_count": 245,
+        "expected_corpus_top1_rate": 0.7386,
+        "expected_corpus_top8_share": 0.5764,
+        "p50_ms": 469.06,
+        "p95_ms": 867.46
+      }
+    },
+    "watsonx_docs_qa_v1.1": {
+      "corpus_id": "ibm_watsonx_docs_qa_corpus",
+      "metric_type": "official_doc",
+      "isolated": {
+        "n": 27,
+        "hit_at_1": 0.7037,
+        "hit_at_1_count": 19,
+        "hit_at_8": 0.963,
+        "hit_at_8_count": 26,
+        "mrr_at_8": 0.7898,
+        "rrf_recall_at_24": 1.0,
+        "rrf_recall_at_24_count": 27,
+        "expected_corpus_top1_rate": 1.0,
+        "expected_corpus_top8_share": 1.0,
+        "p50_ms": 21.86,
+        "p95_ms": 28.11
+      },
+      "unified_all": {
+        "n": 27,
+        "hit_at_1": 0.5556,
+        "hit_at_1_count": 15,
+        "hit_at_8": 0.8148,
+        "hit_at_8_count": 22,
+        "mrr_at_8": 0.6454,
+        "rrf_recall_at_24": 0.9259,
+        "rrf_recall_at_24_count": 25,
+        "expected_corpus_top1_rate": 0.6667,
+        "expected_corpus_top8_share": 0.5046,
+        "p50_ms": 204.38,
+        "p95_ms": 297.65
+      }
+    },
+    "redbooks_eval_v1": {
+      "corpus_id": "ibm_redbooks_pdfs",
+      "metric_type": "provisional_page_span",
+      "isolated": {
+        "n": 33,
+        "hit_at_1": 0.4545,
+        "hit_at_1_count": 15,
+        "hit_at_8": 0.8485,
+        "hit_at_8_count": 28,
+        "mrr_at_8": 0.6222,
+        "rrf_recall_at_24": 0.9697,
+        "rrf_recall_at_24_count": 32,
+        "expected_corpus_top1_rate": 1.0,
+        "expected_corpus_top8_share": 1.0,
+        "p50_ms": 30.01,
+        "p95_ms": 40.84
+      },
+      "unified_all": {
+        "n": 33,
+        "hit_at_1": 0.4242,
+        "hit_at_1_count": 14,
+        "hit_at_8": 0.8182,
+        "hit_at_8_count": 27,
+        "mrr_at_8": 0.5664,
+        "rrf_recall_at_24": 0.9394,
+        "rrf_recall_at_24_count": 31,
+        "expected_corpus_top1_rate": 0.7879,
+        "expected_corpus_top8_share": 0.6439,
+        "p50_ms": 294.29,
+        "p95_ms": 450.69
+      }
+    }
+  },
+  "total_wall_s": 344.76
+}

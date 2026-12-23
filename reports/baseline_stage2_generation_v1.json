@@ -1,0 +1,1112 @@
+{
+  "report_version": "v1",
+  "stage": "stage2_representative_generation",
+  "generated_at": "2026-12-07T18:37:20Z",
+  "eval_version": "v1.1",
+  "dataset_version": "v1.1",
+  "split": "dev",
+  "sample_seed": 42,
+  "sample_questions_total": 72,
+  "total_condition_evaluations": 288,
+  "gen_concurrency": 1,
+  "generator_pin": {
+    "model_id": "sensenova-6.8-flash-lite",
+    "temperature": 0.0,
+    "max_tokens": 1024,
+    "allow_fallback": false,
+    "response_models_observed": [
+      "sensenova/sensenova-6.8-flash-lite"
+    ],
+    "model_pin_violations": 0
+  },
+  "prompt_version": "grounded_qa_v1",
+  "prompt_sha256": "15781106c3ab289ba6ee2bbdac0c53baee416023e88ed5f5d4b2faafb2a1f91f",
+  "oracle_context_completeness": {
+    "techqa_rag_eval_v1.1": {
+      "sample_total": 30,
+      "answerable_count": 20,
+      "unanswerable_count": 10,
+      "answerable_with_oracle_contexts": 20,
+      "unanswerable_with_oracle_contexts": 0,
+      "oracle_token_min": 196,
+      "oracle_token_max": 10864,
+      "oracle_exceeds_3000_tokens_count": 2,
+      "notes": "Full IBM Technote documents passed as oracle_contexts; 2 answerable questions exceed 3000 tokens and are deterministically budget-truncated."
+    },
+    "watsonx_docs_qa_v1.1": {
+      "sample_total": 18,
+      "answerable_count": 18,
+      "unanswerable_count": 0,
+      "answerable_with_oracle_contexts": 18,
+      "unanswerable_with_oracle_contexts": 0,
+      "oracle_token_min": 14,
+      "oracle_token_max": 474,
+      "oracle_exceeds_3000_tokens_count": 0,
+      "notes": "Official concise gold answer passage snippets (all <= 474 tokens, 0 truncated)."
+    },
+    "redbooks_eval_v1": {
+      "sample_total": 24,
+      "answerable_count": 21,
+      "unanswerable_count": 3,
+      "answerable_with_oracle_contexts": 21,
+      "unanswerable_with_oracle_contexts": 0,
+      "oracle_token_min": 7,
+      "oracle_token_max": 27,
+      "oracle_exceeds_3000_tokens_count": 0,
+      "notes": "Verified verbatim anchor snippets from Redbooks PDFs (7-27 tokens, 0 truncated; provisional pending human review)."
+    }
+  },
+  "official_benchmarks": {
+    "techqa_rag_eval_v1.1": {
+      "benchmark_status": "official_approved",
+      "oracle_context_completeness": {
+        "sample_total": 30,
+        "answerable_count": 20,
+        "unanswerable_count": 10,
+        "answerable_with_oracle_contexts": 20,
+        "unanswerable_with_oracle_contexts": 0,
+        "oracle_token_min": 196,
+        "oracle_token_max": 10864,
+        "oracle_exceeds_3000_tokens_count": 2,
+        "notes": "Full IBM Technote documents passed as oracle_contexts; 2 answerable questions exceed 3000 tokens and are deterministically budget-truncated."
+      },
+      "conditions": {
+        "closed_book": {
+          "total_questions": 30,
+          "completed_count": 30,
+          "truncated_count": 0,
+          "empty_count": 0,
+          "infra_error_count": 0,
+          "infra_failures_by_category": {},
+          "completion_rate": 1.0,
+          "cache_hits": 0,
+          "uncached_calls": 30,
+          "lexical_metrics": {
+            "answerable_evaluated": 20,
+            "token_f1_mean": 0.1706,
+            "exact_match_mean": 0.0
+          },
+          "citation_metrics": {
+            "valid_markers": 0,
+            "total_markers": 0,
+            "invalid_marker_count": 0,
+            "marker_validity_rate": null,
+            "macro_doc_precision": null,
+            "macro_doc_precision_n": 0,
+            "micro_doc_precision": null,
+            "micro_doc_precision_denom_valid_cites": 0,
+            "macro_evidence_coverage": null,
+            "macro_evidence_coverage_n": 0
+          },
+          "abstention_metrics": {
+            "support_unanswerable": 10,
+            "support_answerable": 20,
+            "tp": 10,
+            "fp": 20,
+            "fn": 0,
+            "tn": 0,
+            "precision": 0.3333,
+            "recall": 1.0,
+            "f1": 0.5
+          },
+          "product_version_accuracy": null,
+          "oracle_or_context_truncation_count": 0,
+          "latency_uncached_ms": {
+            "count": 30,
+            "mean": 4829.7907,
+            "p50": 4632.235,
+            "p95": 6537.53,
+            "min": 2183.82,
+            "max": 8186.83
+          },
+          "token_usage": {
+            "prompt_tokens_mean": 492.3,
+            "provider_completion_tokens_mean": 273.8,
+            "provider_completion_tokens_max": 479,
+            "visible_content_tokens_bge_mean": 63.3,
+            "visible_content_tokens_bge_max": 138,
+            "completion_gt_2x_visible_count": 29,
+            "completion_gt_max_tokens_count": 0
+          },
+          "cost_usd": 0.0
+        },
+        "oracle_context": {
+          "total_questions": 30,
+          "completed_count": 30,
+          "truncated_count": 0,
+          "empty_count": 0,
+          "infra_error_count": 0,
+          "infra_failures_by_category": {},
+          "completion_rate": 1.0,
+          "cache_hits": 0,
+          "uncached_calls": 30,
+          "lexical_metrics": {
+            "answerable_evaluated": 20,
+            "token_f1_mean": 0.3885,
+            "exact_match_mean": 0.0
+          },
+          "citation_metrics": {
+            "valid_markers": 20,
+            "total_markers": 20,
+            "invalid_marker_count": 0,
+            "marker_validity_rate": 1.0,
+            "macro_doc_precision": 1.0,
+            "macro_doc_precision_n": 20,
+            "micro_doc_precision": 1.0,
+            "micro_doc_precision_denom_valid_cites": 20,
+            "macro_evidence_coverage": 1.0,
+            "macro_evidence_coverage_n": 20
+          },
+          "abstention_metrics": {
+            "support_unanswerable": 10,
+            "support_answerable": 20,
+            "tp": 10,
+            "fp": 8,
+            "fn": 0,
+            "tn": 12,
+            "precision": 0.5556,
+            "recall": 1.0,
+            "f1": 0.7143
+          },
+          "product_version_accuracy": null,
+          "oracle_or_context_truncation_count": 2,
+          "latency_uncached_ms": {
+            "count": 30,
+            "mean": 10286.662,
+            "p50": 7593.4,
+            "p95": 21577.18,
+            "min": 3867.68,
+            "max": 32146.74
+          },
+          "token_usage": {
+            "prompt_tokens_mean": 956.8,
+            "provider_completion_tokens_mean": 572.1,
+            "provider_completion_tokens_max": 2521,
+            "visible_content_tokens_bge_mean": 158.4,
+            "visible_content_tokens_bge_max": 643,
+            "completion_gt_2x_visible_count": 26,
+            "completion_gt_max_tokens_count": 4
+          },
+          "cost_usd": 0.0
+        },
+        "v0_naive": {
+          "total_questions": 30,
+          "completed_count": 30,
+          "truncated_count": 0,
+          "empty_count": 0,
+          "infra_error_count": 0,
+          "infra_failures_by_category": {},
+          "completion_rate": 1.0,
+          "cache_hits": 0,
+          "uncached_calls": 30,
+          "lexical_metrics": {
+            "answerable_evaluated": 20,
+            "token_f1_mean": 0.2368,
+            "exact_match_mean": 0.0
+          },
+          "citation_metrics": {
+            "valid_markers": 92,
+            "total_markers": 92,
+            "invalid_marker_count": 0,
+            "marker_validity_rate": 1.0,
+            "macro_doc_precision": 0.2943,
+            "macro_doc_precision_n": 16,
+            "micro_doc_precision": 0.1087,
+            "micro_doc_precision_denom_valid_cites": 92,
+            "macro_evidence_coverage": 0.45,
+            "macro_evidence_coverage_n": 20
+          },
+          "abstention_metrics": {
+            "support_unanswerable": 10,
+            "support_answerable": 20,
+            "tp": 3,
+            "fp": 13,
+            "fn": 7,
+            "tn": 7,
+            "precision": 0.1875,
+            "recall": 0.3,
+            "f1": 0.2308
+          },
+          "product_version_accuracy": null,
+          "oracle_or_context_truncation_count": 9,
+          "latency_uncached_ms": {
+            "count": 30,
+            "mean": 19227.1803,
+            "p50": 18345.37,
+            "p95": 38501.68,
+            "min": 4504.46,
+            "max": 39929.83
+          },
+          "token_usage": {
+            "prompt_tokens_mean": 2538.4,
+            "provider_completion_tokens_mean": 1303.6,
+            "provider_completion_tokens_max": 3566,
+            "visible_content_tokens_bge_mean": 177.0,
+            "visible_content_tokens_bge_max": 360,
+            "completion_gt_2x_visible_count": 29,
+            "completion_gt_max_tokens_count": 14
+          },
+          "cost_usd": 0.0
+        },
+        "v1_baseline": {
+          "total_questions": 30,
+          "completed_count": 30,
+          "truncated_count": 0,
+          "empty_count": 0,
+          "infra_error_count": 0,
+          "infra_failures_by_category": {},
+          "completion_rate": 1.0,
+          "cache_hits": 0,
+          "uncached_calls": 30,
+          "lexical_metrics": {
+            "answerable_evaluated": 20,
+            "token_f1_mean": 0.2303,
+            "exact_match_mean": 0.0
+          },
+          "citation_metrics": {
+            "valid_markers": 102,
+            "total_markers": 102,
+            "invalid_marker_count": 0,
+            "marker_validity_rate": 1.0,
+            "macro_doc_precision": 0.3125,
+            "macro_doc_precision_n": 20,
+            "micro_doc_precision": 0.1275,
+            "micro_doc_precision_denom_valid_cites": 102,
+            "macro_evidence_coverage": 0.55,
+            "macro_evidence_coverage_n": 20
+          },
+          "abstention_metrics": {
+            "support_unanswerable": 10,
+            "support_answerable": 20,
+            "tp": 3,
+            "fp": 7,
+            "fn": 7,
+            "tn": 13,
+            "precision": 0.3,
+            "recall": 0.3,
+            "f1": 0.3
+          },
+          "product_version_accuracy": null,
+          "oracle_or_context_truncation_count": 14,
+          "latency_uncached_ms": {
+            "count": 30,
+            "mean": 26166.6973,
+            "p50": 11921.25,
+            "p95": 93271.69,
+            "min": 4704.55,
+            "max": 172511.31
+          },
+          "token_usage": {
+            "prompt_tokens_mean": 2853.8,
+            "provider_completion_tokens_mean": 1196.5,
+            "provider_completion_tokens_max": 5414,
+            "visible_content_tokens_bge_mean": 219.8,
+            "visible_content_tokens_bge_max": 602,
+            "completion_gt_2x_visible_count": 30,
+            "completion_gt_max_tokens_count": 12
+          },
+          "cost_usd": 0.0
+        }
+      },
+      "paired_v1_vs_v0_token_f1": {
+        "n": 20,
+        "v0_mean": 0.2368,
+        "v1_mean": 0.2303,
+        "delta_v1_minus_v0": -0.0065,
+        "ci95_low": -0.0593,
+        "ci95_high": 0.0465,
+        "wins_v1": 10,
+        "ties": 0,
+        "losses_v1": 10,
+        "permutation_p_value": 0.8199
+      },
+      "paired_oracle_vs_closed_book_token_f1": {
+        "n": 20,
+        "v0_mean": 0.1706,
+        "v1_mean": 0.3885,
+        "delta_v1_minus_v0": 0.2179,
+        "ci95_low": 0.144,
+        "ci95_high": 0.2944,
+        "wins_v1": 19,
+        "ties": 0,
+        "losses_v1": 1,
+        "permutation_p_value": 0.0001
+      }
+    },
+    "watsonx_docs_qa_v1.1": {
+      "benchmark_status": "official_approved",
+      "oracle_context_completeness": {
+        "sample_total": 18,
+        "answerable_count": 18,
+        "unanswerable_count": 0,
+        "answerable_with_oracle_contexts": 18,
+        "unanswerable_with_oracle_contexts": 0,
+        "oracle_token_min": 14,
+        "oracle_token_max": 474,
+        "oracle_exceeds_3000_tokens_count": 0,
+        "notes": "Official concise gold answer passage snippets (all <= 474 tokens, 0 truncated)."
+      },
+      "conditions": {
+        "closed_book": {
+          "total_questions": 18,
+          "completed_count": 18,
+          "truncated_count": 0,
+          "empty_count": 0,
+          "infra_error_count": 0,
+          "infra_failures_by_category": {},
+          "completion_rate": 1.0,
+          "cache_hits": 0,
+          "uncached_calls": 18,
+          "lexical_metrics": {
+            "answerable_evaluated": 18,
+            "token_f1_mean": 0.1961,
+            "exact_match_mean": 0.0
+          },
+          "citation_metrics": {
+            "valid_markers": 0,
+            "total_markers": 0,
+            "invalid_marker_count": 0,
+            "marker_validity_rate": null,
+            "macro_doc_precision": null,
+            "macro_doc_precision_n": 0,
+            "micro_doc_precision": null,
+            "micro_doc_precision_denom_valid_cites": 0,
+            "macro_evidence_coverage": null,
+            "macro_evidence_coverage_n": 0
+          },
+          "abstention_metrics": {
+            "answerable_abstention_rate": 1.0
+          },
+          "product_version_accuracy": null,
+          "oracle_or_context_truncation_count": 0,
+          "latency_uncached_ms": {
+            "count": 18,
+            "mean": 3953.6506,
+            "p50": 3589.94,
+            "p95": 6333.81,
+            "min": 2160.51,
+            "max": 7058.64
+          },
+          "token_usage": {
+            "prompt_tokens_mean": 410.6,
+            "provider_completion_tokens_mean": 192.4,
+            "provider_completion_tokens_max": 543,
+            "visible_content_tokens_bge_mean": 36.2,
+            "visible_content_tokens_bge_max": 49,
+            "completion_gt_2x_visible_count": 18,
+            "completion_gt_max_tokens_count": 0
+          },
+          "cost_usd": 0.0
+        },
+        "oracle_context": {
+          "total_questions": 18,
+          "completed_count": 18,
+          "truncated_count": 0,
+          "empty_count": 0,
+          "infra_error_count": 0,
+          "infra_failures_by_category": {},
+          "completion_rate": 1.0,
+          "cache_hits": 0,
+          "uncached_calls": 18,
+          "lexical_metrics": {
+            "answerable_evaluated": 18,
+            "token_f1_mean": 0.6949,
+            "exact_match_mean": 0.0
+          },
+          "citation_metrics": {
+            "valid_markers": 18,
+            "total_markers": 18,
+            "invalid_marker_count": 0,
+            "marker_validity_rate": 1.0,
+            "macro_doc_precision": 1.0,
+            "macro_doc_precision_n": 18,
+            "micro_doc_precision": 1.0,
+            "micro_doc_precision_denom_valid_cites": 18,
+            "macro_evidence_coverage": 1.0,
+            "macro_evidence_coverage_n": 18
+          },
+          "abstention_metrics": {
+            "answerable_abstention_rate": 0.0
+          },
+          "product_version_accuracy": null,
+          "oracle_or_context_truncation_count": 0,
+          "latency_uncached_ms": {
+            "count": 18,
+            "mean": 4337.4461,
+            "p50": 4491.935,
+            "p95": 5291.2,
+            "min": 2829.47,
+            "max": 6296.49
+          },
+          "token_usage": {
+            "prompt_tokens_mean": 703.1,
+            "provider_completion_tokens_mean": 200.5,
+            "provider_completion_tokens_max": 354,
+            "visible_content_tokens_bge_mean": 114.6,
+            "visible_content_tokens_bge_max": 225,
+            "completion_gt_2x_visible_count": 7,
+            "completion_gt_max_tokens_count": 0
+          },
+          "cost_usd": 0.0
+        },
+        "v0_naive": {
+          "total_questions": 18,
+          "completed_count": 18,
+          "truncated_count": 0,
+          "empty_count": 0,
+          "infra_error_count": 0,
+          "infra_failures_by_category": {},
+          "completion_rate": 1.0,
+          "cache_hits": 0,
+          "uncached_calls": 18,
+          "lexical_metrics": {
+            "answerable_evaluated": 18,
+            "token_f1_mean": 0.4669,
+            "exact_match_mean": 0.0
+          },
+          "citation_metrics": {
+            "valid_markers": 48,
+            "total_markers": 48,
+            "invalid_marker_count": 0,
+            "marker_validity_rate": 1.0,
+            "macro_doc_precision": 0.6537,
+            "macro_doc_precision_n": 18,
+            "micro_doc_precision": 0.5625,
+            "micro_doc_precision_denom_valid_cites": 48,
+            "macro_evidence_coverage": 0.8889,
+            "macro_evidence_coverage_n": 18
+          },
+          "abstention_metrics": {
+            "answerable_abstention_rate": 0.0556
+          },
+          "product_version_accuracy": null,
+          "oracle_or_context_truncation_count": 17,
+          "latency_uncached_ms": {
+            "count": 18,
+            "mean": 7413.9806,
+            "p50": 6494.66,
+            "p95": 11775.4,
+            "min": 3751.48,
+            "max": 13310.93
+          },
+          "token_usage": {
+            "prompt_tokens_mean": 2998.1,
+            "provider_completion_tokens_mean": 467.2,
+            "provider_completion_tokens_max": 1125,
+            "visible_content_tokens_bge_mean": 204.3,
+            "visible_content_tokens_bge_max": 518,
+            "completion_gt_2x_visible_count": 13,
+            "completion_gt_max_tokens_count": 1
+          },
+          "cost_usd": 0.0
+        },
+        "v1_baseline": {
+          "total_questions": 18,
+          "completed_count": 18,
+          "truncated_count": 0,
+          "empty_count": 0,
+          "infra_error_count": 0,
+          "infra_failures_by_category": {},
+          "completion_rate": 1.0,
+          "cache_hits": 0,
+          "uncached_calls": 18,
+          "lexical_metrics": {
+            "answerable_evaluated": 18,
+            "token_f1_mean": 0.5401,
+            "exact_match_mean": 0.0
+          },
+          "citation_metrics": {
+            "valid_markers": 47,
+            "total_markers": 47,
+            "invalid_marker_count": 0,
+            "marker_validity_rate": 1.0,
+            "macro_doc_precision": 0.6546,
+            "macro_doc_precision_n": 18,
+            "micro_doc_precision": 0.5106,
+            "micro_doc_precision_denom_valid_cites": 47,
+            "macro_evidence_coverage": 0.9444,
+            "macro_evidence_coverage_n": 18
+          },
+          "abstention_metrics": {
+            "answerable_abstention_rate": 0.0
+          },
+          "product_version_accuracy": null,
+          "oracle_or_context_truncation_count": 6,
+          "latency_uncached_ms": {
+            "count": 18,
+            "mean": 7647.9439,
+            "p50": 6553.695,
+            "p95": 14729.99,
+            "min": 2872.39,
+            "max": 19658.57
+          },
+          "token_usage": {
+            "prompt_tokens_mean": 2696.7,
+            "provider_completion_tokens_mean": 531.4,
+            "provider_completion_tokens_max": 1277,
+            "visible_content_tokens_bge_mean": 172.1,
+            "visible_content_tokens_bge_max": 485,
+            "completion_gt_2x_visible_count": 16,
+            "completion_gt_max_tokens_count": 2
+          },
+          "cost_usd": 0.0
+        }
+      },
+      "paired_v1_vs_v0_token_f1": {
+        "n": 18,
+        "v0_mean": 0.4669,
+        "v1_mean": 0.5401,
+        "delta_v1_minus_v0": 0.0731,
+        "ci95_low": -0.0251,
+        "ci95_high": 0.178,
+        "wins_v1": 11,
+        "ties": 0,
+        "losses_v1": 7,
+        "permutation_p_value": 0.1863
+      },
+      "paired_oracle_vs_closed_book_token_f1": {
+        "n": 18,
+        "v0_mean": 0.1961,
+        "v1_mean": 0.6949,
+        "delta_v1_minus_v0": 0.4988,
+        "ci95_low": 0.4069,
+        "ci95_high": 0.5883,
+        "wins_v1": 18,
+        "ties": 0,
+        "losses_v1": 0,
+        "permutation_p_value": 0.0001
+      }
+    },
+    "official_pooled": {
+      "closed_book": {
+        "total_questions": 48,
+        "completed_count": 48,
+        "truncated_count": 0,
+        "empty_count": 0,
+        "infra_error_count": 0,
+        "infra_failures_by_category": {},
+        "completion_rate": 1.0,
+        "cache_hits": 0,
+        "uncached_calls": 48,
+        "lexical_metrics": {
+          "answerable_evaluated": 38,
+          "token_f1_mean": 0.1827,
+          "exact_match_mean": 0.0
+        },
+        "citation_metrics": {
+          "valid_markers": 0,
+          "total_markers": 0,
+          "invalid_marker_count": 0,
+          "marker_validity_rate": null,
+          "macro_doc_precision": null,
+          "macro_doc_precision_n": 0,
+          "micro_doc_precision": null,
+          "micro_doc_precision_denom_valid_cites": 0,
+          "macro_evidence_coverage": null,
+          "macro_evidence_coverage_n": 0
+        },
+        "abstention_metrics": {
+          "support_unanswerable": 10,
+          "support_answerable": 20,
+          "tp": 10,
+          "fp": 20,
+          "fn": 0,
+          "tn": 0,
+          "precision": 0.3333,
+          "recall": 1.0,
+          "f1": 0.5
+        },
+        "product_version_accuracy": null,
+        "oracle_or_context_truncation_count": 0,
+        "latency_uncached_ms": {
+          "count": 48,
+          "mean": 4501.2381,
+          "p50": 4163.02,
+          "p95": 6537.53,
+          "min": 2160.51,
+          "max": 8186.83
+        },
+        "token_usage": {
+          "prompt_tokens_mean": 461.7,
+          "provider_completion_tokens_mean": 243.3,
+          "provider_completion_tokens_max": 543,
+          "visible_content_tokens_bge_mean": 53.1,
+          "visible_content_tokens_bge_max": 138,
+          "completion_gt_2x_visible_count": 47,
+          "completion_gt_max_tokens_count": 0
+        },
+        "cost_usd": 0.0
+      },
+      "oracle_context": {
+        "total_questions": 48,
+        "completed_count": 48,
+        "truncated_count": 0,
+        "empty_count": 0,
+        "infra_error_count": 0,
+        "infra_failures_by_category": {},
+        "completion_rate": 1.0,
+        "cache_hits": 0,
+        "uncached_calls": 48,
+        "lexical_metrics": {
+          "answerable_evaluated": 38,
+          "token_f1_mean": 0.5336,
+          "exact_match_mean": 0.0
+        },
+        "citation_metrics": {
+          "valid_markers": 38,
+          "total_markers": 38,
+          "invalid_marker_count": 0,
+          "marker_validity_rate": 1.0,
+          "macro_doc_precision": 1.0,
+          "macro_doc_precision_n": 38,
+          "micro_doc_precision": 1.0,
+          "micro_doc_precision_denom_valid_cites": 38,
+          "macro_evidence_coverage": 1.0,
+          "macro_evidence_coverage_n": 38
+        },
+        "abstention_metrics": {
+          "support_unanswerable": 10,
+          "support_answerable": 20,
+          "tp": 10,
+          "fp": 8,
+          "fn": 0,
+          "tn": 12,
+          "precision": 0.5556,
+          "recall": 1.0,
+          "f1": 0.7143
+        },
+        "product_version_accuracy": null,
+        "oracle_or_context_truncation_count": 2,
+        "latency_uncached_ms": {
+          "count": 48,
+          "mean": 8055.706,
+          "p50": 5226.83,
+          "p95": 17808.9,
+          "min": 2829.47,
+          "max": 32146.74
+        },
+        "token_usage": {
+          "prompt_tokens_mean": 861.6,
+          "provider_completion_tokens_mean": 432.8,
+          "provider_completion_tokens_max": 2521,
+          "visible_content_tokens_bge_mean": 142.0,
+          "visible_content_tokens_bge_max": 643,
+          "completion_gt_2x_visible_count": 33,
+          "completion_gt_max_tokens_count": 4
+        },
+        "cost_usd": 0.0
+      },
+      "v0_naive": {
+        "total_questions": 48,
+        "completed_count": 48,
+        "truncated_count": 0,
+        "empty_count": 0,
+        "infra_error_count": 0,
+        "infra_failures_by_category": {},
+        "completion_rate": 1.0,
+        "cache_hits": 0,
+        "uncached_calls": 48,
+        "lexical_metrics": {
+          "answerable_evaluated": 38,
+          "token_f1_mean": 0.3458,
+          "exact_match_mean": 0.0
+        },
+        "citation_metrics": {
+          "valid_markers": 140,
+          "total_markers": 140,
+          "invalid_marker_count": 0,
+          "marker_validity_rate": 1.0,
+          "macro_doc_precision": 0.4846,
+          "macro_doc_precision_n": 34,
+          "micro_doc_precision": 0.2643,
+          "micro_doc_precision_denom_valid_cites": 140,
+          "macro_evidence_coverage": 0.6579,
+          "macro_evidence_coverage_n": 38
+        },
+        "abstention_metrics": {
+          "support_unanswerable": 10,
+          "support_answerable": 20,
+          "tp": 3,
+          "fp": 13,
+          "fn": 7,
+          "tn": 7,
+          "precision": 0.1875,
+          "recall": 0.3,
+          "f1": 0.2308
+        },
+        "product_version_accuracy": null,
+        "oracle_or_context_truncation_count": 26,
+        "latency_uncached_ms": {
+          "count": 48,
+          "mean": 14797.2304,
+          "p50": 10949.415,
+          "p95": 37164.56,
+          "min": 3751.48,
+          "max": 39929.83
+        },
+        "token_usage": {
+          "prompt_tokens_mean": 2710.8,
+          "provider_completion_tokens_mean": 989.9,
+          "provider_completion_tokens_max": 3566,
+          "visible_content_tokens_bge_mean": 187.2,
+          "visible_content_tokens_bge_max": 518,
+          "completion_gt_2x_visible_count": 42,
+          "completion_gt_max_tokens_count": 15
+        },
+        "cost_usd": 0.0
+      },
+      "v1_baseline": {
+        "total_questions": 48,
+        "completed_count": 48,
+        "truncated_count": 0,
+        "empty_count": 0,
+        "infra_error_count": 0,
+        "infra_failures_by_category": {},
+        "completion_rate": 1.0,
+        "cache_hits": 0,
+        "uncached_calls": 48,
+        "lexical_metrics": {
+          "answerable_evaluated": 38,
+          "token_f1_mean": 0.377,
+          "exact_match_mean": 0.0
+        },
+        "citation_metrics": {
+          "valid_markers": 149,
+          "total_markers": 149,
+          "invalid_marker_count": 0,
+          "marker_validity_rate": 1.0,
+          "macro_doc_precision": 0.4746,
+          "macro_doc_precision_n": 38,
+          "micro_doc_precision": 0.2483,
+          "micro_doc_precision_denom_valid_cites": 149,
+          "macro_evidence_coverage": 0.7368,
+          "macro_evidence_coverage_n": 38
+        },
+        "abstention_metrics": {
+          "support_unanswerable": 10,
+          "support_answerable": 20,
+          "tp": 3,
+          "fp": 7,
+          "fn": 7,
+          "tn": 13,
+          "precision": 0.3,
+          "recall": 0.3,
+          "f1": 0.3
+        },
+        "product_version_accuracy": null,
+        "oracle_or_context_truncation_count": 20,
+        "latency_uncached_ms": {
+          "count": 48,
+          "mean": 19222.1648,
+          "p50": 7934.45,
+          "p95": 55920.57,
+          "min": 2872.39,
+          "max": 172511.31
+        },
+        "token_usage": {
+          "prompt_tokens_mean": 2794.9,
+          "provider_completion_tokens_mean": 947.1,
+          "provider_completion_tokens_max": 5414,
+          "visible_content_tokens_bge_mean": 201.9,
+          "visible_content_tokens_bge_max": 602,
+          "completion_gt_2x_visible_count": 46,
+          "completion_gt_max_tokens_count": 14
+        },
+        "cost_usd": 0.0
+      }
+    }
+  },
+  "provisional_benchmarks": {
+    "redbooks_eval_v1": {
+      "benchmark_status": "provisional_pending_human_review",
+      "oracle_context_completeness": {
+        "sample_total": 24,
+        "answerable_count": 21,
+        "unanswerable_count": 3,
+        "answerable_with_oracle_contexts": 21,
+        "unanswerable_with_oracle_contexts": 0,
+        "oracle_token_min": 7,
+        "oracle_token_max": 27,
+        "oracle_exceeds_3000_tokens_count": 0,
+        "notes": "Verified verbatim anchor snippets from Redbooks PDFs (7-27 tokens, 0 truncated; provisional pending human review)."
+      },
+      "conditions": {
+        "closed_book": {
+          "total_questions": 24,
+          "completed_count": 24,
+          "truncated_count": 0,
+          "empty_count": 0,
+          "infra_error_count": 0,
+          "infra_failures_by_category": {},
+          "completion_rate": 1.0,
+          "cache_hits": 0,
+          "uncached_calls": 24,
+          "lexical_metrics": {
+            "answerable_evaluated": 21,
+            "token_f1_mean": 0.2004,
+            "exact_match_mean": 0.0
+          },
+          "citation_metrics": {
+            "valid_markers": 0,
+            "total_markers": 0,
+            "invalid_marker_count": 0,
+            "marker_validity_rate": null,
+            "macro_doc_precision": null,
+            "macro_doc_precision_n": 0,
+            "micro_doc_precision": null,
+            "micro_doc_precision_denom_valid_cites": 0,
+            "macro_evidence_coverage": null,
+            "macro_evidence_coverage_n": 0
+          },
+          "abstention_metrics": {
+            "support_unanswerable": 3,
+            "support_answerable": 21,
+            "tp": 3,
+            "fp": 21,
+            "fn": 0,
+            "tn": 0,
+            "precision": 0.125,
+            "recall": 1.0,
+            "f1": 0.2222
+          },
+          "product_version_accuracy": {
+            "accuracy": 0.25,
+            "n": 4
+          },
+          "oracle_or_context_truncation_count": 0,
+          "latency_uncached_ms": {
+            "count": 24,
+            "mean": 18488.6929,
+            "p50": 3306.13,
+            "p95": 123414.07,
+            "min": 2329.04,
+            "max": 124713.06
+          },
+          "token_usage": {
+            "prompt_tokens_mean": 424.0,
+            "provider_completion_tokens_mean": 171.6,
+            "provider_completion_tokens_max": 314,
+            "visible_content_tokens_bge_mean": 46.6,
+            "visible_content_tokens_bge_max": 71,
+            "completion_gt_2x_visible_count": 24,
+            "completion_gt_max_tokens_count": 0
+          },
+          "cost_usd": 0.0
+        },
+        "oracle_context": {
+          "total_questions": 24,
+          "completed_count": 24,
+          "truncated_count": 0,
+          "empty_count": 0,
+          "infra_error_count": 0,
+          "infra_failures_by_category": {},
+          "completion_rate": 1.0,
+          "cache_hits": 0,
+          "uncached_calls": 24,
+          "lexical_metrics": {
+            "answerable_evaluated": 21,
+            "token_f1_mean": 0.3355,
+            "exact_match_mean": 0.0
+          },
+          "citation_metrics": {
+            "valid_markers": 24,
+            "total_markers": 24,
+            "invalid_marker_count": 0,
+            "marker_validity_rate": 1.0,
+            "macro_doc_precision": 1.0,
+            "macro_doc_precision_n": 20,
+            "micro_doc_precision": 1.0,
+            "micro_doc_precision_denom_valid_cites": 24,
+            "macro_evidence_coverage": 0.9286,
+            "macro_evidence_coverage_n": 21
+          },
+          "abstention_metrics": {
+            "support_unanswerable": 3,
+            "support_answerable": 21,
+            "tp": 3,
+            "fp": 14,
+            "fn": 0,
+            "tn": 7,
+            "precision": 0.1765,
+            "recall": 1.0,
+            "f1": 0.3
+          },
+          "product_version_accuracy": {
+            "accuracy": 0.5,
+            "n": 4
+          },
+          "oracle_or_context_truncation_count": 0,
+          "latency_uncached_ms": {
+            "count": 24,
+            "mean": 3907.2529,
+            "p50": 3468.695,
+            "p95": 5302.49,
+            "min": 2456.66,
+            "max": 8537.81
+          },
+          "token_usage": {
+            "prompt_tokens_mean": 527.5,
+            "provider_completion_tokens_mean": 208.0,
+            "provider_completion_tokens_max": 548,
+            "visible_content_tokens_bge_mean": 60.1,
+            "visible_content_tokens_bge_max": 184,
+            "completion_gt_2x_visible_count": 22,
+            "completion_gt_max_tokens_count": 0
+          },
+          "cost_usd": 0.0
+        },
+        "v0_naive": {
+          "total_questions": 24,
+          "completed_count": 24,
+          "truncated_count": 0,
+          "empty_count": 0,
+          "infra_error_count": 0,
+          "infra_failures_by_category": {},
+          "completion_rate": 1.0,
+          "cache_hits": 0,
+          "uncached_calls": 24,
+          "lexical_metrics": {
+            "answerable_evaluated": 21,
+            "token_f1_mean": 0.3496,
+            "exact_match_mean": 0.0
+          },
+          "citation_metrics": {
+            "valid_markers": 48,
+            "total_markers": 48,
+            "invalid_marker_count": 0,
+            "marker_validity_rate": 1.0,
+            "macro_doc_precision": 0.7278,
+            "macro_doc_precision_n": 18,
+            "micro_doc_precision": 0.7083,
+            "micro_doc_precision_denom_valid_cites": 48,
+            "macro_evidence_coverage": 0.6825,
+            "macro_evidence_coverage_n": 21
+          },
+          "abstention_metrics": {
+            "support_unanswerable": 3,
+            "support_answerable": 21,
+            "tp": 3,
+            "fp": 4,
+            "fn": 0,
+            "tn": 17,
+            "precision": 0.4286,
+            "recall": 1.0,
+            "f1": 0.6
+          },
+          "product_version_accuracy": {
+            "accuracy": 0.5,
+            "n": 4
+          },
+          "oracle_or_context_truncation_count": 11,
+          "latency_uncached_ms": {
+            "count": 24,
+            "mean": 8728.0192,
+            "p50": 5299.79,
+            "p95": 20892.86,
+            "min": 2557.05,
+            "max": 32555.39
+          },
+          "token_usage": {
+            "prompt_tokens_mean": 2813.9,
+            "provider_completion_tokens_mean": 568.2,
+            "provider_completion_tokens_max": 3124,
+            "visible_content_tokens_bge_mean": 154.0,
+            "visible_content_tokens_bge_max": 625,
+            "completion_gt_2x_visible_count": 22,
+            "completion_gt_max_tokens_count": 4
+          },
+          "cost_usd": 0.0
+        },
+        "v1_baseline": {
+          "total_questions": 24,
+          "completed_count": 24,
+          "truncated_count": 0,
+          "empty_count": 0,
+          "infra_error_count": 0,
+          "infra_failures_by_category": {},
+          "completion_rate": 1.0,
+          "cache_hits": 0,
+          "uncached_calls": 24,
+          "lexical_metrics": {
+            "answerable_evaluated": 21,
+            "token_f1_mean": 0.325,
+            "exact_match_mean": 0.0
+          },
+          "citation_metrics": {
+            "valid_markers": 57,
+            "total_markers": 57,
+            "invalid_marker_count": 0,
+            "marker_validity_rate": 1.0,
+            "macro_doc_precision": 0.7648,
+            "macro_doc_precision_n": 21,
+            "micro_doc_precision": 0.6667,
+            "micro_doc_precision_denom_valid_cites": 57,
+            "macro_evidence_coverage": 0.6984,
+            "macro_evidence_coverage_n": 21
+          },
+          "abstention_metrics": {
+            "support_unanswerable": 3,
+            "support_answerable": 21,
+            "tp": 3,
+            "fp": 1,
+            "fn": 0,
+            "tn": 20,
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.8571
+          },
+          "product_version_accuracy": {
+            "accuracy": 0.5,
+            "n": 4
+          },
+          "oracle_or_context_truncation_count": 11,
+          "latency_uncached_ms": {
+            "count": 24,
+            "mean": 24546.6838,
+            "p50": 9068.77,
+            "p95": 70608.24,
+            "min": 3110.36,
+            "max": 178430.36
+          },
+          "token_usage": {
+            "prompt_tokens_mean": 3025.0,
+            "provider_completion_tokens_mean": 846.0,
+            "provider_completion_tokens_max": 2849,
+            "visible_content_tokens_bge_mean": 188.0,
+            "visible_content_tokens_bge_max": 569,
+            "completion_gt_2x_visible_count": 22,
+            "completion_gt_max_tokens_count": 7
+          },
+          "cost_usd": 0.0
+        }
+      },
+      "paired_v1_vs_v0_token_f1": {
+        "n": 21,
+        "v0_mean": 0.3496,
+        "v1_mean": 0.325,
+        "delta_v1_minus_v0": -0.0245,
+        "ci95_low": -0.0866,
+        "ci95_high": 0.0347,
+        "wins_v1": 8,
+        "ties": 0,
+        "losses_v1": 13,
+        "permutation_p_value": 0.4439
+      },
+      "paired_oracle_vs_closed_book_token_f1": {
+        "n": 21,
+        "v0_mean": 0.2004,
+        "v1_mean": 0.3355,
+        "delta_v1_minus_v0": 0.1351,
+        "ci95_low": 0.0889,
+        "ci95_high": 0.1862,
+        "wins_v1": 19,
+        "ties": 0,
+        "losses_v1": 2,
+        "permutation_p_value": 0.0001
+      }
+    }
+  },
+  "wall_time_s": 13.13,
+  "peak_rss_mib": 364.33,
+  "total_cost_usd": 0.0
+}

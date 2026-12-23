@@ -1,0 +1,276 @@
+{
+  "experiment": "phase18_prefetch_depth_ablation_dev455",
+  "collection": "techqa_wholedoc_v3_1024d",
+  "split": "dev455 (306 answerable; zero validation, zero held_out)",
+  "rrf_k": 60,
+  "rerank_candidate_limit": 24,
+  "cost_usd": 0.0,
+  "live_api_calls": 0,
+  "ollama_calls": 0,
+  "validation_accessed": false,
+  "held_out_accessed": false,
+  "baseline_parity_vs_phase12": {
+    "p12_hit1": 0.5196,
+    "repro_hit1": 0.5196,
+    "hit1_match": true,
+    "p12_hit8": 0.7418,
+    "repro_hit8": 0.7418,
+    "hit8_match": true,
+    "p12_mrr8": 0.5974,
+    "repro_mrr8": 0.5974,
+    "mrr8_match": true
+  },
+  "arms": {
+    "24": {
+      "mean_pool_size": 40.04,
+      "pool_hits": 262,
+      "pool_recall": 0.8562,
+      "rrf_top24_hits": 254,
+      "rrf_top24_recall": 0.8301,
+      "dedup1_hit@1": 0.5196,
+      "dedup1_hit@8": 0.7418,
+      "dedup1_mrr@8": 0.5974,
+      "raw_hit@1": 0.5196,
+      "raw_mrr@24": 0.6032
+    },
+    "48": {
+      "mean_pool_size": 79.22,
+      "pool_hits": 277,
+      "pool_recall": 0.9052,
+      "rrf_top24_hits": 253,
+      "rrf_top24_recall": 0.8268,
+      "dedup1_hit@1": 0.5163,
+      "dedup1_hit@8": 0.7157,
+      "dedup1_mrr@8": 0.5915,
+      "raw_hit@1": 0.5163,
+      "raw_mrr@24": 0.5985
+    },
+    "100": {
+      "mean_pool_size": 165.57,
+      "pool_hits": 283,
+      "pool_recall": 0.9248,
+      "rrf_top24_hits": 248,
+      "rrf_top24_recall": 0.8105,
+      "dedup1_hit@1": 0.5196,
+      "dedup1_hit@8": 0.7255,
+      "dedup1_mrr@8": 0.5952,
+      "raw_hit@1": 0.5196,
+      "raw_mrr@24": 0.6003
+    }
+  },
+  "paired_transitions": {
+    "48_vs_24": {
+      "pool_gained": [
+        "DEV_Q013",
+        "DEV_Q066",
+        "TRAIN_Q085",
+        "TRAIN_Q121",
+        "TRAIN_Q225",
+        "TRAIN_Q283",
+        "TRAIN_Q291",
+        "TRAIN_Q294",
+        "TRAIN_Q333",
+        "TRAIN_Q351",
+        "TRAIN_Q387",
+        "TRAIN_Q411",
+        "TRAIN_Q465",
+        "TRAIN_Q469",
+        "TRAIN_Q579"
+      ],
+      "pool_lost": [],
+      "top24_gained": [
+        "TRAIN_Q083",
+        "TRAIN_Q469"
+      ],
+      "top24_lost": [
+        "TRAIN_Q331",
+        "TRAIN_Q373",
+        "TRAIN_Q473"
+      ],
+      "hit8_gained": [
+        "TRAIN_Q048"
+      ],
+      "hit8_lost": [
+        "TRAIN_Q037",
+        "TRAIN_Q073",
+        "TRAIN_Q112",
+        "TRAIN_Q122",
+        "TRAIN_Q160",
+        "TRAIN_Q234",
+        "TRAIN_Q339",
+        "TRAIN_Q367",
+        "TRAIN_Q520"
+      ]
+    },
+    "100_vs_24": {
+      "pool_gained": [
+        "DEV_Q013",
+        "DEV_Q027",
+        "DEV_Q055",
+        "DEV_Q066",
+        "DEV_Q132",
+        "DEV_Q262",
+        "TRAIN_Q085",
+        "TRAIN_Q121",
+        "TRAIN_Q225",
+        "TRAIN_Q283",
+        "TRAIN_Q291",
+        "TRAIN_Q294",
+        "TRAIN_Q333",
+        "TRAIN_Q351",
+        "TRAIN_Q366",
+        "TRAIN_Q387",
+        "TRAIN_Q411",
+        "TRAIN_Q465",
+        "TRAIN_Q469",
+        "TRAIN_Q579",
+        "TRAIN_Q596"
+      ],
+      "pool_lost": [],
+      "top24_gained": [
+        "TRAIN_Q083",
+        "TRAIN_Q085",
+        "TRAIN_Q209",
+        "TRAIN_Q351",
+        "TRAIN_Q411",
+        "TRAIN_Q450",
+        "TRAIN_Q469",
+        "TRAIN_Q579"
+      ],
+      "top24_lost": [
+        "DEV_Q145",
+        "DEV_Q221",
+        "DEV_Q261",
+        "TRAIN_Q234",
+        "TRAIN_Q247",
+        "TRAIN_Q272",
+        "TRAIN_Q305",
+        "TRAIN_Q306",
+        "TRAIN_Q319",
+        "TRAIN_Q328",
+        "TRAIN_Q331",
+        "TRAIN_Q373",
+        "TRAIN_Q473",
+        "TRAIN_Q516"
+      ],
+      "hit8_gained": [
+        "DEV_Q068",
+        "TRAIN_Q048",
+        "TRAIN_Q372",
+        "TRAIN_Q411"
+      ],
+      "hit8_lost": [
+        "TRAIN_Q037",
+        "TRAIN_Q073",
+        "TRAIN_Q112",
+        "TRAIN_Q122",
+        "TRAIN_Q160",
+        "TRAIN_Q234",
+        "TRAIN_Q339",
+        "TRAIN_Q367",
+        "TRAIN_Q520"
+      ]
+    },
+    "100_vs_48": {
+      "pool_gained": [
+        "DEV_Q027",
+        "DEV_Q055",
+        "DEV_Q132",
+        "DEV_Q262",
+        "TRAIN_Q366",
+        "TRAIN_Q596"
+      ],
+      "pool_lost": [],
+      "top24_gained": [
+        "TRAIN_Q085",
+        "TRAIN_Q209",
+        "TRAIN_Q351",
+        "TRAIN_Q411",
+        "TRAIN_Q450",
+        "TRAIN_Q579"
+      ],
+      "top24_lost": [
+        "DEV_Q145",
+        "DEV_Q221",
+        "DEV_Q261",
+        "TRAIN_Q234",
+        "TRAIN_Q247",
+        "TRAIN_Q272",
+        "TRAIN_Q305",
+        "TRAIN_Q306",
+        "TRAIN_Q319",
+        "TRAIN_Q328",
+        "TRAIN_Q516"
+      ],
+      "hit8_gained": [
+        "DEV_Q068",
+        "TRAIN_Q372",
+        "TRAIN_Q411"
+      ],
+      "hit8_lost": []
+    }
+  },
+  "dev60_five_misses_trace": [
+    {
+      "question_id": "DEV_Q067",
+      "gold_doc": "swg21615427.txt",
+      "pool_24": false,
+      "pool_48": false,
+      "pool_100": false,
+      "rank_24": null,
+      "rank_48": null,
+      "rank_100": null,
+      "reaches_top24_at_48": false,
+      "reaches_top24_at_100": false
+    },
+    {
+      "question_id": "TRAIN_Q033",
+      "gold_doc": "swg21591076.txt",
+      "pool_24": false,
+      "pool_48": false,
+      "pool_100": false,
+      "rank_24": null,
+      "rank_48": null,
+      "rank_100": null,
+      "reaches_top24_at_48": false,
+      "reaches_top24_at_100": false
+    },
+    {
+      "question_id": "TRAIN_Q121",
+      "gold_doc": "swg21514810.txt",
+      "pool_24": false,
+      "pool_48": true,
+      "pool_100": true,
+      "rank_24": null,
+      "rank_48": 42,
+      "rank_100": 48,
+      "reaches_top24_at_48": false,
+      "reaches_top24_at_100": false
+    },
+    {
+      "question_id": "TRAIN_Q352",
+      "gold_doc": "swg21425772.txt",
+      "pool_24": false,
+      "pool_48": false,
+      "pool_100": false,
+      "rank_24": null,
+      "rank_48": null,
+      "rank_100": null,
+      "reaches_top24_at_48": false,
+      "reaches_top24_at_100": false
+    },
+    {
+      "question_id": "TRAIN_Q478",
+      "gold_doc": "swg21634612.txt",
+      "pool_24": false,
+      "pool_48": false,
+      "pool_100": false,
+      "rank_24": null,
+      "rank_48": null,
+      "rank_100": null,
+      "reaches_top24_at_48": false,
+      "reaches_top24_at_100": false
+    }
+  ],
+  "total_wall_s": 154.56
+}

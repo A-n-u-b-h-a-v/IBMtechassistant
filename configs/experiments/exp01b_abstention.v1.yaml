@@ -1,0 +1,74 @@
+experiment_id: EXP-01B
+version: v1
+task_id: TASK-EXP-01
+pre_registered_at: "2026-12-13T07:56:00Z"
+frozen_control: v1_baseline
+frozen_generator_pin:
+  config_path: configs/llm_pin.yaml
+  model_id: sensenova-6.8-flash-lite
+  temperature: 0.0
+  max_tokens: 1024
+  seed: 42
+  allow_fallback: false
+  cost_usd: 0.0
+held_out_policy:
+  locked: true
+  allowed_splits:
+    - dev
+  held_out_forbidden: true
+techqa_fp_abstention_reconciliation:
+  answerable_sample_total: 20
+  v1_total_fp_abstentions: 7
+  v1_fp_with_gold_in_assembled_context: 4
+  v1_fp_with_gold_in_assembled_context_qids:
+    - DEV_Q158
+    - DEV_Q206
+    - TRAIN_Q398
+    - TRAIN_Q576
+  v1_fp_without_gold_in_assembled_context: 3
+  v1_fp_without_gold_in_assembled_context_qids:
+    - DEV_Q193
+    - TRAIN_Q024
+    - TRAIN_Q505
+  v1_fn_missed_abstentions: 7
+  v1_fn_missed_abstentions_qids:
+    - DEV_Q118
+    - DEV_Q069
+    - DEV_Q166
+    - TRAIN_Q344
+    - TRAIN_Q420
+    - TRAIN_Q436
+    - TRAIN_Q459
+  v1_techqa_abstention_f1: 0.3000
+arms:
+  B1_deterministic_evidence_gate:
+    description: "Pre-generation retrieval score + query-context keyword/code overlap gate over frozen Stage 2 V1 contexts (0 LLM calls)."
+    thresholds_grid:
+      min_top1_score:
+        - 0.0
+        - 0.35
+        - 0.45
+        - 0.50
+      min_keyword_overlap:
+        - 0.15
+        - 0.25
+        - 0.35
+  B2_abstention_calibrated_prompt:
+    prompt_version: grounded_qa_v1_abstain_cal
+    description: "Refined grounded prompt clarifying product-mention distractors vs specific symptom/resolution evidence while avoiding over-abstention when direct facts appear."
+primary_metrics:
+  - answerable_regressions
+  - fp_abstentions_total
+  - fp_with_gold_in_context
+  - fn_missed_abstentions
+  - abstention_precision
+  - abstention_recall
+  - abstention_f1
+  - citation_validity_rate
+  - macro_citation_doc_precision
+  - micro_citation_doc_precision
+  - token_f1_mean
+acceptance_thresholds:
+  max_new_answerable_fp_regressions_official: 0
+  min_techqa_abstention_f1_delta: 0.10
+  require_blinded_review_non_regression: true

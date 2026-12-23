@@ -1,0 +1,284 @@
+{
+  "report_version": "v1",
+  "config_path": "configs/ingestion.v1.yaml",
+  "pdf_audit_summary": {
+    "total_pdfs": 5,
+    "total_pages": 3554,
+    "total_native_text_pages": 3525,
+    "total_selective_ocr_pages": 17,
+    "total_blank_pages": 12,
+    "ocr_rate_pct": 0.48
+  },
+  "runs": {
+    "pdf_v0_pymupdf_300p": {
+      "first_run": {
+        "corpus_id": "ibm_redbooks_pdfs",
+        "profile_name": "v0_control",
+        "artifact_key": "b2a5fee7349bad734f1113d6c043e4d3e1edb2c2899b4a8bc91bd3350b43d5a2",
+        "artifact_dir": "/home/anubhav/Desktop/TechAssist/.cache/ingestion/ibm_redbooks_pdfs/v0_control/b2a5fee7349bad734f1113d6c043e4d3e1edb2c2899b4a8bc91bd3350b43d5a2",
+        "batches_executed": 6,
+        "batches_skipped_resumed": 0,
+        "documents_emitted": 300,
+        "documents_loaded_total": 300,
+        "wall_time_s": 2.6509,
+        "peak_rss_mib": 117.57,
+        "evidence_check": {
+          "verified": true,
+          "document_count": 300,
+          "unique_evidence_ids": 300,
+          "counts_by_format": {
+            "pdf": 300
+          },
+          "total_headings_recorded": 0,
+          "total_tables": 0,
+          "total_code_blocks": 0,
+          "total_captions": 0,
+          "ocr_applied_documents": 0,
+          "blank_page_documents": 3
+        }
+      },
+      "resume_run": {
+        "corpus_id": "ibm_redbooks_pdfs",
+        "profile_name": "v0_control",
+        "artifact_key": "b2a5fee7349bad734f1113d6c043e4d3e1edb2c2899b4a8bc91bd3350b43d5a2",
+        "artifact_dir": "/home/anubhav/Desktop/TechAssist/.cache/ingestion/ibm_redbooks_pdfs/v0_control/b2a5fee7349bad734f1113d6c043e4d3e1edb2c2899b4a8bc91bd3350b43d5a2",
+        "batches_executed": 0,
+        "batches_skipped_resumed": 6,
+        "documents_emitted": 0,
+        "documents_loaded_total": 300,
+        "wall_time_s": 0.026,
+        "peak_rss_mib": 117.57,
+        "evidence_check": {
+          "verified": true,
+          "document_count": 300,
+          "unique_evidence_ids": 300,
+          "counts_by_format": {
+            "pdf": 300
+          },
+          "total_headings_recorded": 0,
+          "total_tables": 0,
+          "total_code_blocks": 0,
+          "total_captions": 0,
+          "ocr_applied_documents": 0,
+          "blank_page_documents": 3
+        }
+      }
+    },
+    "pdf_v1_docling_10p_slice": {
+      "first_run": {
+        "corpus_id": "ibm_redbooks_pdfs",
+        "profile_name": "v1_baseline",
+        "artifact_key": "d7f80d6a7cc964089f1fe50166c1d071ee96b9745545ed93b190bf53cbc7c2e5",
+        "artifact_dir": "/home/anubhav/Desktop/TechAssist/.cache/ingestion/ibm_redbooks_pdfs/v1_baseline/d7f80d6a7cc964089f1fe50166c1d071ee96b9745545ed93b190bf53cbc7c2e5",
+        "batches_executed": 5,
+        "batches_skipped_resumed": 0,
+        "documents_emitted": 10,
+        "documents_loaded_total": 10,
+        "wall_time_s": 86.358,
+        "peak_rss_mib": 1863.91,
+        "evidence_check": {
+          "verified": true,
+          "document_count": 10,
+          "unique_evidence_ids": 10,
+          "counts_by_format": {
+            "pdf": 10
+          },
+          "total_headings_recorded": 6,
+          "total_tables": 0,
+          "total_code_blocks": 0,
+          "total_captions": 0,
+          "ocr_applied_documents": 1,
+          "blank_page_documents": 2
+        }
+      },
+      "resume_run": {
+        "corpus_id": "ibm_redbooks_pdfs",
+        "profile_name": "v1_baseline",
+        "artifact_key": "d7f80d6a7cc964089f1fe50166c1d071ee96b9745545ed93b190bf53cbc7c2e5",
+        "artifact_dir": "/home/anubhav/Desktop/TechAssist/.cache/ingestion/ibm_redbooks_pdfs/v1_baseline/d7f80d6a7cc964089f1fe50166c1d071ee96b9745545ed93b190bf53cbc7c2e5",
+        "batches_executed": 0,
+        "batches_skipped_resumed": 5,
+        "documents_emitted": 0,
+        "documents_loaded_total": 10,
+        "wall_time_s": 0.507,
+        "peak_rss_mib": 1863.91,
+        "evidence_check": {
+          "verified": true,
+          "document_count": 10,
+          "unique_evidence_ids": 10,
+          "counts_by_format": {
+            "pdf": 10
+          },
+          "total_headings_recorded": 6,
+          "total_tables": 0,
+          "total_code_blocks": 0,
+          "total_captions": 0,
+          "ocr_applied_documents": 1,
+          "blank_page_documents": 2
+        }
+      }
+    },
+    "txt_techqa_500docs": {
+      "first_run": {
+        "corpus_id": "nvidia_techqa_rag_eval_corpus",
+        "profile_name": "v1_baseline",
+        "artifact_key": "20d334f492cbb1f1f262dbfc88b93437c3b586d919829170f518ce3cd5f35c65",
+        "artifact_dir": "/home/anubhav/Desktop/TechAssist/.cache/ingestion/nvidia_techqa_rag_eval_corpus/v1_baseline/20d334f492cbb1f1f262dbfc88b93437c3b586d919829170f518ce3cd5f35c65",
+        "batches_executed": 2,
+        "batches_skipped_resumed": 0,
+        "documents_emitted": 1943,
+        "documents_loaded_total": 1943,
+        "wall_time_s": 0.8247,
+        "peak_rss_mib": 1863.91,
+        "evidence_check": {
+          "verified": true,
+          "document_count": 1943,
+          "unique_evidence_ids": 1943,
+          "counts_by_format": {
+            "txt": 1943
+          },
+          "total_headings_recorded": 3886,
+          "total_tables": 0,
+          "total_code_blocks": 0,
+          "total_captions": 0,
+          "ocr_applied_documents": 0,
+          "blank_page_documents": 0
+        }
+      },
+      "resume_run": {
+        "corpus_id": "nvidia_techqa_rag_eval_corpus",
+        "profile_name": "v1_baseline",
+        "artifact_key": "20d334f492cbb1f1f262dbfc88b93437c3b586d919829170f518ce3cd5f35c65",
+        "artifact_dir": "/home/anubhav/Desktop/TechAssist/.cache/ingestion/nvidia_techqa_rag_eval_corpus/v1_baseline/20d334f492cbb1f1f262dbfc88b93437c3b586d919829170f518ce3cd5f35c65",
+        "batches_executed": 0,
+        "batches_skipped_resumed": 2,
+        "documents_emitted": 0,
+        "documents_loaded_total": 1943,
+        "wall_time_s": 0.9146,
+        "peak_rss_mib": 1863.91,
+        "evidence_check": {
+          "verified": true,
+          "document_count": 1943,
+          "unique_evidence_ids": 1943,
+          "counts_by_format": {
+            "txt": 1943
+          },
+          "total_headings_recorded": 3886,
+          "total_tables": 0,
+          "total_code_blocks": 0,
+          "total_captions": 0,
+          "ocr_applied_documents": 0,
+          "blank_page_documents": 0
+        }
+      }
+    },
+    "html_watsonx_full_1144docs": {
+      "first_run": {
+        "corpus_id": "ibm_watsonx_docs_qa_corpus",
+        "profile_name": "v1_baseline",
+        "artifact_key": "4be4f020499c5d4b9290f9e204b2ae71be29c5014a4aab414325ae79ae2b2383",
+        "artifact_dir": "/home/anubhav/Desktop/TechAssist/.cache/ingestion/ibm_watsonx_docs_qa_corpus/v1_baseline/4be4f020499c5d4b9290f9e204b2ae71be29c5014a4aab414325ae79ae2b2383",
+        "batches_executed": 5,
+        "batches_skipped_resumed": 0,
+        "documents_emitted": 4910,
+        "documents_loaded_total": 4910,
+        "wall_time_s": 6.1531,
+        "peak_rss_mib": 1863.91,
+        "evidence_check": {
+          "verified": true,
+          "document_count": 4910,
+          "unique_evidence_ids": 4910,
+          "counts_by_format": {
+            "html": 4910
+          },
+          "total_headings_recorded": 10234,
+          "total_tables": 495,
+          "total_code_blocks": 738,
+          "total_captions": 486,
+          "ocr_applied_documents": 0,
+          "blank_page_documents": 0
+        }
+      },
+      "resume_run": {
+        "corpus_id": "ibm_watsonx_docs_qa_corpus",
+        "profile_name": "v1_baseline",
+        "artifact_key": "4be4f020499c5d4b9290f9e204b2ae71be29c5014a4aab414325ae79ae2b2383",
+        "artifact_dir": "/home/anubhav/Desktop/TechAssist/.cache/ingestion/ibm_watsonx_docs_qa_corpus/v1_baseline/4be4f020499c5d4b9290f9e204b2ae71be29c5014a4aab414325ae79ae2b2383",
+        "batches_executed": 0,
+        "batches_skipped_resumed": 5,
+        "documents_emitted": 0,
+        "documents_loaded_total": 4910,
+        "wall_time_s": 0.306,
+        "peak_rss_mib": 1863.91,
+        "evidence_check": {
+          "verified": true,
+          "document_count": 4910,
+          "unique_evidence_ids": 4910,
+          "counts_by_format": {
+            "html": 4910
+          },
+          "total_headings_recorded": 10234,
+          "total_tables": 495,
+          "total_code_blocks": 738,
+          "total_captions": 486,
+          "ocr_applied_documents": 0,
+          "blank_page_documents": 0
+        }
+      }
+    },
+    "markdown_watsonx_full_1144docs": {
+      "first_run": {
+        "corpus_id": "ibm_watsonx_docs_qa_corpus",
+        "profile_name": "v1_baseline",
+        "artifact_key": "af3c430c3de53828212f8b5435372d81f14b2d154a1134653611d2ac10527f7d",
+        "artifact_dir": "/home/anubhav/Desktop/TechAssist/.cache/ingestion/ibm_watsonx_docs_qa_corpus/v1_baseline/af3c430c3de53828212f8b5435372d81f14b2d154a1134653611d2ac10527f7d",
+        "batches_executed": 5,
+        "batches_skipped_resumed": 0,
+        "documents_emitted": 4358,
+        "documents_loaded_total": 4358,
+        "wall_time_s": 0.6342,
+        "peak_rss_mib": 1863.91,
+        "evidence_check": {
+          "verified": true,
+          "document_count": 4358,
+          "unique_evidence_ids": 4358,
+          "counts_by_format": {
+            "markdown": 4358
+          },
+          "total_headings_recorded": 9123,
+          "total_tables": 470,
+          "total_code_blocks": 5,
+          "total_captions": 103,
+          "ocr_applied_documents": 0,
+          "blank_page_documents": 0
+        }
+      },
+      "resume_run": {
+        "corpus_id": "ibm_watsonx_docs_qa_corpus",
+        "profile_name": "v1_baseline",
+        "artifact_key": "af3c430c3de53828212f8b5435372d81f14b2d154a1134653611d2ac10527f7d",
+        "artifact_dir": "/home/anubhav/Desktop/TechAssist/.cache/ingestion/ibm_watsonx_docs_qa_corpus/v1_baseline/af3c430c3de53828212f8b5435372d81f14b2d154a1134653611d2ac10527f7d",
+        "batches_executed": 0,
+        "batches_skipped_resumed": 5,
+        "documents_emitted": 0,
+        "documents_loaded_total": 4358,
+        "wall_time_s": 0.3062,
+        "peak_rss_mib": 1863.91,
+        "evidence_check": {
+          "verified": true,
+          "document_count": 4358,
+          "unique_evidence_ids": 4358,
+          "counts_by_format": {
+            "markdown": 4358
+          },
+          "total_headings_recorded": 9123,
+          "total_tables": 470,
+          "total_code_blocks": 5,
+          "total_captions": 103,
+          "ocr_applied_documents": 0,
+          "blank_page_documents": 0
+        }
+      }
+    }
+  }
+}

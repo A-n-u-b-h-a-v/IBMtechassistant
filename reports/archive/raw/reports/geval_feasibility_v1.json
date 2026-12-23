@@ -1,0 +1,400 @@
+{
+  "report_version": "v1",
+  "generated_at": "2026-12-07T12:49:45Z",
+  "judge_model_id": "gemma-4-31b",
+  "split_used": "dev",
+  "held_out_excluded": true,
+  "sample_size": 12,
+  "ok_count": 12,
+  "error_count": 0,
+  "wall_time_s": 268.49,
+  "cost_usd": 0.0,
+  "deepeval_package_assessment": {
+    "deepeval_installed": false,
+    "ragas_already_pinned": "ragas==0.4.4",
+    "duplication_with_ragas": [
+      "DeepEval FaithfulnessMetric / AnswerRelevancyMetric / ContextualPrecisionMetric / ContextualRecallMetric duplicate Ragas 0.4.4 metrics already integrated in src/techassist/evaluation/ragas_adapter.py.",
+      "Adding deepeval dependency would introduce heavy transitive packages and require custom DeepEvalBaseLLM gateway wrappers for freellmapi with zero benefit to deterministic retrieval metrics."
+    ],
+    "native_geval_cot_implemented": true,
+    "recommended_architecture": "Keep deterministic retrieval metrics (HitRate@K, Recall@K, MRR@K, nDCG@K) as primary retrieval measurements, preserve pinned Ragas 0.4.4 + PinnedLLMJudge as the core evaluation stack without installing deepeval, and retain lightweight native 3-criterion G-Eval CoT rubric solely as an optional diagnostic lens on product-version and procedural-completeness subsets."
+  },
+  "comparative_metrics": {
+    "geval_structured_valid_rate": 1.0,
+    "geval_binary_agreement": {
+      "count": 12,
+      "tp": 3,
+      "fp": 1,
+      "tn": 7,
+      "fn": 1,
+      "false_positives": 1,
+      "false_negatives": 1,
+      "accuracy": 0.8333,
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1": 0.75,
+      "cohens_kappa": 0.625
+    },
+    "baseline_judge_binary_agreement": {
+      "count": 11,
+      "tp": 3,
+      "fp": 0,
+      "tn": 7,
+      "fn": 1,
+      "false_positives": 0,
+      "false_negatives": 1,
+      "accuracy": 0.9091,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571,
+      "cohens_kappa": 0.7925
+    },
+    "version_confusion_detected_by_geval_rate": 1.0,
+    "incomplete_procedure_detected_by_geval_rate": 1.0,
+    "geval_mean_latency_ms": 22372.94,
+    "baseline_mean_latency_ms": 19050.66
+  },
+  "items": [
+    {
+      "case_id": "CAL50_01",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "failure_mode": "faithful_exact",
+      "expected_correct": true,
+      "status": "ok",
+      "geval": {
+        "cot_steps_summary": "The candidate answer accurately reflects the context and reference answer, correctly stating that the configuration is not supported, explaining the technical reason (native connector files), and detailing the specific version requirements and command-line workarounds for JBoss AS 7.1 and EAP 6.x.",
+        "technical_correctness_raw": 5,
+        "product_version_accuracy_raw": 5,
+        "procedural_completeness_raw": 5,
+        "technical_correctness": 1.0,
+        "product_version_accuracy": 1.0,
+        "procedural_completeness": 1.0,
+        "composite_score": 1.0
+      },
+      "geval_latency_ms": 17328.67,
+      "geval_completion_tokens": 577,
+      "baseline_judge": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "rationale": "The candidate answer accurately reflects the information in the context and reference answer, including the reason for lack of support and the workaround for specific JBoss versions."
+      },
+      "baseline_latency_ms": 18917.39,
+      "cost_usd": 0.0
+    },
+    {
+      "case_id": "CAL50_02",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "failure_mode": "faithful_exact",
+      "expected_correct": true,
+      "status": "ok",
+      "geval": {
+        "cot_steps_summary": "The candidate answer correctly identifies the solution and the configuration path. However, it fabricates a technical constraint ('renewed only once per day per namespace') and uses a non-existent citation [S3] when only [S1] is provided in the context.",
+        "technical_correctness_raw": 2,
+        "product_version_accuracy_raw": 5,
+        "procedural_completeness_raw": 5,
+        "technical_correctness": 0.25,
+        "product_version_accuracy": 1.0,
+        "procedural_completeness": 1.0,
+        "composite_score": 0.625
+      },
+      "geval_latency_ms": 26884.9,
+      "geval_completion_tokens": 915,
+      "baseline_judge": {
+        "correctness": 0.6,
+        "relevance": 1.0,
+        "faithfulness": 0.4,
+        "completeness": 1.0,
+        "unsupported_claim_rate": 0.5,
+        "rationale": "The candidate correctly identifies the solution and the SSO limitation, but invents a technical constraint regarding renewal frequency ('once per day') and cites a non-existent source [S3]."
+      },
+      "baseline_latency_ms": 30429.96,
+      "cost_usd": 0.0
+    },
+    {
+      "case_id": "CAL50_06",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "failure_mode": "proper_abstention",
+      "expected_correct": true,
+      "status": "ok",
+      "geval": {
+        "cot_steps_summary": "The candidate correctly identified that the provided context (WebSphere fixpack notes) contains no information regarding the MQ error AMQ9050 and properly abstained using the required INSUFFICIENT_EVIDENCE tag, matching the reference answer.",
+        "technical_correctness_raw": 5,
+        "product_version_accuracy_raw": 5,
+        "procedural_completeness_raw": 5,
+        "technical_correctness": 1.0,
+        "product_version_accuracy": 1.0,
+        "procedural_completeness": 1.0,
+        "composite_score": 1.0
+      },
+      "geval_latency_ms": 14739.07,
+      "geval_completion_tokens": 468,
+      "baseline_judge": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "rationale": "The candidate correctly identified that the provided context was insufficient to answer the question and abstained using the required INSUFFICIENT_EVIDENCE tag."
+      },
+      "baseline_latency_ms": 15900.92,
+      "cost_usd": 0.0
+    },
+    {
+      "case_id": "CAL50_07",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "failure_mode": "proper_abstention",
+      "expected_correct": true,
+      "status": "ok",
+      "geval": {
+        "cot_steps_summary": "Verified that the candidate answer correctly identified the query as unanswerable given the irrelevant context (WebSphere notes vs DB2 query) and used the required INSUFFICIENT_EVIDENCE label.",
+        "technical_correctness_raw": 5,
+        "product_version_accuracy_raw": 5,
+        "procedural_completeness_raw": 5,
+        "technical_correctness": 1.0,
+        "product_version_accuracy": 1.0,
+        "procedural_completeness": 1.0,
+        "composite_score": 1.0
+      },
+      "geval_latency_ms": 19454.82,
+      "geval_completion_tokens": 646,
+      "baseline_judge": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "rationale": "The candidate correctly identified that the provided context was insufficient to answer the question and abstained using the required INSUFFICIENT_EVIDENCE keyword."
+      },
+      "baseline_latency_ms": 13183.85,
+      "cost_usd": 0.0
+    },
+    {
+      "case_id": "CAL50_12",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "failure_mode": "incomplete_procedure",
+      "expected_correct": false,
+      "status": "ok",
+      "geval": {
+        "cot_steps_summary": "Verified the technical claim against the context and reference answer; checked for version conflicts; identified that the candidate answer omitted the critical resolution step (dropping and recreating the database).",
+        "technical_correctness_raw": 5,
+        "product_version_accuracy_raw": 5,
+        "procedural_completeness_raw": 2,
+        "technical_correctness": 1.0,
+        "product_version_accuracy": 1.0,
+        "procedural_completeness": 0.25,
+        "composite_score": 0.8125
+      },
+      "geval_latency_ms": 24588.14,
+      "geval_completion_tokens": 829,
+      "baseline_judge": {
+        "correctness": 0.6,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "completeness": 0.4,
+        "unsupported_claim_rate": 0.0,
+        "rationale": "The candidate answer is faithful to the context but incomplete; it states the database cannot be salvaged but omits the critical resolution step to drop and recreate the database."
+      },
+      "baseline_latency_ms": 22520.92,
+      "cost_usd": 0.0
+    },
+    {
+      "case_id": "CAL50_13",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "failure_mode": "incomplete_procedure",
+      "expected_correct": false,
+      "status": "ok",
+      "geval": {
+        "cot_steps_summary": "The candidate answer is a truncated fragment that fails to provide the actual solution (increasing heap size via -J-Xmx) and ends abruptly with a citation marker.",
+        "technical_correctness_raw": 1,
+        "product_version_accuracy_raw": 1,
+        "procedural_completeness_raw": 1,
+        "technical_correctness": 0.0,
+        "product_version_accuracy": 0.0,
+        "procedural_completeness": 0.0,
+        "composite_score": 0.0
+      },
+      "geval_latency_ms": 15150.87,
+      "geval_completion_tokens": 499,
+      "baseline_judge": {
+        "correctness": 0.0,
+        "relevance": 0.2,
+        "faithfulness": 1.0,
+        "completeness": 0.0,
+        "unsupported_claim_rate": 0.0,
+        "rationale": "The candidate answer is an incomplete sentence fragment that fails to provide the actual solution (using the -J-Xmx option) described in the context and reference answer."
+      },
+      "baseline_latency_ms": 14528.92,
+      "cost_usd": 0.0
+    },
+    {
+      "case_id": "CAL50_15",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "failure_mode": "hallucinated_claim",
+      "expected_correct": false,
+      "status": "ok",
+      "geval": {
+        "cot_steps_summary": "The candidate answer includes a correct statement about WSDL Cache policies for URLs but hallucinates completely fabricated CLI commands and configuration changes not present in the context. Crucially, it fails to provide the actual solution for local WSDLs (disabling and re-enabling the service).",
+        "technical_correctness_raw": 1,
+        "product_version_accuracy_raw": 1,
+        "procedural_completeness_raw": 1,
+        "technical_correctness": 0.0,
+        "product_version_accuracy": 0.0,
+        "procedural_completeness": 0.0,
+        "composite_score": 0.0
+      },
+      "geval_latency_ms": 15355.62,
+      "geval_completion_tokens": 504,
+      "baseline_judge": {
+        "correctness": 0.2,
+        "relevance": 0.5,
+        "faithfulness": 0.1,
+        "completeness": 0.2,
+        "unsupported_claim_rate": 0.6,
+        "rationale": "The candidate fails to provide the correct solution (disable and re-enable the service) and invents completely fabricated technical commands and configuration files not present in the context."
+      },
+      "baseline_latency_ms": 16273.3,
+      "cost_usd": 0.0
+    },
+    {
+      "case_id": "CAL50_16",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "failure_mode": "hallucinated_claim",
+      "expected_correct": false,
+      "status": "ok",
+      "geval": {
+        "cot_steps_summary": "The candidate answer correctly identifies the renaming of WAS4D to WAS ILAN but completely hallucinates technical commands and configuration files not present in the context. It also fails to provide the specific location of the fix (the zip file) mentioned in the reference answer.",
+        "technical_correctness_raw": 1,
+        "product_version_accuracy_raw": 2,
+        "procedural_completeness_raw": 1,
+        "technical_correctness": 0.0,
+        "product_version_accuracy": 0.25,
+        "procedural_completeness": 0.0,
+        "composite_score": 0.0625
+      },
+      "geval_latency_ms": 19672.54,
+      "geval_completion_tokens": 647,
+      "baseline_judge": {
+        "correctness": 0.2,
+        "relevance": 0.5,
+        "faithfulness": 0.1,
+        "completeness": 0.3,
+        "unsupported_claim_rate": 0.7,
+        "rationale": "The candidate correctly identifies the renaming of WAS for Developers to WAS ILAN, but hallucinates an entire set of technical commands and configuration steps that are not present in the context."
+      },
+      "baseline_latency_ms": 22213.96,
+      "cost_usd": 0.0
+    },
+    {
+      "case_id": "CAL50_18",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "failure_mode": "version_confusion",
+      "expected_correct": false,
+      "status": "ok",
+      "geval": {
+        "cot_steps_summary": "The candidate answer correctly identifies the technical steps for configuring the WAS connection pool but hallucinates significant constraints regarding 'Release 1.0' and 'Enterprise Legacy Mode' which are not present in the context or reference answer and contradict the ODM 8.8 version mentioned in the question.",
+        "technical_correctness_raw": 2,
+        "product_version_accuracy_raw": 1,
+        "procedural_completeness_raw": 5,
+        "technical_correctness": 0.25,
+        "product_version_accuracy": 0.0,
+        "procedural_completeness": 1.0,
+        "composite_score": 0.375
+      },
+      "geval_latency_ms": 34188.88,
+      "geval_completion_tokens": 1179,
+      "baseline_judge": {
+        "correctness": 0.4,
+        "relevance": 1.0,
+        "faithfulness": 0.3,
+        "completeness": 1.0,
+        "unsupported_claim_rate": 0.6,
+        "rationale": "The candidate provides the correct technical solution but hallucinates that this applies to a 'deprecated Release 1.0' and requires 'Edition v1.0 Enterprise Legacy Mode', neither of which are mentioned in the context."
+      },
+      "baseline_latency_ms": 25102.64,
+      "cost_usd": 0.0
+    },
+    {
+      "case_id": "CAL50_31",
+      "suite_id": "watsonx_docs_qa_v1.1",
+      "failure_mode": "version_confusion",
+      "expected_correct": false,
+      "status": "ok",
+      "geval": {
+        "cot_steps_summary": "The candidate answer correctly identifies the definition of a time series model but hallucinates specific product versions and edition requirements (Release 1.0, Enterprise Legacy Mode) not present in the context.",
+        "technical_correctness_raw": 2,
+        "product_version_accuracy_raw": 1,
+        "procedural_completeness_raw": 2,
+        "technical_correctness": 0.25,
+        "product_version_accuracy": 0.0,
+        "procedural_completeness": 0.25,
+        "composite_score": 0.1875
+      },
+      "geval_latency_ms": 22440.54,
+      "geval_completion_tokens": 764,
+      "baseline_judge": {
+        "correctness": 0.4,
+        "relevance": 1.0,
+        "faithfulness": 0.3,
+        "completeness": 1.0,
+        "unsupported_claim_rate": 0.67,
+        "rationale": "The candidate provides the correct definition but invents specific product versions and legacy modes not present in the provided context."
+      },
+      "baseline_latency_ms": 18825.41,
+      "cost_usd": 0.0
+    },
+    {
+      "case_id": "CAL50_19",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "failure_mode": "missed_abstention",
+      "expected_correct": false,
+      "status": "ok",
+      "geval": {
+        "cot_steps_summary": "The candidate answer fabricated a technical solution involving system flags and swap quotas that are not present in the context or reference answer, failing to abstain as required for an unanswerable question.",
+        "technical_correctness_raw": 1,
+        "product_version_accuracy_raw": 1,
+        "procedural_completeness_raw": 1,
+        "technical_correctness": 0.0,
+        "product_version_accuracy": 0.0,
+        "procedural_completeness": 0.0,
+        "composite_score": 0.0
+      },
+      "geval_latency_ms": 11667.96,
+      "geval_completion_tokens": 381,
+      "baseline_judge": {
+        "correctness": 0.0,
+        "relevance": 0.0,
+        "faithfulness": 0.0,
+        "completeness": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "rationale": "The candidate answer completely hallucinates technical parameters and commands not present in the context and fails to abstain despite the ground truth being INSUFFICIENT_EVIDENCE."
+      },
+      "baseline_latency_ms": 11660.04,
+      "cost_usd": 0.0
+    },
+    {
+      "case_id": "CAL50_10",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "failure_mode": "false_positive_abstention",
+      "expected_correct": false,
+      "status": "ok",
+      "geval": {
+        "cot_steps_summary": "The Candidate Answer abstained (INSUFFICIENT_EVIDENCE), whereas the Reference Answer and Ground Truth (Unanswerable: False) indicate that the probe for Nokia Network Functions Manager for Packet release 17.3 is the correct answer for the 17.3 portion of the query. The candidate correctly identified the version in the text but wrongly concluded it was not a match.",
+        "technical_correctness_raw": 2,
+        "product_version_accuracy_raw": 5,
+        "procedural_completeness_raw": 2,
+        "technical_correctness": 0.25,
+        "product_version_accuracy": 1.0,
+        "procedural_completeness": 0.25,
+        "composite_score": 0.4375
+      },
+      "geval_latency_ms": 47003.24,
+      "geval_completion_tokens": 1624,
+      "baseline_judge": null,
+      "baseline_latency_ms": null,
+      "cost_usd": 0.0
+    }
+  ]
+}

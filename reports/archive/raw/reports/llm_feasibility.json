@@ -1,0 +1,247 @@
+{
+  "report_version": "v1",
+  "generated_at": "2026-12-05T16:31:18Z",
+  "freellmapi_assessment": {
+    "base_url": "http://127.0.0.1:3001/v1",
+    "health_http_status": 200,
+    "models_http_status": 200,
+    "status": "verified",
+    "credentials_configured": true,
+    "rate_limit_headers": {
+      "x-ratelimit-limit": "120",
+      "x-ratelimit-remaining": "119",
+      "x-ratelimit-reset": "1796488240"
+    },
+    "total_models_listed": 329,
+    "ready_explicit_models_count": 77,
+    "excluded_router_slots": [
+      "auto",
+      "fusion",
+      "claude-opus-4-5",
+      "claude-sonnet-4-5",
+      "claude-haiku-4-5",
+      "kilo-auto",
+      "free-router"
+    ],
+    "probe_candidates": [
+      "command-a-2",
+      "sensenova-6.8-flash-lite",
+      "gemma-4-31b",
+      "glm-5.3",
+      "glm-5.3-flash"
+    ]
+  },
+  "ollama_assessment": {
+    "host": "http://localhost:11434",
+    "openai_base_url": "http://localhost:11434/v1",
+    "status": "available",
+    "installed_models": [
+      {
+        "name": "qwen3:1.7b",
+        "parameter_size": "2.0B",
+        "quantization": "Q4_K_M",
+        "context_length": 40960,
+        "capabilities": [
+          "completion",
+          "tools",
+          "thinking"
+        ],
+        "size_bytes": 1359293444
+      },
+      {
+        "name": "qwen2.5:1.5b",
+        "parameter_size": "1.5B",
+        "quantization": "Q4_K_M",
+        "context_length": 32768,
+        "capabilities": [
+          "completion",
+          "tools"
+        ],
+        "size_bytes": 986061892
+      },
+      {
+        "name": "gemma3:1b",
+        "parameter_size": "999.89M",
+        "quantization": "Q4_K_M",
+        "context_length": 32768,
+        "capabilities": [
+          "completion"
+        ],
+        "size_bytes": 806067407
+      }
+    ],
+    "offline_feasibility": "Feasible for zero-cost offline smoke testing and fallback (1B-2B Q4_K_M models fit cleanly on 7.1 GiB CPU host), though small parameter sizes limit multi-step technical reasoning compared to larger FreeLLMAPI cloud models."
+  },
+  "probes": [
+    {
+      "gateway_name": "freellmapi",
+      "base_url": "http://127.0.0.1:3001/v1",
+      "provider_name": "freellmapi_gateway",
+      "model_id": "command-a-2",
+      "context_window": 104857,
+      "live_call_ok": true,
+      "response_model": "command-a-plus-05-2026",
+      "model_pin_match": false,
+      "structured_json_ok": true,
+      "usage_accounting_ok": true,
+      "prompt_tokens": 20,
+      "completion_tokens": 126,
+      "latency_ms": 1747.99,
+      "tokens_per_sec": 72.08,
+      "rate_limit_headers": {
+        "x-ratelimit-limit": "120",
+        "x-ratelimit-remaining": "119",
+        "x-ratelimit-reset": "1796488240"
+      },
+      "cost_tier": "free",
+      "errors": []
+    },
+    {
+      "gateway_name": "freellmapi",
+      "base_url": "http://127.0.0.1:3001/v1",
+      "provider_name": "freellmapi_gateway",
+      "model_id": "sensenova-6.8-flash-lite",
+      "context_window": 209715,
+      "live_call_ok": true,
+      "response_model": "sensenova/sensenova-6.8-flash-lite",
+      "model_pin_match": false,
+      "structured_json_ok": true,
+      "usage_accounting_ok": true,
+      "prompt_tokens": 147,
+      "completion_tokens": 39,
+      "latency_ms": 2975.14,
+      "tokens_per_sec": 13.11,
+      "rate_limit_headers": {
+        "x-ratelimit-limit": "120",
+        "x-ratelimit-remaining": "119",
+        "x-ratelimit-reset": "1796488240"
+      },
+      "cost_tier": "free",
+      "errors": []
+    },
+    {
+      "gateway_name": "freellmapi",
+      "base_url": "http://127.0.0.1:3001/v1",
+      "provider_name": "freellmapi_gateway",
+      "model_id": "gemma-4-31b",
+      "context_window": 209715,
+      "live_call_ok": true,
+      "response_model": "google/gemma-4-31b-it",
+      "model_pin_match": false,
+      "structured_json_ok": false,
+      "usage_accounting_ok": true,
+      "prompt_tokens": 22,
+      "completion_tokens": 125,
+      "latency_ms": 5184.18,
+      "tokens_per_sec": 24.11,
+      "rate_limit_headers": {
+        "x-ratelimit-limit": "120",
+        "x-ratelimit-remaining": "119",
+        "x-ratelimit-reset": "1796488240"
+      },
+      "cost_tier": "free",
+      "errors": []
+    },
+    {
+      "gateway_name": "freellmapi",
+      "base_url": "http://127.0.0.1:3001/v1",
+      "provider_name": "freellmapi_gateway",
+      "model_id": "glm-5.3",
+      "context_window": 800000,
+      "live_call_ok": false,
+      "response_model": null,
+      "model_pin_match": false,
+      "structured_json_ok": false,
+      "usage_accounting_ok": false,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "latency_ms": 18541.6,
+      "tokens_per_sec": null,
+      "rate_limit_headers": {
+        "x-ratelimit-limit": "120",
+        "x-ratelimit-remaining": "119",
+        "x-ratelimit-reset": "1796488240"
+      },
+      "cost_tier": "free",
+      "errors": [
+        "OpenAIAPIError: Error code: 502 - All 1 routed attempt(s) failed with upstream provider errors (upstream_error ×1). This is a provider-side failure, not a problem with your request. Retry or check provider status. Attempt trail: blaze/free/glm-5.3 key1: upstream_error. Last error: BlazeAPI API error 503: The selected model is temporarily unavailable. Please try another model. Failover stopped because no other route could take the request: 1 route checked (1 failed earlier this request). Soonest reset ~2m. 2 models skipped: no key configured for their platform. The request pinned model 'glm-5.3', so failover only uses providers that serve that model; send model \"auto\" to let a different model take over."
+      ]
+    },
+    {
+      "gateway_name": "freellmapi",
+      "base_url": "http://127.0.0.1:3001/v1",
+      "provider_name": "freellmapi_gateway",
+      "model_id": "glm-5.3-flash",
+      "context_window": 800000,
+      "live_call_ok": false,
+      "response_model": null,
+      "model_pin_match": false,
+      "structured_json_ok": false,
+      "usage_accounting_ok": false,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "latency_ms": 60093.46,
+      "tokens_per_sec": null,
+      "rate_limit_headers": {
+        "x-ratelimit-limit": "120",
+        "x-ratelimit-remaining": "119",
+        "x-ratelimit-reset": "1796488240"
+      },
+      "cost_tier": "free",
+      "errors": [
+        "OpenAITimeoutError: Request timed out."
+      ]
+    },
+    {
+      "gateway_name": "ollama",
+      "base_url": "http://localhost:11434/v1",
+      "provider_name": "ollama_local",
+      "model_id": "qwen3:1.7b",
+      "context_window": 40960,
+      "live_call_ok": true,
+      "response_model": "qwen3:1.7b",
+      "model_pin_match": true,
+      "structured_json_ok": true,
+      "usage_accounting_ok": true,
+      "prompt_tokens": 31,
+      "completion_tokens": 228,
+      "latency_ms": 7787.72,
+      "tokens_per_sec": 29.28,
+      "rate_limit_headers": {},
+      "cost_tier": "local",
+      "errors": []
+    },
+    {
+      "gateway_name": "ollama",
+      "base_url": "http://localhost:11434/v1",
+      "provider_name": "ollama_local",
+      "model_id": "qwen2.5:1.5b",
+      "context_window": 32768,
+      "live_call_ok": true,
+      "response_model": "qwen2.5:1.5b",
+      "model_pin_match": true,
+      "structured_json_ok": true,
+      "usage_accounting_ok": true,
+      "prompt_tokens": 50,
+      "completion_tokens": 11,
+      "latency_ms": 2043.2,
+      "tokens_per_sec": 5.38,
+      "rate_limit_headers": {},
+      "cost_tier": "local",
+      "errors": []
+    }
+  ],
+  "recommended_baseline": {
+    "gateway_name": "freellmapi",
+    "base_url": "http://127.0.0.1:3001/v1",
+    "provider_name": "freellmapi_gateway",
+    "model_id": "command-a-2",
+    "response_model": "command-a-plus-05-2026",
+    "cost_tier": "free",
+    "reason": "Verified live FreeLLMAPI model with sustained consecutive-call quota headroom, structured JSON compliance, and full token usage accounting."
+  },
+  "limitations": [
+    "Hosted gateways may still mutate weights behind a pinned model ID; record response_model and usage on every call.",
+    "Empirical burst checks showed several FreeLLMAPI catalog models (gpt-oss-120b/20b, llama-3.3-70b, mistral-small-3.2-24b, qwen3.6-27b, qwen3.5-9b) hit rapid 429 provider cooldowns, whereas command-a-2, sensenova-6.8-flash-lite, and gemma-4-31b sustained 4/4 consecutive calls without 429."
+  ]
+}

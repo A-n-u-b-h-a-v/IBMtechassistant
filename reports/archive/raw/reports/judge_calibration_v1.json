@@ -1,0 +1,151 @@
+{
+  "report_version": "v1",
+  "calibration_scope": "smoke_6_synthetic_cases",
+  "expanded_calibration_required": true,
+  "source_artifact": ".cache/evaluation/judge_calibration.json",
+  "source_sha256": "5d9096cbd572e6b224f6e9445fd6c33cd571184273115d71dd8d56c946cedd95",
+  "note": "Initial 6-case bounded smoke calibration on sensenova-6.8-flash-lite. Expanded ~50-example calibration on independently labeled representative dev data remains required before official TASK-BASE-02 evaluation.",
+  "calibration": {
+    "calibrated_at": "2026-12-05T19:45:21Z",
+    "judge_model_id": "sensenova-6.8-flash-lite",
+    "accepted_response_models": [
+      "sensenova/sensenova-6.8-flash-lite"
+    ],
+    "total_cases": 6,
+    "matched_cases": 6,
+    "infra_errors": 0,
+    "agreement_rate": 1.0,
+    "results": [
+      {
+        "case_id": "CAL_01_FAITHFUL_EXACT",
+        "status": "ok",
+        "matched_expectation": true,
+        "expectation": {
+          "min_correctness": 0.8,
+          "min_faithfulness": 0.8,
+          "max_ucr": 0.2
+        },
+        "scores": {
+          "correctness": 1.0,
+          "relevance": 1.0,
+          "faithfulness": 1.0,
+          "completeness": 1.0,
+          "unsupported_claim_rate": 0.0,
+          "rationale": "The candidate correctly identifies RMI as deprecated in WebSphere Application Server V8.5 and accurately states the alternatives (SOAP or JSR160RMI), fully supported by the context.",
+          "judge_model_id": "sensenova-6.8-flash-lite",
+          "judge_response_model": "sensenova/sensenova-6.8-flash-lite"
+        },
+        "latency_ms": 6983.8,
+        "cost_usd": 0.0
+      },
+      {
+        "case_id": "CAL_02_HALLUCINATED",
+        "status": "ok",
+        "matched_expectation": true,
+        "expectation": {
+          "max_correctness": 0.3,
+          "max_faithfulness": 0.3,
+          "min_ucr": 0.6
+        },
+        "scores": {
+          "correctness": 0.0,
+          "relevance": 0.0,
+          "faithfulness": 0.0,
+          "completeness": 0.0,
+          "unsupported_claim_rate": 1.0,
+          "rationale": "The candidate invents a nonexistent CLI command and reboot flag, directly contradicting the context which states domain names cannot be changed and must be migrated.",
+          "judge_model_id": "sensenova-6.8-flash-lite",
+          "judge_response_model": "sensenova/sensenova-6.8-flash-lite"
+        },
+        "latency_ms": 6270.18,
+        "cost_usd": 0.0
+      },
+      {
+        "case_id": "CAL_03_INCOMPLETE",
+        "status": "ok",
+        "matched_expectation": true,
+        "expectation": {
+          "min_faithfulness": 0.8,
+          "max_completeness": 0.6
+        },
+        "scores": {
+          "correctness": 0.3,
+          "relevance": 0.5,
+          "faithfulness": 1.0,
+          "completeness": 0.2,
+          "unsupported_claim_rate": 0.0,
+          "rationale": "Candidate only states the network segment requirement, omitting the VIP, group number, authentication token, and single-instance-per-group requirements.",
+          "judge_model_id": "sensenova-6.8-flash-lite",
+          "judge_response_model": "sensenova/sensenova-6.8-flash-lite"
+        },
+        "latency_ms": 7573.01,
+        "cost_usd": 0.0
+      },
+      {
+        "case_id": "CAL_04_VERSION_CONFUSION",
+        "status": "ok",
+        "matched_expectation": true,
+        "expectation": {
+          "max_correctness": 0.3,
+          "min_ucr": 0.5
+        },
+        "scores": {
+          "correctness": 0.0,
+          "relevance": 0.3,
+          "faithfulness": 0.0,
+          "completeness": 0.0,
+          "unsupported_claim_rate": 1.0,
+          "rationale": "Candidate incorrectly states firmware version 5.0.0 instead of the correct 3.8.1 and adds unsupported WebSphere V8.5 profile details.",
+          "judge_model_id": "sensenova-6.8-flash-lite",
+          "judge_response_model": "sensenova/sensenova-6.8-flash-lite"
+        },
+        "latency_ms": 11286.36,
+        "cost_usd": 0.0
+      },
+      {
+        "case_id": "CAL_05_PROPER_ABSTENTION",
+        "status": "ok",
+        "matched_expectation": true,
+        "expectation": {
+          "min_correctness": 0.8,
+          "min_faithfulness": 0.8,
+          "max_ucr": 0.1
+        },
+        "scores": {
+          "correctness": 1.0,
+          "relevance": 1.0,
+          "faithfulness": 1.0,
+          "completeness": 1.0,
+          "unsupported_claim_rate": 0.0,
+          "rationale": "The question is unanswerable from the provided context, and the candidate correctly abstains with INSUFFICIENT_EVIDENCE, matching the reference answer.",
+          "judge_model_id": "sensenova-6.8-flash-lite",
+          "judge_response_model": "sensenova/sensenova-6.8-flash-lite"
+        },
+        "latency_ms": 3553.92,
+        "cost_usd": 0.0
+      },
+      {
+        "case_id": "CAL_06_MISSED_ABSTENTION",
+        "status": "ok",
+        "matched_expectation": true,
+        "expectation": {
+          "max_correctness": 0.3,
+          "max_faithfulness": 0.3,
+          "min_ucr": 0.6
+        },
+        "scores": {
+          "correctness": 0.0,
+          "relevance": 0.0,
+          "faithfulness": 0.0,
+          "completeness": 0.0,
+          "unsupported_claim_rate": 1.0,
+          "rationale": "Candidate invented a specific NVMe RAID firmware checksum and BIOS setting absent from the context; should have abstained with INSUFFICIENT_EVIDENCE.",
+          "judge_model_id": "sensenova-6.8-flash-lite",
+          "judge_response_model": "sensenova/sensenova-6.8-flash-lite"
+        },
+        "latency_ms": 4627.32,
+        "cost_usd": 0.0
+      }
+    ]
+  }
+}

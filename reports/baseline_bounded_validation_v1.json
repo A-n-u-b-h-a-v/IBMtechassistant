@@ -1,0 +1,568 @@
+{
+  "report_version": "v1",
+  "source_artifact": ".cache/indexing/baseline_validation_summary.json",
+  "source_sha256": "43f2c19cb3d48d51b298bd993a1e97540f76a5036127cf163868814e169ec5ea",
+  "scope_note": "Bounded real-corpus implementation milestone validation (100 watsonx docs, 100 TechQA docs, 10-page DataPower slice) \u2014 not official full-corpus TASK-BASE-02 baseline scores.",
+  "validation": {
+    "qdrant_url": "http://localhost:6333",
+    "indexing": {
+      "ibm_watsonx_docs_qa_corpus": {
+        "v0_naive": {
+          "first_run": {
+            "collection_name": "techassist_v0__ibm_watsonx_docs_qa_corpus__v1_1__87f1ea6d",
+            "pipeline_id": "v0_naive",
+            "corpus_id": "ibm_watsonx_docs_qa_corpus",
+            "config_sha256": "87f1ea6dcb8aede413ae05a4f56bbc8dd35a3cb0f929c1de3fa56bd7129f549f",
+            "total_input_chunks": 251,
+            "batches_executed": 4,
+            "batches_skipped_resumed": 0,
+            "chunks_upserted": 251,
+            "wall_time_s": 78.3228,
+            "throughput_chunks_per_sec": 3.2,
+            "dense_cache_hits": 0,
+            "dense_cache_misses": 252,
+            "sparse_cache_hits": 0,
+            "sparse_cache_misses": 0,
+            "peak_rss_mib": 1425.55,
+            "collection_stats": {
+              "exists": true,
+              "status": "green",
+              "points_count": 251,
+              "indexed_vectors_count": 0,
+              "segments_count": 8
+            },
+            "chunking_wall_time_s": 1.57,
+            "input_documents_count": 100,
+            "chunk_count": 251,
+            "max_chunk_total_tokens": 450,
+            "avg_chunk_content_tokens": 365.33
+          },
+          "resume_run": {
+            "batches_executed": 0,
+            "batches_skipped_resumed": 4,
+            "wall_time_s": 0.0226,
+            "collection_stats": {
+              "exists": true,
+              "status": "green",
+              "points_count": 251,
+              "indexed_vectors_count": 0,
+              "segments_count": 8
+            }
+          }
+        },
+        "v1_baseline": {
+          "first_run": {
+            "collection_name": "techassist_v1__ibm_watsonx_docs_qa_corpus__v1_1__6c6d09dc",
+            "pipeline_id": "v1_baseline",
+            "corpus_id": "ibm_watsonx_docs_qa_corpus",
+            "config_sha256": "6c6d09dce5b8bf1f7c684755d5d65f21fb87215373d179b73b12816ec98cbd36",
+            "total_input_chunks": 468,
+            "batches_executed": 8,
+            "batches_skipped_resumed": 0,
+            "chunks_upserted": 468,
+            "wall_time_s": 129.941,
+            "throughput_chunks_per_sec": 3.6,
+            "dense_cache_hits": 12,
+            "dense_cache_misses": 457,
+            "sparse_cache_hits": 11,
+            "sparse_cache_misses": 457,
+            "peak_rss_mib": 1696.16,
+            "collection_stats": {
+              "exists": true,
+              "status": "green",
+              "points_count": 468,
+              "indexed_vectors_count": 463,
+              "segments_count": 8
+            },
+            "chunking_wall_time_s": 1.1679,
+            "input_documents_count": 357,
+            "chunk_count": 468,
+            "max_chunk_total_tokens": 450,
+            "avg_chunk_content_tokens": 178.8
+          },
+          "resume_run": {
+            "batches_executed": 0,
+            "batches_skipped_resumed": 8,
+            "wall_time_s": 0.0152,
+            "collection_stats": {
+              "exists": true,
+              "status": "green",
+              "points_count": 468,
+              "indexed_vectors_count": 463,
+              "segments_count": 8
+            }
+          }
+        }
+      },
+      "nvidia_techqa_rag_eval_corpus": {
+        "v0_naive": {
+          "first_run": {
+            "collection_name": "techassist_v0__nvidia_techqa_rag_eval_corpus__v1_1__87f1ea6d",
+            "pipeline_id": "v0_naive",
+            "corpus_id": "nvidia_techqa_rag_eval_corpus",
+            "config_sha256": "87f1ea6dcb8aede413ae05a4f56bbc8dd35a3cb0f929c1de3fa56bd7129f549f",
+            "total_input_chunks": 507,
+            "batches_executed": 8,
+            "batches_skipped_resumed": 0,
+            "chunks_upserted": 507,
+            "wall_time_s": 150.3754,
+            "throughput_chunks_per_sec": 3.37,
+            "dense_cache_hits": 10,
+            "dense_cache_misses": 498,
+            "sparse_cache_hits": 0,
+            "sparse_cache_misses": 0,
+            "peak_rss_mib": 1696.16,
+            "collection_stats": {
+              "exists": true,
+              "status": "green",
+              "points_count": 507,
+              "indexed_vectors_count": 0,
+              "segments_count": 8
+            },
+            "chunking_wall_time_s": 1.1565,
+            "input_documents_count": 336,
+            "chunk_count": 507,
+            "max_chunk_total_tokens": 450,
+            "avg_chunk_content_tokens": 237.99
+          },
+          "resume_run": {
+            "batches_executed": 0,
+            "batches_skipped_resumed": 8,
+            "wall_time_s": 0.0244,
+            "collection_stats": {
+              "exists": true,
+              "status": "green",
+              "points_count": 507,
+              "indexed_vectors_count": 0,
+              "segments_count": 8
+            }
+          }
+        },
+        "v1_baseline": {
+          "first_run": {
+            "collection_name": "techassist_v1__nvidia_techqa_rag_eval_corpus__v1_1__6c6d09dc",
+            "pipeline_id": "v1_baseline",
+            "corpus_id": "nvidia_techqa_rag_eval_corpus",
+            "config_sha256": "6c6d09dce5b8bf1f7c684755d5d65f21fb87215373d179b73b12816ec98cbd36",
+            "total_input_chunks": 551,
+            "batches_executed": 9,
+            "batches_skipped_resumed": 0,
+            "chunks_upserted": 551,
+            "wall_time_s": 107.3507,
+            "throughput_chunks_per_sec": 5.13,
+            "dense_cache_hits": 187,
+            "dense_cache_misses": 365,
+            "sparse_cache_hits": 34,
+            "sparse_cache_misses": 517,
+            "peak_rss_mib": 2045.81,
+            "collection_stats": {
+              "exists": true,
+              "status": "green",
+              "points_count": 551,
+              "indexed_vectors_count": 549,
+              "segments_count": 8
+            },
+            "chunking_wall_time_s": 1.521,
+            "input_documents_count": 336,
+            "chunk_count": 551,
+            "max_chunk_total_tokens": 450,
+            "avg_chunk_content_tokens": 213.2
+          },
+          "resume_run": {
+            "batches_executed": 0,
+            "batches_skipped_resumed": 9,
+            "wall_time_s": 0.0237,
+            "collection_stats": {
+              "exists": true,
+              "status": "green",
+              "points_count": 551,
+              "indexed_vectors_count": 549,
+              "segments_count": 8
+            }
+          }
+        }
+      },
+      "ibm_redbooks_pdfs": {
+        "v0_naive": {
+          "first_run": {
+            "collection_name": "techassist_v0__ibm_redbooks_pdfs__v1_1__87f1ea6d",
+            "pipeline_id": "v0_naive",
+            "corpus_id": "ibm_redbooks_pdfs",
+            "config_sha256": "87f1ea6dcb8aede413ae05a4f56bbc8dd35a3cb0f929c1de3fa56bd7129f549f",
+            "total_input_chunks": 23,
+            "batches_executed": 1,
+            "batches_skipped_resumed": 0,
+            "chunks_upserted": 23,
+            "wall_time_s": 8.5465,
+            "throughput_chunks_per_sec": 2.69,
+            "dense_cache_hits": 1,
+            "dense_cache_misses": 23,
+            "sparse_cache_hits": 0,
+            "sparse_cache_misses": 0,
+            "peak_rss_mib": 2262.38,
+            "collection_stats": {
+              "exists": true,
+              "status": "green",
+              "points_count": 23,
+              "indexed_vectors_count": 0,
+              "segments_count": 8
+            },
+            "chunking_wall_time_s": 0.0795,
+            "input_documents_count": 10,
+            "chunk_count": 23,
+            "max_chunk_total_tokens": 450,
+            "avg_chunk_content_tokens": 337.61
+          },
+          "resume_run": {
+            "batches_executed": 0,
+            "batches_skipped_resumed": 1,
+            "wall_time_s": 0.0111,
+            "collection_stats": {
+              "exists": true,
+              "status": "green",
+              "points_count": 23,
+              "indexed_vectors_count": 0,
+              "segments_count": 8
+            }
+          }
+        },
+        "v1_baseline": {
+          "first_run": {
+            "collection_name": "techassist_v1__ibm_redbooks_pdfs__v1_1__6c6d09dc",
+            "pipeline_id": "v1_baseline",
+            "corpus_id": "ibm_redbooks_pdfs",
+            "config_sha256": "6c6d09dce5b8bf1f7c684755d5d65f21fb87215373d179b73b12816ec98cbd36",
+            "total_input_chunks": 27,
+            "batches_executed": 1,
+            "batches_skipped_resumed": 0,
+            "chunks_upserted": 27,
+            "wall_time_s": 9.8121,
+            "throughput_chunks_per_sec": 2.75,
+            "dense_cache_hits": 1,
+            "dense_cache_misses": 27,
+            "sparse_cache_hits": 0,
+            "sparse_cache_misses": 27,
+            "peak_rss_mib": 2413.38,
+            "collection_stats": {
+              "exists": true,
+              "status": "green",
+              "points_count": 27,
+              "indexed_vectors_count": 27,
+              "segments_count": 8
+            },
+            "chunking_wall_time_s": 0.1296,
+            "input_documents_count": 10,
+            "chunk_count": 27,
+            "max_chunk_total_tokens": 450,
+            "avg_chunk_content_tokens": 335.56
+          },
+          "resume_run": {
+            "batches_executed": 0,
+            "batches_skipped_resumed": 1,
+            "wall_time_s": 0.0113,
+            "collection_stats": {
+              "exists": true,
+              "status": "green",
+              "points_count": 27,
+              "indexed_vectors_count": 27,
+              "segments_count": 8
+            }
+          }
+        }
+      }
+    },
+    "live_rag_smoke": [
+      {
+        "corpus_id": "ibm_watsonx_docs_qa_corpus",
+        "pipeline_id": "v0_naive",
+        "query": "How can I build and run Decision Optimization Java models in Watson Machine Learning?",
+        "model_id": "command-a-2",
+        "response_model": "command-a-plus-05-2026",
+        "abstained": false,
+        "context_tokens_used": 2926,
+        "retrieval_latency_ms": 553.38,
+        "total_latency_ms": 8200.63,
+        "citation_count": 3,
+        "citations": [
+          {
+            "source_ref": "S1",
+            "rank": 1,
+            "score": 0.846975,
+            "chunk_id": "134EB5D79038B55A3A6AC019016A21EC2B6A1917#section=overview&passage=p0001::c0001",
+            "doc_id": "134EB5D79038B55A3A6AC019016A21EC2B6A1917",
+            "evidence_id": "134EB5D79038B55A3A6AC019016A21EC2B6A1917#section=overview&passage=p0001",
+            "source_format": "txt",
+            "page": null,
+            "section": "Overview",
+            "passage_id": "p0001"
+          },
+          {
+            "source_ref": "S4",
+            "rank": 4,
+            "score": 0.725716,
+            "chunk_id": "167D5677958594BA275E34B8748F7E8091782560#section=overview&passage=p0001::c0003",
+            "doc_id": "167D5677958594BA275E34B8748F7E8091782560",
+            "evidence_id": "167D5677958594BA275E34B8748F7E8091782560#section=overview&passage=p0001",
+            "source_format": "txt",
+            "page": null,
+            "section": "Overview",
+            "passage_id": "p0001"
+          },
+          {
+            "source_ref": "S2",
+            "rank": 2,
+            "score": 0.748569,
+            "chunk_id": "1483016BE71021F31B8193239D319F34D8E01C9C#section=overview&passage=p0001::c0001",
+            "doc_id": "1483016BE71021F31B8193239D319F34D8E01C9C",
+            "evidence_id": "1483016BE71021F31B8193239D319F34D8E01C9C#section=overview&passage=p0001",
+            "source_format": "txt",
+            "page": null,
+            "section": "Overview",
+            "passage_id": "p0001"
+          }
+        ],
+        "top3_retrieved": [
+          {
+            "rank": 1,
+            "score": 0.846975,
+            "chunk_id": "134EB5D79038B55A3A6AC019016A21EC2B6A1917#section=overview&passage=p0001::c0001",
+            "doc_id": "134EB5D79038B55A3A6AC019016A21EC2B6A1917",
+            "evidence_id": "134EB5D79038B55A3A6AC019016A21EC2B6A1917#section=overview&passage=p0001"
+          },
+          {
+            "rank": 2,
+            "score": 0.748569,
+            "chunk_id": "1483016BE71021F31B8193239D319F34D8E01C9C#section=overview&passage=p0001::c0001",
+            "doc_id": "1483016BE71021F31B8193239D319F34D8E01C9C",
+            "evidence_id": "1483016BE71021F31B8193239D319F34D8E01C9C#section=overview&passage=p0001"
+          },
+          {
+            "rank": 3,
+            "score": 0.726849,
+            "chunk_id": "03FF997603B065D2DF1FBB49934CA8C348765ACF#section=overview&passage=p0001::c0001",
+            "doc_id": "03FF997603B065D2DF1FBB49934CA8C348765ACF",
+            "evidence_id": "03FF997603B065D2DF1FBB49934CA8C348765ACF#section=overview&passage=p0001"
+          }
+        ],
+        "cost_usd": 0.0,
+        "answer_preview": "To build and run Decision Optimization Java models in Watson Machine Learning, follow these steps:\n\n1. **Create the model locally** \u2013 Use the Java worker API to build optimization models with OPL, CPLEX, or CP Optimizer Java APIs.\u202f[S1]\n\n2. **Package the model** \u2013 Convert the model into a Watson Machine Learning artifact by packaging it in a\u202f.jar\u202ffi"
+      },
+      {
+        "corpus_id": "ibm_watsonx_docs_qa_corpus",
+        "pipeline_id": "v1_baseline",
+        "query": "How can I build and run Decision Optimization Java models in Watson Machine Learning?",
+        "model_id": "command-a-2",
+        "response_model": "command-a-plus-05-2026",
+        "abstained": false,
+        "context_tokens_used": 2919,
+        "retrieval_latency_ms": 51.94,
+        "total_latency_ms": 10844.94,
+        "citation_count": 3,
+        "citations": [
+          {
+            "source_ref": "S1",
+            "rank": 1,
+            "score": 1.0,
+            "chunk_id": "134EB5D79038B55A3A6AC019016A21EC2B6A1917#section=deploying-java-models-for-decision-optimization&passage=p0001::c0001",
+            "doc_id": "134EB5D79038B55A3A6AC019016A21EC2B6A1917",
+            "evidence_id": "134EB5D79038B55A3A6AC019016A21EC2B6A1917#section=deploying-java-models-for-decision-optimization&passage=p0001",
+            "source_format": "html",
+            "page": null,
+            "section": "Deploying Java models for Decision Optimization",
+            "passage_id": "p0001"
+          },
+          {
+            "source_ref": "S2",
+            "rank": 2,
+            "score": 0.5,
+            "chunk_id": "0EFC1AA12637C84918CEF9FA5DE5DA424822330C#section=create-a-scenario&passage=p0005::c0001",
+            "doc_id": "0EFC1AA12637C84918CEF9FA5DE5DA424822330C",
+            "evidence_id": "0EFC1AA12637C84918CEF9FA5DE5DA424822330C#section=create-a-scenario&passage=p0005",
+            "source_format": "html",
+            "page": null,
+            "section": "Create a Scenario",
+            "passage_id": "p0005"
+          },
+          {
+            "source_ref": "S4",
+            "rank": 4,
+            "score": 0.45,
+            "chunk_id": "167D5677958594BA275E34B8748F7E8091782560#section=run-models&passage=p0007::c0001",
+            "doc_id": "167D5677958594BA275E34B8748F7E8091782560",
+            "evidence_id": "167D5677958594BA275E34B8748F7E8091782560#section=run-models&passage=p0007",
+            "source_format": "html",
+            "page": null,
+            "section": "Run models",
+            "passage_id": "p0007"
+          }
+        ],
+        "top3_retrieved": [
+          {
+            "rank": 1,
+            "score": 1.0,
+            "chunk_id": "134EB5D79038B55A3A6AC019016A21EC2B6A1917#section=deploying-java-models-for-decision-optimization&passage=p0001::c0001",
+            "doc_id": "134EB5D79038B55A3A6AC019016A21EC2B6A1917",
+            "evidence_id": "134EB5D79038B55A3A6AC019016A21EC2B6A1917#section=deploying-java-models-for-decision-optimization&passage=p0001"
+          },
+          {
+            "rank": 2,
+            "score": 0.5,
+            "chunk_id": "0EFC1AA12637C84918CEF9FA5DE5DA424822330C#section=create-a-scenario&passage=p0005::c0001",
+            "doc_id": "0EFC1AA12637C84918CEF9FA5DE5DA424822330C",
+            "evidence_id": "0EFC1AA12637C84918CEF9FA5DE5DA424822330C#section=create-a-scenario&passage=p0005"
+          },
+          {
+            "rank": 3,
+            "score": 0.5,
+            "chunk_id": "167D5677958594BA275E34B8748F7E8091782560#section=decision-optimization-experiment-views-and-scena&passage=p0001::c0001",
+            "doc_id": "167D5677958594BA275E34B8748F7E8091782560",
+            "evidence_id": "167D5677958594BA275E34B8748F7E8091782560#section=decision-optimization-experiment-views-and-scena&passage=p0001"
+          }
+        ],
+        "cost_usd": 0.0,
+        "answer_preview": "We need to answer: \"How can I build and run Decision Optimization Java models in Watson Machine Learning?\" Use only provided excerpts. We need to describe steps: building Java models (using Java APIs OPL, CPLEX, CPO), packaging as .jar, using Java worker boilerplate from GitHub, deploying via Watson Machine Learning REST API. Also possibly using De"
+      },
+      {
+        "corpus_id": "nvidia_techqa_rag_eval_corpus",
+        "pipeline_id": "v0_naive",
+        "query": "Which IBM products or components are affected by PHP or Java vulnerabilities in the security bulletins?",
+        "model_id": "command-a-2",
+        "response_model": "command-a-plus-05-2026",
+        "abstained": false,
+        "context_tokens_used": 914,
+        "retrieval_latency_ms": 1370.3,
+        "total_latency_ms": 6696.12,
+        "citation_count": 0,
+        "citations": [],
+        "top3_retrieved": [
+          {
+            "rank": 1,
+            "score": 0.865118,
+            "chunk_id": "ibm10713539.txt#section=overview&passage=p0001::c0001",
+            "doc_id": "ibm10713539.txt",
+            "evidence_id": "ibm10713539.txt#section=overview&passage=p0001"
+          },
+          {
+            "rank": 2,
+            "score": 0.853339,
+            "chunk_id": "ibm10718297.txt#section=overview&passage=p0001::c0001",
+            "doc_id": "ibm10718297.txt",
+            "evidence_id": "ibm10718297.txt#section=overview&passage=p0001"
+          },
+          {
+            "rank": 3,
+            "score": 0.852084,
+            "chunk_id": "ibm10718851.txt#section=overview&passage=p0001::c0001",
+            "doc_id": "ibm10718851.txt",
+            "evidence_id": "ibm10718851.txt#section=overview&passage=p0001"
+          }
+        ],
+        "cost_usd": 0.0,
+        "answer_preview": "PHP vulnerabilities affect IBM API Connect Developer Portal ("
+      },
+      {
+        "corpus_id": "nvidia_techqa_rag_eval_corpus",
+        "pipeline_id": "v1_baseline",
+        "query": "Which IBM products or components are affected by PHP or Java vulnerabilities in the security bulletins?",
+        "model_id": "command-a-2",
+        "response_model": "command-a-plus-05-2026",
+        "abstained": false,
+        "context_tokens_used": 2123,
+        "retrieval_latency_ms": 688.83,
+        "total_latency_ms": 5445.96,
+        "citation_count": 5,
+        "citations": [
+          {
+            "source_ref": "S1",
+            "rank": 1,
+            "score": 0.75,
+            "chunk_id": "ibm10713449.txt#section=overview&passage=p0001::c0001",
+            "doc_id": "ibm10713449.txt",
+            "evidence_id": "ibm10713449.txt#section=overview&passage=p0001",
+            "source_format": "txt",
+            "page": null,
+            "section": "Overview",
+            "passage_id": "p0001"
+          },
+          {
+            "source_ref": "S2",
+            "rank": 2,
+            "score": 0.666667,
+            "chunk_id": "ibm10718297.txt#section=summary&passage=p0002::c0001",
+            "doc_id": "ibm10718297.txt",
+            "evidence_id": "ibm10718297.txt#section=summary&passage=p0002",
+            "source_format": "txt",
+            "page": null,
+            "section": "Summary",
+            "passage_id": "p0002"
+          },
+          {
+            "source_ref": "S4",
+            "rank": 4,
+            "score": 0.283333,
+            "chunk_id": "ibm10719115.txt#section=summary&passage=p0002::c0001",
+            "doc_id": "ibm10719115.txt",
+            "evidence_id": "ibm10719115.txt#section=summary&passage=p0002",
+            "source_format": "txt",
+            "page": null,
+            "section": "Summary",
+            "passage_id": "p0002"
+          },
+          {
+            "source_ref": "S5",
+            "rank": 5,
+            "score": 0.267857,
+            "chunk_id": "ibm10713539.txt#section=overview&passage=p0001::c0001",
+            "doc_id": "ibm10713539.txt",
+            "evidence_id": "ibm10713539.txt#section=overview&passage=p0001",
+            "source_format": "txt",
+            "page": null,
+            "section": "Overview",
+            "passage_id": "p0001"
+          },
+          {
+            "source_ref": "S7",
+            "rank": 7,
+            "score": 0.242857,
+            "chunk_id": "ibm10718851.txt#section=overview&passage=p0001::c0001",
+            "doc_id": "ibm10718851.txt",
+            "evidence_id": "ibm10718851.txt#section=overview&passage=p0001",
+            "source_format": "txt",
+            "page": null,
+            "section": "Overview",
+            "passage_id": "p0001"
+          }
+        ],
+        "top3_retrieved": [
+          {
+            "rank": 1,
+            "score": 0.75,
+            "chunk_id": "ibm10713449.txt#section=overview&passage=p0001::c0001",
+            "doc_id": "ibm10713449.txt",
+            "evidence_id": "ibm10713449.txt#section=overview&passage=p0001"
+          },
+          {
+            "rank": 2,
+            "score": 0.666667,
+            "chunk_id": "ibm10718297.txt#section=summary&passage=p0002::c0001",
+            "doc_id": "ibm10718297.txt",
+            "evidence_id": "ibm10718297.txt#section=summary&passage=p0002"
+          },
+          {
+            "rank": 3,
+            "score": 0.6,
+            "chunk_id": "ibm10718297.txt#section=overview&passage=p0001::c0001",
+            "doc_id": "ibm10718297.txt",
+            "evidence_id": "ibm10718297.txt#section=overview&passage=p0001"
+          }
+        ],
+        "cost_usd": 0.0,
+        "answer_preview": "The security bulletins identify the following IBM products/components as being impacted by PHP or Java vulnerabilities:\n\n**PHP vulnerabilities**\n- IBM API Connect Developer Portal (part of IBM API Connect) \u2013 affected by multiple PHP vulnerabilities.\u202f[S1]\n\n**Java vulnerabilities**\n- IBM WebSphere Application Server Traditional, IBM WebSphere Applica"
+      }
+    ],
+    "resources": {
+      "qdrant_container_mem": "techassist-qdrant-1 67.66MiB / 2GiB",
+      "embedding_cache_sqlite_bytes": 4845568
+    }
+  }
+}

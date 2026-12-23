@@ -1,0 +1,13 @@
+{
+  "task": "TASK-V2-PHASE6-01",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "71176483-5a8e-48b2-bcbc-457ca435247a",
+  "human": "anubhav",
+  "reason": "Approved TASK-V2-PHASE6-01 as completed retrieval research; 75.08% official pooled Hit@8 V2 candidate preserved as starting point; freezing model selection.",
+  "observed_at": "2026-12-14T12:57:24.584Z",
+  "source_hash": "94ec88d9cde590295012fce34f67183c9f404e720ff265f327adce8054512e76",
+  "config_hash": "847bfc4a51448b6979ff5d14cb31811ed1d127595e48715bae362309406c3261",
+  "reviewed_proofs": "8a1525bdddfd62bd19f3a241815de5daf3a69fd21fd4ee16f45cb87b334ce0ea",
+  "hash": "2097b248d8cd74439ca7bbca3c8a5cc722217b1a7c46643e5969cf145622b95b"
+}

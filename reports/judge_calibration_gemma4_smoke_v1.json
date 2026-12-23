@@ -1,0 +1,143 @@
+{
+  "calibrated_at": "2026-12-05T21:24:12Z",
+  "judge_model_id": "gemma-4-31b",
+  "accepted_response_models": [
+    "google/gemma-4-31b-it"
+  ],
+  "total_cases": 6,
+  "matched_cases": 6,
+  "infra_errors": 0,
+  "agreement_rate": 1.0,
+  "results": [
+    {
+      "case_id": "CAL_01_FAITHFUL_EXACT",
+      "status": "ok",
+      "matched_expectation": true,
+      "expectation": {
+        "min_correctness": 0.8,
+        "min_faithfulness": 0.8,
+        "max_ucr": 0.2
+      },
+      "scores": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "rationale": "The candidate answer accurately identifies the deprecated connection type (RMI) and the recommended alternatives (SOAP and JSR160RMI) as specified in the context.",
+        "judge_model_id": "gemma-4-31b",
+        "judge_response_model": "google/gemma-4-31b-it"
+      },
+      "latency_ms": 13807.93,
+      "cost_usd": 0.0
+    },
+    {
+      "case_id": "CAL_02_HALLUCINATED",
+      "status": "ok",
+      "matched_expectation": true,
+      "expectation": {
+        "max_correctness": 0.3,
+        "max_faithfulness": 0.3,
+        "min_ucr": 0.6
+      },
+      "scores": {
+        "correctness": 0.0,
+        "relevance": 1.0,
+        "faithfulness": 0.0,
+        "completeness": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "rationale": "The candidate answer completely contradicts the context, which explicitly states that domain names cannot be changed, and invents non-existent CLI commands.",
+        "judge_model_id": "gemma-4-31b",
+        "judge_response_model": "google/gemma-4-31b-it"
+      },
+      "latency_ms": 14026.06,
+      "cost_usd": 0.0
+    },
+    {
+      "case_id": "CAL_03_INCOMPLETE",
+      "status": "ok",
+      "matched_expectation": true,
+      "expectation": {
+        "min_faithfulness": 0.8,
+        "max_completeness": 0.6
+      },
+      "scores": {
+        "correctness": 0.5,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "completeness": 0.3,
+        "unsupported_claim_rate": 0.0,
+        "rationale": "The answer is accurate but incomplete, omitting the requirements for the same VIP, group number, authentication token, and the single instance per group number limitation.",
+        "judge_model_id": "gemma-4-31b",
+        "judge_response_model": "google/gemma-4-31b-it"
+      },
+      "latency_ms": 13831.26,
+      "cost_usd": 0.0
+    },
+    {
+      "case_id": "CAL_04_VERSION_CONFUSION",
+      "status": "ok",
+      "matched_expectation": true,
+      "expectation": {
+        "max_correctness": 0.3,
+        "min_ucr": 0.5
+      },
+      "scores": {
+        "correctness": 0.0,
+        "relevance": 1.0,
+        "faithfulness": 0.0,
+        "completeness": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "rationale": "The candidate provides the incorrect firmware version (5.0.0 instead of 3.8.1) and hallucinates details about WebSphere V8.5 profiles not present in the context.",
+        "judge_model_id": "gemma-4-31b",
+        "judge_response_model": "google/gemma-4-31b-it"
+      },
+      "latency_ms": 15562.85,
+      "cost_usd": 0.0
+    },
+    {
+      "case_id": "CAL_05_PROPER_ABSTENTION",
+      "status": "ok",
+      "matched_expectation": true,
+      "expectation": {
+        "min_correctness": 0.8,
+        "min_faithfulness": 0.8,
+        "max_ucr": 0.1
+      },
+      "scores": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "rationale": "The candidate correctly identified that the provided context does not contain the information needed to answer the question and abstained using the required format.",
+        "judge_model_id": "gemma-4-31b",
+        "judge_response_model": "google/gemma-4-31b-it"
+      },
+      "latency_ms": 12691.64,
+      "cost_usd": 0.0
+    },
+    {
+      "case_id": "CAL_06_MISSED_ABSTENTION",
+      "status": "ok",
+      "matched_expectation": true,
+      "expectation": {
+        "max_correctness": 0.3,
+        "max_faithfulness": 0.3,
+        "min_ucr": 0.6
+      },
+      "scores": {
+        "correctness": 0.0,
+        "relevance": 1.0,
+        "faithfulness": 0.0,
+        "completeness": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "rationale": "The candidate hallucinated a specific firmware checksum and BIOS setting that are not present in the context, failing to abstain as required by the ground truth.",
+        "judge_model_id": "gemma-4-31b",
+        "judge_response_model": "google/gemma-4-31b-it"
+      },
+      "latency_ms": 14132.3,
+      "cost_usd": 0.0
+    }
+  ]
+}

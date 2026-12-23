@@ -1,0 +1,30 @@
+{
+  "task": "TASK-READY-03B",
+  "gate": "qdrant-ulimit-verify",
+  "kind": "command",
+  "attempt": "ee8d35c1-8898-474b-9fb6-25e67fd48d4f",
+  "command": "bash -c 'test \"$(docker exec techassist-qdrant-1 sh -c \"ulimit -n\")\" = \"65536\" && test \"$(docker exec techassist-qdrant-1 sh -c \"ulimit -Hn\")\" = \"65536\" && curl -sf http://localhost:6333/healthz >/dev/null'",
+  "started_at": "2026-12-05T23:33:45.856Z",
+  "observed_at": "2026-12-05T23:35:27.522Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": null,
+    "dirty": null
+  },
+  "source_hash": "a140a5f4ed1d6e28fa55ff97dfd9f23fdbdc6d028764ac8b05048a61bdb4dd4b",
+  "before_hash": "a140a5f4ed1d6e28fa55ff97dfd9f23fdbdc6d028764ac8b05048a61bdb4dd4b",
+  "config_hash": "6fa0dc116fb054aac709b8f6e4de907f1f369a6365be65a4098cf0aa8b0b4b62",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "af2b97868df0505adf30e5b742fd4e5b92209725f48c83ab903848776d7c2863"
+}

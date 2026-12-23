@@ -1,0 +1,30 @@
+{
+  "task": "TASK-HW-01",
+  "gate": "hw-benchmark-verify",
+  "kind": "command",
+  "attempt": "615aa761-2f21-4405-a7ae-0970d0188389",
+  "command": "uv run python -m techassist.benchmarks.verify_hardware reports/hardware_benchmark.json",
+  "started_at": "2026-12-05T15:52:13.172Z",
+  "observed_at": "2026-12-05T15:52:52.637Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "Hardware benchmark report verified cleanly: reports/hardware_benchmark.json\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": null,
+    "dirty": null
+  },
+  "source_hash": "208806578812e78ddad9d938ec7f2d6ebc051591b99d589c6bf9758448f63ef5",
+  "before_hash": "208806578812e78ddad9d938ec7f2d6ebc051591b99d589c6bf9758448f63ef5",
+  "config_hash": "81afa77c459a36aaaddbb271fab59470a15f0118bf12e4a0f8c2431239e57407",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "996d37111fef8e0f5f174a912526351ad9552404c89c587a7282ee891d6c219c"
+}

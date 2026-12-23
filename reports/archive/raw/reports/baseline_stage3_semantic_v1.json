@@ -1,0 +1,856 @@
+{
+  "report_version": "v1",
+  "stage": "stage3_provisional_semantic",
+  "generated_at": "2026-12-07T22:51:21Z",
+  "eval_version": "v1.1",
+  "dataset_version": "v1.1",
+  "metric_classification": "provisional_judge_derived_pending_independent_human_validation",
+  "semantic_evaluation_status": "incomplete_provider_quota_blocked",
+  "cached_only_synthesis": true,
+  "ragas_overall_status": "infra_rate_limit_blocked",
+  "deepeval_installed": false,
+  "judge_pin": {
+    "model_id": "gemma-4-31b",
+    "temperature": 0.0,
+    "max_tokens": 2048,
+    "allow_fallback": false,
+    "judge_prompt_hash": "bdd2274b63fb5a967ecb3d9767bc603ba2ef40bbd82f473563e63d86943bd1cf"
+  },
+  "judge_concurrency": 1,
+  "circuit_breaker": {
+    "provider": "freellmapi",
+    "model_id": "gemma-4-31b",
+    "state": "closed",
+    "consecutive_limit_threshold": 3,
+    "trip_immediately_on_provider_limit": true,
+    "consecutive_failures": 0,
+    "total_failures": 0,
+    "skipped_dispatches": 0,
+    "tripped_reason": null
+  },
+  "ragas_config": {
+    "ragas_version": "0.4.4",
+    "metrics": [
+      "faithfulness",
+      "answer_relevancy",
+      "context_precision",
+      "context_recall"
+    ],
+    "samples_per_suite": 5,
+    "ragas_workers": 1,
+    "note": "Each Ragas metric executes 1-3+ internal LLM calls per sample (e.g., claim decomposition + NLI for faithfulness, synthetic Q gen for relevancy), substantially multiplying latency relative to 1-call PinnedLLMJudge."
+  },
+  "overall_judge_reliability": {
+    "metric_status": "provisional_judge_derived",
+    "total_expected": 288,
+    "attempted": 171,
+    "scored_ok": 102,
+    "parse_error_count": 0,
+    "truncated_count": 4,
+    "parse_or_truncation_errors": 4,
+    "infra_error_count": 65,
+    "infra_errors": 65,
+    "skipped_incomplete_stage2": 0,
+    "unattempted_count": 117,
+    "judge_completion_rate": 0.3542,
+    "judge_completion_rate_of_total": 0.3542,
+    "judge_completion_rate_of_attempted": 0.5965,
+    "conditional_scores": {
+      "correctness": 0.8843,
+      "relevance": 1.0,
+      "faithfulness": 0.9647,
+      "completeness": 0.8833,
+      "unsupported_claim_rate": 0.0392,
+      "answerable_correctness": 0.8725,
+      "answerable_faithfulness": 0.9855,
+      "unanswerable_correctness": 0.9091
+    },
+    "cache_hits": 0,
+    "uncached_calls": 106,
+    "judge_latency_uncached_ms": {
+      "count": 102,
+      "mean": 27823.0715,
+      "p50": 17493.75,
+      "p95": 54231.86,
+      "min": 8921.76,
+      "max": 229225.22
+    }
+  },
+  "official_benchmarks": {
+    "techqa_rag_eval_v1.1": {
+      "benchmark_status": "official_approved",
+      "conditions": {
+        "closed_book": {
+          "metric_status": "provisional_judge_derived",
+          "total_expected": 30,
+          "attempted": 30,
+          "scored_ok": 30,
+          "parse_error_count": 0,
+          "truncated_count": 0,
+          "parse_or_truncation_errors": 0,
+          "infra_error_count": 0,
+          "infra_errors": 0,
+          "skipped_incomplete_stage2": 0,
+          "unattempted_count": 0,
+          "judge_completion_rate": 1.0,
+          "judge_completion_rate_of_total": 1.0,
+          "judge_completion_rate_of_attempted": 1.0,
+          "conditional_scores": {
+            "correctness": 1.0,
+            "relevance": 1.0,
+            "faithfulness": 1.0,
+            "completeness": 1.0,
+            "unsupported_claim_rate": 0.0,
+            "answerable_correctness": 1.0,
+            "answerable_faithfulness": 1.0,
+            "unanswerable_correctness": 1.0
+          },
+          "cache_hits": 0,
+          "uncached_calls": 30,
+          "judge_latency_uncached_ms": {
+            "count": 30,
+            "mean": 24604.346,
+            "p50": 13511.275,
+            "p95": 19714.02,
+            "min": 8921.76,
+            "max": 229225.22
+          }
+        },
+        "oracle_context": {
+          "metric_status": "provisional_judge_derived",
+          "total_expected": 30,
+          "attempted": 30,
+          "scored_ok": 30,
+          "parse_error_count": 0,
+          "truncated_count": 0,
+          "parse_or_truncation_errors": 0,
+          "infra_error_count": 0,
+          "infra_errors": 0,
+          "skipped_incomplete_stage2": 0,
+          "unattempted_count": 0,
+          "judge_completion_rate": 1.0,
+          "judge_completion_rate_of_total": 1.0,
+          "judge_completion_rate_of_attempted": 1.0,
+          "conditional_scores": {
+            "correctness": 0.8067,
+            "relevance": 1.0,
+            "faithfulness": 0.9667,
+            "completeness": 0.8067,
+            "unsupported_claim_rate": 0.0333,
+            "answerable_correctness": 0.71,
+            "answerable_faithfulness": 0.95,
+            "unanswerable_correctness": 1.0
+          },
+          "cache_hits": 0,
+          "uncached_calls": 30,
+          "judge_latency_uncached_ms": {
+            "count": 30,
+            "mean": 23913.9593,
+            "p50": 15591.815,
+            "p95": 52689.11,
+            "min": 10225.93,
+            "max": 116687.29
+          }
+        },
+        "v0_naive": {
+          "metric_status": "provisional_judge_derived",
+          "total_expected": 30,
+          "attempted": 30,
+          "scored_ok": 28,
+          "parse_error_count": 0,
+          "truncated_count": 1,
+          "parse_or_truncation_errors": 1,
+          "infra_error_count": 1,
+          "infra_errors": 1,
+          "skipped_incomplete_stage2": 0,
+          "unattempted_count": 0,
+          "judge_completion_rate": 0.9333,
+          "judge_completion_rate_of_total": 0.9333,
+          "judge_completion_rate_of_attempted": 0.9333,
+          "conditional_scores": {
+            "correctness": 0.8214,
+            "relevance": 1.0,
+            "faithfulness": 0.9429,
+            "completeness": 0.8214,
+            "unsupported_claim_rate": 0.0714,
+            "answerable_correctness": 0.8421,
+            "answerable_faithfulness": 1.0,
+            "unanswerable_correctness": 0.7778
+          },
+          "cache_hits": 0,
+          "uncached_calls": 29,
+          "judge_latency_uncached_ms": {
+            "count": 28,
+            "mean": 31468.6621,
+            "p50": 26891.78,
+            "p95": 53524.24,
+            "min": 16045.68,
+            "max": 105552.38
+          }
+        },
+        "v1_baseline": {
+          "metric_status": "provisional_judge_derived",
+          "total_expected": 30,
+          "attempted": 30,
+          "scored_ok": 14,
+          "parse_error_count": 0,
+          "truncated_count": 3,
+          "parse_or_truncation_errors": 3,
+          "infra_error_count": 13,
+          "infra_errors": 13,
+          "skipped_incomplete_stage2": 0,
+          "unattempted_count": 0,
+          "judge_completion_rate": 0.4667,
+          "judge_completion_rate_of_total": 0.4667,
+          "judge_completion_rate_of_attempted": 0.4667,
+          "conditional_scores": {
+            "correctness": 0.9286,
+            "relevance": 1.0,
+            "faithfulness": 0.9286,
+            "completeness": 0.9214,
+            "unsupported_claim_rate": 0.0714,
+            "answerable_correctness": 1.0,
+            "answerable_faithfulness": 1.0,
+            "unanswerable_correctness": 0.75
+          },
+          "cache_hits": 0,
+          "uncached_calls": 17,
+          "judge_latency_uncached_ms": {
+            "count": 14,
+            "mean": 35805.8279,
+            "p50": 30109.445,
+            "p95": 41380.44,
+            "min": 16027.63,
+            "max": 138223.96
+          }
+        }
+      },
+      "paired_v1_vs_v0_judge_correctness": {
+        "n": 12,
+        "v0_mean": 0.6667,
+        "v1_mean": 0.9167,
+        "delta_v1_minus_v0": 0.25,
+        "ci95_low": 0.0,
+        "ci95_high": 0.5,
+        "wins_v1": 3,
+        "ties": 9,
+        "losses_v1": 0,
+        "permutation_p_value": 0.2503
+      },
+      "paired_oracle_vs_closed_book_judge_correctness": {
+        "n": 30,
+        "v0_mean": 1.0,
+        "v1_mean": 0.8067,
+        "delta_v1_minus_v0": -0.1933,
+        "ci95_low": -0.3333,
+        "ci95_high": -0.0667,
+        "wins_v1": 0,
+        "ties": 24,
+        "losses_v1": 6,
+        "permutation_p_value": 0.0308
+      }
+    },
+    "watsonx_docs_qa_v1.1": {
+      "benchmark_status": "official_approved",
+      "conditions": {
+        "closed_book": {
+          "metric_status": "provisional_judge_derived",
+          "total_expected": 18,
+          "attempted": 18,
+          "scored_ok": 0,
+          "parse_error_count": 0,
+          "truncated_count": 0,
+          "parse_or_truncation_errors": 0,
+          "infra_error_count": 18,
+          "infra_errors": 18,
+          "skipped_incomplete_stage2": 0,
+          "unattempted_count": 0,
+          "judge_completion_rate": 0.0,
+          "judge_completion_rate_of_total": 0.0,
+          "judge_completion_rate_of_attempted": 0.0,
+          "conditional_scores": {},
+          "cache_hits": 0,
+          "uncached_calls": 0,
+          "judge_latency_uncached_ms": {
+            "count": 0,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "min": null,
+            "max": null
+          }
+        },
+        "oracle_context": {
+          "metric_status": "provisional_judge_derived",
+          "total_expected": 18,
+          "attempted": 18,
+          "scored_ok": 0,
+          "parse_error_count": 0,
+          "truncated_count": 0,
+          "parse_or_truncation_errors": 0,
+          "infra_error_count": 18,
+          "infra_errors": 18,
+          "skipped_incomplete_stage2": 0,
+          "unattempted_count": 0,
+          "judge_completion_rate": 0.0,
+          "judge_completion_rate_of_total": 0.0,
+          "judge_completion_rate_of_attempted": 0.0,
+          "conditional_scores": {},
+          "cache_hits": 0,
+          "uncached_calls": 0,
+          "judge_latency_uncached_ms": {
+            "count": 0,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "min": null,
+            "max": null
+          }
+        },
+        "v0_naive": {
+          "metric_status": "provisional_judge_derived",
+          "total_expected": 18,
+          "attempted": 15,
+          "scored_ok": 0,
+          "parse_error_count": 0,
+          "truncated_count": 0,
+          "parse_or_truncation_errors": 0,
+          "infra_error_count": 15,
+          "infra_errors": 15,
+          "skipped_incomplete_stage2": 0,
+          "unattempted_count": 3,
+          "judge_completion_rate": 0.0,
+          "judge_completion_rate_of_total": 0.0,
+          "judge_completion_rate_of_attempted": 0.0,
+          "conditional_scores": {},
+          "cache_hits": 0,
+          "uncached_calls": 0,
+          "judge_latency_uncached_ms": {
+            "count": 0,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "min": null,
+            "max": null
+          }
+        },
+        "v1_baseline": {
+          "metric_status": "provisional_judge_derived",
+          "total_expected": 18,
+          "attempted": 0,
+          "scored_ok": 0,
+          "parse_error_count": 0,
+          "truncated_count": 0,
+          "parse_or_truncation_errors": 0,
+          "infra_error_count": 0,
+          "infra_errors": 0,
+          "skipped_incomplete_stage2": 0,
+          "unattempted_count": 18,
+          "judge_completion_rate": 0.0,
+          "judge_completion_rate_of_total": 0.0,
+          "judge_completion_rate_of_attempted": 0.0,
+          "conditional_scores": {},
+          "cache_hits": 0,
+          "uncached_calls": 0,
+          "judge_latency_uncached_ms": {
+            "count": 0,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "min": null,
+            "max": null
+          }
+        }
+      },
+      "paired_v1_vs_v0_judge_correctness": {
+        "n": 0,
+        "v0_mean": null,
+        "v1_mean": null,
+        "delta_v1_minus_v0": null,
+        "ci95_low": null,
+        "ci95_high": null,
+        "wins_v1": 0,
+        "ties": 0,
+        "losses_v1": 0,
+        "permutation_p_value": null
+      },
+      "paired_oracle_vs_closed_book_judge_correctness": {
+        "n": 0,
+        "v0_mean": null,
+        "v1_mean": null,
+        "delta_v1_minus_v0": null,
+        "ci95_low": null,
+        "ci95_high": null,
+        "wins_v1": 0,
+        "ties": 0,
+        "losses_v1": 0,
+        "permutation_p_value": null
+      }
+    },
+    "official_pooled": {
+      "closed_book": {
+        "metric_status": "provisional_judge_derived",
+        "total_expected": 48,
+        "attempted": 48,
+        "scored_ok": 30,
+        "parse_error_count": 0,
+        "truncated_count": 0,
+        "parse_or_truncation_errors": 0,
+        "infra_error_count": 18,
+        "infra_errors": 18,
+        "skipped_incomplete_stage2": 0,
+        "unattempted_count": 0,
+        "judge_completion_rate": 0.625,
+        "judge_completion_rate_of_total": 0.625,
+        "judge_completion_rate_of_attempted": 0.625,
+        "conditional_scores": {
+          "correctness": 1.0,
+          "relevance": 1.0,
+          "faithfulness": 1.0,
+          "completeness": 1.0,
+          "unsupported_claim_rate": 0.0,
+          "answerable_correctness": 1.0,
+          "answerable_faithfulness": 1.0,
+          "unanswerable_correctness": 1.0
+        },
+        "cache_hits": 0,
+        "uncached_calls": 30,
+        "judge_latency_uncached_ms": {
+          "count": 30,
+          "mean": 24604.346,
+          "p50": 13511.275,
+          "p95": 19714.02,
+          "min": 8921.76,
+          "max": 229225.22
+        }
+      },
+      "oracle_context": {
+        "metric_status": "provisional_judge_derived",
+        "total_expected": 48,
+        "attempted": 48,
+        "scored_ok": 30,
+        "parse_error_count": 0,
+        "truncated_count": 0,
+        "parse_or_truncation_errors": 0,
+        "infra_error_count": 18,
+        "infra_errors": 18,
+        "skipped_incomplete_stage2": 0,
+        "unattempted_count": 0,
+        "judge_completion_rate": 0.625,
+        "judge_completion_rate_of_total": 0.625,
+        "judge_completion_rate_of_attempted": 0.625,
+        "conditional_scores": {
+          "correctness": 0.8067,
+          "relevance": 1.0,
+          "faithfulness": 0.9667,
+          "completeness": 0.8067,
+          "unsupported_claim_rate": 0.0333,
+          "answerable_correctness": 0.71,
+          "answerable_faithfulness": 0.95,
+          "unanswerable_correctness": 1.0
+        },
+        "cache_hits": 0,
+        "uncached_calls": 30,
+        "judge_latency_uncached_ms": {
+          "count": 30,
+          "mean": 23913.9593,
+          "p50": 15591.815,
+          "p95": 52689.11,
+          "min": 10225.93,
+          "max": 116687.29
+        }
+      },
+      "v0_naive": {
+        "metric_status": "provisional_judge_derived",
+        "total_expected": 48,
+        "attempted": 45,
+        "scored_ok": 28,
+        "parse_error_count": 0,
+        "truncated_count": 1,
+        "parse_or_truncation_errors": 1,
+        "infra_error_count": 16,
+        "infra_errors": 16,
+        "skipped_incomplete_stage2": 0,
+        "unattempted_count": 3,
+        "judge_completion_rate": 0.5833,
+        "judge_completion_rate_of_total": 0.5833,
+        "judge_completion_rate_of_attempted": 0.6222,
+        "conditional_scores": {
+          "correctness": 0.8214,
+          "relevance": 1.0,
+          "faithfulness": 0.9429,
+          "completeness": 0.8214,
+          "unsupported_claim_rate": 0.0714,
+          "answerable_correctness": 0.8421,
+          "answerable_faithfulness": 1.0,
+          "unanswerable_correctness": 0.7778
+        },
+        "cache_hits": 0,
+        "uncached_calls": 29,
+        "judge_latency_uncached_ms": {
+          "count": 28,
+          "mean": 31468.6621,
+          "p50": 26891.78,
+          "p95": 53524.24,
+          "min": 16045.68,
+          "max": 105552.38
+        }
+      },
+      "v1_baseline": {
+        "metric_status": "provisional_judge_derived",
+        "total_expected": 48,
+        "attempted": 30,
+        "scored_ok": 14,
+        "parse_error_count": 0,
+        "truncated_count": 3,
+        "parse_or_truncation_errors": 3,
+        "infra_error_count": 13,
+        "infra_errors": 13,
+        "skipped_incomplete_stage2": 0,
+        "unattempted_count": 18,
+        "judge_completion_rate": 0.2917,
+        "judge_completion_rate_of_total": 0.2917,
+        "judge_completion_rate_of_attempted": 0.4667,
+        "conditional_scores": {
+          "correctness": 0.9286,
+          "relevance": 1.0,
+          "faithfulness": 0.9286,
+          "completeness": 0.9214,
+          "unsupported_claim_rate": 0.0714,
+          "answerable_correctness": 1.0,
+          "answerable_faithfulness": 1.0,
+          "unanswerable_correctness": 0.75
+        },
+        "cache_hits": 0,
+        "uncached_calls": 17,
+        "judge_latency_uncached_ms": {
+          "count": 14,
+          "mean": 35805.8279,
+          "p50": 30109.445,
+          "p95": 41380.44,
+          "min": 16027.63,
+          "max": 138223.96
+        }
+      }
+    }
+  },
+  "provisional_benchmarks": {
+    "redbooks_eval_v1": {
+      "benchmark_status": "provisional_pending_human_review",
+      "conditions": {
+        "closed_book": {
+          "metric_status": "provisional_judge_derived",
+          "total_expected": 24,
+          "attempted": 0,
+          "scored_ok": 0,
+          "parse_error_count": 0,
+          "truncated_count": 0,
+          "parse_or_truncation_errors": 0,
+          "infra_error_count": 0,
+          "infra_errors": 0,
+          "skipped_incomplete_stage2": 0,
+          "unattempted_count": 24,
+          "judge_completion_rate": 0.0,
+          "judge_completion_rate_of_total": 0.0,
+          "judge_completion_rate_of_attempted": 0.0,
+          "conditional_scores": {},
+          "cache_hits": 0,
+          "uncached_calls": 0,
+          "judge_latency_uncached_ms": {
+            "count": 0,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "min": null,
+            "max": null
+          }
+        },
+        "oracle_context": {
+          "metric_status": "provisional_judge_derived",
+          "total_expected": 24,
+          "attempted": 0,
+          "scored_ok": 0,
+          "parse_error_count": 0,
+          "truncated_count": 0,
+          "parse_or_truncation_errors": 0,
+          "infra_error_count": 0,
+          "infra_errors": 0,
+          "skipped_incomplete_stage2": 0,
+          "unattempted_count": 24,
+          "judge_completion_rate": 0.0,
+          "judge_completion_rate_of_total": 0.0,
+          "judge_completion_rate_of_attempted": 0.0,
+          "conditional_scores": {},
+          "cache_hits": 0,
+          "uncached_calls": 0,
+          "judge_latency_uncached_ms": {
+            "count": 0,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "min": null,
+            "max": null
+          }
+        },
+        "v0_naive": {
+          "metric_status": "provisional_judge_derived",
+          "total_expected": 24,
+          "attempted": 0,
+          "scored_ok": 0,
+          "parse_error_count": 0,
+          "truncated_count": 0,
+          "parse_or_truncation_errors": 0,
+          "infra_error_count": 0,
+          "infra_errors": 0,
+          "skipped_incomplete_stage2": 0,
+          "unattempted_count": 24,
+          "judge_completion_rate": 0.0,
+          "judge_completion_rate_of_total": 0.0,
+          "judge_completion_rate_of_attempted": 0.0,
+          "conditional_scores": {},
+          "cache_hits": 0,
+          "uncached_calls": 0,
+          "judge_latency_uncached_ms": {
+            "count": 0,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "min": null,
+            "max": null
+          }
+        },
+        "v1_baseline": {
+          "metric_status": "provisional_judge_derived",
+          "total_expected": 24,
+          "attempted": 0,
+          "scored_ok": 0,
+          "parse_error_count": 0,
+          "truncated_count": 0,
+          "parse_or_truncation_errors": 0,
+          "infra_error_count": 0,
+          "infra_errors": 0,
+          "skipped_incomplete_stage2": 0,
+          "unattempted_count": 24,
+          "judge_completion_rate": 0.0,
+          "judge_completion_rate_of_total": 0.0,
+          "judge_completion_rate_of_attempted": 0.0,
+          "conditional_scores": {},
+          "cache_hits": 0,
+          "uncached_calls": 0,
+          "judge_latency_uncached_ms": {
+            "count": 0,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "min": null,
+            "max": null
+          }
+        }
+      },
+      "paired_v1_vs_v0_judge_correctness": {
+        "n": 0,
+        "v0_mean": null,
+        "v1_mean": null,
+        "delta_v1_minus_v0": null,
+        "ci95_low": null,
+        "ci95_high": null,
+        "wins_v1": 0,
+        "ties": 0,
+        "losses_v1": 0,
+        "permutation_p_value": null
+      },
+      "paired_oracle_vs_closed_book_judge_correctness": {
+        "n": 0,
+        "v0_mean": null,
+        "v1_mean": null,
+        "delta_v1_minus_v0": null,
+        "ci95_low": null,
+        "ci95_high": null,
+        "wins_v1": 0,
+        "ties": 0,
+        "losses_v1": 0,
+        "permutation_p_value": null
+      }
+    }
+  },
+  "ragas_evaluation": {
+    "overall_status": "infra_rate_limit_blocked",
+    "official_benchmarks": {
+      "techqa_rag_eval_v1.1": {
+        "v0_naive": {
+          "suite_id": "techqa_rag_eval_v1.1",
+          "benchmark_status": "official_approved",
+          "condition": "v0_naive",
+          "sample_qids": [
+            "DEV_Q077",
+            "DEV_Q158",
+            "DEV_Q193",
+            "DEV_Q206",
+            "DEV_Q290"
+          ],
+          "sample_count": 5,
+          "ragas_version": "0.4.4",
+          "judge_model_id": "gemma-4-31b",
+          "status": "infra_rate_limit_blocked",
+          "scores": {},
+          "valid_counts_by_metric": {
+            "faithfulness": 0,
+            "answer_relevancy": 0,
+            "context_precision": 0,
+            "context_recall": 0
+          },
+          "wall_time_s": 0.0,
+          "error": "Blocked by FreeLLMAPI provider_limit HTTP 429 exhaustion on pinned gemma-4-31b without Retry-After; preserved unexecuted for resumable completion."
+        },
+        "v1_baseline": {
+          "suite_id": "techqa_rag_eval_v1.1",
+          "benchmark_status": "official_approved",
+          "condition": "v1_baseline",
+          "sample_qids": [
+            "DEV_Q077",
+            "DEV_Q158",
+            "DEV_Q193",
+            "DEV_Q206",
+            "DEV_Q290"
+          ],
+          "sample_count": 5,
+          "ragas_version": "0.4.4",
+          "judge_model_id": "gemma-4-31b",
+          "status": "infra_rate_limit_blocked",
+          "scores": {},
+          "valid_counts_by_metric": {
+            "faithfulness": 0,
+            "answer_relevancy": 0,
+            "context_precision": 0,
+            "context_recall": 0
+          },
+          "wall_time_s": 0.0,
+          "error": "Blocked by FreeLLMAPI provider_limit HTTP 429 exhaustion on pinned gemma-4-31b without Retry-After; preserved unexecuted for resumable completion."
+        }
+      },
+      "watsonx_docs_qa_v1.1": {
+        "v0_naive": {
+          "suite_id": "watsonx_docs_qa_v1.1",
+          "benchmark_status": "official_approved",
+          "condition": "v0_naive",
+          "sample_qids": [
+            "train_10",
+            "train_11",
+            "train_18",
+            "train_19",
+            "train_22"
+          ],
+          "sample_count": 5,
+          "ragas_version": "0.4.4",
+          "judge_model_id": "gemma-4-31b",
+          "status": "infra_rate_limit_blocked",
+          "scores": {},
+          "valid_counts_by_metric": {
+            "faithfulness": 0,
+            "answer_relevancy": 0,
+            "context_precision": 0,
+            "context_recall": 0
+          },
+          "wall_time_s": 0.0,
+          "error": "Blocked by FreeLLMAPI provider_limit HTTP 429 exhaustion on pinned gemma-4-31b without Retry-After; preserved unexecuted for resumable completion."
+        },
+        "v1_baseline": {
+          "suite_id": "watsonx_docs_qa_v1.1",
+          "benchmark_status": "official_approved",
+          "condition": "v1_baseline",
+          "sample_qids": [
+            "train_10",
+            "train_11",
+            "train_18",
+            "train_19",
+            "train_22"
+          ],
+          "sample_count": 5,
+          "ragas_version": "0.4.4",
+          "judge_model_id": "gemma-4-31b",
+          "status": "infra_rate_limit_blocked",
+          "scores": {},
+          "valid_counts_by_metric": {
+            "faithfulness": 0,
+            "answer_relevancy": 0,
+            "context_precision": 0,
+            "context_recall": 0
+          },
+          "wall_time_s": 0.0,
+          "error": "Blocked by FreeLLMAPI provider_limit HTTP 429 exhaustion on pinned gemma-4-31b without Retry-After; preserved unexecuted for resumable completion."
+        }
+      }
+    },
+    "provisional_benchmarks": {
+      "redbooks_eval_v1": {
+        "v0_naive": {
+          "suite_id": "redbooks_eval_v1",
+          "benchmark_status": "provisional_pending_human_review",
+          "condition": "v0_naive",
+          "sample_qids": [
+            "RB_Q009",
+            "RB_Q013",
+            "RB_Q015",
+            "RB_Q019",
+            "RB_Q020"
+          ],
+          "sample_count": 5,
+          "ragas_version": "0.4.4",
+          "judge_model_id": "gemma-4-31b",
+          "status": "infra_rate_limit_blocked",
+          "scores": {},
+          "valid_counts_by_metric": {
+            "faithfulness": 0,
+            "answer_relevancy": 0,
+            "context_precision": 0,
+            "context_recall": 0
+          },
+          "wall_time_s": 0.0,
+          "error": "Blocked by FreeLLMAPI provider_limit HTTP 429 exhaustion on pinned gemma-4-31b without Retry-After; preserved unexecuted for resumable completion."
+        },
+        "v1_baseline": {
+          "suite_id": "redbooks_eval_v1",
+          "benchmark_status": "provisional_pending_human_review",
+          "condition": "v1_baseline",
+          "sample_qids": [
+            "RB_Q009",
+            "RB_Q013",
+            "RB_Q015",
+            "RB_Q019",
+            "RB_Q020"
+          ],
+          "sample_count": 5,
+          "ragas_version": "0.4.4",
+          "judge_model_id": "gemma-4-31b",
+          "status": "infra_rate_limit_blocked",
+          "scores": {},
+          "valid_counts_by_metric": {
+            "faithfulness": 0,
+            "answer_relevancy": 0,
+            "context_precision": 0,
+            "context_recall": 0
+          },
+          "wall_time_s": 0.0,
+          "error": "Blocked by FreeLLMAPI provider_limit HTTP 429 exhaustion on pinned gemma-4-31b without Retry-After; preserved unexecuted for resumable completion."
+        }
+      }
+    }
+  },
+  "cache_preservation": {
+    "stage2_jsonl_dir": ".cache/evaluation/baseline_v0_v1/stage2_generation",
+    "stage2_sqlite_cache": ".cache/evaluation/response_cache.sqlite",
+    "stage3_jsonl_dir": ".cache/evaluation/baseline_v0_v1/stage3_semantic",
+    "stage3_sqlite_cache": ".cache/evaluation/judge_cache.sqlite",
+    "preserved_stage2_completed": 288,
+    "preserved_judge_scored_ok": 102,
+    "mutated_during_synthesis": false
+  },
+  "runtime_accounting": {
+    "judge_wall_time_s": 0.02,
+    "ragas_wall_time_s": 0.01,
+    "total_stage3_wall_time_s": 0.03,
+    "note": "Synthesized offline from cached Stage 3a JSONLs with 0 API calls."
+  },
+  "peak_rss_mib": 332.85,
+  "cost_usd": 0.0
+}

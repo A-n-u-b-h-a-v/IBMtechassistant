@@ -1,0 +1,20 @@
+config_version: v1.1
+gateway_name: freellmapi
+provider_name: freellmapi_gateway
+base_url: http://127.0.0.1:3001/v1
+model_id: gemma-4-31b
+accepted_response_models:
+- google/gemma-4-31b-it
+temperature: 0.0
+max_tokens: 2048
+seed: 42
+timeout_s: 90.0
+max_retries: 3
+allow_fallback: false
+cost_tier: free
+extra_body: {}
+verified_at: '2026-12-05T22:03:50Z'
+feasibility_report_path: reports/llm_feasibility.json
+feasibility_report_sha256: 62581195a312069830d3dcaa009c7891f5f9cb0bacad4eb720432bdd20190fb6
+generation_reliability_report_path: reports/sustainability_pilot_sensenova_v1.json
+generation_reliability_report_sha256: c09adc049b3c759efeb194b89a713495c7f6abe432933ebea64e604a98f7c98e

@@ -1,0 +1,50 @@
+config_version: v2.0-doc2-p0
+pipeline_id: v2_doc2
+frozen: true
+dataset_version: v1.1
+ingestion_config: configs/ingestion.v1.2.yaml
+ingestion_profile: v1_2_fixed
+llm_pin_config: configs/llm_pin.yaml
+prompt_version: grounded_qa_v1
+embedding:
+  model_name: voyage-4-nano
+  dimension: 1024
+  distance: cosine
+  max_input_tokens: 2048
+  special_tokens_overhead: 2
+  cache_dir: .cache/embeddings
+chunking:
+  strategy: boundary_aware
+  chunk_size_tokens: 448
+  chunk_overlap_tokens: 64
+  hard_max_tokens: 512
+  preserve_boundaries: true
+  include_title_and_breadcrumbs: true
+retrieval:
+  mode: hybrid_rrf
+  top_k: 8
+  prefetch_limit: 24
+  dense_vector_name: dense
+  sparse_enabled: true
+  sparse_model_name: technical_bm25
+  sparse_vector_name: sparse
+  fusion: rrf
+  fusion_mode: client_rrf
+  rrf_k: 60
+  dense_weight: 1.0
+  sparse_weight: 1.0
+  max_per_doc: 2
+  pdf_page_dedup: true
+generation:
+  max_context_tokens: 3000
+  cite_format: bracket_source_id
+  compact_context_headers: true
+qdrant:
+  url: http://localhost:6333
+  collection_prefix: techassist_v2_cand
+  upsert_batch_size: 64
+  checkpoint_root: .cache/indexing
+v2_features:
+  reranking_enabled: false
+  query_rewriting_enabled: false
+  langgraph_enabled: false

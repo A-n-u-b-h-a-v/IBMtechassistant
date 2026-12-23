@@ -1,0 +1,30 @@
+{
+  "task": "TASK-READY-05",
+  "gate": "baseline-readiness-gate",
+  "kind": "command",
+  "attempt": "510c5bab-12fe-4468-980c-8f3ba9fd3af1",
+  "command": "uv run python -m techassist.observability.verify_baseline_readiness --report reports/baseline_readiness_gate.json",
+  "started_at": "2026-12-07T14:08:47.569Z",
+  "observed_at": "2026-12-07T14:11:10.707Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "{\n  \"gate_name\": \"TASK-READY-05_baseline_readiness_gate\",\n  \"gate_status\": \"ready_for_human_review\",\n  \"all_checks_passed\": true,\n  \"total_points\": 288137,\n  \"langfuse_status\": \"active_hosted\",\n  \"remote_trace_verified\": true,\n  \"redbooks_meaningful_evidence_lost\": false,\n  \"retrieval_only_llm_calls\": 0,\n  \"cost_usd\": 0.0,\n  \"report_path\": \"reports/baseline_readiness_gate.json\"\n}\n",
+  "stderr": "",
+  "failure": "source-mutated",
+  "receipt": null,
+  "revision": {
+    "commit": null,
+    "dirty": null
+  },
+  "source_hash": "0c45c864671e4286dfa8566ae4c54835430d7e71cf816c5b9dce0d2a731c8e16",
+  "before_hash": "4799d6e586fcedc1f62ba42267caa94bb3fa3e5ed358b366333456d3ccb8fef6",
+  "config_hash": "a23b829173d70e01158d01b18a1541ab3eaa29ac62a4d4ecbe0a2cc2003464ea",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "f392b141be1b5999720098c826daab4e30a08b0e08b3ede11afbd8f73cef7619"
+}

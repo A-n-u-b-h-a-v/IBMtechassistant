@@ -1,0 +1,30 @@
+{
+  "generated_at": "2026-12-13T12:30:18Z",
+  "watsonx_sample_100": {
+    "docs_with_dl_tag": 3,
+    "v1_total_chars": 356704,
+    "v12_total_chars": 371806,
+    "char_delta": 15102,
+    "docs_with_context_breadcrumb": 293,
+    "chunks_count": 476,
+    "max_chunk_content_tokens": 448
+  },
+  "redbooks_sample_10p": {
+    "pdf_name": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+    "pages_parsed": 10,
+    "pages_with_running_headings": 10,
+    "pages_with_multipage_span": 2,
+    "chunks_count": 35,
+    "max_chunk_content_tokens": 448
+  },
+  "techqa_sample_500": {
+    "v1_chunks": 2912,
+    "v12_chunks": 3024,
+    "unique_v12_chunks": 2968,
+    "dense_cache_hits": 581,
+    "dense_cache_hit_rate": 0.1958,
+    "sparse_cache_hits": 581,
+    "sparse_cache_hit_rate": 0.1958,
+    "max_chunk_content_tokens": 448
+  }
+}

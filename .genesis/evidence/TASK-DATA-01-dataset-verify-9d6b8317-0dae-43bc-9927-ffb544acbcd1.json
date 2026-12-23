@@ -1,0 +1,32 @@
+{
+  "task": "TASK-DATA-01",
+  "gate": "dataset-verify",
+  "kind": "command",
+  "attempt": "9d6b8317-0dae-43bc-9927-ffb544acbcd1",
+  "command": "uv run python -m techassist.datasets.verify --manifests data/manifests",
+  "started_at": "2026-12-05T14:42:34.192Z",
+  "observed_at": "2026-12-05T14:43:16.274Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "Dataset manifests verified cleanly: data/manifests\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": null,
+    "dirty": null
+  },
+  "source_hash": "8dde4a45b11fbfe908f3a7423e2c553f6525d5223663055cb63c8693e55680f4",
+  "before_hash": "8dde4a45b11fbfe908f3a7423e2c553f6525d5223663055cb63c8693e55680f4",
+  "config_hash": "ce779110647808fb76bc0f0af4f880ffa811708abcb7bf23cabcc125922945f4",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {
+      "HF_TOKEN": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74"
+    }
+  },
+  "hash": "501aec71971eb0c08724ebe1647f815dfdf41d0c702bed92adac77de5987c531"
+}

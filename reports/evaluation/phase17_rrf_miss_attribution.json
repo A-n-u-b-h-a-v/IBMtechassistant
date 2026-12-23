@@ -1,0 +1,2555 @@
+{
+  "experiment": "phase17_rrf_miss_attribution",
+  "collection": "techqa_wholedoc_v3_1024d",
+  "cost_usd": 0.0,
+  "llm_calls": 0,
+  "held_out_accessed": false,
+  "dev455_summary": {
+    "n_answerable": 306,
+    "rrf48_hit_count": 262,
+    "rrf48_hit_rate": 0.8562,
+    "rrf48_miss_count": 44,
+    "swg1_rrf48_misses": 2,
+    "mean_rrf48_pool_size": 40.04,
+    "recall_at_k": {
+      "dense": {
+        "8": 0.7092,
+        "24": 0.8105,
+        "48": 0.8627,
+        "100": 0.8889,
+        "200": 0.9183,
+        "500": 0.9673
+      },
+      "bm25": {
+        "8": 0.6699,
+        "24": 0.7484,
+        "48": 0.7941,
+        "100": 0.8464,
+        "200": 0.8856,
+        "500": 0.9248
+      },
+      "rrf_2k": {
+        "24": 0.8562,
+        "48": 0.9052,
+        "100": 0.9248,
+        "200": 0.9477,
+        "500": 0.9804
+      }
+    },
+    "miss_cause_counts": {
+      "both_top25_100": 11,
+      "both_top101_500": 8,
+      "dense_top25_100_bm25_weak": 6,
+      "bm25_top25_100_dense_weak": 4,
+      "dense_top101_500_bm25_gt500": 9,
+      "deep_miss_both_gt500": 6
+    },
+    "features_hits": {
+      "mean_q_chars": 346.8,
+      "median_q_chars": 284.0,
+      "dup_title_rate": 0.1718,
+      "log_lines_rate": 0.0153,
+      "mean_tok_overlap": 0.572,
+      "multipart_gold_rate": 0.1565,
+      "mean_gold_cos": 0.6941,
+      "mean_cos_gap_to_r1": 0.0184
+    },
+    "features_misses": {
+      "mean_q_chars": 380.6,
+      "median_q_chars": 354.5,
+      "dup_title_rate": 0.25,
+      "log_lines_rate": 0.0227,
+      "mean_tok_overlap": 0.305,
+      "multipart_gold_rate": 0.1591,
+      "mean_gold_cos": 0.5807,
+      "mean_cos_gap_to_r1": 0.1314
+    }
+  },
+  "spotlight_10_misses": [
+    {
+      "split": "dev60",
+      "question_id": "DEV_Q067",
+      "gold_docs": [
+        "swg21615427.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": 204,
+      "bm25_rank": null,
+      "gold_cos": 0.5406,
+      "r1_cos": 0.7733,
+      "cos_gap_to_r1": 0.2327,
+      "rrf48_pool_size": 43,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": false,
+        "100": false,
+        "200": false,
+        "500": true
+      },
+      "cause": "dense_top101_500_bm25_gt500",
+      "features": {
+        "q_chars": 1729,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": true,
+        "tech_ids_in_query": [
+          "CWLND0004W",
+          "WSVR0605W"
+        ],
+        "tech_ids_in_gold_count": "0/2",
+        "tech_ids_missing_from_gold": [
+          "CWLND0004W",
+          "WSVR0605W"
+        ],
+        "query_token_overlap_in_gold": 0.07,
+        "sample_query_tokens_missing_in_gold": [
+          "0000001f",
+          "00000022",
+          "193",
+          "545",
+          "566",
+          "611",
+          "654582",
+          "662",
+          "709",
+          "749",
+          "810",
+          "896"
+        ]
+      }
+    },
+    {
+      "split": "dev60",
+      "question_id": "TRAIN_Q033",
+      "gold_docs": [
+        "swg21591076.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": 398,
+      "bm25_rank": 181,
+      "gold_cos": 0.3728,
+      "r1_cos": 0.6245,
+      "cos_gap_to_r1": 0.2517,
+      "rrf48_pool_size": 34,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": false,
+        "100": false,
+        "200": true,
+        "500": true
+      },
+      "cause": "both_top101_500",
+      "features": {
+        "q_chars": 94,
+        "title_duplicated_in_body": true,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [],
+        "tech_ids_in_gold_count": "0/0",
+        "tech_ids_missing_from_gold": [],
+        "query_token_overlap_in_gold": 0.4,
+        "sample_query_tokens_missing_in_gold": [
+          "changing",
+          "fail",
+          "reports"
+        ]
+      }
+    },
+    {
+      "split": "dev60",
+      "question_id": "TRAIN_Q121",
+      "gold_docs": [
+        "swg21514810.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": null,
+      "bm25_rank": 27,
+      "gold_cos": null,
+      "r1_cos": 0.7017,
+      "cos_gap_to_r1": null,
+      "rrf48_pool_size": 38,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": true,
+        "100": true,
+        "200": true,
+        "500": true
+      },
+      "cause": "bm25_top25_100_dense_weak",
+      "features": {
+        "q_chars": 493,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [
+          "-fo-memory",
+          "-of-memory",
+          "3.9",
+          "ncp_poller"
+        ],
+        "tech_ids_in_gold_count": "2/4",
+        "tech_ids_missing_from_gold": [
+          "-fo-memory",
+          "-of-memory"
+        ],
+        "query_token_overlap_in_gold": 0.051,
+        "sample_query_tokens_missing_in_gold": [
+          "2016-04-11t03",
+          "3.9",
+          "31869t",
+          "386",
+          "action",
+          "amount",
+          "application",
+          "bit",
+          "called",
+          "criverror.cc",
+          "data",
+          "even"
+        ]
+      }
+    },
+    {
+      "split": "dev60",
+      "question_id": "TRAIN_Q352",
+      "gold_docs": [
+        "swg21425772.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": 257,
+      "bm25_rank": null,
+      "gold_cos": 0.4531,
+      "r1_cos": 0.6309,
+      "cos_gap_to_r1": 0.1778,
+      "rrf48_pool_size": 33,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": false,
+        "100": false,
+        "200": false,
+        "500": true
+      },
+      "cause": "dense_top101_500_bm25_gt500",
+      "features": {
+        "q_chars": 195,
+        "title_duplicated_in_body": true,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [],
+        "tech_ids_in_gold_count": "0/0",
+        "tech_ids_missing_from_gold": [],
+        "query_token_overlap_in_gold": 0.25,
+        "sample_query_tokens_missing_in_gold": [
+          "application",
+          "create",
+          "delimeter",
+          "file",
+          "flat",
+          "hex05"
+        ]
+      }
+    },
+    {
+      "split": "dev60",
+      "question_id": "TRAIN_Q478",
+      "gold_docs": [
+        "swg21634612.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": 167,
+      "bm25_rank": 215,
+      "gold_cos": 0.3999,
+      "r1_cos": 0.5662,
+      "cos_gap_to_r1": 0.1663,
+      "rrf48_pool_size": 44,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": false,
+        "100": false,
+        "200": true,
+        "500": true
+      },
+      "cause": "both_top101_500",
+      "features": {
+        "q_chars": 329,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [],
+        "tech_ids_in_gold_count": "0/0",
+        "tech_ids_missing_from_gold": [],
+        "query_token_overlap_in_gold": 0.174,
+        "sample_query_tokens_missing_in_gold": [
+          "adapter",
+          "classloaders",
+          "define",
+          "designed",
+          "giving",
+          "lib",
+          "libraries",
+          "mode",
+          "odm",
+          "other",
+          "prevents",
+          "proper"
+        ]
+      }
+    },
+    {
+      "split": "val60",
+      "question_id": "DEV_Q000",
+      "gold_docs": [
+        "swg24042191.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 12,
+      "dense_rank": 215,
+      "bm25_rank": 119,
+      "gold_cos": 0.6172,
+      "r1_cos": 0.6919,
+      "cos_gap_to_r1": 0.0747,
+      "rrf48_pool_size": 44,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": false,
+        "100": false,
+        "200": true,
+        "500": true
+      },
+      "cause": "both_top101_500",
+      "features": {
+        "q_chars": 306,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [
+          "1.8",
+          "3.1.0.3",
+          "3.1.2.1",
+          "8.1"
+        ],
+        "tech_ids_in_gold_count": "1/4",
+        "tech_ids_missing_from_gold": [
+          "3.1.0.3",
+          "3.1.2.1",
+          "8.1"
+        ],
+        "query_token_overlap_in_gold": 0.5,
+        "sample_query_tokens_missing_in_gold": [
+          "1.8",
+          "3.1.0.3",
+          "3.1.2.1",
+          "8.1",
+          "dash",
+          "displayed",
+          "fp7",
+          "later",
+          "meet",
+          "requires",
+          "wanted"
+        ]
+      }
+    },
+    {
+      "split": "val60",
+      "question_id": "TRAIN_Q082",
+      "gold_docs": [
+        "swg21902778.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": null,
+      "bm25_rank": 45,
+      "gold_cos": null,
+      "r1_cos": 0.5747,
+      "cos_gap_to_r1": null,
+      "rrf48_pool_size": 44,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": true,
+        "100": true,
+        "200": true,
+        "500": true
+      },
+      "cause": "bm25_top25_100_dense_weak",
+      "features": {
+        "q_chars": 179,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [
+          "5.3.0.6"
+        ],
+        "tech_ids_in_gold_count": "0/1",
+        "tech_ids_missing_from_gold": [
+          "5.3.0.6"
+        ],
+        "query_token_overlap_in_gold": 0.6,
+        "sample_query_tokens_missing_in_gold": [
+          "5.3.0.6",
+          "replicate",
+          "repository",
+          "way"
+        ]
+      }
+    },
+    {
+      "split": "val60",
+      "question_id": "TRAIN_Q141",
+      "gold_docs": [
+        "swg21244384.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": 81,
+      "bm25_rank": 89,
+      "gold_cos": 0.6147,
+      "r1_cos": 0.7024,
+      "cos_gap_to_r1": 0.0877,
+      "rrf48_pool_size": 45,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": false,
+        "100": true,
+        "200": true,
+        "500": true
+      },
+      "cause": "both_top25_100",
+      "features": {
+        "q_chars": 208,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [],
+        "tech_ids_in_gold_count": "0/0",
+        "tech_ids_missing_from_gold": [],
+        "query_token_overlap_in_gold": 0.353,
+        "sample_query_tokens_missing_in_gold": [
+          "downgrade",
+          "issues",
+          "know",
+          "like",
+          "lower",
+          "major",
+          "method",
+          "prevent",
+          "problems",
+          "proper",
+          "supported"
+        ]
+      }
+    },
+    {
+      "split": "val60",
+      "question_id": "TRAIN_Q368",
+      "gold_docs": [
+        "swg21318303.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": 61,
+      "bm25_rank": 193,
+      "gold_cos": 0.6306,
+      "r1_cos": 0.7654,
+      "cos_gap_to_r1": 0.1348,
+      "rrf48_pool_size": 44,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": false,
+        "100": true,
+        "200": true,
+        "500": true
+      },
+      "cause": "dense_top25_100_bm25_weak",
+      "features": {
+        "q_chars": 725,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [],
+        "tech_ids_in_gold_count": "0/0",
+        "tech_ids_missing_from_gold": [],
+        "query_token_overlap_in_gold": 0.282,
+        "sample_query_tokens_missing_in_gold": [
+          "2085",
+          "agent",
+          "alerts",
+          "causing",
+          "event",
+          "found",
+          "generates",
+          "infrared360",
+          "itcam",
+          "kmq",
+          "mention",
+          "mentions"
+        ]
+      }
+    },
+    {
+      "split": "val60",
+      "question_id": "TRAIN_Q543",
+      "gold_docs": [
+        "swg21681093.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": 128,
+      "bm25_rank": null,
+      "gold_cos": 0.5755,
+      "r1_cos": 0.7348,
+      "cos_gap_to_r1": 0.1593,
+      "rrf48_pool_size": 35,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": false,
+        "100": false,
+        "200": true,
+        "500": true
+      },
+      "cause": "dense_top101_500_bm25_gt500",
+      "features": {
+        "q_chars": 927,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": true,
+        "tech_ids_in_query": [
+          "0x80090030",
+          "11.1",
+          "15.51.35.731323"
+        ],
+        "tech_ids_in_gold_count": "0/3",
+        "tech_ids_missing_from_gold": [
+          "0x80090030",
+          "11.1",
+          "15.51.35.731323"
+        ],
+        "query_token_overlap_in_gold": 0.114,
+        "sample_query_tokens_missing_in_gold": [
+          "000",
+          "0x80090030",
+          "11.1",
+          "112",
+          "2016-09-12-15.51.35.731323",
+          "22991",
+          "540",
+          "70366596624816",
+          "876",
+          "above",
+          "alert",
+          "become"
+        ]
+      }
+    }
+  ],
+  "all_dev455_misses": [
+    {
+      "question_id": "DEV_Q013",
+      "gold_docs": [
+        "swg21665766.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 2,
+      "dense_rank": 34,
+      "bm25_rank": 36,
+      "gold_cos": 0.6732,
+      "r1_cos": 0.7172,
+      "cos_gap_to_r1": 0.044,
+      "rrf48_pool_size": 32,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": true,
+        "100": true,
+        "200": true,
+        "500": true
+      },
+      "cause": "both_top25_100",
+      "features": {
+        "q_chars": 250,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [
+          "8.8.1",
+          "8.8.1.3"
+        ],
+        "tech_ids_in_gold_count": "0/2",
+        "tech_ids_missing_from_gold": [
+          "8.8.1",
+          "8.8.1.3"
+        ],
+        "query_token_overlap_in_gold": 0.812,
+        "sample_query_tokens_missing_in_gold": [
+          "8.8.1",
+          "8.8.1.3",
+          "fixpack"
+        ]
+      }
+    },
+    {
+      "question_id": "DEV_Q014",
+      "gold_docs": [
+        "swg21138332.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": 110,
+      "bm25_rank": 119,
+      "gold_cos": 0.6632,
+      "r1_cos": 0.7084,
+      "cos_gap_to_r1": 0.0452,
+      "rrf48_pool_size": 43,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": false,
+        "100": false,
+        "200": true,
+        "500": true
+      },
+      "cause": "both_top101_500",
+      "features": {
+        "q_chars": 492,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [],
+        "tech_ids_in_gold_count": "0/0",
+        "tech_ids_missing_from_gold": [],
+        "query_token_overlap_in_gold": 0.462,
+        "sample_query_tokens_missing_in_gold": [
+          "app",
+          "containing",
+          "each",
+          "independent",
+          "installation",
+          "installing",
+          "jdk",
+          "manager",
+          "now",
+          "occur",
+          "other",
+          "understand"
+        ]
+      }
+    },
+    {
+      "question_id": "DEV_Q027",
+      "gold_docs": [
+        "swg21618564.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": 93,
+      "bm25_rank": 197,
+      "gold_cos": 0.4881,
+      "r1_cos": 0.6672,
+      "cos_gap_to_r1": 0.1791,
+      "rrf48_pool_size": 37,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": false,
+        "100": true,
+        "200": true,
+        "500": true
+      },
+      "cause": "dense_top25_100_bm25_weak",
+      "features": {
+        "q_chars": 550,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [
+          "9.0"
+        ],
+        "tech_ids_in_gold_count": "0/1",
+        "tech_ids_missing_from_gold": [
+          "9.0"
+        ],
+        "query_token_overlap_in_gold": 0.068,
+        "sample_query_tokens_missing_in_gold": [
+          "9.0",
+          "anyone",
+          "bulk",
+          "chhaya",
+          "client",
+          "create",
+          "creating",
+          "currently",
+          "data",
+          "developing",
+          "document",
+          "documnets"
+        ]
+      }
+    },
+    {
+      "question_id": "DEV_Q055",
+      "gold_docs": [
+        "swg21412846.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": 238,
+      "bm25_rank": 57,
+      "gold_cos": 0.5116,
+      "r1_cos": 0.7873,
+      "cos_gap_to_r1": 0.2757,
+      "rrf48_pool_size": 39,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": false,
+        "100": true,
+        "200": true,
+        "500": true
+      },
+      "cause": "bm25_top25_100_dense_weak",
+      "features": {
+        "q_chars": 301,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [],
+        "tech_ids_in_gold_count": "0/0",
+        "tech_ids_missing_from_gold": [],
+        "query_token_overlap_in_gold": 0.526,
+        "sample_query_tokens_missing_in_gold": [
+          "comment",
+          "comments",
+          "complete",
+          "doing",
+          "fails",
+          "like",
+          "mapping",
+          "message",
+          "special"
+        ]
+      }
+    },
+    {
+      "question_id": "DEV_Q066",
+      "gold_docs": [
+        "swg22000947.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": 37,
+      "bm25_rank": 42,
+      "gold_cos": 0.7714,
+      "r1_cos": 0.8114,
+      "cos_gap_to_r1": 0.04,
+      "rrf48_pool_size": 28,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": true,
+        "100": true,
+        "200": true,
+        "500": true
+      },
+      "cause": "both_top25_100",
+      "features": {
+        "q_chars": 354,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [],
+        "tech_ids_in_gold_count": "0/0",
+        "tech_ids_missing_from_gold": [],
+        "query_token_overlap_in_gold": 0.76,
+        "sample_query_tokens_missing_in_gold": [
+          "details",
+          "editions",
+          "find",
+          "iiib",
+          "regarding",
+          "understand"
+        ]
+      }
+    },
+    {
+      "question_id": "DEV_Q067",
+      "gold_docs": [
+        "swg21615427.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": 204,
+      "bm25_rank": null,
+      "gold_cos": 0.5406,
+      "r1_cos": 0.7733,
+      "cos_gap_to_r1": 0.2327,
+      "rrf48_pool_size": 43,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": false,
+        "100": false,
+        "200": false,
+        "500": true
+      },
+      "cause": "dense_top101_500_bm25_gt500",
+      "features": {
+        "q_chars": 1729,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": true,
+        "tech_ids_in_query": [
+          "CWLND0004W",
+          "WSVR0605W"
+        ],
+        "tech_ids_in_gold_count": "0/2",
+        "tech_ids_missing_from_gold": [
+          "CWLND0004W",
+          "WSVR0605W"
+        ],
+        "query_token_overlap_in_gold": 0.07,
+        "sample_query_tokens_missing_in_gold": [
+          "0000001f",
+          "00000022",
+          "193",
+          "545",
+          "566",
+          "611",
+          "654582",
+          "662",
+          "709",
+          "749",
+          "810",
+          "896"
+        ]
+      }
+    },
+    {
+      "question_id": "DEV_Q077",
+      "gold_docs": [
+        "swg21592093.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": 311,
+      "bm25_rank": null,
+      "gold_cos": 0.6013,
+      "r1_cos": 0.7624,
+      "cos_gap_to_r1": 0.1611,
+      "rrf48_pool_size": 41,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": false,
+        "100": false,
+        "200": false,
+        "500": true
+      },
+      "cause": "dense_top101_500_bm25_gt500",
+      "features": {
+        "q_chars": 461,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [],
+        "tech_ids_in_gold_count": "0/0",
+        "tech_ids_missing_from_gold": [],
+        "query_token_overlap_in_gold": 0.067,
+        "sample_query_tokens_missing_in_gold": [
+          "able",
+          "activation",
+          "allowed",
+          "code",
+          "computer",
+          "defective",
+          "download",
+          "every",
+          "far",
+          "found",
+          "generate",
+          "gives"
+        ]
+      }
+    },
+    {
+      "question_id": "DEV_Q110",
+      "gold_docs": [
+        "swg21220832.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": null,
+      "bm25_rank": null,
+      "gold_cos": null,
+      "r1_cos": 0.6343,
+      "cos_gap_to_r1": null,
+      "rrf48_pool_size": 48,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": false,
+        "100": false,
+        "200": false,
+        "500": false
+      },
+      "cause": "deep_miss_both_gt500",
+      "features": {
+        "q_chars": 202,
+        "title_duplicated_in_body": true,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [],
+        "tech_ids_in_gold_count": "0/0",
+        "tech_ids_missing_from_gold": [],
+        "query_token_overlap_in_gold": 0.5,
+        "sample_query_tokens_missing_in_gold": [
+          "apply",
+          "hang",
+          "microsoft",
+          "patch"
+        ]
+      }
+    },
+    {
+      "question_id": "DEV_Q132",
+      "gold_docs": [
+        "swg21653905.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": 89,
+      "bm25_rank": 87,
+      "gold_cos": 0.4361,
+      "r1_cos": 0.5839,
+      "cos_gap_to_r1": 0.1478,
+      "rrf48_pool_size": 44,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": false,
+        "100": true,
+        "200": true,
+        "500": true
+      },
+      "cause": "both_top25_100",
+      "features": {
+        "q_chars": 166,
+        "title_duplicated_in_body": true,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [],
+        "tech_ids_in_gold_count": "0/0",
+        "tech_ids_missing_from_gold": [],
+        "query_token_overlap_in_gold": 0.571,
+        "sample_query_tokens_missing_in_gold": [
+          "attribute",
+          "meaning",
+          "value"
+        ]
+      }
+    },
+    {
+      "question_id": "DEV_Q240",
+      "gold_docs": [
+        "swg21986219.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": null,
+      "bm25_rank": null,
+      "gold_cos": null,
+      "r1_cos": 0.6384,
+      "cos_gap_to_r1": null,
+      "rrf48_pool_size": 40,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": false,
+        "100": false,
+        "200": false,
+        "500": false
+      },
+      "cause": "deep_miss_both_gt500",
+      "features": {
+        "q_chars": 517,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [
+          "9.0",
+          "v8.4",
+          "v9.0"
+        ],
+        "tech_ids_in_gold_count": "0/3",
+        "tech_ids_missing_from_gold": [
+          "9.0",
+          "v8.4",
+          "v9.0"
+        ],
+        "query_token_overlap_in_gold": 0.135,
+        "sample_query_tokens_missing_in_gold": [
+          "002",
+          "7000",
+          "8000",
+          "9.0",
+          "attempt",
+          "attempting",
+          "before",
+          "fine",
+          "first",
+          "get",
+          "msl",
+          "never"
+        ]
+      }
+    },
+    {
+      "question_id": "DEV_Q262",
+      "gold_docs": [
+        "swg21412846.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": 269,
+      "bm25_rank": 57,
+      "gold_cos": 0.5157,
+      "r1_cos": 0.7861,
+      "cos_gap_to_r1": 0.2704,
+      "rrf48_pool_size": 40,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": false,
+        "100": true,
+        "200": true,
+        "500": true
+      },
+      "cause": "bm25_top25_100_dense_weak",
+      "features": {
+        "q_chars": 334,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [],
+        "tech_ids_in_gold_count": "0/0",
+        "tech_ids_missing_from_gold": [],
+        "query_token_overlap_in_gold": 0.5,
+        "sample_query_tokens_missing_in_gold": [
+          "comment",
+          "comments",
+          "complete",
+          "doing",
+          "fails",
+          "like",
+          "mapping",
+          "message",
+          "reason",
+          "special"
+        ]
+      }
+    },
+    {
+      "question_id": "DEV_Q283",
+      "gold_docs": [
+        "swg21592093.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": 248,
+      "bm25_rank": null,
+      "gold_cos": 0.6092,
+      "r1_cos": 0.7257,
+      "cos_gap_to_r1": 0.1165,
+      "rrf48_pool_size": 43,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": false,
+        "100": false,
+        "200": false,
+        "500": true
+      },
+      "cause": "dense_top101_500_bm25_gt500",
+      "features": {
+        "q_chars": 358,
+        "title_duplicated_in_body": true,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [],
+        "tech_ids_in_gold_count": "0/0",
+        "tech_ids_missing_from_gold": [],
+        "query_token_overlap_in_gold": 0.071,
+        "sample_query_tokens_missing_in_gold": [
+          "4-20c30",
+          "actual",
+          "code",
+          "expired",
+          "fully",
+          "install",
+          "installed",
+          "license",
+          "lock",
+          "period",
+          "recently",
+          "running"
+        ]
+      }
+    },
+    {
+      "question_id": "TRAIN_Q024",
+      "gold_docs": [
+        "swg21592093.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": 380,
+      "bm25_rank": 400,
+      "gold_cos": 0.579,
+      "r1_cos": 0.7564,
+      "cos_gap_to_r1": 0.1774,
+      "rrf48_pool_size": 37,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": false,
+        "100": false,
+        "200": false,
+        "500": true
+      },
+      "cause": "both_top101_500",
+      "features": {
+        "q_chars": 493,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [],
+        "tech_ids_in_gold_count": "0/0",
+        "tech_ids_missing_from_gold": [],
+        "query_token_overlap_in_gold": 0.114,
+        "sample_query_tokens_missing_in_gold": [
+          "12-mo",
+          "able",
+          "activation",
+          "additional",
+          "allowed",
+          "authorization",
+          "authorizations",
+          "code",
+          "computer",
+          "download",
+          "end",
+          "every"
+        ]
+      }
+    },
+    {
+      "question_id": "TRAIN_Q033",
+      "gold_docs": [
+        "swg21591076.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": 398,
+      "bm25_rank": 181,
+      "gold_cos": 0.3728,
+      "r1_cos": 0.6245,
+      "cos_gap_to_r1": 0.2517,
+      "rrf48_pool_size": 34,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": false,
+        "100": false,
+        "200": true,
+        "500": true
+      },
+      "cause": "both_top101_500",
+      "features": {
+        "q_chars": 94,
+        "title_duplicated_in_body": true,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [],
+        "tech_ids_in_gold_count": "0/0",
+        "tech_ids_missing_from_gold": [],
+        "query_token_overlap_in_gold": 0.4,
+        "sample_query_tokens_missing_in_gold": [
+          "changing",
+          "fail",
+          "reports"
+        ]
+      }
+    },
+    {
+      "question_id": "TRAIN_Q044",
+      "gold_docs": [
+        "swg21592093.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": 121,
+      "bm25_rank": 476,
+      "gold_cos": 0.6127,
+      "r1_cos": 0.7276,
+      "cos_gap_to_r1": 0.1149,
+      "rrf48_pool_size": 38,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": false,
+        "100": false,
+        "200": true,
+        "500": true
+      },
+      "cause": "both_top101_500",
+      "features": {
+        "q_chars": 177,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [],
+        "tech_ids_in_gold_count": "0/0",
+        "tech_ids_missing_from_gold": [],
+        "query_token_overlap_in_gold": 0.167,
+        "sample_query_tokens_missing_in_gold": [
+          "amazon",
+          "anyone",
+          "authorization",
+          "code",
+          "key",
+          "know",
+          "license",
+          "locate",
+          "missing",
+          "purchased"
+        ]
+      }
+    },
+    {
+      "question_id": "TRAIN_Q049",
+      "gold_docs": [
+        "swg22012345.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 2,
+      "dense_rank": 129,
+      "bm25_rank": 462,
+      "gold_cos": 0.7327,
+      "r1_cos": 0.8068,
+      "cos_gap_to_r1": 0.0741,
+      "rrf48_pool_size": 40,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": false,
+        "100": false,
+        "200": true,
+        "500": true
+      },
+      "cause": "both_top101_500",
+      "features": {
+        "q_chars": 402,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [],
+        "tech_ids_in_gold_count": "0/0",
+        "tech_ids_missing_from_gold": [],
+        "query_token_overlap_in_gold": 0.542,
+        "sample_query_tokens_missing_in_gold": [
+          "been",
+          "cve-2017-1741",
+          "identified",
+          "regarding",
+          "registry",
+          "repository",
+          "running",
+          "shipped",
+          "understand",
+          "v8.5",
+          "wsrr"
+        ]
+      }
+    },
+    {
+      "question_id": "TRAIN_Q058",
+      "gold_docs": [
+        "swg1PI37248.txt"
+      ],
+      "is_swg1": true,
+      "gold_doc_parts": 2,
+      "dense_rank": null,
+      "bm25_rank": null,
+      "gold_cos": null,
+      "r1_cos": 0.6119,
+      "cos_gap_to_r1": null,
+      "rrf48_pool_size": 45,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": false,
+        "100": false,
+        "200": false,
+        "500": false
+      },
+      "cause": "deep_miss_both_gt500",
+      "features": {
+        "q_chars": 152,
+        "title_duplicated_in_body": true,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [
+          "v8.5"
+        ],
+        "tech_ids_in_gold_count": "1/1",
+        "tech_ids_missing_from_gold": [],
+        "query_token_overlap_in_gold": 0.0,
+        "sample_query_tokens_missing_in_gold": [
+          "fails",
+          "install",
+          "instconffailed",
+          "logs",
+          "portal",
+          "portral",
+          "v8.5",
+          "written"
+        ]
+      }
+    },
+    {
+      "question_id": "TRAIN_Q085",
+      "gold_docs": [
+        "swg21366662.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": 69,
+      "bm25_rank": 35,
+      "gold_cos": 0.6063,
+      "r1_cos": 0.6721,
+      "cos_gap_to_r1": 0.0658,
+      "rrf48_pool_size": 46,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": true,
+        "100": true,
+        "200": true,
+        "500": true
+      },
+      "cause": "both_top25_100",
+      "features": {
+        "q_chars": 390,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [],
+        "tech_ids_in_gold_count": "0/0",
+        "tech_ids_missing_from_gold": [],
+        "query_token_overlap_in_gold": 0.207,
+        "sample_query_tokens_missing_in_gold": [
+          "600133",
+          "abandoned",
+          "because",
+          "business",
+          "event",
+          "integration",
+          "large",
+          "message",
+          "omrpc",
+          "order",
+          "orders",
+          "out"
+        ]
+      }
+    },
+    {
+      "question_id": "TRAIN_Q121",
+      "gold_docs": [
+        "swg21514810.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": null,
+      "bm25_rank": 27,
+      "gold_cos": null,
+      "r1_cos": 0.7017,
+      "cos_gap_to_r1": null,
+      "rrf48_pool_size": 38,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": true,
+        "100": true,
+        "200": true,
+        "500": true
+      },
+      "cause": "bm25_top25_100_dense_weak",
+      "features": {
+        "q_chars": 493,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [
+          "-fo-memory",
+          "-of-memory",
+          "3.9",
+          "ncp_poller"
+        ],
+        "tech_ids_in_gold_count": "2/4",
+        "tech_ids_missing_from_gold": [
+          "-fo-memory",
+          "-of-memory"
+        ],
+        "query_token_overlap_in_gold": 0.051,
+        "sample_query_tokens_missing_in_gold": [
+          "2016-04-11t03",
+          "3.9",
+          "31869t",
+          "386",
+          "action",
+          "amount",
+          "application",
+          "bit",
+          "called",
+          "criverror.cc",
+          "data",
+          "even"
+        ]
+      }
+    },
+    {
+      "question_id": "TRAIN_Q124",
+      "gold_docs": [
+        "swg1PI37248.txt"
+      ],
+      "is_swg1": true,
+      "gold_doc_parts": 2,
+      "dense_rank": 392,
+      "bm25_rank": null,
+      "gold_cos": 0.5669,
+      "r1_cos": 0.692,
+      "cos_gap_to_r1": 0.1251,
+      "rrf48_pool_size": 39,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": false,
+        "100": false,
+        "200": false,
+        "500": true
+      },
+      "cause": "dense_top101_500_bm25_gt500",
+      "features": {
+        "q_chars": 461,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [
+          "8.5.5.5",
+          "v8.5"
+        ],
+        "tech_ids_in_gold_count": "2/2",
+        "tech_ids_missing_from_gold": [],
+        "query_token_overlap_in_gold": 0.226,
+        "sample_query_tokens_missing_in_gold": [
+          "appserver8",
+          "augmentation",
+          "com.ibm.ws.profile.cli.wsprofilecliaugmentprofileinvoker",
+          "consult",
+          "exception",
+          "executewsprofileaccordingtomode",
+          "fails",
+          "get",
+          "install",
+          "instconffailed",
+          "less",
+          "logs"
+        ]
+      }
+    },
+    {
+      "question_id": "TRAIN_Q187",
+      "gold_docs": [
+        "swg21163875.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": 103,
+      "bm25_rank": null,
+      "gold_cos": 0.6144,
+      "r1_cos": 0.7436,
+      "cos_gap_to_r1": 0.1292,
+      "rrf48_pool_size": 44,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": false,
+        "100": false,
+        "200": true,
+        "500": true
+      },
+      "cause": "dense_top101_500_bm25_gt500",
+      "features": {
+        "q_chars": 408,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [],
+        "tech_ids_in_gold_count": "0/0",
+        "tech_ids_missing_from_gold": [],
+        "query_token_overlap_in_gold": 0.276,
+        "sample_query_tokens_missing_in_gold": [
+          "coach",
+          "customer",
+          "expired",
+          "followed",
+          "got",
+          "idle",
+          "keep",
+          "long",
+          "message",
+          "only",
+          "over",
+          "resolve"
+        ]
+      }
+    },
+    {
+      "question_id": "TRAIN_Q225",
+      "gold_docs": [
+        "swg21569953.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": 46,
+      "bm25_rank": null,
+      "gold_cos": 0.5328,
+      "r1_cos": 0.6209,
+      "cos_gap_to_r1": 0.0881,
+      "rrf48_pool_size": 46,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": true,
+        "100": true,
+        "200": true,
+        "500": true
+      },
+      "cause": "dense_top25_100_bm25_weak",
+      "features": {
+        "q_chars": 102,
+        "title_duplicated_in_body": true,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [
+          "7.0.0.2",
+          "CF29"
+        ],
+        "tech_ids_in_gold_count": "0/2",
+        "tech_ids_missing_from_gold": [
+          "7.0.0.2",
+          "CF29"
+        ],
+        "query_token_overlap_in_gold": 0.2,
+        "sample_query_tokens_missing_in_gold": [
+          "7.0.0.2",
+          "cf29",
+          "failing",
+          "upgrade"
+        ]
+      }
+    },
+    {
+      "question_id": "TRAIN_Q259",
+      "gold_docs": [
+        "swg21220832.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": null,
+      "bm25_rank": null,
+      "gold_cos": null,
+      "r1_cos": 0.654,
+      "cos_gap_to_r1": null,
+      "rrf48_pool_size": 47,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": false,
+        "100": false,
+        "200": false,
+        "500": false
+      },
+      "cause": "deep_miss_both_gt500",
+      "features": {
+        "q_chars": 695,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [],
+        "tech_ids_in_gold_count": "0/0",
+        "tech_ids_missing_from_gold": [],
+        "query_token_overlap_in_gold": 0.174,
+        "sample_query_tokens_missing_in_gold": [
+          "applications",
+          "apply",
+          "appserver",
+          "appservers",
+          "automatically",
+          "becomes",
+          "clients",
+          "daabase",
+          "datbase",
+          "dba",
+          "every",
+          "everytime"
+        ]
+      }
+    },
+    {
+      "question_id": "TRAIN_Q283",
+      "gold_docs": [
+        "swg22005197.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": 37,
+      "bm25_rank": 185,
+      "gold_cos": 0.5196,
+      "r1_cos": 0.7061,
+      "cos_gap_to_r1": 0.1865,
+      "rrf48_pool_size": 34,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": true,
+        "100": true,
+        "200": true,
+        "500": true
+      },
+      "cause": "dense_top25_100_bm25_weak",
+      "features": {
+        "q_chars": 181,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [
+          "nco_p_alcatel_5620_sam_v13"
+        ],
+        "tech_ids_in_gold_count": "0/1",
+        "tech_ids_missing_from_gold": [
+          "nco_p_alcatel_5620_sam_v13"
+        ],
+        "query_token_overlap_in_gold": 0.4,
+        "sample_query_tokens_missing_in_gold": [
+          "5620",
+          "alcatel",
+          "latest",
+          "nco_p_alcatel_5620_sam_v13",
+          "newer",
+          "sam"
+        ]
+      }
+    },
+    {
+      "question_id": "TRAIN_Q286",
+      "gold_docs": [
+        "swg21986219.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": null,
+      "bm25_rank": null,
+      "gold_cos": null,
+      "r1_cos": 0.6384,
+      "cos_gap_to_r1": null,
+      "rrf48_pool_size": 40,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": false,
+        "100": false,
+        "200": false,
+        "500": false
+      },
+      "cause": "deep_miss_both_gt500",
+      "features": {
+        "q_chars": 517,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [
+          "9.0",
+          "v8.4",
+          "v9.0"
+        ],
+        "tech_ids_in_gold_count": "0/3",
+        "tech_ids_missing_from_gold": [
+          "9.0",
+          "v8.4",
+          "v9.0"
+        ],
+        "query_token_overlap_in_gold": 0.135,
+        "sample_query_tokens_missing_in_gold": [
+          "002",
+          "7000",
+          "8000",
+          "9.0",
+          "attempt",
+          "attempting",
+          "before",
+          "fine",
+          "first",
+          "get",
+          "msl",
+          "never"
+        ]
+      }
+    },
+    {
+      "question_id": "TRAIN_Q291",
+      "gold_docs": [
+        "swg22009436.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": 29,
+      "bm25_rank": 33,
+      "gold_cos": 0.7931,
+      "r1_cos": 0.8195,
+      "cos_gap_to_r1": 0.0264,
+      "rrf48_pool_size": 28,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": true,
+        "100": true,
+        "200": true,
+        "500": true
+      },
+      "cause": "both_top25_100",
+      "features": {
+        "q_chars": 322,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [],
+        "tech_ids_in_gold_count": "0/0",
+        "tech_ids_missing_from_gold": [],
+        "query_token_overlap_in_gold": 0.8,
+        "sample_query_tokens_missing_in_gold": [
+          "details",
+          "find",
+          "h.e",
+          "regarding",
+          "understand"
+        ]
+      }
+    },
+    {
+      "question_id": "TRAIN_Q294",
+      "gold_docs": [
+        "swg27048530.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": 83,
+      "bm25_rank": 44,
+      "gold_cos": 0.6151,
+      "r1_cos": 0.7299,
+      "cos_gap_to_r1": 0.1148,
+      "rrf48_pool_size": 43,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": true,
+        "100": true,
+        "200": true,
+        "500": true
+      },
+      "cause": "both_top25_100",
+      "features": {
+        "q_chars": 421,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [
+          "IZE0106E"
+        ],
+        "tech_ids_in_gold_count": "0/1",
+        "tech_ids_missing_from_gold": [
+          "IZE0106E"
+        ],
+        "query_token_overlap_in_gold": 0.364,
+        "sample_query_tokens_missing_in_gold": [
+          "attempt",
+          "cmci",
+          "connection",
+          "failed",
+          "get",
+          "ize0106e",
+          "message",
+          "now",
+          "recently",
+          "same",
+          "unsupported",
+          "upgraded"
+        ]
+      }
+    },
+    {
+      "question_id": "TRAIN_Q299",
+      "gold_docs": [
+        "swg21138332.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": 110,
+      "bm25_rank": 119,
+      "gold_cos": 0.6632,
+      "r1_cos": 0.7084,
+      "cos_gap_to_r1": 0.0452,
+      "rrf48_pool_size": 43,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": false,
+        "100": false,
+        "200": true,
+        "500": true
+      },
+      "cause": "both_top101_500",
+      "features": {
+        "q_chars": 492,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [],
+        "tech_ids_in_gold_count": "0/0",
+        "tech_ids_missing_from_gold": [],
+        "query_token_overlap_in_gold": 0.462,
+        "sample_query_tokens_missing_in_gold": [
+          "app",
+          "containing",
+          "each",
+          "independent",
+          "installation",
+          "installing",
+          "jdk",
+          "manager",
+          "now",
+          "occur",
+          "other",
+          "understand"
+        ]
+      }
+    },
+    {
+      "question_id": "TRAIN_Q314",
+      "gold_docs": [
+        "swg21687172.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": 369,
+      "bm25_rank": null,
+      "gold_cos": 0.4978,
+      "r1_cos": 0.6289,
+      "cos_gap_to_r1": 0.1311,
+      "rrf48_pool_size": 43,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": false,
+        "100": false,
+        "200": false,
+        "500": true
+      },
+      "cause": "dense_top101_500_bm25_gt500",
+      "features": {
+        "q_chars": 174,
+        "title_duplicated_in_body": true,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [],
+        "tech_ids_in_gold_count": "0/0",
+        "tech_ids_missing_from_gold": [],
+        "query_token_overlap_in_gold": 0.375,
+        "sample_query_tokens_missing_in_gold": [
+          "accept",
+          "only",
+          "protocols",
+          "strong",
+          "tls1.1"
+        ]
+      }
+    },
+    {
+      "question_id": "TRAIN_Q333",
+      "gold_docs": [
+        "swg21498780.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": 33,
+      "bm25_rank": 205,
+      "gold_cos": 0.4745,
+      "r1_cos": 0.6055,
+      "cos_gap_to_r1": 0.131,
+      "rrf48_pool_size": 41,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": true,
+        "100": true,
+        "200": true,
+        "500": true
+      },
+      "cause": "dense_top25_100_bm25_weak",
+      "features": {
+        "q_chars": 411,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [],
+        "tech_ids_in_gold_count": "0/0",
+        "tech_ids_missing_from_gold": [],
+        "query_token_overlap_in_gold": 0.143,
+        "sample_query_tokens_missing_in_gold": [
+          "ampersand",
+          "because",
+          "before",
+          "caused",
+          "delimiter",
+          "end",
+          "entity",
+          "errors",
+          "exception",
+          "javax.xml.bind.unmarshalexception",
+          "linked",
+          "must"
+        ]
+      }
+    },
+    {
+      "question_id": "TRAIN_Q351",
+      "gold_docs": [
+        "swg21163875.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": 35,
+      "bm25_rank": 54,
+      "gold_cos": 0.5731,
+      "r1_cos": 0.6887,
+      "cos_gap_to_r1": 0.1156,
+      "rrf48_pool_size": 41,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": true,
+        "100": true,
+        "200": true,
+        "500": true
+      },
+      "cause": "both_top25_100",
+      "features": {
+        "q_chars": 124,
+        "title_duplicated_in_body": true,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [],
+        "tech_ids_in_gold_count": "0/0",
+        "tech_ids_missing_from_gold": [],
+        "query_token_overlap_in_gold": 0.375,
+        "sample_query_tokens_missing_in_gold": [
+          "dash",
+          "out",
+          "period",
+          "single",
+          "user"
+        ]
+      }
+    },
+    {
+      "question_id": "TRAIN_Q352",
+      "gold_docs": [
+        "swg21425772.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": 257,
+      "bm25_rank": null,
+      "gold_cos": 0.4531,
+      "r1_cos": 0.6309,
+      "cos_gap_to_r1": 0.1778,
+      "rrf48_pool_size": 33,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": false,
+        "100": false,
+        "200": false,
+        "500": true
+      },
+      "cause": "dense_top101_500_bm25_gt500",
+      "features": {
+        "q_chars": 195,
+        "title_duplicated_in_body": true,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [],
+        "tech_ids_in_gold_count": "0/0",
+        "tech_ids_missing_from_gold": [],
+        "query_token_overlap_in_gold": 0.25,
+        "sample_query_tokens_missing_in_gold": [
+          "application",
+          "create",
+          "delimeter",
+          "file",
+          "flat",
+          "hex05"
+        ]
+      }
+    },
+    {
+      "question_id": "TRAIN_Q366",
+      "gold_docs": [
+        "swg21631606.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": 60,
+      "bm25_rank": 164,
+      "gold_cos": 0.5826,
+      "r1_cos": 0.8168,
+      "cos_gap_to_r1": 0.2342,
+      "rrf48_pool_size": 43,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": false,
+        "100": true,
+        "200": true,
+        "500": true
+      },
+      "cause": "dense_top25_100_bm25_weak",
+      "features": {
+        "q_chars": 355,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [
+          "table_store"
+        ],
+        "tech_ids_in_gold_count": "0/1",
+        "tech_ids_missing_from_gold": [
+          "table_store"
+        ],
+        "query_token_overlap_in_gold": 0.2,
+        "sample_query_tokens_missing_in_gold": [
+          "490",
+          "been",
+          "corrupt",
+          "corrupted",
+          "data",
+          "e-obx-102-020",
+          "e-reg-002-025",
+          "extent",
+          "failed",
+          "linux",
+          "mismatch",
+          "netcool"
+        ]
+      }
+    },
+    {
+      "question_id": "TRAIN_Q387",
+      "gold_docs": [
+        "swg21660890.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 7,
+      "dense_rank": 47,
+      "bm25_rank": null,
+      "gold_cos": 0.6264,
+      "r1_cos": 0.7031,
+      "cos_gap_to_r1": 0.0767,
+      "rrf48_pool_size": 35,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": true,
+        "100": true,
+        "200": true,
+        "500": true
+      },
+      "cause": "dense_top25_100_bm25_weak",
+      "features": {
+        "q_chars": 292,
+        "title_duplicated_in_body": true,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [],
+        "tech_ids_in_gold_count": "0/0",
+        "tech_ids_missing_from_gold": [],
+        "query_token_overlap_in_gold": 0.2,
+        "sample_query_tokens_missing_in_gold": [
+          "00040000",
+          "1073741830",
+          "create",
+          "detail",
+          "errno",
+          "event",
+          "failed",
+          "lang",
+          "receive",
+          "retval",
+          "systhrow",
+          "thread"
+        ]
+      }
+    },
+    {
+      "question_id": "TRAIN_Q411",
+      "gold_docs": [
+        "swg27042658.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 36,
+      "dense_rank": 25,
+      "bm25_rank": 25,
+      "gold_cos": 0.4732,
+      "r1_cos": 0.5142,
+      "cos_gap_to_r1": 0.041,
+      "rrf48_pool_size": 47,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": true,
+        "100": true,
+        "200": true,
+        "500": true
+      },
+      "cause": "both_top25_100",
+      "features": {
+        "q_chars": 80,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [
+          "9.0.1",
+          "v9.0.1"
+        ],
+        "tech_ids_in_gold_count": "1/2",
+        "tech_ids_missing_from_gold": [
+          "v9.0.1"
+        ],
+        "query_token_overlap_in_gold": 0.667,
+        "sample_query_tokens_missing_in_gold": [
+          "icc",
+          "v9.0.1"
+        ]
+      }
+    },
+    {
+      "question_id": "TRAIN_Q421",
+      "gold_docs": [
+        "swg21592093.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": 285,
+      "bm25_rank": null,
+      "gold_cos": 0.5735,
+      "r1_cos": 0.7615,
+      "cos_gap_to_r1": 0.188,
+      "rrf48_pool_size": 37,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": false,
+        "100": false,
+        "200": false,
+        "500": true
+      },
+      "cause": "dense_top101_500_bm25_gt500",
+      "features": {
+        "q_chars": 255,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [],
+        "tech_ids_in_gold_count": "0/0",
+        "tech_ids_missing_from_gold": [],
+        "query_token_overlap_in_gold": 0.1,
+        "sample_query_tokens_missing_in_gold": [
+          "authenticating",
+          "authorization",
+          "back",
+          "code",
+          "complete",
+          "download",
+          "getting",
+          "having",
+          "here",
+          "license",
+          "like",
+          "many"
+        ]
+      }
+    },
+    {
+      "question_id": "TRAIN_Q430",
+      "gold_docs": [
+        "swg21985946.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": null,
+      "bm25_rank": null,
+      "gold_cos": null,
+      "r1_cos": 0.439,
+      "cos_gap_to_r1": null,
+      "rrf48_pool_size": 48,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": false,
+        "100": false,
+        "200": false,
+        "500": false
+      },
+      "cause": "deep_miss_both_gt500",
+      "features": {
+        "q_chars": 100,
+        "title_duplicated_in_body": true,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [
+          "3.1.2.1",
+          "3.1.3.0"
+        ],
+        "tech_ids_in_gold_count": "0/2",
+        "tech_ids_missing_from_gold": [
+          "3.1.2.1",
+          "3.1.3.0"
+        ],
+        "query_token_overlap_in_gold": 0.0,
+        "sample_query_tokens_missing_in_gold": [
+          "3.1.2.1",
+          "3.1.3.0",
+          "dash",
+          "fix",
+          "long",
+          "taking",
+          "time"
+        ]
+      }
+    },
+    {
+      "question_id": "TRAIN_Q465",
+      "gold_docs": [
+        "swg21459952.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": 37,
+      "bm25_rank": 73,
+      "gold_cos": 0.5896,
+      "r1_cos": 0.7334,
+      "cos_gap_to_r1": 0.1438,
+      "rrf48_pool_size": 39,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": true,
+        "100": true,
+        "200": true,
+        "500": true
+      },
+      "cause": "both_top25_100",
+      "features": {
+        "q_chars": 1126,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [
+          "-type",
+          "-type1",
+          "EJCBD0019E",
+          "EJCBD0021E",
+          "theme_en"
+        ],
+        "tech_ids_in_gold_count": "0/5",
+        "tech_ids_missing_from_gold": [
+          "-type",
+          "-type1",
+          "EJCBD0019E",
+          "EJCBD0021E",
+          "theme_en"
+        ],
+        "query_token_overlap_in_gold": 0.091,
+        "sample_query_tokens_missing_in_gold": [
+          "136",
+          "226",
+          "481",
+          "502",
+          "518",
+          "additional",
+          "blackwhitelistfactoryonextensionregistry.java",
+          "caused",
+          "com.ibm.wps.resolver.impl.extensiontracker",
+          "com.ibm.wps.resolver.resource.blackwhitelistfactoryonextensionregistry",
+          "data",
+          "dav"
+        ]
+      }
+    },
+    {
+      "question_id": "TRAIN_Q469",
+      "gold_docs": [
+        "swg22010993.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": 33,
+      "bm25_rank": 27,
+      "gold_cos": 0.7289,
+      "r1_cos": 0.779,
+      "cos_gap_to_r1": 0.0501,
+      "rrf48_pool_size": 41,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": true,
+        "100": true,
+        "200": true,
+        "500": true
+      },
+      "cause": "both_top25_100",
+      "features": {
+        "q_chars": 333,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [],
+        "tech_ids_in_gold_count": "0/0",
+        "tech_ids_missing_from_gold": [],
+        "query_token_overlap_in_gold": 0.556,
+        "sample_query_tokens_missing_in_gold": [
+          "been",
+          "find",
+          "identified",
+          "regarding",
+          "registry",
+          "repository",
+          "understand",
+          "wsrr"
+        ]
+      }
+    },
+    {
+      "question_id": "TRAIN_Q478",
+      "gold_docs": [
+        "swg21634612.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": 167,
+      "bm25_rank": 215,
+      "gold_cos": 0.3999,
+      "r1_cos": 0.5662,
+      "cos_gap_to_r1": 0.1663,
+      "rrf48_pool_size": 44,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": false,
+        "100": false,
+        "200": true,
+        "500": true
+      },
+      "cause": "both_top101_500",
+      "features": {
+        "q_chars": 329,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [],
+        "tech_ids_in_gold_count": "0/0",
+        "tech_ids_missing_from_gold": [],
+        "query_token_overlap_in_gold": 0.174,
+        "sample_query_tokens_missing_in_gold": [
+          "adapter",
+          "classloaders",
+          "define",
+          "designed",
+          "giving",
+          "lib",
+          "libraries",
+          "mode",
+          "odm",
+          "other",
+          "prevents",
+          "proper"
+        ]
+      }
+    },
+    {
+      "question_id": "TRAIN_Q505",
+      "gold_docs": [
+        "swg21592093.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": 382,
+      "bm25_rank": 400,
+      "gold_cos": 0.5748,
+      "r1_cos": 0.7511,
+      "cos_gap_to_r1": 0.1763,
+      "rrf48_pool_size": 37,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": false,
+        "100": false,
+        "200": false,
+        "500": true
+      },
+      "cause": "both_top101_500",
+      "features": {
+        "q_chars": 490,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [],
+        "tech_ids_in_gold_count": "0/0",
+        "tech_ids_missing_from_gold": [],
+        "query_token_overlap_in_gold": 0.114,
+        "sample_query_tokens_missing_in_gold": [
+          "12-mo",
+          "able",
+          "activation",
+          "additional",
+          "allowed",
+          "authorization",
+          "authorizations",
+          "code",
+          "computer",
+          "download",
+          "end",
+          "every"
+        ]
+      }
+    },
+    {
+      "question_id": "TRAIN_Q579",
+      "gold_docs": [
+        "swg21507587.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": 71,
+      "bm25_rank": 27,
+      "gold_cos": 0.6239,
+      "r1_cos": 0.7281,
+      "cos_gap_to_r1": 0.1042,
+      "rrf48_pool_size": 45,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": true,
+        "100": true,
+        "200": true,
+        "500": true
+      },
+      "cause": "both_top25_100",
+      "features": {
+        "q_chars": 377,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [
+          "10.9.5"
+        ],
+        "tech_ids_in_gold_count": "0/1",
+        "tech_ids_missing_from_gold": [
+          "10.9.5"
+        ],
+        "query_token_overlap_in_gold": 0.241,
+        "sample_query_tokens_missing_in_gold": [
+          "10.9.5",
+          "confirm",
+          "downloading",
+          "fixing",
+          "free",
+          "get",
+          "getting",
+          "graduate",
+          "keeps",
+          "laptop",
+          "message",
+          "out"
+        ]
+      }
+    },
+    {
+      "question_id": "TRAIN_Q584",
+      "gold_docs": [
+        "swg22012345.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 2,
+      "dense_rank": 204,
+      "bm25_rank": null,
+      "gold_cos": 0.7153,
+      "r1_cos": 0.7976,
+      "cos_gap_to_r1": 0.0823,
+      "rrf48_pool_size": 36,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": false,
+        "100": false,
+        "200": false,
+        "500": true
+      },
+      "cause": "dense_top101_500_bm25_gt500",
+      "features": {
+        "q_chars": 390,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [
+          "0.0.0"
+        ],
+        "tech_ids_in_gold_count": "1/1",
+        "tech_ids_missing_from_gold": [],
+        "query_token_overlap_in_gold": 0.591,
+        "sample_query_tokens_missing_in_gold": [
+          "cve-2017-1741",
+          "identified",
+          "regarding",
+          "registry",
+          "repository",
+          "running",
+          "shipped",
+          "understand",
+          "wsrr"
+        ]
+      }
+    },
+    {
+      "question_id": "TRAIN_Q596",
+      "gold_docs": [
+        "swg24043057.txt"
+      ],
+      "is_swg1": false,
+      "gold_doc_parts": 1,
+      "dense_rank": null,
+      "bm25_rank": 81,
+      "gold_cos": null,
+      "r1_cos": 0.7103,
+      "cos_gap_to_r1": null,
+      "rrf48_pool_size": 45,
+      "rrf48_hit": false,
+      "rrf_hit_by_prefetch": {
+        "24": false,
+        "48": false,
+        "100": true,
+        "200": true,
+        "500": true
+      },
+      "cause": "bm25_top25_100_dense_weak",
+      "features": {
+        "q_chars": 201,
+        "title_duplicated_in_body": false,
+        "has_log_or_stack_lines": false,
+        "tech_ids_in_query": [
+          "07.30.01.00"
+        ],
+        "tech_ids_in_gold_count": "0/1",
+        "tech_ids_missing_from_gold": [
+          "07.30.01.00"
+        ],
+        "query_token_overlap_in_gold": 0.286,
+        "sample_query_tokens_missing_in_gold": [
+          "07.30.01.00",
+          "agent",
+          "below",
+          "down",
+          "instance",
+          "keeps",
+          "lx8263",
+          "often",
+          "randomly",
+          "shutting"
+        ]
+      }
+    }
+  ],
+  "total_wall_s": 148.83
+}

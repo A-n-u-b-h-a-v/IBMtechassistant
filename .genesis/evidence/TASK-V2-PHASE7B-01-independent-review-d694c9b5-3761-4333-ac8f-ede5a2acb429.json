@@ -1,0 +1,13 @@
+{
+  "task": "TASK-V2-PHASE7B-01",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "d694c9b5-3761-4333-ac8f-ede5a2acb429",
+  "human": "User",
+  "reason": "User approved TASK-V2-PHASE7B-01 as completed bounded semantic evaluation; current V2 candidate not promoted.",
+  "observed_at": "2026-12-14T18:10:07.978Z",
+  "source_hash": "497890d283df5a2701de117dfb9a50e638654cc3c56c51c0fb7c391e71f4f320",
+  "config_hash": "b917792335398f83345714a4454c83cec7c8ceb26986f1ca7e21e6e575edb4c1",
+  "reviewed_proofs": "69b71be635c436fb03c938bef92a89ffcdba96e49fe68c33b52a9ac4ac43e6b2",
+  "hash": "2fa472af989395c17e72e996580d5a4072377b50414fbfa5f79fe191c093ad7a"
+}

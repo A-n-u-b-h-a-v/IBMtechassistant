@@ -1,0 +1,3822 @@
+{
+  "experiment": "phase21b_gate_regression_audit",
+  "sha256_all_verified": true,
+  "n_cases": 11,
+  "cases": [
+    {
+      "question_id": "TRAIN_Q042",
+      "group": "regression_or_stuck",
+      "is_unanswerable": false,
+      "reference_doc_ids": [
+        "swg21664629.txt"
+      ],
+      "question": "Non-admin users cannot access webDAV filestore. What is the likely reason?\n\nA non-admin user trying to access the webDAV filestore is unable to do so and they see the below exception in the portal logs:\r\nCaused by: com.ibm.icm.da.DBAccessException: User id can not be null at com.ibm.icm.da.portable.connection.Logon.logon(Logon.java:159) at com.ibm.icm.da.portable.connection.ConnectionManager.logon(ConnectionManager.java:45) ",
+      "reference_answer": "Create/update the store.puma_default.user.fbadefault.filter custom property for the WP PumaStoreService Resource Environment Provider via the Integrated Solutions Console to an attribute that exists for all Portal users in the backend user registry (for example, \"cn\").",
+      "nano": {
+        "sha256_verified": true,
+        "packed_context_sha256": "120917f5ed0a5dfc99e2d241cc02e0fb9a188b09d38a4ec65b2da562b949814c",
+        "gate_p_sufficient": 0.711502,
+        "gated_out": false,
+        "abstained": false,
+        "gold_rrf_rank": 1,
+        "gold_rerank_rank": 7,
+        "gold_top8_rank": 6,
+        "gold_packed_rank": 6,
+        "gold_has_answer_section": true,
+        "gold_rerank_score": 0.366,
+        "packed_docs": [
+          "swg1PI30765.txt",
+          "swg21698162.txt",
+          "swg1PJ33201.txt",
+          "swg21672698.txt",
+          "swg1PK47872.txt",
+          "swg21664629.txt",
+          "swg21318176.txt",
+          "swg1PK74589.txt"
+        ],
+        "packed_tokens": 5846,
+        "packed_chunks_count": 8,
+        "pool_docs": [
+          "swg21664629.txt",
+          "swg21698162.txt",
+          "swg21999681.txt",
+          "swg21698162.txt",
+          "swg21999681.txt",
+          "swg1PK74589.txt",
+          "swg21999681.txt",
+          "swg1PK74589.txt",
+          "swg21999681.txt",
+          "swg21318176.txt",
+          "swg1PJ33201.txt",
+          "swg1PK64844.txt",
+          "swg21672698.txt",
+          "swg21999681.txt",
+          "swg1PJ43554.txt",
+          "swg1PK47872.txt",
+          "swg1PJ43553.txt",
+          "swg21631337.txt",
+          "swg1PK74589.txt",
+          "swg21999681.txt",
+          "swg1PI30765.txt",
+          "swg21511791.txt",
+          "swg1PJ43446.txt",
+          "swg21590188.txt"
+        ],
+        "packed_detail": [
+          {
+            "slot": "S1",
+            "doc_id": "swg1PI30765.txt",
+            "is_gold": false,
+            "rerank_score": 0.5628,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION"
+            ],
+            "bge_tokens": 678,
+            "excerpt_head": "Title: IBM PI30765: PORTAL KNOWLEDGE CENTER IS MISSING INSTRUCTIONS FOR ASSIGNING ACCESS CONTROL TO THEME RESOURCES LOCATED IN WEBDAV - United States Text: SUBSCRIBE You can track all active APARs for this component. APAR STATUS * CLOSED AS DOCUMENTATION ERROR. ERROR DESCRIPTION * AFFECTED URL: http://www-01.ibm.com/support/knowledgecenter/SSHRKX_8.5.0/mp/ad min-system/mash_webdav_store.dita?lang=en [http://www-01.ibm.com/support/knowledgecenter/"
+          },
+          {
+            "slot": "S2",
+            "doc_id": "swg21698162.txt",
+            "is_gold": false,
+            "rerank_score": 0.3935,
+            "sections": [
+              "SYMPTOM",
+              "CAUSE",
+              "RESOLVING THE PROBLEM"
+            ],
+            "bge_tokens": 437,
+            "excerpt_head": "Title: IBM Portal upgrade fails with RT7508E: Unable to initialize RepositoryFactory due to exception of type: java.lang.NullPointerException with message: null - United States ws.rsadapter.jdbc.WSJdbcDatabaseMetaData.getColumns(WSJdbcDatabaseMetaData.java:501) at com.ibm.icm.da.portable.connection.Logon.checkEditionSupport(Logon.java:110) at com.ibm.icm.da.portable.connection.Logon.logon(Logon.java:198) at com.ibm.icm.da.portable.connection.Conn"
+          },
+          {
+            "slot": "S3",
+            "doc_id": "swg1PJ33201.txt",
+            "is_gold": false,
+            "rerank_score": 0.4388,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION"
+            ],
+            "bge_tokens": 389,
+            "excerpt_head": "Title: IBM PJ33201: WEBDAV USERS SEE OBJECT STORES TO WHICH THEY HAVE NO ACCESS RIGH TS - United States Text: SUBSCRIBE You can track all active APARs for this component. APAR STATUS * CLOSED AS PROGRAM ERROR. ERROR DESCRIPTION * When a user logs into WebDav using Windows explorer they are able to view Object Stores they have no access rights to (the same users are unable to see the object stores when using Workplace). Also when the object stores"
+          },
+          {
+            "slot": "S4",
+            "doc_id": "swg21672698.txt",
+            "is_gold": false,
+            "rerank_score": 0.4122,
+            "sections": [
+              "Overview",
+              "PROBLEM",
+              "SYMPTOM",
+              "CAUSE",
+              "ENVIRONMENT",
+              "RESOLVING THE PROBLEM"
+            ],
+            "bge_tokens": 1092,
+            "excerpt_head": "Title: IBM Error \"RT0002E: Error while calling a function createItems of PLS data manager\" in Portal runtime logs after enabling WCM and trying to create a new library. - United States Text: database permissions TECHNOTE (TROUBLESHOOTING) PROBLEM During runtime after installing and enabling WCM this error occurred while trying to create a new library. Caused by: com.ibm.icm.ci.data.CDMContentException: RT0002E: Error while calling a function crea"
+          },
+          {
+            "slot": "S5",
+            "doc_id": "swg1PK47872.txt",
+            "is_gold": false,
+            "rerank_score": 0.3847,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION",
+              "MODULES/MACROS"
+            ],
+            "bge_tokens": 475,
+            "excerpt_head": "Title: IBM PK47872: UPDATE MULTIPLE REFERENCE REFERENCE PROPERTIES IN A DWS CAUSES CLASSCASTEXCEPTION - United States Text: APAR STATUS * CLOSED AS PROGRAM ERROR. ERROR DESCRIPTION * WCM data import could cause a ClassCastException in the PLS layer of the JCR. The ClassCastException would be generated from the ProcessAction class. The stack may include: Caused by: com.ibm.icm.da.DBAccessException: [B at com.ibm.icm.da.portable.data.ProcessAction."
+          },
+          {
+            "slot": "S6",
+            "doc_id": "swg21664629.txt",
+            "is_gold": true,
+            "rerank_score": 0.366,
+            "sections": [
+              "Overview",
+              "PROBLEM",
+              "SYMPTOM",
+              "CAUSE",
+              "DIAGNOSING THE PROBLEM",
+              "RESOLVING THE PROBLEM",
+              "RELATED INFORMATION"
+            ],
+            "bge_tokens": 942,
+            "excerpt_head": "Title: IBM Policy (EJQAB0067E) and JCR Login (WSP0005E) exceptions in System*.logs - United States Text: EJQAB0067E; WSP0005E; LoginException; policy; theme; attribute; JCR TECHNOTE (TROUBLESHOOTING) PROBLEM Policy (EJQAB0067E) and JCR Login (WSP0005E) exceptions occur in the System* logs when accessing Portal pages after user authentication. SYMPTOM SystemOut.log shows: [datestamp] 00000241 PolicyService E com.ibm.wps.policy.services.PolicyServi"
+          },
+          {
+            "slot": "S7",
+            "doc_id": "swg21318176.txt",
+            "is_gold": false,
+            "rerank_score": 0.3631,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "SYMPTOM",
+              "CAUSE",
+              "ENVIRONMENT"
+            ],
+            "bge_tokens": 629,
+            "excerpt_head": "Title: IBM 'Insufficient Access Rights' error occurs after configuring Lotus Domino as the user registry - United States Text: SECJ0270E; CWWIM4520E; secondary address book; directory assistance; insufficient access rights; error code 50 TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) After enabling security on WebSphere® Portal to use Lotus® Domino® LDAP as the user registry, the following exceptions may occur during startup of the Portal server or"
+          },
+          {
+            "slot": "S8",
+            "doc_id": "swg1PK74589.txt",
+            "is_gold": false,
+            "rerank_score": 0.3083,
+            "sections": [
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION",
+              "MODULES/MACROS"
+            ],
+            "bge_tokens": 1013,
+            "excerpt_head": "Title: IBM PK74589: SCHEMA NAME JCR IS HARDCODED AND CANNOT BE CHANGED IF DB TRANSFER - United States config.IcmzosTables.main(IcmzosTables.java:198) [java] (ErrCode=-104, SqlState=42601) [java] at com.ibm.db2.jcc.c.ig.a(ig.java:1965) [java] at com.ibm.db2.jcc.c.ig.a(ig.java:524) [java] at com.ibm.db2.jcc.c.ig.executeQuery(ig.java:508) [java] at com.ibm.icm.da.portable.common.sql.PStatement.executeQuery(PStat ement.ja va:96) [java] at com.ibm.icm"
+          }
+        ],
+        "answer_head": "The likely reason is that the authenticated non-admin user does not have the attribute defined in the backend user registry that matches the `store.puma_default.user.fbadefault.filter` property in the WP PumaStoreService Resource Environment Provider. This missing attribute causes the JCR logon to fail with `User id can not be null`, which is the exception shown in the portal logs [S6]."
+      },
+      "large_qonly": {
+        "sha256_verified": true,
+        "packed_context_sha256": "e25ed5bf9788fec76e156dba02453759426b99706776f346e9a7bf6e15273279",
+        "gate_p_sufficient": 0.184832,
+        "gated_out": true,
+        "abstained": true,
+        "gold_rrf_rank": 11,
+        "gold_rerank_rank": 1,
+        "gold_top8_rank": 1,
+        "gold_packed_rank": 1,
+        "gold_has_answer_section": true,
+        "gold_rerank_score": 0.744,
+        "packed_docs": [
+          "swg21664629.txt",
+          "swg21385627.txt",
+          "swg1PM09199.txt",
+          "swg21307871.txt",
+          "swg21672698.txt",
+          "swg21698162.txt",
+          "swg1PK47872.txt",
+          "swg21318176.txt"
+        ],
+        "packed_tokens": 5931,
+        "packed_chunks_count": 8,
+        "pool_docs": [
+          "swg1PM09199.txt",
+          "swg1PI30765.txt",
+          "swg21385627.txt",
+          "swg21698162.txt",
+          "swg21511791.txt",
+          "swg21698162.txt",
+          "swg1PK74589.txt",
+          "swg1PK74589.txt",
+          "swg1PM00323.txt",
+          "swg21307871.txt",
+          "swg21664629.txt",
+          "swg1PJ43446.txt",
+          "swg1PK64844.txt",
+          "swg21318176.txt",
+          "swg21672698.txt",
+          "swg1PJ43554.txt",
+          "swg1PK47872.txt",
+          "swg1PJ43553.txt",
+          "swg21631337.txt",
+          "swg1PK74589.txt",
+          "swg21237877.txt",
+          "swg21498484.txt",
+          "swg1PI74176.txt",
+          "swg21590188.txt"
+        ],
+        "packed_detail": [
+          {
+            "slot": "S1",
+            "doc_id": "swg21664629.txt",
+            "is_gold": true,
+            "rerank_score": 0.744,
+            "sections": [
+              "Overview",
+              "PROBLEM",
+              "SYMPTOM",
+              "CAUSE",
+              "DIAGNOSING THE PROBLEM",
+              "RESOLVING THE PROBLEM",
+              "RELATED INFORMATION"
+            ],
+            "bge_tokens": 942,
+            "excerpt_head": "Title: IBM Policy (EJQAB0067E) and JCR Login (WSP0005E) exceptions in System*.logs - United States Text: EJQAB0067E; WSP0005E; LoginException; policy; theme; attribute; JCR TECHNOTE (TROUBLESHOOTING) PROBLEM Policy (EJQAB0067E) and JCR Login (WSP0005E) exceptions occur in the System* logs when accessing Portal pages after user authentication. SYMPTOM SystemOut.log shows: [datestamp] 00000241 PolicyService E com.ibm.wps.policy.services.PolicyServi"
+          },
+          {
+            "slot": "S2",
+            "doc_id": "swg21385627.txt",
+            "is_gold": false,
+            "rerank_score": 0.6985,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "SYMPTOM",
+              "CAUSE",
+              "RESOLVING THE PROBLEM"
+            ],
+            "bge_tokens": 706,
+            "excerpt_head": "Title: IBM JCR LoginException occurs after configuring WebSphere Portal security with federated repositories - United States Text: LoginException; jcr; DB2; Content; Manger; RepositoryFactory; rdn TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) In a standalone or clustered Portal 6.1, or 7.0 system, after security is configured, standalone LDAP or Federated Repositories, JCR/ICM related errors/exceptions may be found in the SystemOut.log for the pri"
+          },
+          {
+            "slot": "S3",
+            "doc_id": "swg1PM09199.txt",
+            "is_gold": false,
+            "rerank_score": 0.5572,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION"
+            ],
+            "bge_tokens": 1006,
+            "excerpt_head": "Title: IBM PM09199: CHANGING THE DEFAULT SECURITY SETUP FOR WEBDAV FILE STORE - United States Text: FIXES ARE AVAILABLE 6.1.0.4 Download: WebSphere Portal and WCM V6.1.0 fix pack 4 & 6.1.5 fix pack 1 [http://www-01.ibm.com/support/docview.wss?uid=swg24026394] 6.1.0.5 Download: WebSphere Portal and WCM V6.1.0 fix pack 5 [http://www-01.ibm.com/support/docview.wss?uid=swg24027475] 6.1.0.6 Download: WebSphere Portal and WCM V6.1.0 fix pack 6 [http://"
+          },
+          {
+            "slot": "S4",
+            "doc_id": "swg21307871.txt",
+            "is_gold": false,
+            "rerank_score": 0.5071,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "SYMPTOM",
+              "CAUSE",
+              "ENVIRONMENT",
+              "DIAGNOSING THE PROBLEM"
+            ],
+            "bge_tokens": 456,
+            "excerpt_head": "Title: IBM Problems with Anonymous principal UNAUTHENTICATED when using the Java API - United States Text: Requested item not found. Principal UNAUTHENTICATED not found WebSphere Anonymous Thick client JAAS TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) Client configuration issues can cause the calling principals identity to not be propagated to the server. Usually this type of problem occurs with thick java clients where the code is not executing "
+          },
+          {
+            "slot": "S5",
+            "doc_id": "swg21672698.txt",
+            "is_gold": false,
+            "rerank_score": 0.4793,
+            "sections": [
+              "Overview",
+              "PROBLEM",
+              "SYMPTOM",
+              "CAUSE",
+              "ENVIRONMENT",
+              "RESOLVING THE PROBLEM"
+            ],
+            "bge_tokens": 1092,
+            "excerpt_head": "Title: IBM Error \"RT0002E: Error while calling a function createItems of PLS data manager\" in Portal runtime logs after enabling WCM and trying to create a new library. - United States Text: database permissions TECHNOTE (TROUBLESHOOTING) PROBLEM During runtime after installing and enabling WCM this error occurred while trying to create a new library. Caused by: com.ibm.icm.ci.data.CDMContentException: RT0002E: Error while calling a function crea"
+          },
+          {
+            "slot": "S6",
+            "doc_id": "swg21698162.txt",
+            "is_gold": false,
+            "rerank_score": 0.4197,
+            "sections": [
+              "SYMPTOM",
+              "CAUSE",
+              "RESOLVING THE PROBLEM"
+            ],
+            "bge_tokens": 437,
+            "excerpt_head": "Title: IBM Portal upgrade fails with RT7508E: Unable to initialize RepositoryFactory due to exception of type: java.lang.NullPointerException with message: null - United States ws.rsadapter.jdbc.WSJdbcDatabaseMetaData.getColumns(WSJdbcDatabaseMetaData.java:501) at com.ibm.icm.da.portable.connection.Logon.checkEditionSupport(Logon.java:110) at com.ibm.icm.da.portable.connection.Logon.logon(Logon.java:198) at com.ibm.icm.da.portable.connection.Conn"
+          },
+          {
+            "slot": "S7",
+            "doc_id": "swg1PK47872.txt",
+            "is_gold": false,
+            "rerank_score": 0.4082,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION",
+              "MODULES/MACROS"
+            ],
+            "bge_tokens": 475,
+            "excerpt_head": "Title: IBM PK47872: UPDATE MULTIPLE REFERENCE REFERENCE PROPERTIES IN A DWS CAUSES CLASSCASTEXCEPTION - United States Text: APAR STATUS * CLOSED AS PROGRAM ERROR. ERROR DESCRIPTION * WCM data import could cause a ClassCastException in the PLS layer of the JCR. The ClassCastException would be generated from the ProcessAction class. The stack may include: Caused by: com.ibm.icm.da.DBAccessException: [B at com.ibm.icm.da.portable.data.ProcessAction."
+          },
+          {
+            "slot": "S8",
+            "doc_id": "swg21318176.txt",
+            "is_gold": false,
+            "rerank_score": 0.4032,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "SYMPTOM",
+              "CAUSE",
+              "ENVIRONMENT"
+            ],
+            "bge_tokens": 629,
+            "excerpt_head": "Title: IBM 'Insufficient Access Rights' error occurs after configuring Lotus Domino as the user registry - United States Text: SECJ0270E; CWWIM4520E; secondary address book; directory assistance; insufficient access rights; error code 50 TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) After enabling security on WebSphere® Portal to use Lotus® Domino® LDAP as the user registry, the following exceptions may occur during startup of the Portal server or"
+          }
+        ],
+        "answer_head": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question for the exact product, component, version, or error/stack trace asked."
+      },
+      "diff": {
+        "shared_packed_docs": [
+          "swg1PK47872.txt",
+          "swg21318176.txt",
+          "swg21664629.txt",
+          "swg21672698.txt",
+          "swg21698162.txt"
+        ],
+        "shared_packed_count": 5,
+        "only_in_nano": [
+          "swg1PI30765.txt",
+          "swg1PJ33201.txt",
+          "swg1PK74589.txt"
+        ],
+        "only_in_large": [
+          "swg21385627.txt",
+          "swg1PM09199.txt",
+          "swg21307871.txt"
+        ],
+        "same_doc_set_reordered": false,
+        "gold_in_both_packed": true,
+        "delta_gate_p": -0.52667,
+        "delta_packed_tokens": 85
+      }
+    },
+    {
+      "question_id": "DEV_Q258",
+      "group": "regression_or_stuck",
+      "is_unanswerable": false,
+      "reference_doc_ids": [
+        "swg21653905.txt"
+      ],
+      "question": "What is the meaning of value \"unknown\" for ITCAM WAS Application Status attribute?\n\nI am getting alerts from a situation containing the following statement in its formula\n\n*IF *VALUE Application_Health_Status.Application_Status *NE Running\n\nI've found out this happens because the application status for one application is \"Unknown\" in the Application Health workspace.\n\nWhy was the application status\"Unknown\", what does it mean? ",
+      "reference_answer": "If you see Unknown, then you know the baselining has not started or not been calculated.",
+      "nano": {
+        "sha256_verified": true,
+        "packed_context_sha256": "1e770de6fa98668e052307bddc43931deb8761f9e396102a6e3d9a44b61bba9b",
+        "gate_p_sufficient": 0.537922,
+        "gated_out": false,
+        "abstained": false,
+        "gold_rrf_rank": 6,
+        "gold_rerank_rank": 4,
+        "gold_top8_rank": 4,
+        "gold_packed_rank": 4,
+        "gold_has_answer_section": true,
+        "gold_rerank_score": 0.4484,
+        "packed_docs": [
+          "swg21264828.txt",
+          "swg1PM61524.txt",
+          "swg1PM80532.txt",
+          "swg21653905.txt",
+          "swg1PM41799.txt",
+          "swg21668764.txt"
+        ],
+        "packed_tokens": 5776,
+        "packed_chunks_count": 6,
+        "pool_docs": [
+          "swg21668764.txt",
+          "swg1IT05663.txt",
+          "swg21420277.txt",
+          "swg21689595.txt",
+          "swg1PM41799.txt",
+          "swg21653905.txt",
+          "swg21209144.txt",
+          "swg21976697.txt",
+          "swg1IT03635.txt",
+          "swg1PI25815.txt",
+          "swg1PM07581.txt",
+          "swg21283098.txt",
+          "swg1PM61524.txt",
+          "swg21348241.txt",
+          "swg1IV62730.txt",
+          "swg21264828.txt",
+          "swg1PK37435.txt",
+          "swg1PM41799.txt",
+          "swg1IV89788.txt",
+          "swg1PJ36312.txt",
+          "swg1PM80532.txt",
+          "swg21633172.txt",
+          "swg1IV33731.txt",
+          "swg21436330.txt"
+        ],
+        "packed_detail": [
+          {
+            "slot": "S1",
+            "doc_id": "swg21264828.txt",
+            "is_gold": false,
+            "rerank_score": 0.5288,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "SYMPTOM",
+              "CAUSE",
+              "RESOLVING THE PROBLEM"
+            ],
+            "bge_tokens": 700,
+            "excerpt_head": "Title: IBM Application Status in the Administrative Console is unknown - United States Text: WASADM; cluster; application; status; console; adminconsole; appstatus; unknown TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) Even though the Enterprise Applications are running properly, the Administrative Console reports the Applications' status as unknown. The Application Servers and NodeAgents status do report correctly, the issue is only with applicat"
+          },
+          {
+            "slot": "S2",
+            "doc_id": "swg1PM61524.txt",
+            "is_gold": false,
+            "rerank_score": 0.4968,
+            "sections": [
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION"
+            ],
+            "bge_tokens": 685,
+            "excerpt_head": "Title: IBM PM61524: AFTER USING ADMINISTRATIVE AGENT TO CREATE NEW BASE SERVER AND INSTALL AN APPLICATION, THE APPLICATION STATUS IS UNKNOWN - United States PROBLEM SUMMARY * **************************************************************** * USERS AFFECTED: All users of WebSphere Application Server * * versions 7 and 8 who make use of the * * Administrative Agent. * **************************************************************** * PROBLEM DESCRI"
+          },
+          {
+            "slot": "S3",
+            "doc_id": "swg1PM80532.txt",
+            "is_gold": false,
+            "rerank_score": 0.4534,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION"
+            ],
+            "bge_tokens": 1474,
+            "excerpt_head": "Title: IBM PM80532: APPLICATION MONITORING STATUS RESET TO DISCOVERED IF TEMA SYNCHRONIZATION TAKES PLACE BEFORE DATA COLLECTOR INITIALISES - United States Text: FIXES ARE AVAILABLE 7.1.0.3-TIV-ITCAMAD-IF0005: ITCAM for Application Diagnostics V7.1 FP3 IF5 [http://www-01.ibm.com/support/docview.wss?uid=swg24033938] 7.1.0.3-TIV-ITCAMAD-IF0004: ITCAM for Application Diagnostics V7.1 FP3 IF6 [http://www-01.ibm.com/support/docview.wss?uid=swg24034668"
+          },
+          {
+            "slot": "S4",
+            "doc_id": "swg21653905.txt",
+            "is_gold": true,
+            "rerank_score": 0.4484,
+            "sections": [
+              "Overview",
+              "QUESTION",
+              "ANSWER"
+            ],
+            "bge_tokens": 891,
+            "excerpt_head": "Title: IBM How to enable Baselining in your monitored application. - United States Text: tema enable baselining Unknown application health status CAMADALL CAMADINST TECHNOTE (FAQ) THIS DOCUMENT APPLIES ONLY TO THE FOLLOWING LANGUAGE VERSION(S): US English QUESTION Steps to enable Baselining in your monitored application. ANSWER The health of the monitored application is calculated against an internally stored baseline threshold. The baselining of"
+          },
+          {
+            "slot": "S5",
+            "doc_id": "swg1PM41799.txt",
+            "is_gold": false,
+            "rerank_score": 0.4391,
+            "sections": [
+              "Overview"
+            ],
+            "bge_tokens": 1490,
+            "excerpt_head": "Title: IBM PM41799: APPLICATION STATUS REPORTED AS UNKNOWN AFTER RUNNING THE STATUS JOB FROM THE JOB MANAGER. - United States Text: z/os FIXES ARE AVAILABLE 7.0.0.21: WebSphere Application Server V7.0 Fix Pack 21 [http://www-01.ibm.com/support/docview.wss?uid=swg24031366] 8.0.0.2: WebSphere Application Server V8.0 Fix Pack 2 [http://www-01.ibm.com/support/docview.wss?uid=swg24031368] 8.0.0.3: WebSphere Application Server V8.0 Fix Pack 3 [http://w"
+          },
+          {
+            "slot": "S6",
+            "doc_id": "swg21668764.txt",
+            "is_gold": false,
+            "rerank_score": 0.4173,
+            "sections": [
+              "Overview",
+              "QUESTION",
+              "ANSWER"
+            ],
+            "bge_tokens": 393,
+            "excerpt_head": "Title: IBM Application Health Summary workspace is blank - United States Text: ITCAM; monitoring; apps; CAMADALL; CAMADTEPDATA TECHNOTE (FAQ) QUESTION The WAS Admin Console shows there are applications present and running, but these are not visible in the Application Health Summary ITCAM workspace. ANSWER If the relevant provided out of the box situations are not being used, it is possible that the applications have not yet been discovered and en"
+          }
+        ],
+        "answer_head": "Based on the provided excerpts, the **“Unknown” value for the ITCAM WAS Application Status attribute** in the Application Health workspace means that **baselining has not started or has not been calculated** for that application [S4]. In other words, no baseline threshold has been established yet, so the health status cannot yet be determined as Good, Fair, or Bad.\n\nThis is why your situation `*IF *VALUE Application_Health_Status.Application_Status *NE Running` fires: **“Unknown” is not equal to “Running”**, so the condition is true and the alert is generated.\n\nTo resolve this, you need to sta"
+      },
+      "large_qonly": {
+        "sha256_verified": true,
+        "packed_context_sha256": "d8529d0da3eb01a51f4bf9bbf0dfed192b117db05cf2b5b5f0322f50ce462a60",
+        "gate_p_sufficient": 0.189419,
+        "gated_out": true,
+        "abstained": true,
+        "gold_rrf_rank": 4,
+        "gold_rerank_rank": 3,
+        "gold_top8_rank": 3,
+        "gold_packed_rank": 3,
+        "gold_has_answer_section": true,
+        "gold_rerank_score": 0.5273,
+        "packed_docs": [
+          "swg1PM61524.txt",
+          "swg1PM80532.txt",
+          "swg21653905.txt",
+          "swg21668764.txt",
+          "swg21264828.txt",
+          "swg1PI27310.txt"
+        ],
+        "packed_tokens": 5054,
+        "packed_chunks_count": 6,
+        "pool_docs": [
+          "swg21668764.txt",
+          "swg1IT05663.txt",
+          "swg21420277.txt",
+          "swg21653905.txt",
+          "swg1PI25815.txt",
+          "swg21633172.txt",
+          "swg1PM17739.txt",
+          "swg1PM41799.txt",
+          "swg1PM61524.txt",
+          "swg21976697.txt",
+          "swg1PM80532.txt",
+          "swg21264828.txt",
+          "swg1IV89788.txt",
+          "swg1PM07581.txt",
+          "swg21283098.txt",
+          "swg21348241.txt",
+          "swg1IV62730.txt",
+          "swg1PK37435.txt",
+          "swg1PM41799.txt",
+          "swg1JR40695.txt",
+          "swg1PJ36312.txt",
+          "swg1PI27310.txt",
+          "swg1IV33731.txt",
+          "swg21209144.txt"
+        ],
+        "packed_detail": [
+          {
+            "slot": "S1",
+            "doc_id": "swg1PM61524.txt",
+            "is_gold": false,
+            "rerank_score": 0.5453,
+            "sections": [
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION"
+            ],
+            "bge_tokens": 685,
+            "excerpt_head": "Title: IBM PM61524: AFTER USING ADMINISTRATIVE AGENT TO CREATE NEW BASE SERVER AND INSTALL AN APPLICATION, THE APPLICATION STATUS IS UNKNOWN - United States PROBLEM SUMMARY * **************************************************************** * USERS AFFECTED: All users of WebSphere Application Server * * versions 7 and 8 who make use of the * * Administrative Agent. * **************************************************************** * PROBLEM DESCRI"
+          },
+          {
+            "slot": "S2",
+            "doc_id": "swg1PM80532.txt",
+            "is_gold": false,
+            "rerank_score": 0.5389,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION"
+            ],
+            "bge_tokens": 1474,
+            "excerpt_head": "Title: IBM PM80532: APPLICATION MONITORING STATUS RESET TO DISCOVERED IF TEMA SYNCHRONIZATION TAKES PLACE BEFORE DATA COLLECTOR INITIALISES - United States Text: FIXES ARE AVAILABLE 7.1.0.3-TIV-ITCAMAD-IF0005: ITCAM for Application Diagnostics V7.1 FP3 IF5 [http://www-01.ibm.com/support/docview.wss?uid=swg24033938] 7.1.0.3-TIV-ITCAMAD-IF0004: ITCAM for Application Diagnostics V7.1 FP3 IF6 [http://www-01.ibm.com/support/docview.wss?uid=swg24034668"
+          },
+          {
+            "slot": "S3",
+            "doc_id": "swg21653905.txt",
+            "is_gold": true,
+            "rerank_score": 0.5273,
+            "sections": [
+              "Overview",
+              "QUESTION",
+              "ANSWER"
+            ],
+            "bge_tokens": 891,
+            "excerpt_head": "Title: IBM How to enable Baselining in your monitored application. - United States Text: tema enable baselining Unknown application health status CAMADALL CAMADINST TECHNOTE (FAQ) THIS DOCUMENT APPLIES ONLY TO THE FOLLOWING LANGUAGE VERSION(S): US English QUESTION Steps to enable Baselining in your monitored application. ANSWER The health of the monitored application is calculated against an internally stored baseline threshold. The baselining of"
+          },
+          {
+            "slot": "S4",
+            "doc_id": "swg21668764.txt",
+            "is_gold": false,
+            "rerank_score": 0.509,
+            "sections": [
+              "Overview",
+              "QUESTION",
+              "ANSWER"
+            ],
+            "bge_tokens": 393,
+            "excerpt_head": "Title: IBM Application Health Summary workspace is blank - United States Text: ITCAM; monitoring; apps; CAMADALL; CAMADTEPDATA TECHNOTE (FAQ) QUESTION The WAS Admin Console shows there are applications present and running, but these are not visible in the Application Health Summary ITCAM workspace. ANSWER If the relevant provided out of the box situations are not being used, it is possible that the applications have not yet been discovered and en"
+          },
+          {
+            "slot": "S5",
+            "doc_id": "swg21264828.txt",
+            "is_gold": false,
+            "rerank_score": 0.5081,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "SYMPTOM",
+              "CAUSE",
+              "RESOLVING THE PROBLEM"
+            ],
+            "bge_tokens": 700,
+            "excerpt_head": "Title: IBM Application Status in the Administrative Console is unknown - United States Text: WASADM; cluster; application; status; console; adminconsole; appstatus; unknown TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) Even though the Enterprise Applications are running properly, the Administrative Console reports the Applications' status as unknown. The Application Servers and NodeAgents status do report correctly, the issue is only with applicat"
+          },
+          {
+            "slot": "S6",
+            "doc_id": "swg1PI27310.txt",
+            "is_gold": false,
+            "rerank_score": 0.5035,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION"
+            ],
+            "bge_tokens": 769,
+            "excerpt_head": "Title: IBM PI27310: TOMCAT APPLICATION STATUS IS SHOWING UNKNOWN IN TEP - United States Text: A FIX IS AVAILABLE ITCAM for J2EE V7.1.1 Fixes [http://www-01.ibm.com/support/docview.wss?uid=swg24040521] SUBSCRIBE You can track all active APARs for this component. APAR STATUS * CLOSED AS PROGRAM ERROR. ERROR DESCRIPTION * Users affected ---------------- J2EE DC 7.1.1 and Tomcat 5.5.27 (5.5.x) More details -------------- The DC trace is filled in wit"
+          }
+        ],
+        "answer_head": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question for the exact product, component, version, or error/stack trace asked."
+      },
+      "diff": {
+        "shared_packed_docs": [
+          "swg1PM61524.txt",
+          "swg1PM80532.txt",
+          "swg21264828.txt",
+          "swg21653905.txt",
+          "swg21668764.txt"
+        ],
+        "shared_packed_count": 5,
+        "only_in_nano": [
+          "swg1PM41799.txt"
+        ],
+        "only_in_large": [
+          "swg1PI27310.txt"
+        ],
+        "same_doc_set_reordered": false,
+        "gold_in_both_packed": true,
+        "delta_gate_p": -0.348503,
+        "delta_packed_tokens": -722
+      }
+    },
+    {
+      "question_id": "TRAIN_Q554",
+      "group": "regression_or_stuck",
+      "is_unanswerable": false,
+      "reference_doc_ids": [
+        "swg21438047.txt"
+      ],
+      "question": "DB2 Non Reclaimable Storage .\n\nWe have tablespaces defined under DB2 9.5 that apparently are not able\nto reclaim storage back to the OS. \nIs there a conversion available without reloading the tables?",
+      "reference_answer": "Tablespaces migrated from DB2 V9.1/V9.5 to V9.7 won't get upgraded directly to use the reclaimable storage feature.",
+      "nano": {
+        "sha256_verified": true,
+        "packed_context_sha256": "bfa91efa9ac4ddd9076fa296019dde2ef4af373bcd89de178e086978bdb829dd",
+        "gate_p_sufficient": 0.398551,
+        "gated_out": false,
+        "abstained": false,
+        "gold_rrf_rank": 3,
+        "gold_rerank_rank": 1,
+        "gold_top8_rank": 1,
+        "gold_packed_rank": 1,
+        "gold_has_answer_section": true,
+        "gold_rerank_score": 0.6085,
+        "packed_docs": [
+          "swg21438047.txt",
+          "swg21993613.txt",
+          "swg21497792.txt",
+          "swg21686958.txt",
+          "swg21407883.txt",
+          "swg21442682.txt",
+          "swg21698347.txt"
+        ],
+        "packed_tokens": 5606,
+        "packed_chunks_count": 7,
+        "pool_docs": [
+          "swg21993613.txt",
+          "swg21407883.txt",
+          "swg21438047.txt",
+          "swg21655828.txt",
+          "swg21698347.txt",
+          "swg21442682.txt",
+          "swg1IC65699.txt",
+          "swg21961090.txt",
+          "swg1IT02618.txt",
+          "swg21686958.txt",
+          "swg1IC78489.txt",
+          "swg22005725.txt",
+          "swg1IC75312.txt",
+          "swg1IC72734.txt",
+          "swg21497792.txt",
+          "swg21457817.txt",
+          "swg21644638.txt",
+          "swg21609130.txt",
+          "swg21645712.txt",
+          "swg27050403.txt",
+          "swg21609130.txt",
+          "swg21971326.txt",
+          "swg1IC90010.txt",
+          "swg27050403.txt"
+        ],
+        "packed_detail": [
+          {
+            "slot": "S1",
+            "doc_id": "swg21438047.txt",
+            "is_gold": true,
+            "rerank_score": 0.6085,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "SYMPTOM",
+              "DIAGNOSING THE PROBLEM",
+              "RESOLVING THE PROBLEM"
+            ],
+            "bge_tokens": 683,
+            "excerpt_head": "Title: IBM SQL1763N error with Reason Code 11 while running \"Alter Tablespace\" command to reclaim unused storage space against DMS or automatic storage tablespaces. - United States Text: SQL1763N; Alter Tablespace; reclaimable storage; DMS; Automatic storage table spaces; MON_GET_TABLESPACE; RECLAIMABLE_SPACE_ENABLED; SMS; DB2 Version 9.7; lower high water mark TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) Receiving SQL1763N error with Reason Code"
+          },
+          {
+            "slot": "S2",
+            "doc_id": "swg21993613.txt",
+            "is_gold": false,
+            "rerank_score": 0.5967,
+            "sections": [
+              "Overview",
+              "QUESTION",
+              "ANSWER",
+              "RELATED INFORMATION"
+            ],
+            "bge_tokens": 535,
+            "excerpt_head": "Title: IBM STEPS TO RECLAIM ALL AVAILABLE SPACE FROM A RECLAIMABLE STORAGE DMS AUTOMATIC STORAGE TABLESPACE - United States Text: alter; tablespace; reclaim; reduce; max; reorg; reclaimable; storage; DMS TECHNOTE (FAQ) QUESTION How to reclaim all available space from a reclaimable storage DMS automatic storage tablespace? ANSWER 1) First make sure you are dealing with reclaimable storage. Execute the following to list out which tablespaces have r"
+          },
+          {
+            "slot": "S3",
+            "doc_id": "swg21497792.txt",
+            "is_gold": false,
+            "rerank_score": 0.5602,
+            "sections": [
+              "Overview",
+              "QUESTION",
+              "ANSWER"
+            ],
+            "bge_tokens": 796,
+            "excerpt_head": "Title: IBM DBPurge may not reclaim DB Space for tables in a DMS tablespace - United States Text: TECHNOTE (FAQ) QUESTION How to reclaim DB space for tables in DMS tablespace after running DBPurge utility ANSWER The DBPurge utility provided with ITIM 4.6, 5.0, and 5.1 is used to remove transaction records from the ITIM database which completed before a specified date. Keeping the IBM® Tivoli® Identity Manager Server database a manageable size is a"
+          },
+          {
+            "slot": "S4",
+            "doc_id": "swg21686958.txt",
+            "is_gold": false,
+            "rerank_score": 0.5557,
+            "sections": [
+              "Overview",
+              "QUESTION",
+              "ANSWER",
+              "RELATED INFORMATION"
+            ],
+            "bge_tokens": 504,
+            "excerpt_head": "Title: IBM How do I know if a tablespace is enabled for reclaimable storage or not ? - United States Text: reclaimable storage; mon_get_tablespace TECHNOTE (FAQ) QUESTION How do I know if a tablespace is enabled for reclaimable storage or not ? ANSWER To know if a tablespace is enabled for reclaimable storage or not, connect to the database and run: db2 \"select substr(TBSP_NAME,1,20) TBSP_NAME,RECLAIMABLE_SPACE_ENABLED from table(mon_get_tablespa"
+          },
+          {
+            "slot": "S5",
+            "doc_id": "swg21407883.txt",
+            "is_gold": false,
+            "rerank_score": 0.5502,
+            "sections": [
+              "Overview",
+              "QUESTION",
+              "ANSWER"
+            ],
+            "bge_tokens": 932,
+            "excerpt_head": "Title: IBM How to convert a DB2 LUW database that was not enabled for AUTOMATIC STORAGE tablespaces, so that existing tablespaces can use AUTOMATIC STORAGE - United States Text: TECHNOTE (FAQ) QUESTION Is it possible to convert a database that was not enabled for the \"AUTOMATIC STORAGE\" feature to use it for existing tablespaces? ANSWER It is not possible to convert an existing database to use automatic storage if you are using DB2 V8.2, V9.1 or "
+          },
+          {
+            "slot": "S6",
+            "doc_id": "swg21442682.txt",
+            "is_gold": false,
+            "rerank_score": 0.5376,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "SYMPTOM",
+              "CAUSE"
+            ],
+            "bge_tokens": 1444,
+            "excerpt_head": "Title: IBM How to reclaim space after dropping Indexes or Rows from a DB2 Table? - United States Text: reclaim space; reclaim; reorg; drop; drop rows; drop index; reorgchk; dms; dms pages; pages; sms; sms pages TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) Why dropping indexes or rows from DMS table spaces does reclaim the correspondent DMS pages? SYMPTOM Users may notice that dropping indexes or rows (registers) from DB2 tables that are created u"
+          },
+          {
+            "slot": "S7",
+            "doc_id": "swg21698347.txt",
+            "is_gold": false,
+            "rerank_score": 0.466,
+            "sections": [
+              "Overview",
+              "QUESTION",
+              "CAUSE",
+              "ANSWER",
+              "RELATED INFORMATION"
+            ],
+            "bge_tokens": 543,
+            "excerpt_head": "Title: IBM Determining the amount of extent space that can be reclaimed from an MDC table. - United States Text: MDC extent space; reclaim extents from MDC; RECLAIM EXTENT ONLY option; ADMINTABINFO TECHNOTE (FAQ) QUESTION What is the recommended method to determine the amount of space that can be reclaimed from an MDC using the RECLAIM EXTENT ONLY option of the REORG command? CAUSE Data within MDCs is organized into blocks that are each equal to "
+          }
+        ],
+        "answer_head": "No. Tablespaces created in DB2 9.5 are not eligible for the reclaimable storage feature; reclaimable storage is only available for DMS or automatic storage tablespaces created in DB2 9.7 or later [S1]. Upgrading or migrating a DB2 9.5 database to 9.7 does **not** enable reclaimable storage on the existing tablespaces [S1][S5]. Even if you convert existing tablespaces to automatic storage in 9.7, that does **not** enable reclaimable storage — the tablespaces must be recreated in 9.7 or later [S5][S6]. Therefore, there is no in-place conversion without reloading the tables; to use reclaimable st"
+      },
+      "large_qonly": {
+        "sha256_verified": true,
+        "packed_context_sha256": "d41b200450f3101eb57ac1b1f3c224f343b94a07654c856cbb82384a4cf2aee7",
+        "gate_p_sufficient": 0.266883,
+        "gated_out": true,
+        "abstained": true,
+        "gold_rrf_rank": 4,
+        "gold_rerank_rank": 3,
+        "gold_top8_rank": 3,
+        "gold_packed_rank": 3,
+        "gold_has_answer_section": true,
+        "gold_rerank_score": 0.6572,
+        "packed_docs": [
+          "swg21442682.txt",
+          "swg21686958.txt",
+          "swg21438047.txt",
+          "swg21407883.txt",
+          "swg21588881.txt",
+          "swg21993613.txt",
+          "swg21497792.txt",
+          "swg21698347.txt"
+        ],
+        "packed_tokens": 5422,
+        "packed_chunks_count": 8,
+        "pool_docs": [
+          "swg21993613.txt",
+          "swg21655828.txt",
+          "swg21407883.txt",
+          "swg21438047.txt",
+          "swg21442682.txt",
+          "swg1IT02618.txt",
+          "swg21698347.txt",
+          "swg22014019.txt",
+          "swg21644638.txt",
+          "swg21442682.txt",
+          "swg21961090.txt",
+          "swg1IC78489.txt",
+          "swg21588881.txt",
+          "swg22005725.txt",
+          "swg1IC65699.txt",
+          "swg1IC72734.txt",
+          "swg21407491.txt",
+          "swg21497792.txt",
+          "swg21645712.txt",
+          "swg21686958.txt",
+          "swg21971326.txt",
+          "swg1IC90010.txt",
+          "swg1PM71866.txt",
+          "swg21609130.txt"
+        ],
+        "packed_detail": [
+          {
+            "slot": "S1",
+            "doc_id": "swg21442682.txt",
+            "is_gold": false,
+            "rerank_score": 0.6621,
+            "sections": [
+              "RESOLVING THE PROBLEM",
+              "RELATED INFORMATION"
+            ],
+            "bge_tokens": 732,
+            "excerpt_head": "Title: IBM How to reclaim space after dropping Indexes or Rows from a DB2 Table? - United States RESOLVING THE PROBLEM In order to lower the \"Used Pages\" and/or \"High Water Mark\" when dropping indexes or rows from a DB2 table that was created in a DMS table space, a REORG operation should be performed. Below is an example on how to Reorganize a table named test.employee in order to reclaim DMS space. Table space 'temp1' is being used as the tempo"
+          },
+          {
+            "slot": "S2",
+            "doc_id": "swg21686958.txt",
+            "is_gold": false,
+            "rerank_score": 0.6615,
+            "sections": [
+              "Overview",
+              "QUESTION",
+              "ANSWER",
+              "RELATED INFORMATION"
+            ],
+            "bge_tokens": 504,
+            "excerpt_head": "Title: IBM How do I know if a tablespace is enabled for reclaimable storage or not ? - United States Text: reclaimable storage; mon_get_tablespace TECHNOTE (FAQ) QUESTION How do I know if a tablespace is enabled for reclaimable storage or not ? ANSWER To know if a tablespace is enabled for reclaimable storage or not, connect to the database and run: db2 \"select substr(TBSP_NAME,1,20) TBSP_NAME,RECLAIMABLE_SPACE_ENABLED from table(mon_get_tablespa"
+          },
+          {
+            "slot": "S3",
+            "doc_id": "swg21438047.txt",
+            "is_gold": true,
+            "rerank_score": 0.6572,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "SYMPTOM",
+              "DIAGNOSING THE PROBLEM",
+              "RESOLVING THE PROBLEM"
+            ],
+            "bge_tokens": 683,
+            "excerpt_head": "Title: IBM SQL1763N error with Reason Code 11 while running \"Alter Tablespace\" command to reclaim unused storage space against DMS or automatic storage tablespaces. - United States Text: SQL1763N; Alter Tablespace; reclaimable storage; DMS; Automatic storage table spaces; MON_GET_TABLESPACE; RECLAIMABLE_SPACE_ENABLED; SMS; DB2 Version 9.7; lower high water mark TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) Receiving SQL1763N error with Reason Code"
+          },
+          {
+            "slot": "S4",
+            "doc_id": "swg21407883.txt",
+            "is_gold": false,
+            "rerank_score": 0.6389,
+            "sections": [
+              "Overview",
+              "QUESTION",
+              "ANSWER"
+            ],
+            "bge_tokens": 932,
+            "excerpt_head": "Title: IBM How to convert a DB2 LUW database that was not enabled for AUTOMATIC STORAGE tablespaces, so that existing tablespaces can use AUTOMATIC STORAGE - United States Text: TECHNOTE (FAQ) QUESTION Is it possible to convert a database that was not enabled for the \"AUTOMATIC STORAGE\" feature to use it for existing tablespaces? ANSWER It is not possible to convert an existing database to use automatic storage if you are using DB2 V8.2, V9.1 or "
+          },
+          {
+            "slot": "S5",
+            "doc_id": "swg21588881.txt",
+            "is_gold": false,
+            "rerank_score": 0.553,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "SYMPTOM",
+              "ENVIRONMENT",
+              "DIAGNOSING THE PROBLEM",
+              "RESOLVING THE PROBLEM"
+            ],
+            "bge_tokens": 500,
+            "excerpt_head": "Title: IBM Reclaiming disk space from DB2 XMeta tablespace after deleting projects - United States Text: automatic storage xmeta reduce recover diskspace disk space TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) The DB2 XMeta database has grown over time as more development projects were created. After deleting all the old projects, the tablesize of the XMeta database has not reduced. The disk space occupied by the DB2 XMeta database is still the s"
+          },
+          {
+            "slot": "S6",
+            "doc_id": "swg21993613.txt",
+            "is_gold": false,
+            "rerank_score": 0.5511,
+            "sections": [
+              "Overview",
+              "QUESTION",
+              "ANSWER",
+              "RELATED INFORMATION"
+            ],
+            "bge_tokens": 535,
+            "excerpt_head": "Title: IBM STEPS TO RECLAIM ALL AVAILABLE SPACE FROM A RECLAIMABLE STORAGE DMS AUTOMATIC STORAGE TABLESPACE - United States Text: alter; tablespace; reclaim; reduce; max; reorg; reclaimable; storage; DMS TECHNOTE (FAQ) QUESTION How to reclaim all available space from a reclaimable storage DMS automatic storage tablespace? ANSWER 1) First make sure you are dealing with reclaimable storage. Execute the following to list out which tablespaces have r"
+          },
+          {
+            "slot": "S7",
+            "doc_id": "swg21497792.txt",
+            "is_gold": false,
+            "rerank_score": 0.544,
+            "sections": [
+              "Overview",
+              "QUESTION",
+              "ANSWER"
+            ],
+            "bge_tokens": 796,
+            "excerpt_head": "Title: IBM DBPurge may not reclaim DB Space for tables in a DMS tablespace - United States Text: TECHNOTE (FAQ) QUESTION How to reclaim DB space for tables in DMS tablespace after running DBPurge utility ANSWER The DBPurge utility provided with ITIM 4.6, 5.0, and 5.1 is used to remove transaction records from the ITIM database which completed before a specified date. Keeping the IBM® Tivoli® Identity Manager Server database a manageable size is a"
+          },
+          {
+            "slot": "S8",
+            "doc_id": "swg21698347.txt",
+            "is_gold": false,
+            "rerank_score": 0.4815,
+            "sections": [
+              "Overview",
+              "QUESTION",
+              "CAUSE",
+              "ANSWER",
+              "RELATED INFORMATION"
+            ],
+            "bge_tokens": 543,
+            "excerpt_head": "Title: IBM Determining the amount of extent space that can be reclaimed from an MDC table. - United States Text: MDC extent space; reclaim extents from MDC; RECLAIM EXTENT ONLY option; ADMINTABINFO TECHNOTE (FAQ) QUESTION What is the recommended method to determine the amount of space that can be reclaimed from an MDC using the RECLAIM EXTENT ONLY option of the REORG command? CAUSE Data within MDCs is organized into blocks that are each equal to "
+          }
+        ],
+        "answer_head": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question for the exact product, component, version, or error/stack trace asked."
+      },
+      "diff": {
+        "shared_packed_docs": [
+          "swg21407883.txt",
+          "swg21438047.txt",
+          "swg21442682.txt",
+          "swg21497792.txt",
+          "swg21686958.txt",
+          "swg21698347.txt",
+          "swg21993613.txt"
+        ],
+        "shared_packed_count": 7,
+        "only_in_nano": [],
+        "only_in_large": [
+          "swg21588881.txt"
+        ],
+        "same_doc_set_reordered": false,
+        "gold_in_both_packed": true,
+        "delta_gate_p": -0.131668,
+        "delta_packed_tokens": -184
+      }
+    },
+    {
+      "question_id": "DEV_Q293",
+      "group": "regression_or_stuck",
+      "is_unanswerable": true,
+      "reference_doc_ids": [],
+      "question": "BPM installation packages and deployment options\n\nWhat is the difference between \"Advanced\" and \"AdvancedOnly\" options for BPM deployment environment? What is the difference between \"BPM Advanced\" and \"BPM Advanced - Process Server\" installation images?",
+      "reference_answer": "-",
+      "nano": {
+        "sha256_verified": true,
+        "packed_context_sha256": "6f258aa375da08d0b2a6a6e555aadba93e373215348e22c1b58f61ef387a8dc7",
+        "gate_p_sufficient": 0.265987,
+        "gated_out": true,
+        "abstained": true,
+        "gold_rrf_rank": null,
+        "gold_rerank_rank": null,
+        "gold_top8_rank": null,
+        "gold_packed_rank": null,
+        "gold_has_answer_section": null,
+        "gold_rerank_score": null,
+        "packed_docs": [
+          "swg24034308.txt",
+          "swg1JR48195.txt",
+          "swg24030603.txt",
+          "swg24034309.txt",
+          "swg24034313.txt"
+        ],
+        "packed_tokens": 5812,
+        "packed_chunks_count": 5,
+        "pool_docs": [
+          "swg1JR48195.txt",
+          "swg1JR49237.txt",
+          "swg1JR56543.txt",
+          "swg21672885.txt",
+          "swg21668381.txt",
+          "swg1JR49948.txt",
+          "swg1JR56330.txt",
+          "swg27046470.txt",
+          "swg24030603.txt",
+          "swg21659474.txt",
+          "swg24034308.txt",
+          "swg1JR53803.txt",
+          "swg24029620.txt",
+          "swg24030603.txt",
+          "swg1JR50580.txt",
+          "swg24034309.txt",
+          "swg1JR50819.txt",
+          "swg24034313.txt",
+          "swg1JR50404.txt",
+          "swg24029620.txt",
+          "swg21673414.txt",
+          "swg24034308.txt",
+          "swg1JR55902.txt",
+          "swg24034309.txt"
+        ],
+        "packed_detail": [
+          {
+            "slot": "S1",
+            "doc_id": "swg24034308.txt",
+            "is_gold": false,
+            "rerank_score": 0.4054,
+            "sections": [
+              "Overview",
+              "ABSTRACT"
+            ],
+            "bge_tokens": 551,
+            "excerpt_head": "Title: IBM Download IBM Business Process Manager Advanced - Process Server V8.5 (Linux) - United States Text: PAODownloadDocument; Passport advantage; 8.5; Linux DOWNLOADABLE FILES ABSTRACT This document provides the eAssembly part numbers that are required to download IBM Business Process Manager Advanced - Process Server Version 8.5 files from Passport Advantage. DOWNLOAD DESCRIPTION Note: You cannot create a Process Center profile with this im"
+          },
+          {
+            "slot": "S2",
+            "doc_id": "swg1JR48195.txt",
+            "is_gold": false,
+            "rerank_score": 0.5146,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION"
+            ],
+            "bge_tokens": 1597,
+            "excerpt_head": "Title: IBM JR48195: RUNNING BOOTSTRAPPROCESSSERVERDATA UTILITY IS NOT REQUIRED FOR ADVANCED-ONLY PROCESS SERVER KIND OF DEPLOYMENT ENV TOPOLOGY - United States Text: FIXES ARE AVAILABLE Version 8.5.0 Fix Pack 1 for the IBM Business Process Manager products [http://www-01.ibm.com/support/docview.wss?uid=swg24035702] Version 8.5 Refresh Pack 5 for the IBM Business Process Manager products [http://www-01.ibm.com/support/docview.wss?uid=swg24037683] "
+          },
+          {
+            "slot": "S3",
+            "doc_id": "swg24030603.txt",
+            "is_gold": false,
+            "rerank_score": 0.4278,
+            "sections": [
+              "Overview",
+              "ABSTRACT"
+            ],
+            "bge_tokens": 555,
+            "excerpt_head": "Title: IBM Download IBM Business Process Manager Advanced - Process Server 7.5.1 (Windows) - United States Text: PAODownloadDocument; Passport advantage; 7.5.1; Windows DOWNLOADABLE FILES ABSTRACT This document provides the eAssembly part numbers that are required to download IBM Business Process Manager Advanced - Process Server Version 7.5.1 files from Passport Advantage DOWNLOAD DESCRIPTION Note: You cannot create a Process Center profile with"
+          },
+          {
+            "slot": "S4",
+            "doc_id": "swg24034309.txt",
+            "is_gold": false,
+            "rerank_score": 0.3367,
+            "sections": [
+              "Overview",
+              "ABSTRACT"
+            ],
+            "bge_tokens": 1495,
+            "excerpt_head": "Title: IBM Download IBM Business Process Manager Advanced - Process Server 8.5 (AIX) - United States Text: PAODownloadDocument; passport advantage; 8.5; AIX DOWNLOADABLE FILES ABSTRACT This document provides the eAssembly part numbers that are required to download IBM Business Process Manager Advanced - Process Server Version 8.5 files from Passport Advantage. DOWNLOAD DESCRIPTION Note: You cannot create a Process Center profile with this image. "
+          },
+          {
+            "slot": "S5",
+            "doc_id": "swg24034313.txt",
+            "is_gold": false,
+            "rerank_score": 0.4654,
+            "sections": [
+              "Overview",
+              "ABSTRACT"
+            ],
+            "bge_tokens": 1492,
+            "excerpt_head": "Title: IBM Download IBM Business Process Manager Advanced Version 8.5 (AIX) - United States Text: PAODownloadDocument; passport advantage; 8.5; AIX DOWNLOADABLE FILES ABSTRACT This document provides the eAssembly part numbers that are required to download IBM Business Process Manager Advanced Version 8.5 files from the Passport Advantage website. DOWNLOAD DESCRIPTION IBM Business Process Manager is a comprehensive and consumable business process "
+          }
+        ],
+        "answer_head": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question for the exact product, component, version, or error/stack trace asked."
+      },
+      "large_qonly": {
+        "sha256_verified": true,
+        "packed_context_sha256": "a9a323c7a926380c049c88c5bdc36aa15267f0408a918dc4b3074b0af8095233",
+        "gate_p_sufficient": 0.494661,
+        "gated_out": false,
+        "abstained": false,
+        "gold_rrf_rank": null,
+        "gold_rerank_rank": null,
+        "gold_top8_rank": null,
+        "gold_packed_rank": null,
+        "gold_has_answer_section": null,
+        "gold_rerank_score": null,
+        "packed_docs": [
+          "swg24034309.txt",
+          "swg24034308.txt",
+          "swg24030603.txt",
+          "swg1JR48195.txt",
+          "swg21672885.txt"
+        ],
+        "packed_tokens": 5367,
+        "packed_chunks_count": 5,
+        "pool_docs": [
+          "swg1JR48195.txt",
+          "swg1JR49237.txt",
+          "swg1JR49948.txt",
+          "swg1JR56330.txt",
+          "swg24030603.txt",
+          "swg24029620.txt",
+          "swg1JR56543.txt",
+          "swg24034309.txt",
+          "swg21659474.txt",
+          "swg27046470.txt",
+          "swg1JR53803.txt",
+          "swg24034313.txt",
+          "swg21672885.txt",
+          "swg24030603.txt",
+          "swg1JR50580.txt",
+          "swg24034308.txt",
+          "swg1JR50819.txt",
+          "swg1JR50404.txt",
+          "swg24030603.txt",
+          "swg24029620.txt",
+          "swg21673414.txt",
+          "swg24030603.txt",
+          "swg1JR55902.txt",
+          "swg24034308.txt"
+        ],
+        "packed_detail": [
+          {
+            "slot": "S1",
+            "doc_id": "swg24034309.txt",
+            "is_gold": false,
+            "rerank_score": 0.7192,
+            "sections": [
+              "Overview",
+              "ABSTRACT"
+            ],
+            "bge_tokens": 1495,
+            "excerpt_head": "Title: IBM Download IBM Business Process Manager Advanced - Process Server 8.5 (AIX) - United States Text: PAODownloadDocument; passport advantage; 8.5; AIX DOWNLOADABLE FILES ABSTRACT This document provides the eAssembly part numbers that are required to download IBM Business Process Manager Advanced - Process Server Version 8.5 files from Passport Advantage. DOWNLOAD DESCRIPTION Note: You cannot create a Process Center profile with this image. "
+          },
+          {
+            "slot": "S2",
+            "doc_id": "swg24034308.txt",
+            "is_gold": false,
+            "rerank_score": 0.6544,
+            "sections": [
+              "Overview",
+              "ABSTRACT"
+            ],
+            "bge_tokens": 551,
+            "excerpt_head": "Title: IBM Download IBM Business Process Manager Advanced - Process Server V8.5 (Linux) - United States Text: PAODownloadDocument; Passport advantage; 8.5; Linux DOWNLOADABLE FILES ABSTRACT This document provides the eAssembly part numbers that are required to download IBM Business Process Manager Advanced - Process Server Version 8.5 files from Passport Advantage. DOWNLOAD DESCRIPTION Note: You cannot create a Process Center profile with this im"
+          },
+          {
+            "slot": "S3",
+            "doc_id": "swg24030603.txt",
+            "is_gold": false,
+            "rerank_score": 0.4029,
+            "sections": [
+              "Overview",
+              "ABSTRACT"
+            ],
+            "bge_tokens": 555,
+            "excerpt_head": "Title: IBM Download IBM Business Process Manager Advanced - Process Server 7.5.1 (Windows) - United States Text: PAODownloadDocument; Passport advantage; 7.5.1; Windows DOWNLOADABLE FILES ABSTRACT This document provides the eAssembly part numbers that are required to download IBM Business Process Manager Advanced - Process Server Version 7.5.1 files from Passport Advantage DOWNLOAD DESCRIPTION Note: You cannot create a Process Center profile with"
+          },
+          {
+            "slot": "S4",
+            "doc_id": "swg1JR48195.txt",
+            "is_gold": false,
+            "rerank_score": 0.5089,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION"
+            ],
+            "bge_tokens": 1597,
+            "excerpt_head": "Title: IBM JR48195: RUNNING BOOTSTRAPPROCESSSERVERDATA UTILITY IS NOT REQUIRED FOR ADVANCED-ONLY PROCESS SERVER KIND OF DEPLOYMENT ENV TOPOLOGY - United States Text: FIXES ARE AVAILABLE Version 8.5.0 Fix Pack 1 for the IBM Business Process Manager products [http://www-01.ibm.com/support/docview.wss?uid=swg24035702] Version 8.5 Refresh Pack 5 for the IBM Business Process Manager products [http://www-01.ibm.com/support/docview.wss?uid=swg24037683] "
+          },
+          {
+            "slot": "S5",
+            "doc_id": "swg21672885.txt",
+            "is_gold": false,
+            "rerank_score": 0.4689,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "SYMPTOM",
+              "CAUSE",
+              "RESOLVING THE PROBLEM",
+              "RELATED INFORMATION"
+            ],
+            "bge_tokens": 1047,
+            "excerpt_head": "Title: IBM The bootstrapProcessServerData command returns a null pointer exception when configuring an IBM Business Process Manager (BPM) Advanced-only deployment environment - United States Text: TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) The bootstrapProcessServerData command aborts with a NullPointerException message in the wsadmin.traceout file when it is run for an IBM Business Process Manager Advanced-only deployment environment. SYMPTOM "
+          }
+        ],
+        "answer_head": "Based on the provided excerpts:\n\n- **Deployment environment options:** The excerpts describe the **“Advanced-only”** deployment environment type as one configured for deploying Business Process Choreographer and SCA modules, equivalent to a WebSphere Process Server configuration, and it does **not** contain IBM BPM Standard components [S5]. It is also noted that the `bootstrapProcessServerData` utility is **not required** for an Advanced-only Process Server deployment environment [S4][S5]. However, the **“Advanced”** deployment environment option is not explicitly defined in the provided excer"
+      },
+      "diff": {
+        "shared_packed_docs": [
+          "swg1JR48195.txt",
+          "swg24030603.txt",
+          "swg24034308.txt",
+          "swg24034309.txt"
+        ],
+        "shared_packed_count": 4,
+        "only_in_nano": [
+          "swg24034313.txt"
+        ],
+        "only_in_large": [
+          "swg21672885.txt"
+        ],
+        "same_doc_set_reordered": false,
+        "gold_in_both_packed": false,
+        "delta_gate_p": 0.228674,
+        "delta_packed_tokens": -445
+      }
+    },
+    {
+      "question_id": "TRAIN_Q551",
+      "group": "regression_or_stuck",
+      "is_unanswerable": true,
+      "reference_doc_ids": [],
+      "question": "Why am I getting StaleConnectionException on WebSphere side while Oracle is throwing 'OALL8 is in an inconsistent state'?\n\nIn the WebSphere Application Server SystemOut.log file we see this message:\n\nConnectionEve A J2CA0056I: TheConnection Manager received a fatal connection error from the Resource Adapter for resource jdbc/<data source name>. The exception which was received is com.ibm.websphere.ce.cm.StaleConnectionException: OALL8 is in an inconsistent state:java.sql.SQLException: OALL8 is in an inconsistent state.\nHow can this be resolved?",
+      "reference_answer": "-",
+      "nano": {
+        "sha256_verified": true,
+        "packed_context_sha256": "377e26dee5932298f0d1509212d5d6b568bb8deac0117d1f131afb5c4f99a62d",
+        "gate_p_sufficient": 0.118896,
+        "gated_out": true,
+        "abstained": true,
+        "gold_rrf_rank": null,
+        "gold_rerank_rank": null,
+        "gold_top8_rank": null,
+        "gold_packed_rank": null,
+        "gold_has_answer_section": null,
+        "gold_rerank_score": null,
+        "packed_docs": [
+          "swg21063645.txt",
+          "swg21552406.txt",
+          "swg21570753.txt",
+          "swg21998967.txt",
+          "swg21430659.txt",
+          "swg21372849.txt",
+          "swg21632918.txt"
+        ],
+        "packed_tokens": 5204,
+        "packed_chunks_count": 7,
+        "pool_docs": [
+          "swg21422177.txt",
+          "swg21372849.txt",
+          "swg21570753.txt",
+          "swg21063645.txt",
+          "swg21552406.txt",
+          "swg21632918.txt",
+          "swg21998967.txt",
+          "swg1PK46099.txt",
+          "swg21552406.txt",
+          "swg21552406.txt",
+          "swg21552406.txt",
+          "swg21998967.txt",
+          "swg1PK47659.txt",
+          "swg21632918.txt",
+          "swg21654943.txt",
+          "swg21430659.txt",
+          "swg21456175.txt",
+          "swg1PM14084.txt",
+          "swg21624733.txt",
+          "swg21511915.txt",
+          "swg21552406.txt",
+          "swg1PM14084.txt",
+          "swg21496354.txt",
+          "swg21590014.txt"
+        ],
+        "packed_detail": [
+          {
+            "slot": "S1",
+            "doc_id": "swg21063645.txt",
+            "is_gold": false,
+            "rerank_score": 0.6304,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "RESOLVING THE PROBLEM"
+            ],
+            "bge_tokens": 1023,
+            "excerpt_head": "Title: IBM Demystifying the WebSphere StaleConnectionException - United States Text: TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) What is the StaleConnectionException, why is it issued by WebSphere Application Server, and what should be done about it? RESOLVING THE PROBLEM In WebSphere Application Server, the StaleConnectionException is issued when the database vendor issues an exception indicating that a connection currently in the connection po"
+          },
+          {
+            "slot": "S2",
+            "doc_id": "swg21552406.txt",
+            "is_gold": false,
+            "rerank_score": 0.5222,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "SYMPTOM"
+            ],
+            "bge_tokens": 593,
+            "excerpt_head": "Title: IBM Users Unable to Log on to Mailboxes Blocking on Correlation_Set java.sql.SQLException: OALL8 is in an inconsistent state - United States Text: STERLINGNFX TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) Users Unable to Log on to Mailboxes Blocking on Correlation_Set java.sql.SQLException: OALL8 is in an inconsistent state SYMPTOM Users unable to log into FTP mailboxes, system is running slow. DBA advised there is blocking on the CORRELATI"
+          },
+          {
+            "slot": "S3",
+            "doc_id": "swg21570753.txt",
+            "is_gold": false,
+            "rerank_score": 0.4766,
+            "sections": [
+              "Overview",
+              "PROBLEM",
+              "CAUSE",
+              "RESOLVING THE PROBLEM"
+            ],
+            "bge_tokens": 713,
+            "excerpt_head": "Title: IBM EJPDB0101E, EJPDB0118I, and StaleConnectionException - United States Text: TECHNOTE (TROUBLESHOOTING) PROBLEM Portal server is configured to use Oracle database. During high load the connection between the Oracle drivers and server is dropped. The WebSphere Portal SystemOut.log file shows following errors. com.ibm.wps.datastore.domains.DomainUnavailableException: EJPDB0101E: Database domain [Domain: jcr] is currently unavailable. com.i"
+          },
+          {
+            "slot": "S4",
+            "doc_id": "swg21998967.txt",
+            "is_gold": false,
+            "rerank_score": 0.4758,
+            "sections": [
+              "DIAGNOSING THE PROBLEM"
+            ],
+            "bge_tokens": 525,
+            "excerpt_head": "Title: IBM Scheduled C&DS Jobs are being held in queued state - United States error occurred. To help determine the problem, enable the Diagnose Connection Usage option on the Connection Factory or Data Source. This is the multithreaded access detection option. Alternatively check that the Database or MessageProvider is available. 000000f6 ConnectionEve A J2CA0056I: The Connection Manager received a fatal connection error from the Resource Adapte"
+          },
+          {
+            "slot": "S5",
+            "doc_id": "swg21430659.txt",
+            "is_gold": false,
+            "rerank_score": 0.4455,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "SYMPTOM",
+              "CAUSE",
+              "ENVIRONMENT",
+              "RESOLVING THE PROBLEM"
+            ],
+            "bge_tokens": 842,
+            "excerpt_head": "Title: IBM StaleConnectionException occurring in Telecom Web Service Server V7.1 - United States Text: StaleConnectionException; Oracle; SocketException; broken pipe TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) During testing it was found that a \"StaleConnectionException\" may occur due to \"IO exception: Broken pipe\" in WebSphere Application Server (WAS) logs. This can occur when the TWSS MMS Web service implementation, running on AIX platform, at"
+          },
+          {
+            "slot": "S6",
+            "doc_id": "swg21372849.txt",
+            "is_gold": false,
+            "rerank_score": 0.4252,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "SYMPTOM",
+              "RESOLVING THE PROBLEM",
+              "RELATED INFORMATION"
+            ],
+            "bge_tokens": 1266,
+            "excerpt_head": "Title: IBM WebSphere Portal SystemOut.log J2CA0056I com.ibm.websphere.ce.cm.StaleConnectionException Connection reset - United States Text: com.ibm.websphere.ce.cm.StaleConnectionException; connection reset; Purge Policy; purge; policy; EntirePool; entire pool; Minimum Connections; minimum; connections; Unused Timeout; unused; timeout; time out; firewall; data source; connection pool settings; connection pool; connection; pool; settings; stalecon"
+          },
+          {
+            "slot": "S7",
+            "doc_id": "swg21632918.txt",
+            "is_gold": false,
+            "rerank_score": 0.4108,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)"
+            ],
+            "bge_tokens": 70,
+            "excerpt_head": "Title: IBM Stale connection causes ConnectionClosed exception during inbound ordered delivery for WebSphere Adapter for JDBC - United States Text: JDBC; Adapter; staleConnection; database TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) Connection is closed by WebSphere Application Server due to an XAException from the database."
+          }
+        ],
+        "answer_head": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question for the exact product, component, version, or error/stack trace asked."
+      },
+      "large_qonly": {
+        "sha256_verified": true,
+        "packed_context_sha256": "46ff52fb8220a495bf4836e53aa0550189e70eb8bef5b783a60273eb517bf74e",
+        "gate_p_sufficient": 0.470916,
+        "gated_out": false,
+        "abstained": false,
+        "gold_rrf_rank": null,
+        "gold_rerank_rank": null,
+        "gold_top8_rank": null,
+        "gold_packed_rank": null,
+        "gold_has_answer_section": null,
+        "gold_rerank_score": null,
+        "packed_docs": [
+          "swg21552406.txt",
+          "swg21063645.txt",
+          "swg21570753.txt",
+          "swg21109954.txt",
+          "swg1PM54323.txt",
+          "swg21372849.txt",
+          "swg21998967.txt"
+        ],
+        "packed_tokens": 5704,
+        "packed_chunks_count": 7,
+        "pool_docs": [
+          "swg21422177.txt",
+          "swg21372849.txt",
+          "swg21570753.txt",
+          "swg21063645.txt",
+          "swg21632918.txt",
+          "swg21998967.txt",
+          "swg1PK46099.txt",
+          "swg21430659.txt",
+          "swg21634959.txt",
+          "swg21998967.txt",
+          "swg1PK47659.txt",
+          "swg21552406.txt",
+          "swg21641109.txt",
+          "swg21654943.txt",
+          "swg21109954.txt",
+          "swg21456175.txt",
+          "swg21496354.txt",
+          "swg21624733.txt",
+          "swg21511915.txt",
+          "swg21552406.txt",
+          "swg21552406.txt",
+          "swg1PM54323.txt",
+          "swg21590014.txt",
+          "swg21508821.txt"
+        ],
+        "packed_detail": [
+          {
+            "slot": "S1",
+            "doc_id": "swg21552406.txt",
+            "is_gold": false,
+            "rerank_score": 0.5619,
+            "sections": [
+              "SYMPTOM",
+              "RESOLVING THE PROBLEM"
+            ],
+            "bge_tokens": 412,
+            "excerpt_head": "Title: IBM Users Unable to Log on to Mailboxes Blocking on Correlation_Set java.sql.SQLException: OALL8 is in an inconsistent state - United States :358) at org.mortbay.jetty.servlet.WebApplicationHandler.dispatch(WebApplicationHandler.java:294) at org.mortbay.jetty.servlet.ServletHandler.handle(ServletHandler.java:567) at org.mortbay.http.HttpContext.handle(HttpContext.java:1807) at org.mortbay.jetty.servlet.WebApplicationContext.handle(WebAppli"
+          },
+          {
+            "slot": "S2",
+            "doc_id": "swg21063645.txt",
+            "is_gold": false,
+            "rerank_score": 0.5828,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "RESOLVING THE PROBLEM"
+            ],
+            "bge_tokens": 1023,
+            "excerpt_head": "Title: IBM Demystifying the WebSphere StaleConnectionException - United States Text: TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) What is the StaleConnectionException, why is it issued by WebSphere Application Server, and what should be done about it? RESOLVING THE PROBLEM In WebSphere Application Server, the StaleConnectionException is issued when the database vendor issues an exception indicating that a connection currently in the connection po"
+          },
+          {
+            "slot": "S3",
+            "doc_id": "swg21570753.txt",
+            "is_gold": false,
+            "rerank_score": 0.516,
+            "sections": [
+              "Overview",
+              "PROBLEM",
+              "CAUSE",
+              "RESOLVING THE PROBLEM"
+            ],
+            "bge_tokens": 713,
+            "excerpt_head": "Title: IBM EJPDB0101E, EJPDB0118I, and StaleConnectionException - United States Text: TECHNOTE (TROUBLESHOOTING) PROBLEM Portal server is configured to use Oracle database. During high load the connection between the Oracle drivers and server is dropped. The WebSphere Portal SystemOut.log file shows following errors. com.ibm.wps.datastore.domains.DomainUnavailableException: EJPDB0101E: Database domain [Domain: jcr] is currently unavailable. com.i"
+          },
+          {
+            "slot": "S4",
+            "doc_id": "swg21109954.txt",
+            "is_gold": false,
+            "rerank_score": 0.4836,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "CAUSE",
+              "RESOLVING THE PROBLEM"
+            ],
+            "bge_tokens": 618,
+            "excerpt_head": "Title: IBM OracleXAException or XAER_RMERR occurs with Version 4 data source in WebSphere Application Server - United States Text: TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) When a Version 4 data source is used to connect to an Oracle database in WebSphere Application Server, the following exception might be issued when Oracle is enlisted in an XA transaction: Encountered an XA resource error during an XA end operation: {0} {1} -3 oracle.jdbc.x"
+          },
+          {
+            "slot": "S5",
+            "doc_id": "swg1PM54323.txt",
+            "is_gold": false,
+            "rerank_score": 0.4651,
+            "sections": [
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION"
+            ],
+            "bge_tokens": 972,
+            "excerpt_head": "Title: IBM PM54323: WITH ERRORDETECTIONMODEL SET TO EXCEPTIONMAPPING CONNECTION POOL DOES NOT GET PURGED IN RARE CASE - United States PROBLEM SUMMARY * **************************************************************** * USERS AFFECTED: All users of IBM WebSphere Application * * Server * **************************************************************** * PROBLEM DESCRIPTION: With errorDetectionModel set to * * ExceptionMapping the connection pool * "
+          },
+          {
+            "slot": "S6",
+            "doc_id": "swg21372849.txt",
+            "is_gold": false,
+            "rerank_score": 0.4409,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "SYMPTOM",
+              "RESOLVING THE PROBLEM",
+              "RELATED INFORMATION"
+            ],
+            "bge_tokens": 1266,
+            "excerpt_head": "Title: IBM WebSphere Portal SystemOut.log J2CA0056I com.ibm.websphere.ce.cm.StaleConnectionException Connection reset - United States Text: com.ibm.websphere.ce.cm.StaleConnectionException; connection reset; Purge Policy; purge; policy; EntirePool; entire pool; Minimum Connections; minimum; connections; Unused Timeout; unused; timeout; time out; firewall; data source; connection pool settings; connection pool; connection; pool; settings; stalecon"
+          },
+          {
+            "slot": "S7",
+            "doc_id": "swg21998967.txt",
+            "is_gold": false,
+            "rerank_score": 0.4325,
+            "sections": [
+              "DIAGNOSING THE PROBLEM"
+            ],
+            "bge_tokens": 525,
+            "excerpt_head": "Title: IBM Scheduled C&DS Jobs are being held in queued state - United States error occurred. To help determine the problem, enable the Diagnose Connection Usage option on the Connection Factory or Data Source. This is the multithreaded access detection option. Alternatively check that the Database or MessageProvider is available. 000000f6 ConnectionEve A J2CA0056I: The Connection Manager received a fatal connection error from the Resource Adapte"
+          }
+        ],
+        "answer_head": "The `StaleConnectionException` on the WebSphere side is WebSphere’s way of indicating that a pooled connection is no longer valid, and it is issued when the database vendor (Oracle) throws an exception indicating that the connection is invalid [S2]. The underlying Oracle error, **\"OALL8 is in an inconsistent state\"**, is a known Oracle issue that indicates the **JDBC driver must match the system requirements exactly** [S1].\n\nTo resolve this, **change the JDBC driver to a supported version that matches the system requirements exactly** [S1]. Additionally, applications can recover from the stale"
+      },
+      "diff": {
+        "shared_packed_docs": [
+          "swg21063645.txt",
+          "swg21372849.txt",
+          "swg21552406.txt",
+          "swg21570753.txt",
+          "swg21998967.txt"
+        ],
+        "shared_packed_count": 5,
+        "only_in_nano": [
+          "swg21430659.txt",
+          "swg21632918.txt"
+        ],
+        "only_in_large": [
+          "swg21109954.txt",
+          "swg1PM54323.txt"
+        ],
+        "same_doc_set_reordered": false,
+        "gold_in_both_packed": false,
+        "delta_gate_p": 0.35202,
+        "delta_packed_tokens": 500
+      }
+    },
+    {
+      "question_id": "TRAIN_Q017",
+      "group": "regression_or_stuck",
+      "is_unanswerable": false,
+      "reference_doc_ids": [
+        "swg27019359.txt"
+      ],
+      "question": "Does Portal 6.1.x support Oracle 12c?\n\n\n\nWe are running Portal Server v6.1.0.6 and I need to know what the newest version of Oracle that is supported with the WPS 6.1.0.6?\n\nSpecifically, if Oracle 12c is not supported, what version of Oracle 11g is?",
+      "reference_answer": "Oracle 11gR2 V11.2.0.1 (including RAC)",
+      "nano": {
+        "sha256_verified": true,
+        "packed_context_sha256": "da6f4ff7a76ea3cdfa60d1a4ceb75995a0ee4e6bf2835770bf311640b69feb65",
+        "gate_p_sufficient": 0.098463,
+        "gated_out": true,
+        "abstained": true,
+        "gold_rrf_rank": null,
+        "gold_rerank_rank": null,
+        "gold_top8_rank": null,
+        "gold_packed_rank": null,
+        "gold_has_answer_section": false,
+        "gold_rerank_score": null,
+        "packed_docs": [
+          "swg21298347.txt",
+          "swg1PM21697.txt",
+          "swg27020885.txt",
+          "swg21988891.txt",
+          "swg27014193.txt",
+          "swg27014195.txt",
+          "swg27014202.txt",
+          "swg27014192.txt"
+        ],
+        "packed_tokens": 5171,
+        "packed_chunks_count": 8,
+        "pool_docs": [
+          "swg21991198.txt",
+          "swg21979719.txt",
+          "swg1PI85344.txt",
+          "swg21970264.txt",
+          "swg22015475.txt",
+          "swg21991402.txt",
+          "swg1IV89139.txt",
+          "swg27014202.txt",
+          "swg21987156.txt",
+          "swg21988891.txt",
+          "swg27014193.txt",
+          "swg21298347.txt",
+          "swg27014195.txt",
+          "swg27014199.txt",
+          "swg27014192.txt",
+          "swg21701424.txt",
+          "swg27043012.txt",
+          "swg1JR51297.txt",
+          "swg27020885.txt",
+          "swg21979545.txt",
+          "swg21683476.txt",
+          "swg27014193.txt",
+          "swg1PM21697.txt",
+          "swg22005633.txt"
+        ],
+        "packed_detail": [
+          {
+            "slot": "S1",
+            "doc_id": "swg21298347.txt",
+            "is_gold": false,
+            "rerank_score": 0.5794,
+            "sections": [
+              "Overview",
+              "QUESTION",
+              "ANSWER"
+            ],
+            "bge_tokens": 492,
+            "excerpt_head": "Title: IBM WebSphere Application Server certification for Oracle11g - United States Text: TECHNOTE (FAQ) QUESTION Is there detailed support and certification for Oracle11g on IBM® WebSphere® Application Server V6.1? ANSWER Oracle11g certification was added to IBM® WebSphere® Application Server beginning with version 6.1.0.17. Prior to version 6.1.0.17, Oracle 11g was supported under the \"Other configurations\" section of our support statement. How"
+          },
+          {
+            "slot": "S2",
+            "doc_id": "swg1PM21697.txt",
+            "is_gold": false,
+            "rerank_score": 0.5495,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION"
+            ],
+            "bge_tokens": 618,
+            "excerpt_head": "Title: IBM PM21697: ORACLE HELPER CLASSES FOR 9I, 10G, AND 11G ARE NOT SET CORRECTLY. SUPERCEDES PM12028. - United States Text: FIXES ARE AVAILABLE 6.1.0.5 Download: WebSphere Portal and WCM V6.1.0 fix pack 5 [http://www-01.ibm.com/support/docview.wss?uid=swg24027475] Fixes integrated in WebSphere Portal V7.0 Combined Cumulative Fix [http://www-01.ibm.com/support/docview.wss?uid=swg24027254] Recommended Updates for WebSphere Portal and IBM Web Co"
+          },
+          {
+            "slot": "S3",
+            "doc_id": "swg27020885.txt",
+            "is_gold": false,
+            "rerank_score": 0.4754,
+            "sections": [
+              "ABSTRACT"
+            ],
+            "bge_tokens": 531,
+            "excerpt_head": "Title: IBM WebSphere Portal V7.0.0.2 hardware and software requirements - United States 10.2.0.4 and future fix packs All Applicable Solaris OS See Note #3 Oracle Database 11g Enterprise Edition Release 1 11.1.0.6 and future fix packs All Applicable Solaris OS See Note #3 Oracle Database 11g Enterprise Edition Release 1 11.1.0.7 and future fix packs All Applicable Solaris OS See Note #3 Oracle Database 11g Enterprise Edition Release 2 11.2.0.2 an"
+          },
+          {
+            "slot": "S4",
+            "doc_id": "swg21988891.txt",
+            "is_gold": false,
+            "rerank_score": 0.3238,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "CAUSE",
+              "ENVIRONMENT",
+              "DIAGNOSING THE PROBLEM",
+              "RESOLVING THE PROBLEM",
+              "RELATED INFORMATION"
+            ],
+            "bge_tokens": 1213,
+            "excerpt_head": "Title: IBM What is the correct / best OJDBC JAR file to use with Cognos Controller? - United States Text: classes12.jar TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) There are many different types of Oracle JAR file, for example: - OJDBC14.JAR - OJDBC5.JAR - OJDBC6.JAR - OJDBC7.JAR What is the best/correct file to use with my Controller system? CAUSE Controller requires a Java Database Connectivity file (also known as a 'JDBC Thin Driver') to conn"
+          },
+          {
+            "slot": "S5",
+            "doc_id": "swg27014193.txt",
+            "is_gold": false,
+            "rerank_score": 0.2801,
+            "sections": [
+              "ABSTRACT"
+            ],
+            "bge_tokens": 533,
+            "excerpt_head": "Title: IBM WebSphere Partner Gateway, Version 6.2, detailed system requirements - Linux on POWER - United States Thin 10g R2 Type 4 * Oracle 11g Enterprise Edition Release 1 - 11.1.0.6 (Oracle Database product website [http://www.oracle.com/database/index.html]) * * Thin 11g R1 Type 4 * Oracle 11g Enterprise Edition Release 1 -11.1.0.7 (Oracle Database product website [http://www.oracle.com/database/index.html]) Supported JDBC drivers: * Thin 11g"
+          },
+          {
+            "slot": "S6",
+            "doc_id": "swg27014195.txt",
+            "is_gold": false,
+            "rerank_score": 0.2652,
+            "sections": [
+              "ABSTRACT"
+            ],
+            "bge_tokens": 534,
+            "excerpt_head": "Title: IBM WebSphere Partner Gateway, Version 6.2, detailed system requirements - Linux on x86 - United States .5 with Fix Pack 2, Fix Pack 4, Fix Pack 4a, Fix Pack 5 (DB2 Universal Database product website [http://www.ibm.com/support/docview.wss?rs=71&uid=swg27007053]) * IBM DB2 Workgroup Server Edition 9.1 with Fix Pack 5, Fix Pack 7 (DB2 Universal Database product website [http://www.ibm.com/support/docview.wss?rs=71&uid=swg27007053]) * IBM DB"
+          },
+          {
+            "slot": "S7",
+            "doc_id": "swg27014202.txt",
+            "is_gold": false,
+            "rerank_score": 0.2468,
+            "sections": [
+              "ABSTRACT"
+            ],
+            "bge_tokens": 532,
+            "excerpt_head": "Title: IBM WebSphere Partner Gateway, Version 6.2, detailed system requirements - Solaris - United States 10g R1 Type 4 * Oracle 10g Enterprise Edition Release 1 - 10.1.0.5 (Oracle Database product website [http://www.oracle.com/database/index.html]) Supported JDBC drivers: * Thin 10g R1 Type 4 * Oracle 10g Enterprise Edition Release 2 - 10.2.0.4 (Oracle Database product website [http://www.oracle.com/database/index.html]) Supported JDBC drivers:"
+          },
+          {
+            "slot": "S8",
+            "doc_id": "swg27014192.txt",
+            "is_gold": false,
+            "rerank_score": 0.2311,
+            "sections": [
+              "ABSTRACT"
+            ],
+            "bge_tokens": 531,
+            "excerpt_head": "Title: IBM WebSphere Partner Gateway, Version 6.2, detailed system requirements - AIX - United States &uid=swg27007053]) * IBM DB2 Workgroup Server Edition 9.5 with Fix Pack 2, Fix Pack 4, Fix Pack 4a, Fix Pack 5 (DB2 Universal Database product website [http://www.ibm.com/support/docview.wss?rs=71&uid=swg27007053]) * Oracle 9i Enterprise Edition Release 2 - 9.2.0.8 (Oracle Database product website [http://www.oracle.com/database/index.html]) Supp"
+          }
+        ],
+        "answer_head": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question for the exact product, component, version, or error/stack trace asked."
+      },
+      "large_qonly": {
+        "sha256_verified": true,
+        "packed_context_sha256": "3ba480b55e41182e25dcd363272ef5acae5f425e36810943b1c4e790280589be",
+        "gate_p_sufficient": 0.1559,
+        "gated_out": true,
+        "abstained": true,
+        "gold_rrf_rank": 19,
+        "gold_rerank_rank": 1,
+        "gold_top8_rank": 1,
+        "gold_packed_rank": 1,
+        "gold_has_answer_section": false,
+        "gold_rerank_score": 0.8244,
+        "packed_docs": [
+          "swg27019359.txt",
+          "swg21298347.txt",
+          "swg21988891.txt",
+          "swg21985388.txt",
+          "swg21970264.txt",
+          "swg27014202.txt",
+          "swg27014193.txt",
+          "swg21979545.txt"
+        ],
+        "packed_tokens": 4882,
+        "packed_chunks_count": 8,
+        "pool_docs": [
+          "swg21991198.txt",
+          "swg21979719.txt",
+          "swg1PI85344.txt",
+          "swg21991402.txt",
+          "swg1JR51297.txt",
+          "swg1IV89139.txt",
+          "swg21985388.txt",
+          "swg27014202.txt",
+          "swg21298347.txt",
+          "swg21970264.txt",
+          "swg21987156.txt",
+          "swg27014199.txt",
+          "swg21988891.txt",
+          "swg27014193.txt",
+          "swg27014195.txt",
+          "swg27014192.txt",
+          "swg27014193.txt",
+          "swg22015475.txt",
+          "swg27019359.txt",
+          "swg21701424.txt",
+          "swg27043012.txt",
+          "swg27014195.txt",
+          "swg21979545.txt",
+          "swg21683476.txt"
+        ],
+        "packed_detail": [
+          {
+            "slot": "S1",
+            "doc_id": "swg27019359.txt",
+            "is_gold": true,
+            "rerank_score": 0.8244,
+            "sections": [
+              "ABSTRACT"
+            ],
+            "bge_tokens": 540,
+            "excerpt_head": "Title: IBM WebSphere Portal V6.1.0.5 and V6.1.5.2 hardware and software requirements - AIX - United States Patch 4, 10.2.0.4 and 10.2.0.5 (patchset 8202632) (including RAC) (Supports Automatic Storage Management (ASM) Feature) * Oracle 11gR2 V11.2.0.1 (including RAC) * Oracle 11gR1 V11.1.0.7 (including RAC) * Microsoft SQL Server (Microsoft product site) [http://www.microsoft.com] * Enterprise Edition 2008 SP1 [http://www.microsoft.com] * Enterpr"
+          },
+          {
+            "slot": "S2",
+            "doc_id": "swg21298347.txt",
+            "is_gold": false,
+            "rerank_score": 0.4286,
+            "sections": [
+              "Overview",
+              "QUESTION",
+              "ANSWER"
+            ],
+            "bge_tokens": 492,
+            "excerpt_head": "Title: IBM WebSphere Application Server certification for Oracle11g - United States Text: TECHNOTE (FAQ) QUESTION Is there detailed support and certification for Oracle11g on IBM® WebSphere® Application Server V6.1? ANSWER Oracle11g certification was added to IBM® WebSphere® Application Server beginning with version 6.1.0.17. Prior to version 6.1.0.17, Oracle 11g was supported under the \"Other configurations\" section of our support statement. How"
+          },
+          {
+            "slot": "S3",
+            "doc_id": "swg21988891.txt",
+            "is_gold": false,
+            "rerank_score": 0.2769,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "CAUSE",
+              "ENVIRONMENT",
+              "DIAGNOSING THE PROBLEM",
+              "RESOLVING THE PROBLEM",
+              "RELATED INFORMATION"
+            ],
+            "bge_tokens": 1213,
+            "excerpt_head": "Title: IBM What is the correct / best OJDBC JAR file to use with Cognos Controller? - United States Text: classes12.jar TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) There are many different types of Oracle JAR file, for example: - OJDBC14.JAR - OJDBC5.JAR - OJDBC6.JAR - OJDBC7.JAR What is the best/correct file to use with my Controller system? CAUSE Controller requires a Java Database Connectivity file (also known as a 'JDBC Thin Driver') to conn"
+          },
+          {
+            "slot": "S4",
+            "doc_id": "swg21985388.txt",
+            "is_gold": false,
+            "rerank_score": 0.2324,
+            "sections": [
+              "Overview"
+            ],
+            "bge_tokens": 243,
+            "excerpt_head": "Title: IBM Is ACLM 4.6.1 and ACA 2.1.2 supported on AIX 7.1/Oracle Database 12c? - United States Text: What is this document: This document has the abstract of a technical article that is available to authorized users after you have logged on. Please use the link to actual document below to access the full document. You will be asked to log on if you are not already logged in. After log in, if you do not have the right authorization for this docu"
+          },
+          {
+            "slot": "S5",
+            "doc_id": "swg21970264.txt",
+            "is_gold": false,
+            "rerank_score": 0.2157,
+            "sections": [
+              "Overview",
+              "QUESTION",
+              "CAUSE",
+              "ANSWER"
+            ],
+            "bge_tokens": 781,
+            "excerpt_head": "Title: IBM Oracle Database Server 12c is supported with IBM FileNet Image Services - United States Text: Oracle 12c; oracle database server; oracle database; oracle client; database server TECHNOTE (FAQ) QUESTION Is Oracle 12c supported with FileNet Image Services? CAUSE Image Services, a 32-bit application, now supports Oracle Database 12c (12.1.0.2 and 12.2.0) on Windows (32-bit and 64-bit), AIX (64-bit), Solaris (64-bit), and HP-UX Itanium. Th"
+          },
+          {
+            "slot": "S6",
+            "doc_id": "swg27014202.txt",
+            "is_gold": false,
+            "rerank_score": 0.1988,
+            "sections": [
+              "ABSTRACT"
+            ],
+            "bge_tokens": 532,
+            "excerpt_head": "Title: IBM WebSphere Partner Gateway, Version 6.2, detailed system requirements - Solaris - United States 10g R1 Type 4 * Oracle 10g Enterprise Edition Release 1 - 10.1.0.5 (Oracle Database product website [http://www.oracle.com/database/index.html]) Supported JDBC drivers: * Thin 10g R1 Type 4 * Oracle 10g Enterprise Edition Release 2 - 10.2.0.4 (Oracle Database product website [http://www.oracle.com/database/index.html]) Supported JDBC drivers:"
+          },
+          {
+            "slot": "S7",
+            "doc_id": "swg27014193.txt",
+            "is_gold": false,
+            "rerank_score": 0.1943,
+            "sections": [
+              "ABSTRACT"
+            ],
+            "bge_tokens": 533,
+            "excerpt_head": "Title: IBM WebSphere Partner Gateway, Version 6.2, detailed system requirements - Linux on POWER - United States Thin 10g R2 Type 4 * Oracle 11g Enterprise Edition Release 1 - 11.1.0.6 (Oracle Database product website [http://www.oracle.com/database/index.html]) * * Thin 11g R1 Type 4 * Oracle 11g Enterprise Edition Release 1 -11.1.0.7 (Oracle Database product website [http://www.oracle.com/database/index.html]) Supported JDBC drivers: * Thin 11g"
+          },
+          {
+            "slot": "S8",
+            "doc_id": "swg21979545.txt",
+            "is_gold": false,
+            "rerank_score": 0.1861,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "RESOLVING THE PROBLEM"
+            ],
+            "bge_tokens": 359,
+            "excerpt_head": "Title: IBM DataStage error connecting to Oracle 12c server from 11c client. - United States Text: TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) Information Server DataStage 11.5 job containing Oracle Connector stage running on Windows attempts to connect to 64-bit Oracle server on same machine using 32-bit Oracle client, but gets error: \"Error loading connector library ccora12c.dll. %1 is not a valid Win32 application.\" RESOLVING THE PROBLEM This "
+          }
+        ],
+        "answer_head": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question for the exact product, component, version, or error/stack trace asked."
+      },
+      "diff": {
+        "shared_packed_docs": [
+          "swg21298347.txt",
+          "swg21988891.txt",
+          "swg27014193.txt",
+          "swg27014202.txt"
+        ],
+        "shared_packed_count": 4,
+        "only_in_nano": [
+          "swg1PM21697.txt",
+          "swg27020885.txt",
+          "swg27014195.txt",
+          "swg27014192.txt"
+        ],
+        "only_in_large": [
+          "swg27019359.txt",
+          "swg21985388.txt",
+          "swg21970264.txt",
+          "swg21979545.txt"
+        ],
+        "same_doc_set_reordered": false,
+        "gold_in_both_packed": false,
+        "delta_gate_p": 0.057437,
+        "delta_packed_tokens": -289
+      }
+    },
+    {
+      "question_id": "DEV_Q149",
+      "group": "win",
+      "is_unanswerable": false,
+      "reference_doc_ids": [
+        "swg21974106.txt"
+      ],
+      "question": "Why SSH connections fail after upgrade to v7.5.2 and above?\n\nWhy SSH connections fail after upgrade to v7.5.2 and above? The same configuration works on v7.2. ",
+      "reference_answer": "Disabled diffie-hellman-group-exchange-sha1 and diffie-hellman-group1-sha1 algorithms by default. Disabled MD5-based MAC algorithms. Limited DH-GEX to 4096 bits for Cisco devices.",
+      "nano": {
+        "sha256_verified": true,
+        "packed_context_sha256": "9ff1aed7dd01954b54719e1fe6973f41ac72e0d74a9a804903420c250efbd0d5",
+        "gate_p_sufficient": 0.100424,
+        "gated_out": true,
+        "abstained": true,
+        "gold_rrf_rank": null,
+        "gold_rerank_rank": null,
+        "gold_top8_rank": null,
+        "gold_packed_rank": null,
+        "gold_has_answer_section": false,
+        "gold_rerank_score": null,
+        "packed_docs": [
+          "swg1IT18467.txt",
+          "swg1IT21445.txt",
+          "swg1IT19049.txt",
+          "nas8N1021014.txt",
+          "swg1IT17833.txt",
+          "swg21687060.txt",
+          "swg21450729.txt"
+        ],
+        "packed_tokens": 5160,
+        "packed_chunks_count": 7,
+        "pool_docs": [
+          "nas8N1021014.txt",
+          "swg21687060.txt",
+          "swg1IJ00849.txt",
+          "swg1IC77937.txt",
+          "swg1IV48134.txt",
+          "swg21571507.txt",
+          "swg22012747.txt",
+          "swg21665957.txt",
+          "swg1IV33729.txt",
+          "swg1IT21445.txt",
+          "swg21450729.txt",
+          "ssg1S1002896.txt",
+          "swg1IT18467.txt",
+          "swg21622846.txt",
+          "isg1OA55708.txt",
+          "swg1IV81310.txt",
+          "swg22010200.txt",
+          "isg3T1027838.txt",
+          "swg1IV73539.txt",
+          "swg1IT19049.txt",
+          "swg1IT17833.txt",
+          "isg3T1012709.txt",
+          "swg21668237.txt",
+          "isg3T1012923.txt"
+        ],
+        "packed_detail": [
+          {
+            "slot": "S1",
+            "doc_id": "swg1IT18467.txt",
+            "is_gold": false,
+            "rerank_score": 0.7435,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION"
+            ],
+            "bge_tokens": 381,
+            "excerpt_head": "Title: IBM IT18467: DATAPOWER FIRMWARE IS ENDING SSH CONNECTION WITH REASON CODE 255 - United States Text: A FIX IS AVAILABLE Fix packs for DataPower Gateway version 7.5.2 [http://www-01.ibm.com/support/docview.wss?uid=swg24042699] SUBSCRIBE You can track all active APARs for this component. APAR STATUS * CLOSED AS PROGRAM ERROR. ERROR DESCRIPTION * The user observed that after upgrade to DataPower 7.5.2 the SSH connection ended with Reason Code "
+          },
+          {
+            "slot": "S2",
+            "doc_id": "swg1IT21445.txt",
+            "is_gold": false,
+            "rerank_score": 0.4965,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION"
+            ],
+            "bge_tokens": 706,
+            "excerpt_head": "Title: IBM IT21445: SSH SUBSYSTEM MIGHT CAUSE SSHD TASK TO RESTART - United States Text: FIXES ARE AVAILABLE Fix packs for DataPower Gateway version 7.1 [http://www-01.ibm.com/support/docview.wss?uid=swg24038524] Fix packs for DataPower Gateway version 7.2 [http://www-01.ibm.com/support/docview.wss?uid=swg24039783] Fix packs for DataPower Gateway version 7.5 [http://www-01.ibm.com/support/docview.wss?uid=swg24041543] Fix packs for DataPower Gatew"
+          },
+          {
+            "slot": "S3",
+            "doc_id": "swg1IT19049.txt",
+            "is_gold": false,
+            "rerank_score": 0.4803,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION",
+              "MODULES/MACROS"
+            ],
+            "bge_tokens": 753,
+            "excerpt_head": "Title: IBM IT19049: DATAPOWER SSH CONNECTIONS CLOSURE MIGHT CAUSE AN UNEXPECTED RESTART IN RARE CIRCUMSTANCES - United States Text: FIXES ARE AVAILABLE Fix packs for DataPower Service Gateway version 7.0 [http://www-01.ibm.com/support/docview.wss?uid=swg24037486] Fix packs for DataPower B2B Appliance version 7.0 [http://www-01.ibm.com/support/docview.wss?uid=swg24037487] Fix packs for DataPower Integration Appliance version 7.0 [http://www-01.ibm"
+          },
+          {
+            "slot": "S4",
+            "doc_id": "nas8N1021014.txt",
+            "is_gold": false,
+            "rerank_score": 0.4697,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "SYMPTOM",
+              "CAUSE",
+              "ENVIRONMENT",
+              "RESOLVING THE PROBLEM"
+            ],
+            "bge_tokens": 1495,
+            "excerpt_head": "Title: IBM After Applying PTFs for 5733SC1, SSH/SFTP/SCP Connections to/from IBM i May Fail with Cipher Errors - United States Text: TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) Applying PTFs to 5733SC1 (OpenSSH) can cause SSH/SFTP/SCP connections to fail with error messages in regards to not matching ciphers. This will only happen where the partner SSH server or client on the connection is running a very old version of the SSH / OpenSSH code. SY"
+          },
+          {
+            "slot": "S5",
+            "doc_id": "swg1IT17833.txt",
+            "is_gold": false,
+            "rerank_score": 0.4411,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION",
+              "MODULES/MACROS"
+            ],
+            "bge_tokens": 815,
+            "excerpt_head": "Title: IBM IT17833: REUSE OF SSH PERSISTENT CONNECTIONS WHEN TIMEOUT OCCURS MAY CAUSE UNEXPECTED RELOAD. - United States Text: FIXES ARE AVAILABLE Fix packs for DataPower Service Gateway version 7.0 [http://www-01.ibm.com/support/docview.wss?uid=swg24037486] Fix packs for DataPower B2B Appliance version 7.0 [http://www-01.ibm.com/support/docview.wss?uid=swg24037487] Fix packs for DataPower Integration Appliance version 7.0 [http://www-01.ibm.com/"
+          },
+          {
+            "slot": "S6",
+            "doc_id": "swg21687060.txt",
+            "is_gold": false,
+            "rerank_score": 0.4378,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "SYMPTOM",
+              "CAUSE",
+              "RESOLVING THE PROBLEM"
+            ],
+            "bge_tokens": 509,
+            "excerpt_head": "Title: IBM QRadar: SSH connections to QRadar using PuTTY may fail with a fatal error after upgrading to 7.2mr3 - United States Text: qradar; ssh; upgrade; putty TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) You may find that you receive a fatal error when attempting a SSH connection to QRadar using PuTTY after upgrading to QRadar 7.2mr3. SYMPTOM After the upgrade, the following PuTTY exception may be received: PuTTY Fatal Error: Couldn't agree a c"
+          },
+          {
+            "slot": "S7",
+            "doc_id": "swg21450729.txt",
+            "is_gold": false,
+            "rerank_score": 0.4212,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "SYMPTOM",
+              "RESOLVING THE PROBLEM"
+            ],
+            "bge_tokens": 336,
+            "excerpt_head": "Title: IBM DataStage Parallel Jobs Fail with errors on ssh_exchange_identification, rsh, or Section Leaders - United States Text: maxstartup sshd_config MaxStartups TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) DataStage request additional SSH connection handles but requests fails because of default SSH MaxStartups settings SYMPTOM DataStage job fails or Configuration File check fails with one or more of the following errors: * Message: ssh_exchan"
+          }
+        ],
+        "answer_head": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question for the exact product, component, version, or error/stack trace asked."
+      },
+      "large_qonly": {
+        "sha256_verified": true,
+        "packed_context_sha256": "2604aed061ec00bff965bd461af12b02393cfcb6dcac250c9837a995c6b933aa",
+        "gate_p_sufficient": 0.434201,
+        "gated_out": false,
+        "abstained": false,
+        "gold_rrf_rank": 11,
+        "gold_rerank_rank": 8,
+        "gold_top8_rank": 8,
+        "gold_packed_rank": 8,
+        "gold_has_answer_section": false,
+        "gold_rerank_score": 0.3971,
+        "packed_docs": [
+          "swg1IT18467.txt",
+          "swg21687060.txt",
+          "swg1IT19055.txt",
+          "swg1IT17833.txt",
+          "swg1IT21445.txt",
+          "swg21665957.txt",
+          "swg1IT19049.txt",
+          "swg21974106.txt"
+        ],
+        "packed_tokens": 5224,
+        "packed_chunks_count": 8,
+        "pool_docs": [
+          "nas8N1021014.txt",
+          "swg21687060.txt",
+          "swg1IJ00849.txt",
+          "swg1IV48134.txt",
+          "swg1IC77937.txt",
+          "swg1IV33729.txt",
+          "swg21450729.txt",
+          "ssg1S1002896.txt",
+          "swg1IT21445.txt",
+          "swg21571507.txt",
+          "swg21974106.txt",
+          "swg1IT18467.txt",
+          "swg21622846.txt",
+          "swg1IV81310.txt",
+          "isg1OA55708.txt",
+          "swg22010200.txt",
+          "isg3T1027838.txt",
+          "swg1IT19055.txt",
+          "swg1IV73539.txt",
+          "swg22012747.txt",
+          "swg1IT17833.txt",
+          "swg21665957.txt",
+          "isg3T1012709.txt",
+          "swg1IT19049.txt"
+        ],
+        "packed_detail": [
+          {
+            "slot": "S1",
+            "doc_id": "swg1IT18467.txt",
+            "is_gold": false,
+            "rerank_score": 0.6774,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION"
+            ],
+            "bge_tokens": 381,
+            "excerpt_head": "Title: IBM IT18467: DATAPOWER FIRMWARE IS ENDING SSH CONNECTION WITH REASON CODE 255 - United States Text: A FIX IS AVAILABLE Fix packs for DataPower Gateway version 7.5.2 [http://www-01.ibm.com/support/docview.wss?uid=swg24042699] SUBSCRIBE You can track all active APARs for this component. APAR STATUS * CLOSED AS PROGRAM ERROR. ERROR DESCRIPTION * The user observed that after upgrade to DataPower 7.5.2 the SSH connection ended with Reason Code "
+          },
+          {
+            "slot": "S2",
+            "doc_id": "swg21687060.txt",
+            "is_gold": false,
+            "rerank_score": 0.5261,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "SYMPTOM",
+              "CAUSE",
+              "RESOLVING THE PROBLEM"
+            ],
+            "bge_tokens": 509,
+            "excerpt_head": "Title: IBM QRadar: SSH connections to QRadar using PuTTY may fail with a fatal error after upgrading to 7.2mr3 - United States Text: qradar; ssh; upgrade; putty TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) You may find that you receive a fatal error when attempting a SSH connection to QRadar using PuTTY after upgrading to QRadar 7.2mr3. SYMPTOM After the upgrade, the following PuTTY exception may be received: PuTTY Fatal Error: Couldn't agree a c"
+          },
+          {
+            "slot": "S3",
+            "doc_id": "swg1IT19055.txt",
+            "is_gold": false,
+            "rerank_score": 0.5257,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION"
+            ],
+            "bge_tokens": 383,
+            "excerpt_head": "Title: IBM IT19055: DATAPOWER SSH VERSION BANNER HAS BEEN CHANGED - United States Text: A FIX IS AVAILABLE Fix packs for DataPower Gateway version 7.5.2 [http://www-01.ibm.com/support/docview.wss?uid=swg24042699] SUBSCRIBE You can track all active APARs for this component. APAR STATUS * CLOSED AS PROGRAM ERROR. ERROR DESCRIPTION * The version banner presented by IBM DataPower Gateways when acting as an SSH client or server has been changed to 'Da"
+          },
+          {
+            "slot": "S4",
+            "doc_id": "swg1IT17833.txt",
+            "is_gold": false,
+            "rerank_score": 0.472,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION",
+              "MODULES/MACROS"
+            ],
+            "bge_tokens": 815,
+            "excerpt_head": "Title: IBM IT17833: REUSE OF SSH PERSISTENT CONNECTIONS WHEN TIMEOUT OCCURS MAY CAUSE UNEXPECTED RELOAD. - United States Text: FIXES ARE AVAILABLE Fix packs for DataPower Service Gateway version 7.0 [http://www-01.ibm.com/support/docview.wss?uid=swg24037486] Fix packs for DataPower B2B Appliance version 7.0 [http://www-01.ibm.com/support/docview.wss?uid=swg24037487] Fix packs for DataPower Integration Appliance version 7.0 [http://www-01.ibm.com/"
+          },
+          {
+            "slot": "S5",
+            "doc_id": "swg1IT21445.txt",
+            "is_gold": false,
+            "rerank_score": 0.4663,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION"
+            ],
+            "bge_tokens": 706,
+            "excerpt_head": "Title: IBM IT21445: SSH SUBSYSTEM MIGHT CAUSE SSHD TASK TO RESTART - United States Text: FIXES ARE AVAILABLE Fix packs for DataPower Gateway version 7.1 [http://www-01.ibm.com/support/docview.wss?uid=swg24038524] Fix packs for DataPower Gateway version 7.2 [http://www-01.ibm.com/support/docview.wss?uid=swg24039783] Fix packs for DataPower Gateway version 7.5 [http://www-01.ibm.com/support/docview.wss?uid=swg24041543] Fix packs for DataPower Gatew"
+          },
+          {
+            "slot": "S6",
+            "doc_id": "swg21665957.txt",
+            "is_gold": false,
+            "rerank_score": 0.4645,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "SYMPTOM",
+              "CAUSE",
+              "ENVIRONMENT",
+              "DIAGNOSING THE PROBLEM",
+              "RESOLVING THE PROBLEM"
+            ],
+            "bge_tokens": 502,
+            "excerpt_head": "Title: IBM DSMICFGX/DSMUPGDX: \"CTGRI0000E Could not establish a connection ...\" - United States Text: tsm upgrade format rxa protocol TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) The upgrade and instance creation wizards might fail with authentication failure after entering the instance userid and password while SSH protocol is setup and user connection works fine with SSH. SYMPTOM The dsmicfgx.trc or dsmupgdx.trc shows error like below: at java."
+          },
+          {
+            "slot": "S7",
+            "doc_id": "swg1IT19049.txt",
+            "is_gold": false,
+            "rerank_score": 0.4439,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION",
+              "MODULES/MACROS"
+            ],
+            "bge_tokens": 753,
+            "excerpt_head": "Title: IBM IT19049: DATAPOWER SSH CONNECTIONS CLOSURE MIGHT CAUSE AN UNEXPECTED RESTART IN RARE CIRCUMSTANCES - United States Text: FIXES ARE AVAILABLE Fix packs for DataPower Service Gateway version 7.0 [http://www-01.ibm.com/support/docview.wss?uid=swg24037486] Fix packs for DataPower B2B Appliance version 7.0 [http://www-01.ibm.com/support/docview.wss?uid=swg24037487] Fix packs for DataPower Integration Appliance version 7.0 [http://www-01.ibm"
+          },
+          {
+            "slot": "S8",
+            "doc_id": "swg21974106.txt",
+            "is_gold": true,
+            "rerank_score": 0.3971,
+            "sections": [
+              "Overview",
+              "ABSTRACT"
+            ],
+            "bge_tokens": 991,
+            "excerpt_head": "Title: IBM Late breaking updates to DataPower 7.5 documentation - United States Text: NEWS ABSTRACT The version 7.5 documentation for IBM DataPower Gateway is not the latest available information. This document covers late breaking updates that are not in IBM Knowledge Center. Last updated, October 2017. CONTENT The late breaking updates in this document apply to DataPower Gateway version 7.5 documentation. To access specific updates, click the a"
+          }
+        ],
+        "answer_head": "After upgrading to DataPower 7.5.2 and above, SSH connections may fail because the default SSH algorithms were changed. Specifically, the `diffie-hellman-group-exchange-sha1` and `diffie-hellman-group1-sha1` key exchange algorithms are disabled by default, and MD5-based MAC algorithms are disabled [S8]. If the SSH peer (client or server) only supports these older algorithms, the connection will fail. The same configuration works on 7.2 because these algorithms were enabled by default in 7.2. To resolve, enable legacy KEX with `enable-legacy-kex yes` in the SSH profile (server profile in 7.5.2."
+      },
+      "diff": {
+        "shared_packed_docs": [
+          "swg1IT17833.txt",
+          "swg1IT18467.txt",
+          "swg1IT19049.txt",
+          "swg1IT21445.txt",
+          "swg21687060.txt"
+        ],
+        "shared_packed_count": 5,
+        "only_in_nano": [
+          "nas8N1021014.txt",
+          "swg21450729.txt"
+        ],
+        "only_in_large": [
+          "swg1IT19055.txt",
+          "swg21665957.txt",
+          "swg21974106.txt"
+        ],
+        "same_doc_set_reordered": false,
+        "gold_in_both_packed": false,
+        "delta_gate_p": 0.333777,
+        "delta_packed_tokens": 64
+      }
+    },
+    {
+      "question_id": "DEV_Q088",
+      "group": "win",
+      "is_unanswerable": false,
+      "reference_doc_ids": [
+        "swg21320206.txt"
+      ],
+      "question": "CQWEB  can\\'t retrieve repository dropdown list options in RedHat Linux, how to deal with it ?\n\nI setup a cq demo env in redhat linux with oracle database, CQ 7.1.2, LRKS 8.1.3,  Linux CQ client can login CQ as the following picture 1, but CQWEB login page can't retrieve the repository dropdown list options as the following picture 2.  I used cqreg to register CQ database:\n\ncqreg add_dbset -v ORACLE -s 192.168.0.84 -d ESBDB -u cqadmin -p cqadmin -dbset CQ_DEMO_ORACLE -co LOB_TYPE=CLOB -force\n\nWhat's matter for this happen? ",
+      "reference_answer": "Normally, at the end of a ClearQuest installation on UNIX® based platforms, the cqreg initialize command runs automatically. The command creates the registry structure for database sets. During the installation, the command did not run successfully.",
+      "nano": {
+        "sha256_verified": true,
+        "packed_context_sha256": "e79e60bf3eb8cd244f7b1914783c05a48e9ec9f84016080a52b51d16d0e7d2f0",
+        "gate_p_sufficient": 0.243039,
+        "gated_out": true,
+        "abstained": true,
+        "gold_rrf_rank": 2,
+        "gold_rerank_rank": 8,
+        "gold_top8_rank": 8,
+        "gold_packed_rank": 8,
+        "gold_has_answer_section": true,
+        "gold_rerank_score": 0.5003,
+        "packed_docs": [
+          "swg21376001.txt",
+          "swg21416533.txt",
+          "swg21146640.txt",
+          "swg21272838.txt",
+          "swg21320850.txt",
+          "swg21373108.txt",
+          "swg21196655.txt",
+          "swg21320206.txt"
+        ],
+        "packed_tokens": 5868,
+        "packed_chunks_count": 8,
+        "pool_docs": [
+          "swg21324811.txt",
+          "swg21320206.txt",
+          "swg21320850.txt",
+          "swg21376001.txt",
+          "swg21118690.txt",
+          "swg21291149.txt",
+          "swg21416533.txt",
+          "swg21376697.txt",
+          "swg21588356.txt",
+          "swg21291149.txt",
+          "swg21567010.txt",
+          "swg21293874.txt",
+          "swg21291149.txt",
+          "swg21373108.txt",
+          "swg21146640.txt",
+          "swg21145079.txt",
+          "swg21256349.txt",
+          "swg21272838.txt",
+          "swg21196655.txt",
+          "swg21304704.txt",
+          "swg21146678.txt",
+          "swg21373108.txt",
+          "swg21134232.txt",
+          "swg27019083.txt"
+        ],
+        "packed_detail": [
+          {
+            "slot": "S1",
+            "doc_id": "swg21376001.txt",
+            "is_gold": false,
+            "rerank_score": 0.6976,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "SYMPTOM",
+              "RESOLVING THE PROBLEM"
+            ],
+            "bge_tokens": 403,
+            "excerpt_head": "Title: IBM Repository connections missing in ClearQuest Web login screen - United States Text: 1376001; CQ; ClearQuest; CQ Web; Maintenance Tool; connection; repository; dbset; db set; login; list; missing; add; create; service; request manager; registry server TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) This technote explains how to resolve a problem with IBM Rational ClearQuest Web Java, where a newly added repository connection does not appea"
+          },
+          {
+            "slot": "S2",
+            "doc_id": "swg21416533.txt",
+            "is_gold": false,
+            "rerank_score": 0.6198,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "CAUSE",
+              "DIAGNOSING THE PROBLEM",
+              "RESOLVING THE PROBLEM"
+            ],
+            "bge_tokens": 841,
+            "excerpt_head": "Title: IBM ClearQuest Web 7.1.x client shows an empty database repository list at login - United States Text: 1416533; CQ; CQWEB; ClearQuest Web; CQ Web; login; repository; connection; database; list; empty; com.ibm.websphere.management.exception.ConnectorException; ADMC0016E; The system cannot create a SOAP connector to connect to host localhost at port 12880 TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) When starting the IBM Rational ClearQuest "
+          },
+          {
+            "slot": "S3",
+            "doc_id": "swg21146640.txt",
+            "is_gold": false,
+            "rerank_score": 0.6028,
+            "sections": [
+              "Overview",
+              "QUESTION",
+              "ANSWER"
+            ],
+            "bge_tokens": 305,
+            "excerpt_head": "Title: IBM Connecting to a new schema repository from ClearQuest UNIX - United States Text: 1146640; CQ; ClearQuest; cqreg; new; schema repository; connection; db set; dbset; add; connect; schema repo; cq_reg; unix; solaris; linux; hp-ux; aix TECHNOTE (FAQ) QUESTION How can you create a new connection to a database set in IBM Rational ClearQuest for UNIX or Linux based platforms? ANSWER You can set up a new connection to a ClearQuest schema repos"
+          },
+          {
+            "slot": "S4",
+            "doc_id": "swg21272838.txt",
+            "is_gold": false,
+            "rerank_score": 0.5912,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "SYMPTOM",
+              "CAUSE",
+              "RESOLVING THE PROBLEM"
+            ],
+            "bge_tokens": 351,
+            "excerpt_head": "Title: IBM Schema repository drop-down list box is blank on CQ Web login page - United States Text: CQ; Schema repository; drop-down; list box; blank; CQWeb; login; page; 1272838 TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) This technote explains how to resolve an issue that might occur when using the IBM® Rational® ClearQuest® Web with Microsoft® SQL Server. SYMPTOM The schema repo drop down box is empty when using the ClearQuest Web Client. An "
+          },
+          {
+            "slot": "S5",
+            "doc_id": "swg21320850.txt",
+            "is_gold": false,
+            "rerank_score": 0.5616,
+            "sections": [
+              "Overview",
+              "QUESTION",
+              "ANSWER"
+            ],
+            "bge_tokens": 1307,
+            "excerpt_head": "Title: IBM Managing connections with the cqreg command line utility - United States Text: 1320850; CQ; ClearQuest; cqreg; unix; solaris; hp-ux; aix; linux; connection; db set; dbset; command line; Command Line Tools; add_dbset; drop_dbset; show; initialize; registry; cqdb_registry TECHNOTE (FAQ) QUESTION How can you manage connections using command line when using IBM Rational ClearQuest on Linux or UNIX based platforms? ANSWER Database connectio"
+          },
+          {
+            "slot": "S6",
+            "doc_id": "swg21373108.txt",
+            "is_gold": false,
+            "rerank_score": 0.4074,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "SYMPTOM",
+              "DIAGNOSING THE PROBLEM"
+            ],
+            "bge_tokens": 1111,
+            "excerpt_head": "Title: IBM Resource not found error, when trying to connect to ClearQuest Web - United States Text: 1373108; CQ; CQ Web; CQWEB; 7.1; connect; login; repository; connection; CRVAP0237E; Resource; cq.dbset:; not found; db set; XalanMessages_1_10.dll; cqcoreutil.dll; cqexcpmsglib.dll; olch2du8.dll; drive; cqrpc cannot be run; Entry point not found; The procedure entry point XalanMessages_1_10_dat could not be located in the dynamic link library Xala"
+          },
+          {
+            "slot": "S7",
+            "doc_id": "swg21196655.txt",
+            "is_gold": false,
+            "rerank_score": 0.5046,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "SYMPTOM",
+              "CAUSE",
+              "RESOLVING THE PROBLEM",
+              "RELATED INFORMATION"
+            ],
+            "bge_tokens": 936,
+            "excerpt_head": "Title: IBM ClearQuest Server on Linux dumps core - United States Text: CQ; ClearQuest; Linux; core; dump; JRE; data direct; rwp; RATLC00737129; RATLC00728499; RATLC00726709 ; novell; suse; red hat; RHEL; sels; REDHAT; JAVA; 1260113; 1196655; hang; hung; crash TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) This technote provides information on a known issue with the Java™ Runtime Environment (JRE) that is shipped as part of the IBM® Rational® ClearQ"
+          },
+          {
+            "slot": "S8",
+            "doc_id": "swg21320206.txt",
+            "is_gold": true,
+            "rerank_score": 0.5003,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "SYMPTOM",
+              "CAUSE",
+              "DIAGNOSING THE PROBLEM",
+              "RESOLVING THE PROBLEM"
+            ],
+            "bge_tokens": 429,
+            "excerpt_head": "Title: IBM ERROR: Default DB path is not set, when adding database set on RHEL 5 - United States Text: 1320206; ClearQuest; Command Line Tools; CQ; cqreg; add_dbset; initialize; CQ_DATABASES; CQDB_rgys; registry; db set; db_set; Default DB path is not set; Use cqreg initialize first; linux; RHEL; RHEL5 TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) This technote explains why the error, \"Default DB path is not set\", occurs when adding a connection w"
+          }
+        ],
+        "answer_head": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question for the exact product, component, version, or error/stack trace asked."
+      },
+      "large_qonly": {
+        "sha256_verified": true,
+        "packed_context_sha256": "4c1712a88dc48251d72de823cf67e8d36cbfaf4859b1fb24d8a345cdb85c9ba7",
+        "gate_p_sufficient": 0.475651,
+        "gated_out": false,
+        "abstained": false,
+        "gold_rrf_rank": 1,
+        "gold_rerank_rank": 6,
+        "gold_top8_rank": 6,
+        "gold_packed_rank": 6,
+        "gold_has_answer_section": true,
+        "gold_rerank_score": 0.5477,
+        "packed_docs": [
+          "swg21416533.txt",
+          "swg21376001.txt",
+          "swg21146640.txt",
+          "swg21320850.txt",
+          "swg21373108.txt",
+          "swg21320206.txt",
+          "swg21567010.txt",
+          "swg21146678.txt"
+        ],
+        "packed_tokens": 5682,
+        "packed_chunks_count": 8,
+        "pool_docs": [
+          "swg21320206.txt",
+          "swg21320850.txt",
+          "swg21324811.txt",
+          "swg21177919.txt",
+          "swg21376001.txt",
+          "swg21118690.txt",
+          "swg21567010.txt",
+          "swg21291149.txt",
+          "swg21588356.txt",
+          "swg21376697.txt",
+          "swg21291149.txt",
+          "swg21416533.txt",
+          "swg21291149.txt",
+          "swg21373108.txt",
+          "swg21146640.txt",
+          "swg21373108.txt",
+          "swg21145079.txt",
+          "swg27019083.txt",
+          "swg21256349.txt",
+          "swg21196655.txt",
+          "swg21304704.txt",
+          "swg21146678.txt",
+          "swg21700348.txt",
+          "swg21134232.txt"
+        ],
+        "packed_detail": [
+          {
+            "slot": "S1",
+            "doc_id": "swg21416533.txt",
+            "is_gold": false,
+            "rerank_score": 0.7289,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "CAUSE",
+              "DIAGNOSING THE PROBLEM",
+              "RESOLVING THE PROBLEM"
+            ],
+            "bge_tokens": 841,
+            "excerpt_head": "Title: IBM ClearQuest Web 7.1.x client shows an empty database repository list at login - United States Text: 1416533; CQ; CQWEB; ClearQuest Web; CQ Web; login; repository; connection; database; list; empty; com.ibm.websphere.management.exception.ConnectorException; ADMC0016E; The system cannot create a SOAP connector to connect to host localhost at port 12880 TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) When starting the IBM Rational ClearQuest "
+          },
+          {
+            "slot": "S2",
+            "doc_id": "swg21376001.txt",
+            "is_gold": false,
+            "rerank_score": 0.7019,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "SYMPTOM",
+              "RESOLVING THE PROBLEM"
+            ],
+            "bge_tokens": 403,
+            "excerpt_head": "Title: IBM Repository connections missing in ClearQuest Web login screen - United States Text: 1376001; CQ; ClearQuest; CQ Web; Maintenance Tool; connection; repository; dbset; db set; login; list; missing; add; create; service; request manager; registry server TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) This technote explains how to resolve a problem with IBM Rational ClearQuest Web Java, where a newly added repository connection does not appea"
+          },
+          {
+            "slot": "S3",
+            "doc_id": "swg21146640.txt",
+            "is_gold": false,
+            "rerank_score": 0.5901,
+            "sections": [
+              "Overview",
+              "QUESTION",
+              "ANSWER"
+            ],
+            "bge_tokens": 305,
+            "excerpt_head": "Title: IBM Connecting to a new schema repository from ClearQuest UNIX - United States Text: 1146640; CQ; ClearQuest; cqreg; new; schema repository; connection; db set; dbset; add; connect; schema repo; cq_reg; unix; solaris; linux; hp-ux; aix TECHNOTE (FAQ) QUESTION How can you create a new connection to a database set in IBM Rational ClearQuest for UNIX or Linux based platforms? ANSWER You can set up a new connection to a ClearQuest schema repos"
+          },
+          {
+            "slot": "S4",
+            "doc_id": "swg21320850.txt",
+            "is_gold": false,
+            "rerank_score": 0.5818,
+            "sections": [
+              "Overview",
+              "QUESTION",
+              "ANSWER"
+            ],
+            "bge_tokens": 1307,
+            "excerpt_head": "Title: IBM Managing connections with the cqreg command line utility - United States Text: 1320850; CQ; ClearQuest; cqreg; unix; solaris; hp-ux; aix; linux; connection; db set; dbset; command line; Command Line Tools; add_dbset; drop_dbset; show; initialize; registry; cqdb_registry TECHNOTE (FAQ) QUESTION How can you manage connections using command line when using IBM Rational ClearQuest on Linux or UNIX based platforms? ANSWER Database connectio"
+          },
+          {
+            "slot": "S5",
+            "doc_id": "swg21373108.txt",
+            "is_gold": false,
+            "rerank_score": 0.552,
+            "sections": [
+              "RESOLVING THE PROBLEM",
+              "RELATED INFORMATION"
+            ],
+            "bge_tokens": 1240,
+            "excerpt_head": "Title: IBM Resource not found error, when trying to connect to ClearQuest Web - United States RESOLVING THE PROBLEM Resolution to Cause 1 On the ClearQuest Web server, add the ClearQuest and Common directories of the Rational program files to the beginning of the system environment variable PATH. For example: if you installed ClearQuest with the default directory structure, like on the E: drive, then add the following paths: * * E:\\Program Files\\"
+          },
+          {
+            "slot": "S6",
+            "doc_id": "swg21320206.txt",
+            "is_gold": true,
+            "rerank_score": 0.5477,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "SYMPTOM",
+              "CAUSE",
+              "DIAGNOSING THE PROBLEM",
+              "RESOLVING THE PROBLEM"
+            ],
+            "bge_tokens": 429,
+            "excerpt_head": "Title: IBM ERROR: Default DB path is not set, when adding database set on RHEL 5 - United States Text: 1320206; ClearQuest; Command Line Tools; CQ; cqreg; add_dbset; initialize; CQ_DATABASES; CQDB_rgys; registry; db set; db_set; Default DB path is not set; Use cqreg initialize first; linux; RHEL; RHEL5 TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) This technote explains why the error, \"Default DB path is not set\", occurs when adding a connection w"
+          },
+          {
+            "slot": "S7",
+            "doc_id": "swg21567010.txt",
+            "is_gold": false,
+            "rerank_score": 0.4766,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "SYMPTOM",
+              "CAUSE",
+              "DIAGNOSING THE PROBLEM",
+              "RESOLVING THE PROBLEM"
+            ],
+            "bge_tokens": 556,
+            "excerpt_head": "Title: IBM Failed to retrieve a list of databases for the selected repository error upon ClearQuest Web login - United States Text: 1567010; CQ; Web; HTTP Server; IHS; Httpd.conf; rational.preserve; 64 bit; Failed to retreive a list of databases; Windows TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) This technote identifies an issue that can occur in IBM Rational ClearQuest (CQ) Web. After installation, login fails with a \"Failed to retrieve a lis"
+          },
+          {
+            "slot": "S8",
+            "doc_id": "swg21146678.txt",
+            "is_gold": false,
+            "rerank_score": 0.4436,
+            "sections": [
+              "Overview",
+              "QUESTION",
+              "ANSWER",
+              "RELATED INFORMATION"
+            ],
+            "bge_tokens": 417,
+            "excerpt_head": "Title: IBM Renaming a dbset on UNIX-based systems - United States Text: 1146678; CQ; rename; connection; dbset; cqunix; unix; reg; cqreg TECHNOTE (FAQ) QUESTION How do you rename a dbset/connection using a Linux® or UNIX® version of IBM® Rational® ClearQuest®? ANSWER There is no rename option available in the Linux or UNIX based versions of ClearQuest when using the command cqreg. To workaround this, you can add a new dbset with a new name and sa"
+          }
+        ],
+        "answer_head": "Based on the provided technotes, the empty repository dropdown on the ClearQuest Web login page is a known issue for ClearQuest Web 7.1.x [S1]. Since your Linux CQ client can log in successfully, the database connection itself is valid; the problem is most likely on the ClearQuest Web / CM Server side, not with the `cqreg add_dbset` registration itself [S1][S5].\n\nHere are the steps to troubleshoot and resolve it:\n\n1. **Verify the connection is registered on the CQ Web server**  \n   On Linux/UNIX, make sure the `cqreg add_dbset` command was run **on the CQ Web server** (not just on the client),"
+      },
+      "diff": {
+        "shared_packed_docs": [
+          "swg21146640.txt",
+          "swg21320206.txt",
+          "swg21320850.txt",
+          "swg21373108.txt",
+          "swg21376001.txt",
+          "swg21416533.txt"
+        ],
+        "shared_packed_count": 6,
+        "only_in_nano": [
+          "swg21272838.txt",
+          "swg21196655.txt"
+        ],
+        "only_in_large": [
+          "swg21567010.txt",
+          "swg21146678.txt"
+        ],
+        "same_doc_set_reordered": false,
+        "gold_in_both_packed": true,
+        "delta_gate_p": 0.232612,
+        "delta_packed_tokens": -186
+      }
+    },
+    {
+      "question_id": "TRAIN_Q064",
+      "group": "win",
+      "is_unanswerable": false,
+      "reference_doc_ids": [
+        "swg27045339.txt"
+      ],
+      "question": "Support of RHEL 5.8 and Liberty 8.5.5.11 with JAVA 8.0\n\nWe are running RHEL 5.8 and 5.11 with Liberty 8.5.5.11 and want to run JAVA 8.0 . Is it Supported ? ",
+      "reference_answer": "Operating System minimums: \n\n * AIX\n *  AIX 6.1 TL7 \n   AIX 7.1 TL3 \n * HP-UX IA64\n *  HP-UX 11i v3 (11.31) \n * IBM i\n *  IBM i V7R1 \n * Linux\n *  RedHat Enterprise Linux 6",
+      "nano": {
+        "sha256_verified": true,
+        "packed_context_sha256": "aaef0a1955384cd7d4ae16cb0d9c9eb428cd1d488c1f5fbb76e476b415ffc627",
+        "gate_p_sufficient": 0.235081,
+        "gated_out": true,
+        "abstained": true,
+        "gold_rrf_rank": 1,
+        "gold_rerank_rank": 1,
+        "gold_top8_rank": 1,
+        "gold_packed_rank": 1,
+        "gold_has_answer_section": false,
+        "gold_rerank_score": 0.6157,
+        "packed_docs": [
+          "swg27045339.txt",
+          "swg24043626.txt",
+          "swg21978707.txt",
+          "swg21986151.txt",
+          "swg24042961.txt",
+          "swg1PI40224.txt"
+        ],
+        "packed_tokens": 4983,
+        "packed_chunks_count": 6,
+        "pool_docs": [
+          "swg27045339.txt",
+          "swg21699206.txt",
+          "swg21986151.txt",
+          "swg24043626.txt",
+          "swg21699206.txt",
+          "swg24044233.txt",
+          "swg1PI57980.txt",
+          "swg21687150.txt",
+          "swg21699206.txt",
+          "swg24042961.txt",
+          "swg1PI41411.txt",
+          "swg21699206.txt",
+          "swg21687150.txt",
+          "swg24044847.txt",
+          "swg1PI57980.txt",
+          "swg21699206.txt",
+          "swg21669558.txt",
+          "swg27050858.txt",
+          "swg21687150.txt",
+          "swg21963691.txt",
+          "swg21688931.txt",
+          "swg21978707.txt",
+          "swg21699206.txt",
+          "swg1PI40224.txt"
+        ],
+        "packed_detail": [
+          {
+            "slot": "S1",
+            "doc_id": "swg27045339.txt",
+            "is_gold": true,
+            "rerank_score": 0.6157,
+            "sections": [
+              "Overview",
+              "ABSTRACT"
+            ],
+            "bge_tokens": 455,
+            "excerpt_head": "Title: IBM WebSphere SDK Java Technology Edition 8.0 Minimum Supported Operating Systems - United States Text: RELEASE NOTES ABSTRACT IBM WebSphere SDK Java Technology Edition 8.0 Minimum Supported Operating Systems CONTENT WebSphere Application Server 8.5.5 announced IBM WebSphere SDK Java Technology Edition 8.0 as an option for Java. * Liberty added support in fix pack 5 * WebSphere Application Server traditional added support for installing th"
+          },
+          {
+            "slot": "S2",
+            "doc_id": "swg24043626.txt",
+            "is_gold": false,
+            "rerank_score": 0.4501,
+            "sections": [
+              "Overview",
+              "ABSTRACT"
+            ],
+            "bge_tokens": 1353,
+            "excerpt_head": "Title: IBM PI80731: Ship Java 8 SR4 FP5 for Liberty archive V855X and 16.0.0.2+ - United States Text: DOWNLOADABLE FILES ABSTRACT Ship Java 8 SR4 FP5 for Liberty archive V855X and 16.0.0.2+ DOWNLOAD DESCRIPTION ERROR DESCRIPTION: Ship Java 8 SR4 FP5 for Liberty archive V855X and 16.0.0.2+ LOCAL FIX: None. PROBLEM SUMMARY: Ship Java 8 SR4 FP5 for Liberty archive V855X and 16.0.0.2+ USERS AFFECTED: * Liberty archive Java 8 users * Liberty archive v"
+          },
+          {
+            "slot": "S3",
+            "doc_id": "swg21978707.txt",
+            "is_gold": false,
+            "rerank_score": 0.4426,
+            "sections": [
+              "Overview",
+              "QUESTION",
+              "ANSWER"
+            ],
+            "bge_tokens": 185,
+            "excerpt_head": "Title: IBM Java 8 roadmap for Tivoli Integrated Portal (TIP) and JazzSM/DASH - United States Text: TIPL2; DASHL2; java 8; jazzsm TECHNOTE (FAQ) QUESTION What is the plan for support of Java 8 on the server side of Tivoli Integrated Portal (TIP) and JazzSM Dashboard Application Services Hub (DASH)? ANSWER Our Websphere Support team indicates that support for Java 8 in WAS starts with WAS 8.5.5.9 which is due to be available for download in the mid"
+          },
+          {
+            "slot": "S4",
+            "doc_id": "swg21986151.txt",
+            "is_gold": false,
+            "rerank_score": 0.4347,
+            "sections": [
+              "Overview",
+              "ABSTRACT"
+            ],
+            "bge_tokens": 268,
+            "excerpt_head": "Title: IBM Cúram Social Program Management WebSphere 8.5.5 and Java Version Support - United States Text: websphere; java; WAS; java8; supported NEWS ABSTRACT IBM Cúram Social Program Management WebSphere 8.5.5 and Java Version Support CONTENT IBM WebSphere Application Server 8.5.5.9 introduced support for Java 8.0 (see here [http://www-01.ibm.com/support/docview.wss?uid=swg27005002#WebSphere%208.5.5%20Java%208.0]). This version of Java is availa"
+          },
+          {
+            "slot": "S5",
+            "doc_id": "swg24042961.txt",
+            "is_gold": false,
+            "rerank_score": 0.4221,
+            "sections": [
+              "Overview",
+              "ABSTRACT"
+            ],
+            "bge_tokens": 1320,
+            "excerpt_head": "Title: IBM PI71252: SHIP JAVA 8 SR3 FP20 FOR WAS LIBERTY ARCHIVE V855X - United States Text: DOWNLOADABLE FILES ABSTRACT SHIP JAVA 8 SR3 FP20 FOR WAS LIBERTY ARCHIVE V855X DOWNLOAD DESCRIPTION ERROR DESCRIPTION: Ship Java 8 SR3 for WAS Liberty Archive V855X LOCAL FIX: None. PROBLEM SUMMARY: Ship Java 8 SR3 FP20 for WAS Liberty Archive V855X USERS AFFECTED: IBM WebSphere Application Server Liberty with Java 8 archive users. * IBM WebSphere Liberty"
+          },
+          {
+            "slot": "S6",
+            "doc_id": "swg1PI40224.txt",
+            "is_gold": false,
+            "rerank_score": 0.3854,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION"
+            ],
+            "bge_tokens": 1258,
+            "excerpt_head": "Title: IBM PI40224: Java 8 VM no longer supports MaxPermSize - United States Text: FIXES ARE AVAILABLE 8.5.5.6: WebSphere Application Server V8.5.5 Fix Pack 6 [http://www-01.ibm.com/support/docview.wss?uid=swg24040035] 8.5.5.7: WebSphere Application Server V8.5.5 Fix Pack 7 [http://www-01.ibm.com/support/docview.wss?uid=swg24040533] 8.5.5.8: WebSphere Application Server V8.5.5 Fix Pack 8 [http://www-01.ibm.com/support/docview.wss?uid=swg24041178]"
+          }
+        ],
+        "answer_head": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question for the exact product, component, version, or error/stack trace asked."
+      },
+      "large_qonly": {
+        "sha256_verified": true,
+        "packed_context_sha256": "c27ca3427e12732d6a037de8adfe0e21f7c13c9ade8b8eedcfabc80f755bb347",
+        "gate_p_sufficient": 0.419283,
+        "gated_out": false,
+        "abstained": false,
+        "gold_rrf_rank": 1,
+        "gold_rerank_rank": 1,
+        "gold_top8_rank": 1,
+        "gold_packed_rank": 1,
+        "gold_has_answer_section": false,
+        "gold_rerank_score": 0.5701,
+        "packed_docs": [
+          "swg27045339.txt",
+          "swg24042961.txt",
+          "swg27028175.txt",
+          "swg24043626.txt",
+          "swg1PI40224.txt",
+          "swg21986151.txt",
+          "swg21978707.txt"
+        ],
+        "packed_tokens": 5463,
+        "packed_chunks_count": 7,
+        "pool_docs": [
+          "swg27045339.txt",
+          "swg21699206.txt",
+          "swg21986151.txt",
+          "swg21699206.txt",
+          "swg27050858.txt",
+          "swg21687150.txt",
+          "swg24044233.txt",
+          "swg21699206.txt",
+          "swg27028175.txt",
+          "swg21699206.txt",
+          "swg24042961.txt",
+          "swg21687150.txt",
+          "swg24043626.txt",
+          "swg21699206.txt",
+          "swg24044847.txt",
+          "swg21669558.txt",
+          "swg21978707.txt",
+          "swg21685708.txt",
+          "swg21687150.txt",
+          "swg1PI57980.txt",
+          "swg21688931.txt",
+          "swg21699206.txt",
+          "swg21963691.txt",
+          "swg1PI40224.txt"
+        ],
+        "packed_detail": [
+          {
+            "slot": "S1",
+            "doc_id": "swg27045339.txt",
+            "is_gold": true,
+            "rerank_score": 0.5701,
+            "sections": [
+              "Overview",
+              "ABSTRACT"
+            ],
+            "bge_tokens": 455,
+            "excerpt_head": "Title: IBM WebSphere SDK Java Technology Edition 8.0 Minimum Supported Operating Systems - United States Text: RELEASE NOTES ABSTRACT IBM WebSphere SDK Java Technology Edition 8.0 Minimum Supported Operating Systems CONTENT WebSphere Application Server 8.5.5 announced IBM WebSphere SDK Java Technology Edition 8.0 as an option for Java. * Liberty added support in fix pack 5 * WebSphere Application Server traditional added support for installing th"
+          },
+          {
+            "slot": "S2",
+            "doc_id": "swg24042961.txt",
+            "is_gold": false,
+            "rerank_score": 0.5353,
+            "sections": [
+              "Overview",
+              "ABSTRACT"
+            ],
+            "bge_tokens": 1320,
+            "excerpt_head": "Title: IBM PI71252: SHIP JAVA 8 SR3 FP20 FOR WAS LIBERTY ARCHIVE V855X - United States Text: DOWNLOADABLE FILES ABSTRACT SHIP JAVA 8 SR3 FP20 FOR WAS LIBERTY ARCHIVE V855X DOWNLOAD DESCRIPTION ERROR DESCRIPTION: Ship Java 8 SR3 for WAS Liberty Archive V855X LOCAL FIX: None. PROBLEM SUMMARY: Ship Java 8 SR3 FP20 for WAS Liberty Archive V855X USERS AFFECTED: IBM WebSphere Application Server Liberty with Java 8 archive users. * IBM WebSphere Liberty"
+          },
+          {
+            "slot": "S3",
+            "doc_id": "swg27028175.txt",
+            "is_gold": false,
+            "rerank_score": 0.4876,
+            "sections": [
+              "Overview",
+              "ABSTRACT"
+            ],
+            "bge_tokens": 459,
+            "excerpt_head": "Title: IBM System Requirements for WebSphere Application Server v8.5 - Liberty - United States Text: PRODUCT DOCUMENTATION ABSTRACT The data below lists the supported software and operating system options for IBM WebSphere Application Server (WAS) 8.5 - Liberty. This document describes the minimum product levels that need to be installed before opening a problem report with the WebSphere Application Server Support team. Because other products fre"
+          },
+          {
+            "slot": "S4",
+            "doc_id": "swg24043626.txt",
+            "is_gold": false,
+            "rerank_score": 0.4597,
+            "sections": [
+              "Overview",
+              "ABSTRACT"
+            ],
+            "bge_tokens": 1353,
+            "excerpt_head": "Title: IBM PI80731: Ship Java 8 SR4 FP5 for Liberty archive V855X and 16.0.0.2+ - United States Text: DOWNLOADABLE FILES ABSTRACT Ship Java 8 SR4 FP5 for Liberty archive V855X and 16.0.0.2+ DOWNLOAD DESCRIPTION ERROR DESCRIPTION: Ship Java 8 SR4 FP5 for Liberty archive V855X and 16.0.0.2+ LOCAL FIX: None. PROBLEM SUMMARY: Ship Java 8 SR4 FP5 for Liberty archive V855X and 16.0.0.2+ USERS AFFECTED: * Liberty archive Java 8 users * Liberty archive v"
+          },
+          {
+            "slot": "S5",
+            "doc_id": "swg1PI40224.txt",
+            "is_gold": false,
+            "rerank_score": 0.4168,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION"
+            ],
+            "bge_tokens": 1258,
+            "excerpt_head": "Title: IBM PI40224: Java 8 VM no longer supports MaxPermSize - United States Text: FIXES ARE AVAILABLE 8.5.5.6: WebSphere Application Server V8.5.5 Fix Pack 6 [http://www-01.ibm.com/support/docview.wss?uid=swg24040035] 8.5.5.7: WebSphere Application Server V8.5.5 Fix Pack 7 [http://www-01.ibm.com/support/docview.wss?uid=swg24040533] 8.5.5.8: WebSphere Application Server V8.5.5 Fix Pack 8 [http://www-01.ibm.com/support/docview.wss?uid=swg24041178]"
+          },
+          {
+            "slot": "S6",
+            "doc_id": "swg21986151.txt",
+            "is_gold": false,
+            "rerank_score": 0.4047,
+            "sections": [
+              "Overview",
+              "ABSTRACT"
+            ],
+            "bge_tokens": 268,
+            "excerpt_head": "Title: IBM Cúram Social Program Management WebSphere 8.5.5 and Java Version Support - United States Text: websphere; java; WAS; java8; supported NEWS ABSTRACT IBM Cúram Social Program Management WebSphere 8.5.5 and Java Version Support CONTENT IBM WebSphere Application Server 8.5.5.9 introduced support for Java 8.0 (see here [http://www-01.ibm.com/support/docview.wss?uid=swg27005002#WebSphere%208.5.5%20Java%208.0]). This version of Java is availa"
+          },
+          {
+            "slot": "S7",
+            "doc_id": "swg21978707.txt",
+            "is_gold": false,
+            "rerank_score": 0.3752,
+            "sections": [
+              "Overview",
+              "QUESTION",
+              "ANSWER"
+            ],
+            "bge_tokens": 185,
+            "excerpt_head": "Title: IBM Java 8 roadmap for Tivoli Integrated Portal (TIP) and JazzSM/DASH - United States Text: TIPL2; DASHL2; java 8; jazzsm TECHNOTE (FAQ) QUESTION What is the plan for support of Java 8 on the server side of Tivoli Integrated Portal (TIP) and JazzSM Dashboard Application Services Hub (DASH)? ANSWER Our Websphere Support team indicates that support for Java 8 in WAS starts with WAS 8.5.5.9 which is due to be available for download in the mid"
+          }
+        ],
+        "answer_head": "No, this combination is **not supported**.\n\nAccording to the minimum supported operating system levels for IBM WebSphere SDK Java Technology Edition 8.0, the supported Linux distributions are **RedHat Enterprise Linux 6** and **RedHat Enterprise Linux 7** [S1]. RHEL 5.8 and RHEL 5.11 are **not listed** and are therefore below the minimum supported OS level for Java 8.0 [S1].\n\nWhile Liberty 8.5.5.11 does support Java 8.0 as an option (support was added in Liberty fix pack 5, and the SDK is available as an option on new installations in 8.5.5.11 and later) [S1], that support applies only on the "
+      },
+      "diff": {
+        "shared_packed_docs": [
+          "swg1PI40224.txt",
+          "swg21978707.txt",
+          "swg21986151.txt",
+          "swg24042961.txt",
+          "swg24043626.txt",
+          "swg27045339.txt"
+        ],
+        "shared_packed_count": 6,
+        "only_in_nano": [],
+        "only_in_large": [
+          "swg27028175.txt"
+        ],
+        "same_doc_set_reordered": false,
+        "gold_in_both_packed": true,
+        "delta_gate_p": 0.184202,
+        "delta_packed_tokens": 480
+      }
+    },
+    {
+      "question_id": "TRAIN_Q035",
+      "group": "win",
+      "is_unanswerable": true,
+      "reference_doc_ids": [],
+      "question": "DataPower remote log targets, tracking efficieny\n\nHow can I track the efficiency of my log target (remote endpoint)? ",
+      "reference_answer": "-",
+      "nano": {
+        "sha256_verified": true,
+        "packed_context_sha256": "2ec729498946d92d069602f69217fa2ea81a35c224a462e87ac5f82b49c94904",
+        "gate_p_sufficient": 0.47109,
+        "gated_out": false,
+        "abstained": false,
+        "gold_rrf_rank": null,
+        "gold_rerank_rank": null,
+        "gold_top8_rank": null,
+        "gold_packed_rank": null,
+        "gold_has_answer_section": null,
+        "gold_rerank_score": null,
+        "packed_docs": [
+          "swg21977295.txt",
+          "swg1IT09552.txt",
+          "swg21502873.txt",
+          "swg1IT24941.txt",
+          "swg1IT19589.txt",
+          "swg1IC81824.txt",
+          "swg21269136.txt"
+        ],
+        "packed_tokens": 4979,
+        "packed_chunks_count": 7,
+        "pool_docs": [
+          "swg21269136.txt",
+          "swg21977295.txt",
+          "swg1IT19589.txt",
+          "swg1IT09552.txt",
+          "swg21606954.txt",
+          "swg21502873.txt",
+          "swg21622125.txt",
+          "swg21986869.txt",
+          "swg1IT22932.txt",
+          "swg1IC98456.txt",
+          "swg21984283.txt",
+          "swg21633877.txt",
+          "swg21685596.txt",
+          "swg21372185.txt",
+          "swg21608584.txt",
+          "swg21386662.txt",
+          "swg21636681.txt",
+          "swg21678834.txt",
+          "swg1IC81824.txt",
+          "swg21678834.txt",
+          "swg1IT24941.txt",
+          "swg21656092.txt",
+          "swg21645468.txt",
+          "swg21984283.txt"
+        ],
+        "packed_detail": [
+          {
+            "slot": "S1",
+            "doc_id": "swg21977295.txt",
+            "is_gold": false,
+            "rerank_score": 0.4387,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "CAUSE",
+              "DIAGNOSING THE PROBLEM",
+              "RESOLVING THE PROBLEM"
+            ],
+            "bge_tokens": 436,
+            "excerpt_head": "Title: IBM NFS log target behaviour changed with DataPower release 7.0 - United States Text: DataPower; NFS; logging; log target; performance TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) Why may I see increased load on my NFS servers after having upgraded to DataPower release 7.0 or later? CAUSE Prior to release 7.0, a slow NFS server could cause unspecified general delays to other services on a device. A NFS server that dropped off the network c"
+          },
+          {
+            "slot": "S2",
+            "doc_id": "swg1IT09552.txt",
+            "is_gold": false,
+            "rerank_score": 0.4333,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION",
+              "MODULES/MACROS"
+            ],
+            "bge_tokens": 883,
+            "excerpt_head": "Title: IBM IT09552: ARCHIVE MODE LOG TARGET MAY CONSUME TEMPORARY SPACE IF REMOTE SERVER IS DOWN - United States Text: FIXES ARE AVAILABLE Fix packs for DataPower B2B Appliance version 6.0 [http://www-01.ibm.com/support/docview.wss?uid=swg24034956] Fix packs for DataPower Integration Appliance version 6.0 [http://www-01.ibm.com/support/docview.wss?uid=swg24034957] Fix packs for DataPower B2B Appliance version 6.0.1 [http://www-01.ibm.com/support/"
+          },
+          {
+            "slot": "S3",
+            "doc_id": "swg21502873.txt",
+            "is_gold": false,
+            "rerank_score": 0.4322,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "SYMPTOM",
+              "CAUSE",
+              "ENVIRONMENT",
+              "DIAGNOSING THE PROBLEM",
+              "RESOLVING THE PROBLEM"
+            ],
+            "bge_tokens": 609,
+            "excerpt_head": "Title: IBM WebSphere DataPower SOA Appliance may consume internal resources if syslog-ng log target is unreachable on Firmware 4.0.2 or earlier - United States Text: TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) If a syslog-ng log target becomes unavailable, the IBM WebSphere DataPower SOA Appliance internal resources may be consumed when running Firmware 4.0.2 or earlier. SYMPTOM If a DataPower appliance is reporting an unexpectedly high level of"
+          },
+          {
+            "slot": "S4",
+            "doc_id": "swg1IT24941.txt",
+            "is_gold": false,
+            "rerank_score": 0.4091,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION"
+            ],
+            "bge_tokens": 556,
+            "excerpt_head": "Title: IBM IT24941: A LOG TARGET STATUS MEMORY VALUE IS NOT CORRECT, ALWAYS BEING TOO LOW - United States Text: SUBSCRIBE TO THIS APAR By subscribing, you receive periodic emails alerting you to the status of the APAR, along with a link to the fix after it becomes available. You can track this item individually or track all items by product. Notify me when this APAR changes. Notify me when an APAR for this component changes. APAR STATUS * CLOSED "
+          },
+          {
+            "slot": "S5",
+            "doc_id": "swg1IT19589.txt",
+            "is_gold": false,
+            "rerank_score": 0.4079,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION",
+              "MODULES/MACROS"
+            ],
+            "bge_tokens": 657,
+            "excerpt_head": "Title: IBM IT19589: LOG TARGETS WITH UNAVAILABLE SYSLOG-TCP DESTINATIONS MIGHT CAUSE HIGH CPU DUE TO EXCESSIVE TCP CONNECTION ATTEMPTS - United States Text: FIXES ARE AVAILABLE Fix packs for DataPower Gateway version 7.1 [http://www-01.ibm.com/support/docview.wss?uid=swg24038524] Fix packs for DataPower Gateway version 7.2 [http://www-01.ibm.com/support/docview.wss?uid=swg24039783] Fix packs for DataPower Gateway version 7.5 [http://www-01.ibm.co"
+          },
+          {
+            "slot": "S6",
+            "doc_id": "swg1IC81824.txt",
+            "is_gold": false,
+            "rerank_score": 0.4056,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION"
+            ],
+            "bge_tokens": 555,
+            "excerpt_head": "Title: IBM IC81824: DATAPOWER NFS WRITE OPERATIONS MIGHT NOT REPORT FAILURE WHEN PERFORMED AGAINST AN UNRELIABLE REMOTE NFS SERVER - United States Text: SUBSCRIBE You can track all active APARs for this component. APAR STATUS * CLOSED AS FIXED IF NEXT. ERROR DESCRIPTION * DataPower write operations over the NFS protocol might not report internal write failures when performed against an unreliable remote NFS server. DataPower write operations can "
+          },
+          {
+            "slot": "S7",
+            "doc_id": "swg21269136.txt",
+            "is_gold": false,
+            "rerank_score": 0.3975,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "CAUSE",
+              "RESOLVING THE PROBLEM"
+            ],
+            "bge_tokens": 1118,
+            "excerpt_head": "Title: IBM DataPower off-device logging: a configuration example - United States Text: datapower; 7993; machine type 7993; logging; off device; off device logging; log target; off-device; syslog; debug log level; debug; log level TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) This technote gives an example of how to enable off-device logging on an IBM® WebSphere® DataPower® appliance. This can be very helpful when a debug log level is needed to hel"
+          }
+        ],
+        "answer_head": "To track the efficiency of a remote log target, start with the **Status > Log Targets** menu in the WebGUI, which lets you confirm or count **dropped log events** [S7].  \n\nFor **NFS-based log targets**, review your DataPower configuration and packet captures of NFS log target traffic, and monitor the NFS server’s resource usage graphs (I/O, network, CPU) [S1].  \n\nFor **syslog-ng / syslog-tcp targets**, monitor CPU and resource consumption—an unreachable destination can cause high CPU due to excessive TCP connection attempts [S5], and you may need to tune the syslog-ng configuration if resource"
+      },
+      "large_qonly": {
+        "sha256_verified": true,
+        "packed_context_sha256": "7a8bfb6b33a0dbbf247dbb330c0d6736ec75ada5a518a794fa2a977d4729f5f4",
+        "gate_p_sufficient": 0.119667,
+        "gated_out": true,
+        "abstained": true,
+        "gold_rrf_rank": null,
+        "gold_rerank_rank": null,
+        "gold_top8_rank": null,
+        "gold_packed_rank": null,
+        "gold_has_answer_section": null,
+        "gold_rerank_score": null,
+        "packed_docs": [
+          "swg21977295.txt",
+          "swg1IT24941.txt",
+          "swg1IT09552.txt",
+          "swg21269136.txt",
+          "swg21606954.txt",
+          "swg1IT19589.txt",
+          "swg21502873.txt",
+          "swg1IC81824.txt"
+        ],
+        "packed_tokens": 5311,
+        "packed_chunks_count": 8,
+        "pool_docs": [
+          "swg21502873.txt",
+          "swg1IT09552.txt",
+          "swg1IT19589.txt",
+          "swg21269136.txt",
+          "swg21977295.txt",
+          "swg21606954.txt",
+          "swg1IV42701.txt",
+          "swg1IT22932.txt",
+          "swg21690475.txt",
+          "swg1IC98456.txt",
+          "swg21608584.txt",
+          "swg21622125.txt",
+          "swg21633877.txt",
+          "swg1IT24941.txt",
+          "swg21372185.txt",
+          "swg21587632.txt",
+          "swg21636681.txt",
+          "swg21980689.txt",
+          "swg1IC81824.txt",
+          "swg21678834.txt",
+          "swg21656092.txt",
+          "swg21474592.txt",
+          "swg21645468.txt",
+          "swg21430426.txt"
+        ],
+        "packed_detail": [
+          {
+            "slot": "S1",
+            "doc_id": "swg21977295.txt",
+            "is_gold": false,
+            "rerank_score": 0.5019,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "CAUSE",
+              "DIAGNOSING THE PROBLEM",
+              "RESOLVING THE PROBLEM"
+            ],
+            "bge_tokens": 436,
+            "excerpt_head": "Title: IBM NFS log target behaviour changed with DataPower release 7.0 - United States Text: DataPower; NFS; logging; log target; performance TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) Why may I see increased load on my NFS servers after having upgraded to DataPower release 7.0 or later? CAUSE Prior to release 7.0, a slow NFS server could cause unspecified general delays to other services on a device. A NFS server that dropped off the network c"
+          },
+          {
+            "slot": "S2",
+            "doc_id": "swg1IT24941.txt",
+            "is_gold": false,
+            "rerank_score": 0.4678,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION"
+            ],
+            "bge_tokens": 556,
+            "excerpt_head": "Title: IBM IT24941: A LOG TARGET STATUS MEMORY VALUE IS NOT CORRECT, ALWAYS BEING TOO LOW - United States Text: SUBSCRIBE TO THIS APAR By subscribing, you receive periodic emails alerting you to the status of the APAR, along with a link to the fix after it becomes available. You can track this item individually or track all items by product. Notify me when this APAR changes. Notify me when an APAR for this component changes. APAR STATUS * CLOSED "
+          },
+          {
+            "slot": "S3",
+            "doc_id": "swg1IT09552.txt",
+            "is_gold": false,
+            "rerank_score": 0.4152,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION",
+              "MODULES/MACROS"
+            ],
+            "bge_tokens": 883,
+            "excerpt_head": "Title: IBM IT09552: ARCHIVE MODE LOG TARGET MAY CONSUME TEMPORARY SPACE IF REMOTE SERVER IS DOWN - United States Text: FIXES ARE AVAILABLE Fix packs for DataPower B2B Appliance version 6.0 [http://www-01.ibm.com/support/docview.wss?uid=swg24034956] Fix packs for DataPower Integration Appliance version 6.0 [http://www-01.ibm.com/support/docview.wss?uid=swg24034957] Fix packs for DataPower B2B Appliance version 6.0.1 [http://www-01.ibm.com/support/"
+          },
+          {
+            "slot": "S4",
+            "doc_id": "swg21269136.txt",
+            "is_gold": false,
+            "rerank_score": 0.3953,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "CAUSE",
+              "RESOLVING THE PROBLEM"
+            ],
+            "bge_tokens": 1118,
+            "excerpt_head": "Title: IBM DataPower off-device logging: a configuration example - United States Text: datapower; 7993; machine type 7993; logging; off device; off device logging; log target; off-device; syslog; debug log level; debug; log level TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) This technote gives an example of how to enable off-device logging on an IBM® WebSphere® DataPower® appliance. This can be very helpful when a debug log level is needed to hel"
+          },
+          {
+            "slot": "S5",
+            "doc_id": "swg21606954.txt",
+            "is_gold": false,
+            "rerank_score": 0.3922,
+            "sections": [
+              "Overview",
+              "QUESTION",
+              "CAUSE",
+              "ANSWER"
+            ],
+            "bge_tokens": 311,
+            "excerpt_head": "Title: IBM Logging Identical Event Suppression Tuning Considerations - United States Text: TECHNOTE (FAQ) QUESTION Are there any tuning considerations when using IBM WebSphere DataPower SOA Appliance Log Target Identical Event Suppression? CAUSE The user may want to consider the impact of using Identical Event Suppression in environments with many log targets or many unique log events. ANSWER The Identical Event Suppression feature allows for the"
+          },
+          {
+            "slot": "S6",
+            "doc_id": "swg1IT19589.txt",
+            "is_gold": false,
+            "rerank_score": 0.3903,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION",
+              "MODULES/MACROS"
+            ],
+            "bge_tokens": 657,
+            "excerpt_head": "Title: IBM IT19589: LOG TARGETS WITH UNAVAILABLE SYSLOG-TCP DESTINATIONS MIGHT CAUSE HIGH CPU DUE TO EXCESSIVE TCP CONNECTION ATTEMPTS - United States Text: FIXES ARE AVAILABLE Fix packs for DataPower Gateway version 7.1 [http://www-01.ibm.com/support/docview.wss?uid=swg24038524] Fix packs for DataPower Gateway version 7.2 [http://www-01.ibm.com/support/docview.wss?uid=swg24039783] Fix packs for DataPower Gateway version 7.5 [http://www-01.ibm.co"
+          },
+          {
+            "slot": "S7",
+            "doc_id": "swg21502873.txt",
+            "is_gold": false,
+            "rerank_score": 0.3886,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "SYMPTOM",
+              "CAUSE",
+              "ENVIRONMENT",
+              "DIAGNOSING THE PROBLEM",
+              "RESOLVING THE PROBLEM"
+            ],
+            "bge_tokens": 609,
+            "excerpt_head": "Title: IBM WebSphere DataPower SOA Appliance may consume internal resources if syslog-ng log target is unreachable on Firmware 4.0.2 or earlier - United States Text: TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) If a syslog-ng log target becomes unavailable, the IBM WebSphere DataPower SOA Appliance internal resources may be consumed when running Firmware 4.0.2 or earlier. SYMPTOM If a DataPower appliance is reporting an unexpectedly high level of"
+          },
+          {
+            "slot": "S8",
+            "doc_id": "swg1IC81824.txt",
+            "is_gold": false,
+            "rerank_score": 0.3869,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION"
+            ],
+            "bge_tokens": 555,
+            "excerpt_head": "Title: IBM IC81824: DATAPOWER NFS WRITE OPERATIONS MIGHT NOT REPORT FAILURE WHEN PERFORMED AGAINST AN UNRELIABLE REMOTE NFS SERVER - United States Text: SUBSCRIBE You can track all active APARs for this component. APAR STATUS * CLOSED AS FIXED IF NEXT. ERROR DESCRIPTION * DataPower write operations over the NFS protocol might not report internal write failures when performed against an unreliable remote NFS server. DataPower write operations can "
+          }
+        ],
+        "answer_head": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question for the exact product, component, version, or error/stack trace asked."
+      },
+      "diff": {
+        "shared_packed_docs": [
+          "swg1IC81824.txt",
+          "swg1IT09552.txt",
+          "swg1IT19589.txt",
+          "swg1IT24941.txt",
+          "swg21269136.txt",
+          "swg21502873.txt",
+          "swg21977295.txt"
+        ],
+        "shared_packed_count": 7,
+        "only_in_nano": [],
+        "only_in_large": [
+          "swg21606954.txt"
+        ],
+        "same_doc_set_reordered": false,
+        "gold_in_both_packed": false,
+        "delta_gate_p": -0.351423,
+        "delta_packed_tokens": 332
+      }
+    },
+    {
+      "question_id": "TRAIN_Q315",
+      "group": "win",
+      "is_unanswerable": true,
+      "reference_doc_ids": [],
+      "question": "Can CMS certificates be created with a keysize greater than 1024?\n\nWe are trying to determine if a keysize can be greater than 1024. Any insight would be appreciated. ",
+      "reference_answer": "-",
+      "nano": {
+        "sha256_verified": true,
+        "packed_context_sha256": "b73033494ca88b4ed6158aab12f6c0d17870ab05b43f5329194f390b0f838c02",
+        "gate_p_sufficient": 0.368048,
+        "gated_out": false,
+        "abstained": false,
+        "gold_rrf_rank": null,
+        "gold_rerank_rank": null,
+        "gold_top8_rank": null,
+        "gold_packed_rank": null,
+        "gold_has_answer_section": null,
+        "gold_rerank_score": null,
+        "packed_docs": [
+          "swg21421977.txt",
+          "swg1IC93894.txt",
+          "swg1PK89833.txt",
+          "swg1PQ31824.txt",
+          "swg1PK87785.txt",
+          "swg1PM53982.txt"
+        ],
+        "packed_tokens": 5607,
+        "packed_chunks_count": 6,
+        "pool_docs": [
+          "swg22003238.txt",
+          "swg1IC93894.txt",
+          "swg21613994.txt",
+          "swg1IZ44130.txt",
+          "swg1PK89833.txt",
+          "swg1PK87785.txt",
+          "nas8N1020722.txt",
+          "swg21656944.txt",
+          "swg1IT19558.txt",
+          "swg21421977.txt",
+          "swg1IC46834.txt",
+          "swg1PQ31824.txt",
+          "swg1IZ60763.txt",
+          "swg1PK22217.txt",
+          "swg1PM53986.txt",
+          "swg21964919.txt",
+          "swg1PM53982.txt",
+          "swg21219202.txt",
+          "swg21228391.txt",
+          "swg1HD98365.txt",
+          "swg21986938.txt",
+          "swg21535844.txt",
+          "swg21635106.txt",
+          "swg1JR21602.txt"
+        ],
+        "packed_detail": [
+          {
+            "slot": "S1",
+            "doc_id": "swg21421977.txt",
+            "is_gold": false,
+            "rerank_score": 0.5703,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "SYMPTOM",
+              "CAUSE"
+            ],
+            "bge_tokens": 483,
+            "excerpt_head": "Title: IBM Cannot create 2048-bit SSL key within IBM Key Management tool for IBM Configuration Management server - United States Text: 1421977; CC; CQ; cmserver; CM Server; SSL; 2048 bit key; the IBM HTTP Server; Key Management; IBM Key Management; SSL certificate; 2048-bit; change management server; clearcase; clearquest; RATLC01310499 TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) There are no options to create a 2048-bit SSL key with IBM HTTP Se"
+          },
+          {
+            "slot": "S2",
+            "doc_id": "swg1IC93894.txt",
+            "is_gold": false,
+            "rerank_score": 0.5141,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION"
+            ],
+            "bge_tokens": 572,
+            "excerpt_head": "Title: IBM IC93894: Certificate key length greater than 1024 bites not correctly read when using SOA Outbound Security service - United States Text: SUBSCRIBE TO THIS APAR By subscribing, you receive periodic emails alerting you to the status of the APAR, along with a link to the fix after it becomes available. You can track this item individually or track all items by product. Notify me when this APAR changes. Notify me when an APAR for this com"
+          },
+          {
+            "slot": "S3",
+            "doc_id": "swg1PK89833.txt",
+            "is_gold": false,
+            "rerank_score": 0.4681,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION",
+              "MODULES/MACROS"
+            ],
+            "bge_tokens": 1110,
+            "excerpt_head": "Title: IBM PK89833: WHEN USING SSL WITH CICS IF THE DEFAULT CERTIFICATE USED HAS A PRIVATE KEY LENGTH OF GREATER THAN 1024 CICS ABENDS DFHXS0002. - United States Text: z/os A FIX IS AVAILABLE Obtain the fix for this APAR. SUBSCRIBE You can track all active APARs for this component. APAR STATUS * CLOSED AS PROGRAM ERROR. ERROR DESCRIPTION * If a CICS region is configured to use SSL and the default certificate in the keyring used by the CICS region"
+          },
+          {
+            "slot": "S4",
+            "doc_id": "swg1PQ31824.txt",
+            "is_gold": false,
+            "rerank_score": 0.4601,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION"
+            ],
+            "bge_tokens": 1250,
+            "excerpt_head": "Title: IBM PQ31824: INTERNET EXPLORER(IE) BROWSER DOESN'T DISPLAY THE CERTIFICATE KEY SIZE OPTION WHEN USING CASERVLET FOR BROWSER CERT. REQUESTS. - United States Text: z/os SUBSCRIBE You can track all active APARs for this component. APAR STATUS * CLOSED AS DOCUMENTATION ERROR. ERROR DESCRIPTION * The webserver CAServlet tool option for creating a browser certificate request does not give the security administrator the option to specify the key "
+          },
+          {
+            "slot": "S5",
+            "doc_id": "swg1PK87785.txt",
+            "is_gold": false,
+            "rerank_score": 0.4505,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION",
+              "MODULES/MACROS"
+            ],
+            "bge_tokens": 1284,
+            "excerpt_head": "Title: IBM PK87785: WHEN USING SSL WITH CICS IF THE DEFAULT CERTIFICATE USED HAS A PRIVATE KEY LENGTH OF GREATER THAN 1024 CICS ABENDS DFHXS0002. - United States Text: z/os A FIX IS AVAILABLE Obtain the fix for this APAR. SUBSCRIBE You can track all active APARs for this component. APAR STATUS * CLOSED AS PROGRAM ERROR. ERROR DESCRIPTION * If a CICS region is configured to use SSL and the default certificate in the keyring used by the CICS region"
+          },
+          {
+            "slot": "S6",
+            "doc_id": "swg1PM53982.txt",
+            "is_gold": false,
+            "rerank_score": 0.4203,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION"
+            ],
+            "bge_tokens": 759,
+            "excerpt_head": "Title: IBM PM53982: NEW FUNCTION IN SUPPORT OF LATEST NIST PUBLISHED RECOMMENDATIONS FOR STRONGER CRYPTOGRAPHIC KEYS - United States Text: z/os SUBSCRIBE You can track all active APARs for this component. APAR STATUS * CLOSED AS PROGRAM ERROR. ERROR DESCRIPTION * The National Institute of Standards and Technology (NIST) has published a recommendation, \"Transitions: Recommendation for Transitioning the Use of Cryptographic Algorithms and Key Lengt"
+          }
+        ],
+        "answer_head": "Based on the provided evidence, the IBM HTTP Server 6.1 Key Management application for IBM Configuration Management (CM) Server only offers **512-bit and 1024-bit** key options when creating SSL keys/certificates [S1]. Therefore, you **cannot** create a CMS certificate with a keysize greater than 1024 using that tool.\n\nHowever, the underlying IBM Global Security Kit (GSKit) version 7.0.4.11 **does support** the generation of 2048-bit keys, but the Key Management tool's Java version is too old to display that option [S1]. So the limitation is in the tool's user interface, not in the underlying "
+      },
+      "large_qonly": {
+        "sha256_verified": true,
+        "packed_context_sha256": "01ca5be3be89644507e2f6f8d62c13e2a5812cae0bef4287a0d41f95c3cd97f0",
+        "gate_p_sufficient": 0.134715,
+        "gated_out": true,
+        "abstained": true,
+        "gold_rrf_rank": null,
+        "gold_rerank_rank": null,
+        "gold_top8_rank": null,
+        "gold_packed_rank": null,
+        "gold_has_answer_section": null,
+        "gold_rerank_score": null,
+        "packed_docs": [
+          "swg1PK89833.txt",
+          "swg21421977.txt",
+          "swg1IC93894.txt",
+          "swg1PM53982.txt",
+          "swg1PM53986.txt",
+          "swg1PQ31824.txt",
+          "swg21621262.txt"
+        ],
+        "packed_tokens": 5627,
+        "packed_chunks_count": 7,
+        "pool_docs": [
+          "swg22003238.txt",
+          "swg1IC93894.txt",
+          "swg1IZ44130.txt",
+          "swg21613994.txt",
+          "swg1PK89833.txt",
+          "swg21964974.txt",
+          "nas8N1020722.txt",
+          "swg21421977.txt",
+          "swg21656944.txt",
+          "swg1IT19558.txt",
+          "swg1IC46834.txt",
+          "swg1PM53986.txt",
+          "swg1PK22217.txt",
+          "swg1PM53982.txt",
+          "swg1PQ31824.txt",
+          "swg21964919.txt",
+          "swg21219202.txt",
+          "swg21610440.txt",
+          "swg1IZ60763.txt",
+          "swg21228391.txt",
+          "swg1HD98365.txt",
+          "swg21535844.txt",
+          "swg21621262.txt",
+          "swg21257392.txt"
+        ],
+        "packed_detail": [
+          {
+            "slot": "S1",
+            "doc_id": "swg1PK89833.txt",
+            "is_gold": false,
+            "rerank_score": 0.801,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION",
+              "MODULES/MACROS"
+            ],
+            "bge_tokens": 1110,
+            "excerpt_head": "Title: IBM PK89833: WHEN USING SSL WITH CICS IF THE DEFAULT CERTIFICATE USED HAS A PRIVATE KEY LENGTH OF GREATER THAN 1024 CICS ABENDS DFHXS0002. - United States Text: z/os A FIX IS AVAILABLE Obtain the fix for this APAR. SUBSCRIBE You can track all active APARs for this component. APAR STATUS * CLOSED AS PROGRAM ERROR. ERROR DESCRIPTION * If a CICS region is configured to use SSL and the default certificate in the keyring used by the CICS region"
+          },
+          {
+            "slot": "S2",
+            "doc_id": "swg21421977.txt",
+            "is_gold": false,
+            "rerank_score": 0.6584,
+            "sections": [
+              "Overview",
+              "PROBLEM(ABSTRACT)",
+              "SYMPTOM",
+              "CAUSE"
+            ],
+            "bge_tokens": 483,
+            "excerpt_head": "Title: IBM Cannot create 2048-bit SSL key within IBM Key Management tool for IBM Configuration Management server - United States Text: 1421977; CC; CQ; cmserver; CM Server; SSL; 2048 bit key; the IBM HTTP Server; Key Management; IBM Key Management; SSL certificate; 2048-bit; change management server; clearcase; clearquest; RATLC01310499 TECHNOTE (TROUBLESHOOTING) PROBLEM(ABSTRACT) There are no options to create a 2048-bit SSL key with IBM HTTP Se"
+          },
+          {
+            "slot": "S3",
+            "doc_id": "swg1IC93894.txt",
+            "is_gold": false,
+            "rerank_score": 0.6324,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION"
+            ],
+            "bge_tokens": 572,
+            "excerpt_head": "Title: IBM IC93894: Certificate key length greater than 1024 bites not correctly read when using SOA Outbound Security service - United States Text: SUBSCRIBE TO THIS APAR By subscribing, you receive periodic emails alerting you to the status of the APAR, along with a link to the fix after it becomes available. You can track this item individually or track all items by product. Notify me when this APAR changes. Notify me when an APAR for this com"
+          },
+          {
+            "slot": "S4",
+            "doc_id": "swg1PM53982.txt",
+            "is_gold": false,
+            "rerank_score": 0.5052,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION"
+            ],
+            "bge_tokens": 759,
+            "excerpt_head": "Title: IBM PM53982: NEW FUNCTION IN SUPPORT OF LATEST NIST PUBLISHED RECOMMENDATIONS FOR STRONGER CRYPTOGRAPHIC KEYS - United States Text: z/os SUBSCRIBE You can track all active APARs for this component. APAR STATUS * CLOSED AS PROGRAM ERROR. ERROR DESCRIPTION * The National Institute of Standards and Technology (NIST) has published a recommendation, \"Transitions: Recommendation for Transitioning the Use of Cryptographic Algorithms and Key Lengt"
+          },
+          {
+            "slot": "S5",
+            "doc_id": "swg1PM53986.txt",
+            "is_gold": false,
+            "rerank_score": 0.4735,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION"
+            ],
+            "bge_tokens": 753,
+            "excerpt_head": "Title: IBM PM53986: NEW FUNCTION IN SUPPORT OF LATEST NIST PUBLISHED RECOMMENDATIONS FOR STRONGER CRYPTOGRAPHIC KEYS - United States Text: z/os SUBSCRIBE You can track all active APARs for this component. APAR STATUS * CLOSED AS PROGRAM ERROR. ERROR DESCRIPTION * The National Institute of Standards and Technology (NIST) has published a recommendation, \"Transitions: Recommendation for Transitioning the Use of Cryptographic Algorithms and Key Lengt"
+          },
+          {
+            "slot": "S6",
+            "doc_id": "swg1PQ31824.txt",
+            "is_gold": false,
+            "rerank_score": 0.4674,
+            "sections": [
+              "Overview",
+              "ERROR DESCRIPTION",
+              "LOCAL FIX",
+              "PROBLEM SUMMARY",
+              "PROBLEM CONCLUSION",
+              "TEMPORARY FIX",
+              "COMMENTS",
+              "APAR INFORMATION"
+            ],
+            "bge_tokens": 1250,
+            "excerpt_head": "Title: IBM PQ31824: INTERNET EXPLORER(IE) BROWSER DOESN'T DISPLAY THE CERTIFICATE KEY SIZE OPTION WHEN USING CASERVLET FOR BROWSER CERT. REQUESTS. - United States Text: z/os SUBSCRIBE You can track all active APARs for this component. APAR STATUS * CLOSED AS DOCUMENTATION ERROR. ERROR DESCRIPTION * The webserver CAServlet tool option for creating a browser certificate request does not give the security administrator the option to specify the key "
+          },
+          {
+            "slot": "S7",
+            "doc_id": "swg21621262.txt",
+            "is_gold": false,
+            "rerank_score": 0.4455,
+            "sections": [
+              "Overview",
+              "QUESTION",
+              "ANSWER"
+            ],
+            "bge_tokens": 532,
+            "excerpt_head": "Title: IBM Change SSL Certificate 2048 encryption size for Webtop 2.2 - United States Text: SSL; 2048; encryption TECHNOTE (FAQ) QUESTION How do I change SSL Certificate encryption to 2048 for WebTop 2.2? ANSWER Please backup existing TIP / Webtop server before perform below steps. Using iKeyman (<TIPHOME>/bin/ikeyman.sh) to create \"Personal Certificate Request\" and use PKCS12 (*.p12) as database type then added to TIP / Webtop server. By Using t"
+          }
+        ],
+        "answer_head": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question for the exact product, component, version, or error/stack trace asked."
+      },
+      "diff": {
+        "shared_packed_docs": [
+          "swg1IC93894.txt",
+          "swg1PK89833.txt",
+          "swg1PM53982.txt",
+          "swg1PQ31824.txt",
+          "swg21421977.txt"
+        ],
+        "shared_packed_count": 5,
+        "only_in_nano": [
+          "swg1PK87785.txt"
+        ],
+        "only_in_large": [
+          "swg1PM53986.txt",
+          "swg21621262.txt"
+        ],
+        "same_doc_set_reordered": false,
+        "gold_in_both_packed": false,
+        "delta_gate_p": -0.233333,
+        "delta_packed_tokens": 20
+      }
+    }
+  ]
+}

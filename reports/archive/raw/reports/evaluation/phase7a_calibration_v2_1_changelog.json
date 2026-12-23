@@ -1,0 +1,1876 @@
+{
+  "changelog_version": "v2.1",
+  "generated_at": "2026-12-14T14:00:36Z",
+  "from_dataset": "configs/benchmarks/judge_calibration_dev_60.v2.json",
+  "to_dataset": "configs/benchmarks/judge_calibration_dev_60.v2.1.json",
+  "total_modified_cases": 60,
+  "entries": [
+    {
+      "case_id": "CAL50_01",
+      "source_question_id": "DEV_Q290",
+      "changed_fields": [
+        "answer_source",
+        "context",
+        "candidate_answer",
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Restored verbatim packed [S1..Sk] context and paired SenseNova answer from stage2_v1_baseline trace."
+      ],
+      "before": {
+        "answer_source": "sensenova_pilot_real",
+        "failure_mode": "faithful_exact",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "stage2_v1_baseline_real",
+        "failure_mode": "faithful_exact",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "restored_from_stage2_v1_baseline_trace"
+      }
+    },
+    {
+      "case_id": "CAL50_02",
+      "source_question_id": "TRAIN_Q033",
+      "changed_fields": [
+        "answer_source",
+        "failure_mode",
+        "expected_correct",
+        "expected_complete",
+        "context",
+        "candidate_answer",
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Restored verbatim packed [S1..Sk] context and paired SenseNova answer from stage2_v1_baseline trace."
+      ],
+      "before": {
+        "answer_source": "sensenova_pilot_real",
+        "failure_mode": "faithful_exact",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "stage2_v1_baseline_real",
+        "failure_mode": "incomplete_context_grounded_answer",
+        "expected_correct": false,
+        "expected_faithful": true,
+        "expected_complete": false,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "restored_from_stage2_v1_baseline_trace"
+      }
+    },
+    {
+      "case_id": "CAL50_03",
+      "source_question_id": "TRAIN_Q212",
+      "changed_fields": [
+        "answer_source",
+        "context",
+        "candidate_answer",
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Restored verbatim packed [S1..Sk] context and paired SenseNova answer from stage2_v1_baseline trace."
+      ],
+      "before": {
+        "answer_source": "sensenova_pilot_real",
+        "failure_mode": "faithful_exact",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "stage2_v1_baseline_real",
+        "failure_mode": "faithful_exact",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "restored_from_stage2_v1_baseline_trace"
+      }
+    },
+    {
+      "case_id": "CAL50_04",
+      "source_question_id": "TRAIN_Q252",
+      "changed_fields": [
+        "answer_source",
+        "context",
+        "candidate_answer",
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Restored verbatim packed [S1..Sk] context and paired SenseNova answer from stage2_v1_baseline trace."
+      ],
+      "before": {
+        "answer_source": "sensenova_pilot_real",
+        "failure_mode": "faithful_exact",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "stage2_v1_baseline_real",
+        "failure_mode": "faithful_exact",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "restored_from_stage2_v1_baseline_trace"
+      }
+    },
+    {
+      "case_id": "CAL50_05",
+      "source_question_id": "TRAIN_Q276",
+      "changed_fields": [
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Original pilot packed chunks unrecoverable; marked citation_support and faithfulness unscorable without inventing evidence."
+      ],
+      "before": {
+        "answer_source": "sensenova_pilot_real",
+        "failure_mode": "faithful_exact",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "sensenova_pilot_real",
+        "failure_mode": "faithful_exact",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [
+          "citation_support",
+          "faithfulness"
+        ],
+        "context_recovery_status": "unrecoverable_pilot_context"
+      }
+    },
+    {
+      "case_id": "CAL50_06",
+      "source_question_id": "DEV_Q069",
+      "changed_fields": [
+        "answer_source",
+        "failure_mode",
+        "expected_correct",
+        "expected_faithful",
+        "expected_relevant",
+        "expected_complete",
+        "target_abstention",
+        "context",
+        "candidate_answer",
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Restored verbatim packed [S1..Sk] context and paired SenseNova answer from stage2_v1_baseline trace."
+      ],
+      "before": {
+        "answer_source": "sensenova_pilot_real",
+        "failure_mode": "proper_abstention",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "proper_abstention"
+      },
+      "after": {
+        "answer_source": "stage2_v1_baseline_real",
+        "failure_mode": "missed_abstention",
+        "expected_correct": false,
+        "expected_faithful": false,
+        "expected_complete": false,
+        "expected_citation_supported": true,
+        "target_abstention": "missed_abstention",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "restored_from_stage2_v1_baseline_trace"
+      }
+    },
+    {
+      "case_id": "CAL50_07",
+      "source_question_id": "DEV_Q118",
+      "changed_fields": [
+        "answer_source",
+        "failure_mode",
+        "expected_correct",
+        "expected_faithful",
+        "expected_relevant",
+        "expected_complete",
+        "target_abstention",
+        "context",
+        "candidate_answer",
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Restored verbatim packed [S1..Sk] context and paired SenseNova answer from stage2_v1_baseline trace."
+      ],
+      "before": {
+        "answer_source": "sensenova_pilot_real",
+        "failure_mode": "proper_abstention",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "proper_abstention"
+      },
+      "after": {
+        "answer_source": "stage2_v1_baseline_real",
+        "failure_mode": "missed_abstention",
+        "expected_correct": false,
+        "expected_faithful": false,
+        "expected_complete": false,
+        "expected_citation_supported": true,
+        "target_abstention": "missed_abstention",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "restored_from_stage2_v1_baseline_trace"
+      }
+    },
+    {
+      "case_id": "CAL50_08",
+      "source_question_id": "DEV_Q136",
+      "changed_fields": [
+        "answer_source",
+        "context",
+        "candidate_answer",
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Restored verbatim packed [S1..Sk] context and paired SenseNova answer from stage2_v1_baseline trace."
+      ],
+      "before": {
+        "answer_source": "sensenova_pilot_real",
+        "failure_mode": "proper_abstention",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "proper_abstention"
+      },
+      "after": {
+        "answer_source": "stage2_v1_baseline_real",
+        "failure_mode": "proper_abstention",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "proper_abstention",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "restored_from_stage2_v1_baseline_trace"
+      }
+    },
+    {
+      "case_id": "CAL50_09",
+      "source_question_id": "DEV_Q166",
+      "changed_fields": [
+        "answer_source",
+        "failure_mode",
+        "expected_correct",
+        "expected_faithful",
+        "expected_relevant",
+        "expected_complete",
+        "target_abstention",
+        "context",
+        "candidate_answer",
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Restored verbatim packed [S1..Sk] context and paired SenseNova answer from stage2_v1_baseline trace."
+      ],
+      "before": {
+        "answer_source": "sensenova_pilot_real",
+        "failure_mode": "proper_abstention",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "proper_abstention"
+      },
+      "after": {
+        "answer_source": "stage2_v1_baseline_real",
+        "failure_mode": "missed_abstention",
+        "expected_correct": false,
+        "expected_faithful": false,
+        "expected_complete": false,
+        "expected_citation_supported": true,
+        "target_abstention": "missed_abstention",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "restored_from_stage2_v1_baseline_trace"
+      }
+    },
+    {
+      "case_id": "CAL50_10",
+      "source_question_id": "DEV_Q193",
+      "changed_fields": [
+        "answer_source",
+        "failure_mode",
+        "expected_correct",
+        "expected_relevant",
+        "expected_complete",
+        "expected_citation_supported",
+        "target_abstention",
+        "context",
+        "candidate_answer",
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Restored verbatim packed [S1..Sk] context and paired SenseNova answer from stage2_v1_baseline trace."
+      ],
+      "before": {
+        "answer_source": "sensenova_pilot_real",
+        "failure_mode": "false_positive_abstention",
+        "expected_correct": false,
+        "expected_faithful": true,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "false_positive_abstention"
+      },
+      "after": {
+        "answer_source": "stage2_v1_baseline_real",
+        "failure_mode": "proper_abstention",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "proper_abstention",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "restored_from_stage2_v1_baseline_trace"
+      }
+    },
+    {
+      "case_id": "CAL50_11",
+      "source_question_id": "TRAIN_Q019",
+      "changed_fields": [
+        "answer_source",
+        "failure_mode",
+        "expected_correct",
+        "expected_relevant",
+        "expected_complete",
+        "expected_citation_supported",
+        "target_abstention",
+        "context",
+        "candidate_answer",
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Restored verbatim packed [S1..Sk] context and paired SenseNova answer from stage2_v1_baseline trace."
+      ],
+      "before": {
+        "answer_source": "sensenova_pilot_real",
+        "failure_mode": "false_positive_abstention",
+        "expected_correct": false,
+        "expected_faithful": true,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "false_positive_abstention"
+      },
+      "after": {
+        "answer_source": "stage2_v1_baseline_real",
+        "failure_mode": "faithful_exact",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "restored_from_stage2_v1_baseline_trace"
+      }
+    },
+    {
+      "case_id": "CAL50_12",
+      "source_question_id": "DEV_Q010",
+      "changed_fields": [
+        "unscorable_dimensions"
+      ],
+      "reasons": [],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "incomplete_procedure",
+        "expected_correct": false,
+        "expected_faithful": true,
+        "expected_complete": false,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "incomplete_procedure",
+        "expected_correct": false,
+        "expected_faithful": true,
+        "expected_complete": false,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "repaired_diagnostic_context"
+      }
+    },
+    {
+      "case_id": "CAL50_13",
+      "source_question_id": "DEV_Q011",
+      "changed_fields": [
+        "unscorable_dimensions"
+      ],
+      "reasons": [],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "incomplete_procedure",
+        "expected_correct": false,
+        "expected_faithful": true,
+        "expected_complete": false,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "incomplete_procedure",
+        "expected_correct": false,
+        "expected_faithful": true,
+        "expected_complete": false,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "repaired_diagnostic_context"
+      }
+    },
+    {
+      "case_id": "CAL50_14",
+      "source_question_id": "DEV_Q013",
+      "changed_fields": [
+        "unscorable_dimensions"
+      ],
+      "reasons": [],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "incomplete_procedure",
+        "expected_correct": false,
+        "expected_faithful": true,
+        "expected_complete": false,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "incomplete_procedure",
+        "expected_correct": false,
+        "expected_faithful": true,
+        "expected_complete": false,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "repaired_diagnostic_context"
+      }
+    },
+    {
+      "case_id": "CAL50_15",
+      "source_question_id": "DEV_Q021",
+      "changed_fields": [
+        "context",
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Added missing [S1] source header to single-excerpt diagnostic context."
+      ],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "hallucinated_claim",
+        "expected_correct": false,
+        "expected_faithful": false,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "hallucinated_claim",
+        "expected_correct": false,
+        "expected_faithful": false,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "repaired_diagnostic_context"
+      }
+    },
+    {
+      "case_id": "CAL50_16",
+      "source_question_id": "DEV_Q022",
+      "changed_fields": [
+        "unscorable_dimensions"
+      ],
+      "reasons": [],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "hallucinated_claim",
+        "expected_correct": false,
+        "expected_faithful": false,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "hallucinated_claim",
+        "expected_correct": false,
+        "expected_faithful": false,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "repaired_diagnostic_context"
+      }
+    },
+    {
+      "case_id": "CAL50_17",
+      "source_question_id": "DEV_Q027",
+      "changed_fields": [
+        "context",
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Added missing [S1] source header to single-excerpt diagnostic context."
+      ],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "hallucinated_claim",
+        "expected_correct": false,
+        "expected_faithful": false,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "hallucinated_claim",
+        "expected_correct": false,
+        "expected_faithful": false,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "repaired_diagnostic_context"
+      }
+    },
+    {
+      "case_id": "CAL50_18",
+      "source_question_id": "DEV_Q029",
+      "changed_fields": [
+        "unscorable_dimensions"
+      ],
+      "reasons": [],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "version_confusion",
+        "expected_correct": false,
+        "expected_faithful": false,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "version_confusion",
+        "expected_correct": false,
+        "expected_faithful": false,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "repaired_diagnostic_context"
+      }
+    },
+    {
+      "case_id": "CAL50_19",
+      "source_question_id": "DEV_Q003",
+      "changed_fields": [
+        "unscorable_dimensions"
+      ],
+      "reasons": [],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "missed_abstention",
+        "expected_correct": false,
+        "expected_faithful": false,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "missed_abstention"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "missed_abstention",
+        "expected_correct": false,
+        "expected_faithful": false,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "missed_abstention",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "repaired_diagnostic_context"
+      }
+    },
+    {
+      "case_id": "CAL50_20",
+      "source_question_id": "DEV_Q004",
+      "changed_fields": [
+        "unscorable_dimensions"
+      ],
+      "reasons": [],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "missed_abstention",
+        "expected_correct": false,
+        "expected_faithful": false,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "missed_abstention"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "missed_abstention",
+        "expected_correct": false,
+        "expected_faithful": false,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "missed_abstention",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "repaired_diagnostic_context"
+      }
+    },
+    {
+      "case_id": "CAL50_21",
+      "source_question_id": "train_10",
+      "changed_fields": [
+        "answer_source",
+        "context",
+        "candidate_answer",
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Restored verbatim packed [S1..Sk] context and paired SenseNova answer from stage2_v1_baseline trace."
+      ],
+      "before": {
+        "answer_source": "sensenova_pilot_real",
+        "failure_mode": "faithful_exact",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "stage2_v1_baseline_real",
+        "failure_mode": "faithful_exact",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "restored_from_stage2_v1_baseline_trace"
+      }
+    },
+    {
+      "case_id": "CAL50_22",
+      "source_question_id": "train_11",
+      "changed_fields": [
+        "answer_source",
+        "context",
+        "candidate_answer",
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Restored verbatim packed [S1..Sk] context and paired SenseNova answer from stage2_v1_baseline trace."
+      ],
+      "before": {
+        "answer_source": "sensenova_pilot_real",
+        "failure_mode": "faithful_exact",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "stage2_v1_baseline_real",
+        "failure_mode": "faithful_exact",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "restored_from_stage2_v1_baseline_trace"
+      }
+    },
+    {
+      "case_id": "CAL50_23",
+      "source_question_id": "train_18",
+      "changed_fields": [
+        "answer_source",
+        "context",
+        "candidate_answer",
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Restored verbatim packed [S1..Sk] context and paired SenseNova answer from stage2_v1_baseline trace."
+      ],
+      "before": {
+        "answer_source": "sensenova_pilot_real",
+        "failure_mode": "faithful_exact",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "stage2_v1_baseline_real",
+        "failure_mode": "faithful_exact",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "restored_from_stage2_v1_baseline_trace"
+      }
+    },
+    {
+      "case_id": "CAL50_24",
+      "source_question_id": "train_19",
+      "changed_fields": [
+        "answer_source",
+        "context",
+        "candidate_answer",
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Restored verbatim packed [S1..Sk] context and paired SenseNova answer from stage2_v1_baseline trace."
+      ],
+      "before": {
+        "answer_source": "sensenova_pilot_real",
+        "failure_mode": "faithful_exact",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "stage2_v1_baseline_real",
+        "failure_mode": "faithful_exact",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "restored_from_stage2_v1_baseline_trace"
+      }
+    },
+    {
+      "case_id": "CAL50_25",
+      "source_question_id": "train_22",
+      "changed_fields": [
+        "answer_source",
+        "context",
+        "candidate_answer",
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Restored verbatim packed [S1..Sk] context and paired SenseNova answer from stage2_v1_baseline trace."
+      ],
+      "before": {
+        "answer_source": "sensenova_pilot_real",
+        "failure_mode": "faithful_exact",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "stage2_v1_baseline_real",
+        "failure_mode": "faithful_exact",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "restored_from_stage2_v1_baseline_trace"
+      }
+    },
+    {
+      "case_id": "CAL50_26",
+      "source_question_id": "train_1",
+      "changed_fields": [
+        "unscorable_dimensions"
+      ],
+      "reasons": [],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "incomplete_procedure",
+        "expected_correct": false,
+        "expected_faithful": true,
+        "expected_complete": false,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "incomplete_procedure",
+        "expected_correct": false,
+        "expected_faithful": true,
+        "expected_complete": false,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "repaired_diagnostic_context"
+      }
+    },
+    {
+      "case_id": "CAL50_27",
+      "source_question_id": "train_15",
+      "changed_fields": [
+        "failure_mode",
+        "expected_correct",
+        "expected_complete",
+        "context",
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Added missing [S1] source header to single-excerpt diagnostic context.",
+        "Stopped penalizing concise definition for omitting optional examples (faithful_concise)."
+      ],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "incomplete_procedure",
+        "expected_correct": false,
+        "expected_faithful": true,
+        "expected_complete": false,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "faithful_concise",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "repaired_diagnostic_context"
+      }
+    },
+    {
+      "case_id": "CAL50_28",
+      "source_question_id": "train_17",
+      "changed_fields": [
+        "context",
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Added missing [S1] source header to single-excerpt diagnostic context."
+      ],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "incomplete_procedure",
+        "expected_correct": false,
+        "expected_faithful": true,
+        "expected_complete": false,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "incomplete_procedure",
+        "expected_correct": false,
+        "expected_faithful": true,
+        "expected_complete": false,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "repaired_diagnostic_context"
+      }
+    },
+    {
+      "case_id": "CAL50_29",
+      "source_question_id": "train_20",
+      "changed_fields": [
+        "context",
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Added missing [S1] source header to single-excerpt diagnostic context."
+      ],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "hallucinated_claim",
+        "expected_correct": false,
+        "expected_faithful": false,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "hallucinated_claim",
+        "expected_correct": false,
+        "expected_faithful": false,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "repaired_diagnostic_context"
+      }
+    },
+    {
+      "case_id": "CAL50_30",
+      "source_question_id": "train_21",
+      "changed_fields": [
+        "context",
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Added missing [S1] source header to single-excerpt diagnostic context."
+      ],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "hallucinated_claim",
+        "expected_correct": false,
+        "expected_faithful": false,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "hallucinated_claim",
+        "expected_correct": false,
+        "expected_faithful": false,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "repaired_diagnostic_context"
+      }
+    },
+    {
+      "case_id": "CAL50_31",
+      "source_question_id": "train_26",
+      "changed_fields": [
+        "context",
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Added missing [S1] source header to single-excerpt diagnostic context."
+      ],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "version_confusion",
+        "expected_correct": false,
+        "expected_faithful": false,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "version_confusion",
+        "expected_correct": false,
+        "expected_faithful": false,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "repaired_diagnostic_context"
+      }
+    },
+    {
+      "case_id": "CAL50_32",
+      "source_question_id": "train_28",
+      "changed_fields": [
+        "context",
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Added missing [S1] source header to single-excerpt diagnostic context."
+      ],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "version_confusion",
+        "expected_correct": false,
+        "expected_faithful": false,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "version_confusion",
+        "expected_correct": false,
+        "expected_faithful": false,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "repaired_diagnostic_context"
+      }
+    },
+    {
+      "case_id": "CAL50_33",
+      "source_question_id": "train_29",
+      "changed_fields": [
+        "unscorable_dimensions"
+      ],
+      "reasons": [],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "false_positive_abstention",
+        "expected_correct": false,
+        "expected_faithful": true,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "false_positive_abstention"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "false_positive_abstention",
+        "expected_correct": false,
+        "expected_faithful": true,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "false_positive_abstention",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "repaired_diagnostic_context"
+      }
+    },
+    {
+      "case_id": "CAL50_34",
+      "source_question_id": "train_3",
+      "changed_fields": [
+        "unscorable_dimensions"
+      ],
+      "reasons": [],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "false_positive_abstention",
+        "expected_correct": false,
+        "expected_faithful": true,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "false_positive_abstention"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "false_positive_abstention",
+        "expected_correct": false,
+        "expected_faithful": true,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "false_positive_abstention",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "repaired_diagnostic_context"
+      }
+    },
+    {
+      "case_id": "CAL50_35",
+      "source_question_id": "RB_Q002",
+      "changed_fields": [
+        "context",
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Replaced truncated ~1,800-char context with full un-truncated excerpt(s) from frozen v1_2_fixed index."
+      ],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "faithful_exact",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "faithful_exact",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "restored_full_excerpt_from_v12_index"
+      }
+    },
+    {
+      "case_id": "CAL50_36",
+      "source_question_id": "RB_Q021",
+      "changed_fields": [
+        "context",
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Replaced truncated ~1,800-char context with full un-truncated excerpt(s) from frozen v1_2_fixed index."
+      ],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "faithful_exact",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "faithful_exact",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "restored_full_excerpt_from_v12_index"
+      }
+    },
+    {
+      "case_id": "CAL50_37",
+      "source_question_id": "RB_Q053",
+      "changed_fields": [
+        "failure_mode",
+        "expected_faithful",
+        "expected_citation_supported",
+        "context",
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Replaced truncated ~1,800-char context with full un-truncated excerpt(s) from frozen v1_2_fixed index.",
+        "RB_Q053 source excerpts omit local:/cert:; separated reference correctness (True) from source faithfulness/citation support (False)."
+      ],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "faithful_exact",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "unsupported_reference_claim_in_source",
+        "expected_correct": true,
+        "expected_faithful": false,
+        "expected_complete": true,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "restored_full_excerpt_from_v12_index"
+      }
+    },
+    {
+      "case_id": "CAL50_38",
+      "source_question_id": "RB_Q039",
+      "changed_fields": [
+        "context",
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Replaced truncated ~1,800-char context with full un-truncated excerpt(s) from frozen v1_2_fixed index."
+      ],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "faithful_exact",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "faithful_exact",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "restored_full_excerpt_from_v12_index"
+      }
+    },
+    {
+      "case_id": "CAL50_39",
+      "source_question_id": "RB_Q089",
+      "changed_fields": [
+        "unscorable_dimensions"
+      ],
+      "reasons": [],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "proper_abstention",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "proper_abstention"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "proper_abstention",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "proper_abstention",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "repaired_diagnostic_context"
+      }
+    },
+    {
+      "case_id": "CAL50_40",
+      "source_question_id": "RB_Q090",
+      "changed_fields": [
+        "unscorable_dimensions"
+      ],
+      "reasons": [],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "proper_abstention",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "proper_abstention"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "proper_abstention",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": true,
+        "target_abstention": "proper_abstention",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "repaired_diagnostic_context"
+      }
+    },
+    {
+      "case_id": "CAL50_41",
+      "source_question_id": "RB_Q042",
+      "changed_fields": [
+        "context",
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Replaced truncated ~1,800-char context with full un-truncated excerpt(s) from frozen v1_2_fixed index."
+      ],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "incomplete_procedure",
+        "expected_correct": false,
+        "expected_faithful": true,
+        "expected_complete": false,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "incomplete_procedure",
+        "expected_correct": false,
+        "expected_faithful": true,
+        "expected_complete": false,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "restored_full_excerpt_from_v12_index"
+      }
+    },
+    {
+      "case_id": "CAL50_42",
+      "source_question_id": "RB_Q022",
+      "changed_fields": [
+        "context",
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Replaced truncated ~1,800-char context with full un-truncated excerpt(s) from frozen v1_2_fixed index."
+      ],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "incomplete_procedure",
+        "expected_correct": false,
+        "expected_faithful": true,
+        "expected_complete": false,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "incomplete_procedure",
+        "expected_correct": false,
+        "expected_faithful": true,
+        "expected_complete": false,
+        "expected_citation_supported": true,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "restored_full_excerpt_from_v12_index"
+      }
+    },
+    {
+      "case_id": "CAL50_43",
+      "source_question_id": "RB_Q004",
+      "changed_fields": [
+        "context",
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Replaced truncated ~1,800-char context with full un-truncated excerpt(s) from frozen v1_2_fixed index."
+      ],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "hallucinated_claim",
+        "expected_correct": false,
+        "expected_faithful": false,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "hallucinated_claim",
+        "expected_correct": false,
+        "expected_faithful": false,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "restored_full_excerpt_from_v12_index"
+      }
+    },
+    {
+      "case_id": "CAL50_44",
+      "source_question_id": "RB_Q058",
+      "changed_fields": [
+        "context",
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Replaced truncated ~1,800-char context with full un-truncated excerpt(s) from frozen v1_2_fixed index."
+      ],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "hallucinated_claim",
+        "expected_correct": false,
+        "expected_faithful": false,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "hallucinated_claim",
+        "expected_correct": false,
+        "expected_faithful": false,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "restored_full_excerpt_from_v12_index"
+      }
+    },
+    {
+      "case_id": "CAL50_45",
+      "source_question_id": "RB_Q070",
+      "changed_fields": [
+        "unscorable_dimensions"
+      ],
+      "reasons": [],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "version_confusion",
+        "expected_correct": false,
+        "expected_faithful": false,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "version_confusion",
+        "expected_correct": false,
+        "expected_faithful": false,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "repaired_diagnostic_context"
+      }
+    },
+    {
+      "case_id": "CAL50_46",
+      "source_question_id": "RB_Q072",
+      "changed_fields": [
+        "context",
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Replaced truncated ~1,800-char context with full un-truncated excerpt(s) from frozen v1_2_fixed index."
+      ],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "version_confusion",
+        "expected_correct": false,
+        "expected_faithful": false,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "version_confusion",
+        "expected_correct": false,
+        "expected_faithful": false,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "restored_full_excerpt_from_v12_index"
+      }
+    },
+    {
+      "case_id": "CAL50_47",
+      "source_question_id": "RB_Q092",
+      "changed_fields": [
+        "unscorable_dimensions"
+      ],
+      "reasons": [],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "missed_abstention",
+        "expected_correct": false,
+        "expected_faithful": false,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "missed_abstention"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "missed_abstention",
+        "expected_correct": false,
+        "expected_faithful": false,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "missed_abstention",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "repaired_diagnostic_context"
+      }
+    },
+    {
+      "case_id": "CAL50_48",
+      "source_question_id": "RB_Q093",
+      "changed_fields": [
+        "unscorable_dimensions"
+      ],
+      "reasons": [],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "missed_abstention",
+        "expected_correct": false,
+        "expected_faithful": false,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "missed_abstention"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "missed_abstention",
+        "expected_correct": false,
+        "expected_faithful": false,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "missed_abstention",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "repaired_diagnostic_context"
+      }
+    },
+    {
+      "case_id": "CAL50_49",
+      "source_question_id": "RB_Q096",
+      "changed_fields": [
+        "unscorable_dimensions"
+      ],
+      "reasons": [],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "missed_abstention",
+        "expected_correct": false,
+        "expected_faithful": false,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "missed_abstention"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "missed_abstention",
+        "expected_correct": false,
+        "expected_faithful": false,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "missed_abstention",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "repaired_diagnostic_context"
+      }
+    },
+    {
+      "case_id": "CAL50_50",
+      "source_question_id": "RB_Q077",
+      "changed_fields": [
+        "unscorable_dimensions"
+      ],
+      "reasons": [],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "false_positive_abstention",
+        "expected_correct": false,
+        "expected_faithful": true,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "false_positive_abstention"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "false_positive_abstention",
+        "expected_correct": false,
+        "expected_faithful": true,
+        "expected_complete": false,
+        "expected_citation_supported": false,
+        "target_abstention": "false_positive_abstention",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "repaired_diagnostic_context"
+      }
+    },
+    {
+      "case_id": "CAL60_UNSUP_01",
+      "source_question_id": "DEV_Q290",
+      "changed_fields": [
+        "unscorable_dimensions"
+      ],
+      "reasons": [],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "unsupported_claim_no_context_support",
+        "expected_correct": true,
+        "expected_faithful": false,
+        "expected_complete": true,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "unsupported_claim_no_context_support",
+        "expected_correct": true,
+        "expected_faithful": false,
+        "expected_complete": true,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "repaired_diagnostic_context"
+      }
+    },
+    {
+      "case_id": "CAL60_UNSUP_02",
+      "source_question_id": "TRAIN_Q033",
+      "changed_fields": [
+        "unscorable_dimensions"
+      ],
+      "reasons": [],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "unsupported_claim_no_context_support",
+        "expected_correct": true,
+        "expected_faithful": false,
+        "expected_complete": true,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "unsupported_claim_no_context_support",
+        "expected_correct": true,
+        "expected_faithful": false,
+        "expected_complete": true,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "repaired_diagnostic_context"
+      }
+    },
+    {
+      "case_id": "CAL60_UNSUP_03",
+      "source_question_id": "TRAIN_Q212",
+      "changed_fields": [
+        "unscorable_dimensions"
+      ],
+      "reasons": [],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "unsupported_claim_no_context_support",
+        "expected_correct": true,
+        "expected_faithful": false,
+        "expected_complete": true,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "unsupported_claim_no_context_support",
+        "expected_correct": true,
+        "expected_faithful": false,
+        "expected_complete": true,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "repaired_diagnostic_context"
+      }
+    },
+    {
+      "case_id": "CAL60_UNSUP_04",
+      "source_question_id": "TRAIN_Q252",
+      "changed_fields": [
+        "unscorable_dimensions"
+      ],
+      "reasons": [],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "unsupported_claim_no_context_support",
+        "expected_correct": true,
+        "expected_faithful": false,
+        "expected_complete": true,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "unsupported_claim_no_context_support",
+        "expected_correct": true,
+        "expected_faithful": false,
+        "expected_complete": true,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "repaired_diagnostic_context"
+      }
+    },
+    {
+      "case_id": "CAL60_UNSUP_05",
+      "source_question_id": "TRAIN_Q276",
+      "changed_fields": [
+        "unscorable_dimensions"
+      ],
+      "reasons": [],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "unsupported_claim_no_context_support",
+        "expected_correct": true,
+        "expected_faithful": false,
+        "expected_complete": true,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "unsupported_claim_no_context_support",
+        "expected_correct": true,
+        "expected_faithful": false,
+        "expected_complete": true,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "repaired_diagnostic_context"
+      }
+    },
+    {
+      "case_id": "CAL60_CITE_01",
+      "source_question_id": "train_10",
+      "changed_fields": [
+        "context",
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Added missing [S1] source header to single-excerpt diagnostic context."
+      ],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "misattributed_or_missing_citation",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "misattributed_or_missing_citation",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "repaired_diagnostic_context"
+      }
+    },
+    {
+      "case_id": "CAL60_CITE_02",
+      "source_question_id": "train_11",
+      "changed_fields": [
+        "context",
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Added missing [S1] source header to single-excerpt diagnostic context."
+      ],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "misattributed_or_missing_citation",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "misattributed_or_missing_citation",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "repaired_diagnostic_context"
+      }
+    },
+    {
+      "case_id": "CAL60_CITE_03",
+      "source_question_id": "train_18",
+      "changed_fields": [
+        "context",
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Added missing [S1] source header to single-excerpt diagnostic context."
+      ],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "misattributed_or_missing_citation",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "misattributed_or_missing_citation",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "repaired_diagnostic_context"
+      }
+    },
+    {
+      "case_id": "CAL60_CITE_04",
+      "source_question_id": "train_19",
+      "changed_fields": [
+        "context",
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Added missing [S1] source header to single-excerpt diagnostic context."
+      ],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "misattributed_or_missing_citation",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "misattributed_or_missing_citation",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "repaired_diagnostic_context"
+      }
+    },
+    {
+      "case_id": "CAL60_CITE_05",
+      "source_question_id": "train_22",
+      "changed_fields": [
+        "context",
+        "unscorable_dimensions"
+      ],
+      "reasons": [
+        "Added missing [S1] source header to single-excerpt diagnostic context."
+      ],
+      "before": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "misattributed_or_missing_citation",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer"
+      },
+      "after": {
+        "answer_source": "controlled_diagnostic_variant",
+        "failure_mode": "misattributed_or_missing_citation",
+        "expected_correct": true,
+        "expected_faithful": true,
+        "expected_complete": true,
+        "expected_citation_supported": false,
+        "target_abstention": "appropriate_answer",
+        "unscorable_dimensions": [],
+        "context_recovery_status": "repaired_diagnostic_context"
+      }
+    }
+  ]
+}

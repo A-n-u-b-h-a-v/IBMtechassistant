@@ -1,0 +1,30 @@
+{
+  "task": "TASK-EXP-01",
+  "gate": "exp-governance-tests",
+  "kind": "command",
+  "attempt": "d327bb1b-bf82-48ae-8572-d1a191771872",
+  "command": "uv run pytest tests/experiments/",
+  "started_at": "2026-12-13T07:41:29.148Z",
+  "observed_at": "2026-12-13T07:45:13.900Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0\ncachedir: .cache/pytest\nrootdir: /home/anubhav/Desktop/TechAssist\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0, Faker-40.69.0, langsmith-0.16.8\ncollected 9 items\n\ntests/experiments/test_exp_governance.py .........                       [100%]\n\n============================== 9 passed in 4.00s ===============================\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": null,
+    "dirty": null
+  },
+  "source_hash": "61dade19149d3962f3e631e4d282babd8e798cb1d899b6a4525a47e77ad131d8",
+  "before_hash": "61dade19149d3962f3e631e4d282babd8e798cb1d899b6a4525a47e77ad131d8",
+  "config_hash": "fcc1ce64830f0849fa34fa3145968c21d304f6ce10a8687de5589f55d0c6c0d1",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "f2492ea23b0592cb82ab9f3ae7f516b6d8acf6f5a7cbad6c538426149489c88f"
+}

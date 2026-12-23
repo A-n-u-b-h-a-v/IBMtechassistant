@@ -1,0 +1,13 @@
+{
+  "task": "TASK-DATA-01",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "7cf73c74-3888-4cfe-9aaa-1464b2f75b00",
+  "human": "anubhav",
+  "reason": "The reported v1.1 dataset validation results adequately address cross-split question leakage, near-duplicate clustering, duplicate-content document grouping, answerability distributions, reference-document mappings, benchmark-specific corpus isolation and reproducible dataset versioning.",
+  "observed_at": "2026-12-05T14:49:20.333Z",
+  "source_hash": "8dde4a45b11fbfe908f3a7423e2c553f6525d5223663055cb63c8693e55680f4",
+  "config_hash": "ce779110647808fb76bc0f0af4f880ffa811708abcb7bf23cabcc125922945f4",
+  "reviewed_proofs": "75562e5131bdd58fde8a8182be9079c505425f626e05bacc2e3b28a005f4008a",
+  "hash": "5c4fddfcfa76568555c82e15c1784b56b58a7e4ba1291b995aedb8cce3d9228f"
+}

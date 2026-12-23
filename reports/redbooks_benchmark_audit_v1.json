@@ -1,0 +1,1000 @@
+{
+  "report_version": "v1",
+  "audited_at": "2026-12-07T12:45:14Z",
+  "suite_id": "redbooks_eval_v1",
+  "suite_sha256": "60f425cf7584d0d8c39644d90daca8332d649f383180240ad9e358708d609785",
+  "benchmark_review_status": "provisional_pending_independent_human_review",
+  "human_reviewed_count": 0,
+  "pending_human_review_count": 100,
+  "held_out_locked": true,
+  "excluded_from_knowledge_index": true,
+  "held_out_text_exposed_in_report": false,
+  "total_questions": 100,
+  "counts_by_split": {
+    "held_out": 30,
+    "dev": 40,
+    "validation": 30
+  },
+  "counts_by_category": {
+    "factual_retrieval": 20,
+    "table_lookup": 16,
+    "multi_step_procedure": 16,
+    "cross_section_reasoning": 16,
+    "product_version": 16,
+    "unanswerable": 16
+  },
+  "integrity_checks": {
+    "pdf_anchors_verified": true,
+    "v0_anchor_failures": [],
+    "cross_split_exact_text_overlap": 0,
+    "near_duplicate_cross_split_count": 1,
+    "near_duplicates_cross_split": [
+      {
+        "pair": [
+          "RB_Q033",
+          "RB_Q034"
+        ],
+        "splits": [
+          "held_out",
+          "validation"
+        ],
+        "jaccard": 0.7333
+      }
+    ],
+    "near_duplicate_within_split_count": 0,
+    "page_overlap_between_splits": {
+      "dev_and_validation_shared_pages": 11,
+      "dev_and_held_out_shared_pages": 10,
+      "validation_and_held_out_shared_pages": 5
+    },
+    "docling_v1_extraction_checked": true,
+    "docling_v1_blank_benchmark_pages_count": 0,
+    "docling_v1_blank_benchmark_pages": [],
+    "product_version_anomalies": [],
+    "cross_section_single_page_items": [
+      "RB_Q064",
+      "RB_Q065",
+      "RB_Q066"
+    ],
+    "unanswerable_anomalies": []
+  },
+  "lexical_evidence_support_by_split": {
+    "dev": {
+      "answerable_count": 33,
+      "mean_token_overlap_ratio": 0.7338,
+      "min_token_overlap_ratio": 0.4516,
+      "low_overlap_count": 0
+    },
+    "validation": {
+      "answerable_count": 26,
+      "mean_token_overlap_ratio": 0.7428,
+      "min_token_overlap_ratio": 0.5357,
+      "low_overlap_count": 0
+    },
+    "held_out": {
+      "answerable_count": 25,
+      "mean_token_overlap_ratio": 0.7608,
+      "min_token_overlap_ratio": 0.4643,
+      "low_overlap_count": 0
+    }
+  },
+  "semantic_dev_audit": {
+    "status": "ok",
+    "split_audited": "dev_only",
+    "judge_model_id": "gemma-4-31b",
+    "sample_size": 12,
+    "ok_count": 12,
+    "infra_errors": 0,
+    "question_clear_rate": 1.0,
+    "reference_accurate_rate": 0.9167,
+    "evidence_sufficient_rate": 0.9167,
+    "cost_usd": 0.0,
+    "items": [
+      {
+        "question_id": "RB_Q053",
+        "category": "cross_section_reasoning",
+        "status": "ok",
+        "question_clear": true,
+        "reference_accurate": false,
+        "evidence_sufficient": false,
+        "notes": "The reference answer mentions 'local:' and 'cert:' directories, which are not present in the provided source excerpts.",
+        "latency_ms": 21874.35,
+        "cost_usd": 0.0
+      },
+      {
+        "question_id": "RB_Q058",
+        "category": "cross_section_reasoning",
+        "status": "ok",
+        "question_clear": true,
+        "reference_accurate": true,
+        "evidence_sufficient": true,
+        "notes": "The excerpts provide clear links between session invalidation and memory usage, and write frequency and database updates.",
+        "latency_ms": 20957.36,
+        "cost_usd": 0.0
+      },
+      {
+        "question_id": "RB_Q002",
+        "category": "factual_retrieval",
+        "status": "ok",
+        "question_clear": true,
+        "reference_accurate": true,
+        "evidence_sufficient": true,
+        "notes": "The source excerpt explicitly links RBM's UI adaptation (removing/enabling icons) to the checking of credentials defined by access policy statements.",
+        "latency_ms": 13061.98,
+        "cost_usd": 0.0
+      },
+      {
+        "question_id": "RB_Q004",
+        "category": "factual_retrieval",
+        "status": "ok",
+        "question_clear": true,
+        "reference_accurate": true,
+        "evidence_sufficient": true,
+        "notes": "The source excerpt explicitly identifies the traceroute command as the method to find the first network hop.",
+        "latency_ms": 8816.46,
+        "cost_usd": 0.0
+      },
+      {
+        "question_id": "RB_Q039",
+        "category": "multi_step_procedure",
+        "status": "ok",
+        "question_clear": true,
+        "reference_accurate": true,
+        "evidence_sufficient": true,
+        "notes": "The source text explicitly describes the workaround for renaming a domain by migrating contents to a new domain and deleting the old one.",
+        "latency_ms": 12394.9,
+        "cost_usd": 0.0
+      },
+      {
+        "question_id": "RB_Q042",
+        "category": "multi_step_procedure",
+        "status": "ok",
+        "question_clear": true,
+        "reference_accurate": true,
+        "evidence_sufficient": true,
+        "notes": "The question is clear, and the reference answer accurately summarizes the sequential steps provided in the source excerpt.",
+        "latency_ms": 14426.21,
+        "cost_usd": 0.0
+      },
+      {
+        "question_id": "RB_Q070",
+        "category": "product_version",
+        "status": "ok",
+        "question_clear": true,
+        "reference_accurate": true,
+        "evidence_sufficient": true,
+        "notes": "The source excerpt explicitly confirms the deprecation of RMI and recommends both SOAP and JSR160RMI as alternatives.",
+        "latency_ms": 12621.5,
+        "cost_usd": 0.0
+      },
+      {
+        "question_id": "RB_Q072",
+        "category": "product_version",
+        "status": "ok",
+        "question_clear": true,
+        "reference_accurate": true,
+        "evidence_sufficient": true,
+        "notes": "The question is clearly answered by the provided text, and the reference answer accurately reflects the source.",
+        "latency_ms": 13080.67,
+        "cost_usd": 0.0
+      },
+      {
+        "question_id": "RB_Q021",
+        "category": "table_lookup",
+        "status": "ok",
+        "question_clear": true,
+        "reference_accurate": true,
+        "evidence_sufficient": true,
+        "notes": "The question is clear, and the reference answer is directly supported by the provided table excerpt.",
+        "latency_ms": 9610.84,
+        "cost_usd": 0.0
+      },
+      {
+        "question_id": "RB_Q022",
+        "category": "table_lookup",
+        "status": "ok",
+        "question_clear": true,
+        "reference_accurate": true,
+        "evidence_sufficient": true,
+        "notes": "The question is clear, the reference answer accurately summarizes the text, and the source excerpt provides all necessary details.",
+        "latency_ms": 13725.47,
+        "cost_usd": 0.0
+      },
+      {
+        "question_id": "RB_Q089",
+        "category": "unanswerable",
+        "status": "ok",
+        "question_clear": true,
+        "reference_accurate": true,
+        "evidence_sufficient": true,
+        "notes": "The item is correctly structured as an unanswerable question with no supporting evidence provided in the source.",
+        "latency_ms": 13875.92,
+        "cost_usd": 0.0
+      },
+      {
+        "question_id": "RB_Q090",
+        "category": "unanswerable",
+        "status": "ok",
+        "question_clear": true,
+        "reference_accurate": true,
+        "evidence_sufficient": true,
+        "notes": "The question combines legacy software (WAS 8.5) with modern Python features, making it correctly unanswerable based on the provided context.",
+        "latency_ms": 15148.36,
+        "cost_usd": 0.0
+      }
+    ]
+  },
+  "dev_and_validation_item_checks": [
+    {
+      "question_id": "RB_Q002",
+      "split": "dev",
+      "category": "factual_retrieval",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.6471,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q004",
+      "split": "dev",
+      "category": "factual_retrieval",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.5833,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q005",
+      "split": "validation",
+      "category": "factual_retrieval",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.6923,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q006",
+      "split": "validation",
+      "category": "factual_retrieval",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.9,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q009",
+      "split": "dev",
+      "category": "factual_retrieval",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.8125,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q010",
+      "split": "validation",
+      "category": "factual_retrieval",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.6667,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q012",
+      "split": "validation",
+      "category": "factual_retrieval",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 1.0,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q013",
+      "split": "dev",
+      "category": "factual_retrieval",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.6667,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q014",
+      "split": "validation",
+      "category": "factual_retrieval",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.6,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q015",
+      "split": "dev",
+      "category": "factual_retrieval",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.9333,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q017",
+      "split": "dev",
+      "category": "factual_retrieval",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.9167,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q018",
+      "split": "validation",
+      "category": "factual_retrieval",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.8,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q019",
+      "split": "dev",
+      "category": "factual_retrieval",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.8,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q020",
+      "split": "dev",
+      "category": "factual_retrieval",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.8,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q021",
+      "split": "dev",
+      "category": "table_lookup",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.9,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q022",
+      "split": "dev",
+      "category": "table_lookup",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.6111,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q024",
+      "split": "validation",
+      "category": "table_lookup",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.7692,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q025",
+      "split": "dev",
+      "category": "table_lookup",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.8,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q026",
+      "split": "dev",
+      "category": "table_lookup",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.9333,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q028",
+      "split": "dev",
+      "category": "table_lookup",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.8235,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q029",
+      "split": "validation",
+      "category": "table_lookup",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.8421,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q030",
+      "split": "dev",
+      "category": "table_lookup",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.6111,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q032",
+      "split": "validation",
+      "category": "table_lookup",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.8889,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q034",
+      "split": "validation",
+      "category": "table_lookup",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 1.0,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q036",
+      "split": "validation",
+      "category": "table_lookup",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.8889,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q038",
+      "split": "validation",
+      "category": "multi_step_procedure",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.7059,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q039",
+      "split": "dev",
+      "category": "multi_step_procedure",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.7059,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q040",
+      "split": "validation",
+      "category": "multi_step_procedure",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.5789,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q042",
+      "split": "dev",
+      "category": "multi_step_procedure",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.6957,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q043",
+      "split": "validation",
+      "category": "multi_step_procedure",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.625,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q045",
+      "split": "validation",
+      "category": "multi_step_procedure",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.7857,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q046",
+      "split": "validation",
+      "category": "multi_step_procedure",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.7,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q048",
+      "split": "dev",
+      "category": "multi_step_procedure",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.8571,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q049",
+      "split": "dev",
+      "category": "multi_step_procedure",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.6471,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q051",
+      "split": "dev",
+      "category": "multi_step_procedure",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.5294,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q052",
+      "split": "dev",
+      "category": "multi_step_procedure",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.8235,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q053",
+      "split": "dev",
+      "category": "cross_section_reasoning",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 2,
+      "reference_token_overlap_ratio": 0.4516,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q054",
+      "split": "validation",
+      "category": "cross_section_reasoning",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 2,
+      "reference_token_overlap_ratio": 0.5357,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q055",
+      "split": "validation",
+      "category": "cross_section_reasoning",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 2,
+      "reference_token_overlap_ratio": 0.5652,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q058",
+      "split": "dev",
+      "category": "cross_section_reasoning",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 2,
+      "reference_token_overlap_ratio": 0.5556,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q061",
+      "split": "dev",
+      "category": "cross_section_reasoning",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 3,
+      "reference_token_overlap_ratio": 0.7308,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q062",
+      "split": "validation",
+      "category": "cross_section_reasoning",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 2,
+      "reference_token_overlap_ratio": 0.7273,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q063",
+      "split": "dev",
+      "category": "cross_section_reasoning",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 2,
+      "reference_token_overlap_ratio": 0.6154,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q064",
+      "split": "validation",
+      "category": "cross_section_reasoning",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.5652,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q065",
+      "split": "dev",
+      "category": "cross_section_reasoning",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.5714,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q066",
+      "split": "validation",
+      "category": "cross_section_reasoning",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.5714,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q068",
+      "split": "dev",
+      "category": "cross_section_reasoning",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "evidence_count": 2,
+      "reference_token_overlap_ratio": 0.5417,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q069",
+      "split": "validation",
+      "category": "product_version",
+      "is_unanswerable": false,
+      "product_version_tag": "DataPower 3.8.1",
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.7143,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q070",
+      "split": "dev",
+      "category": "product_version",
+      "is_unanswerable": false,
+      "product_version_tag": "WAS V8.5",
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.8125,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q071",
+      "split": "validation",
+      "category": "product_version",
+      "is_unanswerable": false,
+      "product_version_tag": "WAS V8.5.5",
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.7778,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q072",
+      "split": "dev",
+      "category": "product_version",
+      "is_unanswerable": false,
+      "product_version_tag": "WAS V8.5.5",
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.9333,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q075",
+      "split": "validation",
+      "category": "product_version",
+      "is_unanswerable": false,
+      "product_version_tag": "WAS V8.5",
+      "evidence_count": 2,
+      "reference_token_overlap_ratio": 0.7,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q076",
+      "split": "validation",
+      "category": "product_version",
+      "is_unanswerable": false,
+      "product_version_tag": "WAS V8.5.5",
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.8667,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q077",
+      "split": "dev",
+      "category": "product_version",
+      "is_unanswerable": false,
+      "product_version_tag": "WAS V8.5.5",
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.8182,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q078",
+      "split": "dev",
+      "category": "product_version",
+      "is_unanswerable": false,
+      "product_version_tag": "WAS V7",
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.7692,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q080",
+      "split": "dev",
+      "category": "product_version",
+      "is_unanswerable": false,
+      "product_version_tag": "WAS V8.5",
+      "evidence_count": 2,
+      "reference_token_overlap_ratio": 0.8182,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q081",
+      "split": "dev",
+      "category": "product_version",
+      "is_unanswerable": false,
+      "product_version_tag": "WAS V8.5",
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.7,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q082",
+      "split": "dev",
+      "category": "product_version",
+      "is_unanswerable": false,
+      "product_version_tag": "WAS V8.5",
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.8,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q084",
+      "split": "validation",
+      "category": "product_version",
+      "is_unanswerable": false,
+      "product_version_tag": "WAS V8",
+      "evidence_count": 1,
+      "reference_token_overlap_ratio": 0.8462,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q085",
+      "split": "validation",
+      "category": "unanswerable",
+      "is_unanswerable": true,
+      "product_version_tag": null,
+      "evidence_count": 0,
+      "reference_token_overlap_ratio": 1.0,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q089",
+      "split": "dev",
+      "category": "unanswerable",
+      "is_unanswerable": true,
+      "product_version_tag": null,
+      "evidence_count": 0,
+      "reference_token_overlap_ratio": 1.0,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q090",
+      "split": "dev",
+      "category": "unanswerable",
+      "is_unanswerable": true,
+      "product_version_tag": null,
+      "evidence_count": 0,
+      "reference_token_overlap_ratio": 1.0,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q092",
+      "split": "dev",
+      "category": "unanswerable",
+      "is_unanswerable": true,
+      "product_version_tag": null,
+      "evidence_count": 0,
+      "reference_token_overlap_ratio": 1.0,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q093",
+      "split": "dev",
+      "category": "unanswerable",
+      "is_unanswerable": true,
+      "product_version_tag": null,
+      "evidence_count": 0,
+      "reference_token_overlap_ratio": 1.0,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q094",
+      "split": "validation",
+      "category": "unanswerable",
+      "is_unanswerable": true,
+      "product_version_tag": null,
+      "evidence_count": 0,
+      "reference_token_overlap_ratio": 1.0,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q095",
+      "split": "validation",
+      "category": "unanswerable",
+      "is_unanswerable": true,
+      "product_version_tag": null,
+      "evidence_count": 0,
+      "reference_token_overlap_ratio": 1.0,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q096",
+      "split": "dev",
+      "category": "unanswerable",
+      "is_unanswerable": true,
+      "product_version_tag": null,
+      "evidence_count": 0,
+      "reference_token_overlap_ratio": 1.0,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q097",
+      "split": "dev",
+      "category": "unanswerable",
+      "is_unanswerable": true,
+      "product_version_tag": null,
+      "evidence_count": 0,
+      "reference_token_overlap_ratio": 1.0,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q099",
+      "split": "dev",
+      "category": "unanswerable",
+      "is_unanswerable": true,
+      "product_version_tag": null,
+      "evidence_count": 0,
+      "reference_token_overlap_ratio": 1.0,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    },
+    {
+      "question_id": "RB_Q100",
+      "split": "validation",
+      "category": "unanswerable",
+      "is_unanswerable": true,
+      "product_version_tag": null,
+      "evidence_count": 0,
+      "reference_token_overlap_ratio": 1.0,
+      "docling_v1_pages_non_empty": true,
+      "review_status": "pending_human_review"
+    }
+  ],
+  "report_sha256": "dab78ac3ab7518a8a6bf5deea0ed90eb6d188e694c2131363114f71570ac0f54"
+}

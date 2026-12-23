@@ -1,0 +1,1822 @@
+{
+  "suite_id": "redbooks_eval_v1",
+  "dataset_id": "ibm_redbooks_pdfs",
+  "dataset_version": "v1.1",
+  "knowledge_corpus_id": "ibm_redbooks_pdfs",
+  "split_seed": 42,
+  "held_out_locked": true,
+  "excluded_from_knowledge_index": true,
+  "total_questions": 100,
+  "counts_by_split": {
+    "held_out": 30,
+    "dev": 40,
+    "validation": 30
+  },
+  "counts_by_category": {
+    "factual_retrieval": 20,
+    "table_lookup": 16,
+    "multi_step_procedure": 16,
+    "cross_section_reasoning": 16,
+    "product_version": 16,
+    "unanswerable": 16
+  },
+  "questions": [
+    {
+      "question_id": "RB_Q001",
+      "split": "held_out",
+      "category": "factual_retrieval",
+      "question": "What two sequential steps occur when a user logs in to a DataPower appliance?",
+      "reference_answer": "First the user is authenticated against a local or remote user repository (such as LDAP or RADIUS); second the user's credentials and privileges are established through credential mapping.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+          "page": 28,
+          "evidence_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf#page=28",
+          "verbatim_anchor": "The user is authenticated against a user repository"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q002",
+      "split": "dev",
+      "category": "factual_retrieval",
+      "question": "How does DataPower RBM adapt the user interface when checking access policy statements?",
+      "reference_answer": "The RBM subsystem checks credentials against access profiles and adapts the UI to match user privileges by removing unavailable icons and enabling permitted ones.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+          "page": 31,
+          "evidence_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf#page=31",
+          "verbatim_anchor": "adapts the user interface to match the user"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q003",
+      "split": "held_out",
+      "category": "factual_retrieval",
+      "question": "What regular expression syntax do DataPower access policy statements support when matching target resources?",
+      "reference_answer": "DataPower access policy statements identify target resources using a Perl-compatible regular expression.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+          "page": 31,
+          "evidence_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf#page=31",
+          "verbatim_anchor": "Perl-compatible regular exp"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q004",
+      "split": "dev",
+      "category": "factual_retrieval",
+      "question": "Which DataPower CLI command helps discover the first network hop from the appliance?",
+      "reference_answer": "Issuing the traceroute command from the DataPower CLI displays the network hops, with the first entry identifying the first hop.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+          "page": 58,
+          "evidence_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf#page=58",
+          "verbatim_anchor": "issue a traceroute command from the CLI interface"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q005",
+      "split": "validation",
+      "category": "factual_retrieval",
+      "question": "What are the character rules and maximum length constraints for DataPower domain names?",
+      "reference_answer": "Domain names must be alphanumeric with no spaces or special characters, cannot exceed 128 characters, are recommended to stay under 80 characters, and cannot be renamed after creation.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+          "page": 95,
+          "evidence_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf#page=95",
+          "verbatim_anchor": "Domain names cannot be longer than 128 characters"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q006",
+      "split": "validation",
+      "category": "factual_retrieval",
+      "question": "What happens to other DataPower crypto objects if an expired certificate object is automatically disabled?",
+      "reference_answer": "Any other crypto objects that reference the disabled certificate object are automatically disabled as well.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+          "page": 150,
+          "evidence_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf#page=150",
+          "verbatim_anchor": "Any other crypto objects that reference the disabled certificate object will also be disabled"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q007",
+      "split": "held_out",
+      "category": "factual_retrieval",
+      "question": "Why does the XB60 active/active DataPower B2B HA deployment require special attention for the B2B Gateway service?",
+      "reference_answer": "While other services do not persist state, the B2B Gateway service maintains state for active B2B messaging protocols and persists metadata on each device.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+          "page": 212,
+          "evidence_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf#page=212",
+          "verbatim_anchor": "B2B Gateway service maintains state for any B2B messaging protocols"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q008",
+      "split": "held_out",
+      "category": "factual_retrieval",
+      "question": "What security enforcement does the DataPower XML Management Interface (XMI) apply when listening on a TCP/IP port?",
+      "reference_answer": "When enabled, XMI binds to a specified TCP/IP port, enforces SSL connection rules via an SSL Proxy configuration object, and classifies XML management messages by URI.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+          "page": 255,
+          "evidence_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf#page=255",
+          "verbatim_anchor": "Enforces Secure Sockets Layer (SSL) connection rules according to an SSL Proxy configuration object"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q009",
+      "split": "dev",
+      "category": "factual_retrieval",
+      "question": "What is the key architectural difference between WebSphere server groups and clones?",
+      "reference_answer": "Unlike server groups, clones represent real application server processes running on real physical nodes that can be distributed across machines for workload management.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+          "page": 48,
+          "evidence_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf#page=48",
+          "verbatim_anchor": "clones created from a server group represent real application server processes"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q010",
+      "split": "validation",
+      "category": "factual_retrieval",
+      "question": "What is the default expiration timeout for an HttpSession in WebSphere Application Server, and how can an application release it earlier?",
+      "reference_answer": "The default HttpSession timeout is 30 minutes; an application can release it explicitly by calling javax.servlet.http.HttpSession.invalidate().",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+          "page": 72,
+          "evidence_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf#page=72",
+          "verbatim_anchor": "javax.servlet.http.HttpSession.invalidate()"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q011",
+      "split": "held_out",
+      "category": "factual_retrieval",
+      "question": "In DB2 UDB, what does the MAX_CONNECTIONS database manager parameter control?",
+      "reference_answer": "MAX_CONNECTIONS determines the maximum size of the idle agent pool; excess agents are terminated after finishing their current request rather than returned to the pool.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+          "page": 128,
+          "evidence_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf#page=128",
+          "verbatim_anchor": "MAX_CONNECTIONS parameter determines the maximum size of the idle agent pool"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q012",
+      "split": "validation",
+      "category": "factual_retrieval",
+      "question": "What three resource granularities can DB2 UDB locks be held on?",
+      "reference_answer": "DB2 can hold concurrency control locks on a row, a table, or a table space.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+          "page": 142,
+          "evidence_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf#page=142",
+          "verbatim_anchor": "DB2 can either hold a lock on a row, a table or a table space"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q013",
+      "split": "dev",
+      "category": "factual_retrieval",
+      "question": "How does supervised mode operate in WebSphere Application Server autonomic health management?",
+      "reference_answer": "In supervised mode, the health management system creates a runtime task proposing reactions and sends recommendations to the administrator, who approves them by clicking a button.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+          "page": 163,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf#page=163",
+          "verbatim_anchor": "creates a runtime task that proposes one or more reactions"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q014",
+      "split": "validation",
+      "category": "factual_retrieval",
+      "question": "When multiple independent WebSphere Application Server installations reside on the same host, how does applying a fix affect other installations?",
+      "reference_answer": "Each installation is independent, so applying a fix affects only that specific installation and does not require stopping the other installations.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+          "page": 290,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf#page=290",
+          "verbatim_anchor": "affects only that specific WebSphere Application Server installation"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q015",
+      "split": "dev",
+      "category": "factual_retrieval",
+      "question": "In an active/standby deployment manager topology, how is work preserved during a deployment manager takeover?",
+      "reference_answer": "Deployment manager profiles are installed on a shared file system so active and standby deployment managers share the master configuration repository and workspace.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+          "page": 380,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf#page=380",
+          "verbatim_anchor": "share an instance of the master configuration repository and workspace area"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q016",
+      "split": "held_out",
+      "category": "factual_retrieval",
+      "question": "Where must an SCA contribution file be placed and named within a WebSphere SCA module?",
+      "reference_answer": "An SCA contribution is described in a file named sca-contribution.xml located inside the META-INF directory.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+          "page": 880,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf#page=880",
+          "verbatim_anchor": "sca-contribution.xml in the META-INF directory"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q017",
+      "split": "dev",
+      "category": "factual_retrieval",
+      "question": "When does the WebSphere EJB container replicate stateful session bean data using DRS when failover is enabled?",
+      "reference_answer": "The EJB container prepares for failover by replicating stateful session bean data via DRS only when the stateful session bean is passivated.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+          "page": 960,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf#page=960",
+          "verbatim_anchor": "replicating the stateful session bean data using DRS is when the stateful session bean is passivated"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q018",
+      "split": "validation",
+      "category": "factual_retrieval",
+      "question": "What standard core group is created automatically during WebSphere Application Server V8.5 installation?",
+      "reference_answer": "WebSphere Application Server provides one standard core group named DefaultCoreGroup created during installation, to which new server instances are added.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "page": 575,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf#page=575",
+          "verbatim_anchor": "DefaultCoreGroup, that is created during installation"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q019",
+      "split": "dev",
+      "category": "factual_retrieval",
+      "question": "What naming convention is recommended for J2C connection factory JNDI names in WebSphere Application Server?",
+      "reference_answer": "As a convention, register J2C connection factory JNDI names prefixed with eis/, such as eis/<ConnectionFactoryName>.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "page": 420,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf#page=420",
+          "verbatim_anchor": "use the value of the Name property prefixed with eis/"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q020",
+      "split": "dev",
+      "category": "factual_retrieval",
+      "question": "Which bindings files hold explicit target bindings for EJB and web modules when AutoLink is not used?",
+      "reference_answer": "Explicit target bindings are stored in ibm-ejb-jar.bnd.xml for an EJB module and ibm-web-bnd.xmi for a web module.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "page": 850,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf#page=850",
+          "verbatim_anchor": "this bindings file is the ibm-ejb-jar.bnd.xml file"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q021",
+      "split": "dev",
+      "category": "table_lookup",
+      "question": "According to Table 3-1 in the DataPower guide, what is the domain-specific `export:` directory used for?",
+      "reference_answer": "In Table 3-1, the `export:` directory stores exported configurations created with the Export Configuration utility.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+          "page": 88,
+          "evidence_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf#page=88",
+          "verbatim_anchor": "Contains the exported configurations that are created with the Export Configuration utility"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q022",
+      "split": "dev",
+      "category": "table_lookup",
+      "question": "According to Table 3-2 in the DataPower guide, what is the difference between `pubcert:` and `sharedcert:` shared directories?",
+      "reference_answer": "`pubcert:` holds common web browser certificates (uploaded from the default domain), while `sharedcert:` stores keys and certificates for application development, both accessible across domains.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+          "page": 89,
+          "evidence_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf#page=89",
+          "verbatim_anchor": "sharedcert: Contains keys and certificates for application development"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q023",
+      "split": "held_out",
+      "category": "table_lookup",
+      "question": "According to DataPower Table 3-1 and Table 3-2, how does `temporary:` differ in scope and persistence from `sharedcert:`?",
+      "reference_answer": "`temporary:` is per-domain temporary scratch disk space whose contents are deleted on upgrade or restart, whereas `sharedcert:` is shared across all application domains.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+          "page": 89,
+          "evidence_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf#page=89",
+          "verbatim_anchor": "temporary: Used as temporary disk space by processing rules"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q024",
+      "split": "validation",
+      "category": "table_lookup",
+      "question": "In Table 1-1 of the DB2 UDB WebSphere Tuning Guide, which workload categories experience extremely time-sensitive or near real-time data changes?",
+      "reference_answer": "Customer Self-Service and Online Trading are characterized by legacy/time-sensitive data that changes frequently or in near real time.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+          "page": 31,
+          "evidence_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf#page=31",
+          "verbatim_anchor": "Table 1-1 Web site classification and workload patterns"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q025",
+      "split": "dev",
+      "category": "table_lookup",
+      "question": "According to Table 1-2 of the DB2 UDB WebSphere Tuning Guide, what six core considerations drive infrastructure topology selection?",
+      "reference_answer": "Table 1-2 summarizes topology selection criteria across Security, Performance, Throughput, Maintainability, availability, and session state considerations.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+          "page": 37,
+          "evidence_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf#page=37",
+          "verbatim_anchor": "Table 1-2 Topology selection criteria"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q026",
+      "split": "dev",
+      "category": "table_lookup",
+      "question": "According to Table 2-1 in the DB2 UDB Tuning Guide, which DB2 isolation level maps to the EJB `Serializable` isolation level?",
+      "reference_answer": "In Table 2-1, the EJB `Serializable` isolation level corresponds to DB2 `Repeatable Read`, which prohibits dirty, nonrepeatable, and phantom reads.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+          "page": 108,
+          "evidence_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf#page=108",
+          "verbatim_anchor": "Table 2-1 EJB and DB2 Isolation levels"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q027",
+      "split": "held_out",
+      "category": "table_lookup",
+      "question": "In DB2 UDB Table 2-1, which reads are prevented and which remain possible under EJB `Repeatable read` (DB2 `Read Stability`) vs `Read committed` (DB2 `Cursor Stability`)?",
+      "reference_answer": "DB2 `Read Stability` prohibits dirty and nonrepeatable reads while allowing phantom reads; DB2 `Cursor Stability` prohibits dirty reads while allowing both nonrepeatable and phantom reads.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+          "page": 108,
+          "evidence_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf#page=108",
+          "verbatim_anchor": "Prohibits dirty reads and nonrepeatable reads, but it allows phantom reads"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q028",
+      "split": "dev",
+      "category": "table_lookup",
+      "question": "What does Table 1-1 in the WebSphere Concepts guide compare across WebSphere Application Server editions?",
+      "reference_answer": "Table 1-1 compares capabilities across WebSphere Application Server offerings including Liberty profile, Express, Base, Network Deployment/z/OS, and Liberty Core.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+          "page": 33,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf#page=33",
+          "verbatim_anchor": "Table 1-1 Comparison of capabilities across WebSphere Application Server offerings"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q029",
+      "split": "validation",
+      "category": "table_lookup",
+      "question": "According to Table 3-1 of the WAS V8 Administration Guide, which profile types include the `Administrative Console` option by default during creation?",
+      "reference_answer": "In Table 3-1, Application server (Default) and Cell profiles deploy the Administrative Console option, whereas Deployment manager, Administrative agent, Job manager, and Custom profiles differ (`No` for several).",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+          "page": 109,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf#page=109",
+          "verbatim_anchor": "Table 3-1 Options available in the typical versus advanced path"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q030",
+      "split": "dev",
+      "category": "table_lookup",
+      "question": "According to Table 1-1 in the WAS V8.5 Administration Guide, how do Independent administration and Administrative agent differ regarding a centralized control point?",
+      "reference_answer": "Table 1-1 states that Independent administration provides no centralized control point (`No`), forcing administrators to juggle multiple consoles, whereas Administrative agent provides a centralized control point (`Yes`).",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "page": 54,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf#page=54",
+          "verbatim_anchor": "Table 1-1 Comparison of administration options for multiple stand-alone servers"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q031",
+      "split": "held_out",
+      "category": "table_lookup",
+      "question": "According to Table 3-1 in the WAS V8.5 Administration Guide, what is deployed differently under `Typical` versus `Advanced` cell profile creation?",
+      "reference_answer": "Under Typical path, the administrative console and default application are deployed by default; under Advanced path, administrators choose whether to deploy the administrative console (recommended) and default application.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "page": 108,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf#page=108",
+          "verbatim_anchor": "Table 3-1 Cell profile options"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q032",
+      "split": "validation",
+      "category": "table_lookup",
+      "question": "In Table 4-1 of the WAS V8.5 Administration Guide, what are the default Installation Manager binary and application data locations?",
+      "reference_answer": "Table 4-1 lists Binaries at `/InstallationManager/bin` and Application data at `/InstallationManager/appdata`.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "page": 134,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf#page=134",
+          "verbatim_anchor": "Table 4-1 Installation Manager default locations"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q033",
+      "split": "held_out",
+      "category": "table_lookup",
+      "question": "In Table 4-2 of the WAS V8 Administration Guide, what are the PSP Upgrade and Subset names for WebSphere Application Server V8.0 and Installation Manager?",
+      "reference_answer": "For WAS V8.0, Table 4-2 specifies Upgrade name `WASAS800` and Subset name `HBBO800`; for Installation Manager, Upgrade name `IIMZOSV1` and Subset `HGIN140`.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+          "page": 179,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf#page=179",
+          "verbatim_anchor": "WebSphere Application Server WASAS800 HBBO800"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q034",
+      "split": "validation",
+      "category": "table_lookup",
+      "question": "In Table 4-2 of the WAS V8.5 Administration Guide, what are the PSP Upgrade and Subset names for WebSphere Application Server V8.5?",
+      "reference_answer": "For WAS V8.5, Table 4-2 specifies Upgrade name `WASAS850` and Subset name `HBBO850` (with Installation Manager `IIMZOSV1` / `HGIN140`).",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "page": 144,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf#page=144",
+          "verbatim_anchor": "WebSphere Application Server WASAS850 HBBO850"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q035",
+      "split": "held_out",
+      "category": "table_lookup",
+      "question": "According to Table 7-1 of the WAS V8.5 Administration Guide, which z/OS ARM commands trigger a restart of a WebSphere server address space?",
+      "reference_answer": "In Table 7-1, `CANCEL address_space, ARMRESTART` and `MODIFY address_space, CANCEL,ARMRESTART` restart the address space, while plain `STOP`, `CANCEL`, or `MODIFY ..., CANCEL` do not.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "page": 346,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf#page=346",
+          "verbatim_anchor": "Table 7-1 ARM Behavior and WebSphere Application Server for z/OS server instances"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q036",
+      "split": "validation",
+      "category": "table_lookup",
+      "question": "What does Example 3-1 (Bufferpool Snapshot) in the DB2 UDB Tuning Guide record for buffer pool `TPCDDATABP`?",
+      "reference_answer": "The snapshot for `TPCDDATABP` on database `TPC` reports 4473 buffer pool data logical reads, 207 physical reads, 20 data writes, and 218 ms total buffer pool read time.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+          "page": 164,
+          "evidence_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf#page=164",
+          "verbatim_anchor": "Bufferpool name = TPCDDATABP"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q037",
+      "split": "held_out",
+      "category": "multi_step_procedure",
+      "question": "How do you configure a DataPower SNMP log target to subscribe specifically to critical IBM MQ events?",
+      "reference_answer": "Name the log target on the Main tab, set Target Type to `SNMP`, add an Event Subscription with Event Category `mq` and Minimum Event Priority `critical`, then click Apply on the subscription and log target.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+          "page": 120,
+          "evidence_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf#page=120",
+          "verbatim_anchor": "For the Minimum Event Priority field, select critical"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q038",
+      "split": "validation",
+      "category": "multi_step_procedure",
+      "question": "What steps should an administrator include during DataPower initial setup to detect expiring crypto certificates before they disable referencing objects?",
+      "reference_answer": "Enable the crypto certificate monitor functionality (which logs alerts within the Reminder Time) and configure a log target subscribing to the `cert-monitor` event category.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+          "page": 150,
+          "evidence_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf#page=150",
+          "verbatim_anchor": "Set a log target with the cert-monitor category"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q039",
+      "split": "dev",
+      "category": "multi_step_procedure",
+      "question": "Because DataPower domain names are immutable, what workflow is used to rename an existing domain?",
+      "reference_answer": "Migrate or copy the domain's contents into a newly created domain with the desired name\u2014making sure all artifacts in `local:` and `cert:` are transferred\u2014and then remove the original domain.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+          "page": 95,
+          "evidence_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf#page=95",
+          "verbatim_anchor": "copying its contents to a new domain and then removing the original domain"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q040",
+      "split": "validation",
+      "category": "multi_step_procedure",
+      "question": "What command sequence diagnoses a failing DNS entry on a DataPower appliance according to Chapter 3 preferred practices?",
+      "reference_answer": "Inspect DNS cache and hosts (`show dns`, `show dns-cache`, `show ip hosts`), optionally clear cache, start an Ethernet packet capture (`temporary:///DNStrace.pcap`), ping the failing hostname then IP, and re-inspect DNS cache.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+          "page": 77,
+          "evidence_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf#page=77",
+          "verbatim_anchor": "packet-capture temporary:///DNStrace.pcap"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q041",
+      "split": "held_out",
+      "category": "multi_step_procedure",
+      "question": "How does an automation system exchange management requests over the DataPower XML Management Interface (XMI)?",
+      "reference_answer": "Connect to the administrator-defined XMI TCP/IP IP and port, satisfy SSL/TLS and access security policies, and send an XML management message matching the target URI (such as SOMA, AMP, or WS-Management).",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+          "page": 255,
+          "evidence_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf#page=255",
+          "verbatim_anchor": "connects to the XMI at the TCP/IP IP address and port"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q042",
+      "split": "dev",
+      "category": "multi_step_procedure",
+      "question": "What steps verify a newly created WebSphere Application Server V8 deployment manager profile using First Steps and open the administrative console?",
+      "reference_answer": "Review `manageprofiles/profile_name_create.log` if errors appear, click Finish to open First Steps, run the Installation Verification Tool (IVT) to check startup logs, and open `http://<dmgr_host>:<admin_console_port>/ibm/console`.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+          "page": 131,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf#page=131",
+          "verbatim_anchor": "The IVT process starts the deployment manager and checks the log file"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q043",
+      "split": "validation",
+      "category": "multi_step_procedure",
+      "question": "Which `imcl` flags are passed to run a silent package installation from a recorded Installation Manager response file?",
+      "reference_answer": "Run `imcl` with `input <response_file.xml>` to specify the response file, `-log <logfile>` to record the installation log, and `-acceptLicense` to accept the license terms.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+          "page": 179,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf#page=179",
+          "verbatim_anchor": "imcl input /tmp/teste_plg.xml -log /tmp/silent.log -acceptLicense"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q044",
+      "split": "held_out",
+      "category": "multi_step_procedure",
+      "question": "How do you install the Application Client package for WebSphere Application Server V8.5?",
+      "reference_answer": "Start Installation Manager, add the WebSphere supplements repository, click Install in the main window, and select Application Client for WebSphere Application Server V8.5.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "page": 85,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf#page=85",
+          "verbatim_anchor": "Add the repository to the WebSphere supplements package"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q045",
+      "split": "validation",
+      "category": "multi_step_procedure",
+      "question": "When troubleshooting a web server routing issue where port 8080 is missing from WebSphere virtual hosts, what remediation sequence is required after adding port 8080?",
+      "reference_answer": "Add port 8080, then: (a) restart the deployment manager, (b) regenerate the plug-ins, (c) propagate the plug-ins, (d) refresh the web servers, and (e) re-check the URL.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "page": 495,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf#page=495",
+          "verbatim_anchor": "Restart the deployment manager. b. Regenerate the plug-ins."
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q046",
+      "split": "validation",
+      "category": "multi_step_procedure",
+      "question": "How does the troubleshooting procedure change if port 8080 is already present in WebSphere virtual hosts?",
+      "reference_answer": "Regenerate the plug-ins, propagate the plug-ins, and restart the web servers (without needing to restart the deployment manager).",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "page": 495,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf#page=495",
+          "verbatim_anchor": "If port 8080 is present in the virtual hosts list"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q047",
+      "split": "held_out",
+      "category": "multi_step_procedure",
+      "question": "How do you inspect bridge interfaces for `DefaultCoreGroup` core group access points in the WAS V8.5 administrative console?",
+      "reference_answer": "Select `CGAP_1\\DefaultCoreGroup`, click Show Detail to open the Core group access points window, and select Bridge interfaces under Additional Properties.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "page": 690,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf#page=690",
+          "verbatim_anchor": "Select Bridge interfaces from Additional Properties"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q048",
+      "split": "dev",
+      "category": "multi_step_procedure",
+      "question": "What steps configure ITCAM for WebSphere Application Server data collection under PMI?",
+      "reference_answer": "After configuring the data collector, open the deployment manager console, navigate to Performance Monitoring Infrastructure for the server, and click the `ITCAM for WebSphere Application Server` link under Additional Properties to enable it.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "page": 620,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf#page=620",
+          "verbatim_anchor": "navigate to the Performance Monitoring Infrastructure window"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q049",
+      "split": "dev",
+      "category": "multi_step_procedure",
+      "question": "How do you map EJB references during WAS V8 application installation for legacy EJB 2 or Web 2.3 modules?",
+      "reference_answer": "Either map each EJB reference explicitly to an enterprise bean or select `Allow EJB reference targets to resolve automatically` so explicit target JNDI names are not needed.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+          "page": 845,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf#page=845",
+          "verbatim_anchor": "Allow EJB reference targets to resolve automatically"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q050",
+      "split": "held_out",
+      "category": "multi_step_procedure",
+      "question": "How do you grant Installation Manager the required z/OS RACF permissions before installing WAS V8.5?",
+      "reference_answer": "Ensure the installer user has Read access to `FACILITY` profiles `BPX.FILEATTR.APF`, `BPX.FILEATTR.PROGCTL`, and `BPX.FILEATTR.SHARELIB`, plus `UNIXPRIV` profiles `SUPERUSER.FILESYS.CHOWN` and `CHANGEPERMS`.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "page": 134,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf#page=134",
+          "verbatim_anchor": "BPX.FILEATTR.APF Read access to FACILITY profile BPX.FILEATTR.PROGCTL"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q051",
+      "split": "dev",
+      "category": "multi_step_procedure",
+      "question": "What process configures non-default unique ports when creating an application server on WAS V8.5 distributed platforms?",
+      "reference_answer": "Check `Generate Unique Ports` during application server creation to allocate non-conflicting ports automatically, and select a core group if multiple core groups exist.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "page": 280,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf#page=280",
+          "verbatim_anchor": "Select the Generate Unique Ports box to have unique ports generated"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q052",
+      "split": "dev",
+      "category": "multi_step_procedure",
+      "question": "How does WebSphere Application Server V8.5 configure persistent session write frequency at the end of a servlet request?",
+      "reference_answer": "Choose the `End of servlet service` write frequency option so WebSphere writes modified HTTP session state to the persistent session database when `HttpServlet.service()` completes.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+          "page": 212,
+          "evidence_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf#page=212",
+          "verbatim_anchor": "writes the session data to the session database at the completion of the HttpServlet.service()"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q053",
+      "split": "dev",
+      "category": "cross_section_reasoning",
+      "question": "When automating DataPower migrations between development and production, how should domain directories and environmental dependencies be handled together?",
+      "reference_answer": "Domain-specific artifacts in `local:`/`cert:` must be preserved cleanly during migration, `temporary:` data is discarded on restart, shared browser/app certs live in `pubcert:`/`sharedcert:`, and environment-specific endpoints (back-end targets, FSH listeners, MQ/SNMP/Tivoli addresses, private keys) must be parameterized.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+          "page": 89,
+          "evidence_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf#page=89",
+          "verbatim_anchor": "temporary: Used as temporary disk space"
+        },
+        {
+          "doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+          "page": 238,
+          "evidence_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf#page=238",
+          "verbatim_anchor": "DataPower configuration values typically need to be modified due to environmental dependencies"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q054",
+      "split": "validation",
+      "category": "cross_section_reasoning",
+      "question": "How do DataPower Standby Control and XB60 B2B active/active HA differ in network failover design and persistent state handling?",
+      "reference_answer": "Standby Control uses active/passive failover sharing one VIP across Ethernet interfaces on the same segment with a single priority winner, whereas XB60 B2B active/active HA load-balances across multiple devices while accounting for persisted B2B Gateway state and metadata.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+          "page": 68,
+          "evidence_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf#page=68",
+          "verbatim_anchor": "The two Ethernet interfaces operate in active/standby"
+        },
+        {
+          "doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+          "page": 212,
+          "evidence_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf#page=212",
+          "verbatim_anchor": "B2B Gateway service maintains state for any B2B messaging protocols"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q055",
+      "split": "validation",
+      "category": "cross_section_reasoning",
+      "question": "Why should DataPower administrators pair `quiesce` operations with certificate expiration monitoring during production maintenance?",
+      "reference_answer": "Quiescing lets domains finish in-flight transactions before shutdown while refusing new traffic, and certificate expiration monitoring prevents unexpected outages caused by an expired certificate disabling all referencing crypto objects.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+          "page": 98,
+          "evidence_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf#page=98",
+          "verbatim_anchor": "quiesce function that allows an administrator to bring down a domain"
+        },
+        {
+          "doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+          "page": 150,
+          "evidence_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf#page=150",
+          "verbatim_anchor": "Any other crypto objects that reference the disabled certificate object will also be disabled"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q056",
+      "split": "held_out",
+      "category": "cross_section_reasoning",
+      "question": "How do DB2 `MAX_CONNECTIONS` connection concentrator settings and WebSphere ORB/Web container thread pool tuning jointly control concurrency?",
+      "reference_answer": "Enabling DB2 connection concentrator (`MAX_CONNECTIONS > MAX_COORDAGENTS`) queues inactive DB connections until coordinator agents are free, while tuning WebSphere's ORB thread pool smaller than the Web container's Max Concurrency limits downstream remote EJB queuing overhead.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+          "page": 96,
+          "evidence_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf#page=96",
+          "verbatim_anchor": "number of threads in the ORB thread pool to a smaller value than the Web container"
+        },
+        {
+          "doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+          "page": 128,
+          "evidence_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf#page=128",
+          "verbatim_anchor": "Connection concentrator is enabled when MAX_CONNECTIONS is greater than MAX_COORDAGENTS"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q057",
+      "split": "held_out",
+      "category": "cross_section_reasoning",
+      "question": "How do DB2 UDB locking granularity, EJB `Serializable` isolation, and transaction performance interact?",
+      "reference_answer": "EJB `Serializable` maps to DB2 `Repeatable Read`, which holds locks on every row touched by SQL SELECT statements until transaction completion; poor application isolation choices therefore increase lock contention on rows, tables, or tablespaces and degrade throughput.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+          "page": 108,
+          "evidence_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf#page=108",
+          "verbatim_anchor": "Serializable Repeatable Read"
+        },
+        {
+          "doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+          "page": 142,
+          "evidence_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf#page=142",
+          "verbatim_anchor": "poor application choices can have a significant negative impact"
+        },
+        {
+          "doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+          "page": 240,
+          "evidence_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf#page=240",
+          "verbatim_anchor": "every row that is touched by an SQL SELECT issued by the EJB"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q058",
+      "split": "dev",
+      "category": "cross_section_reasoning",
+      "question": "Why do WebSphere HTTP session programmatic invalidation (`HttpSession.invalidate()`) and persistent write frequency both affect database and JVM overhead?",
+      "reference_answer": "Leaving sessions until the 30-minute default expiry consumes WebSphere memory, while writing persistent sessions on `End of servlet service` writes to DB2 after every `HttpServlet.service()` call; releasing sessions early reduces both JVM retention and persistence churn.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+          "page": 72,
+          "evidence_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf#page=72",
+          "verbatim_anchor": "default is 30 minutes"
+        },
+        {
+          "doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+          "page": 212,
+          "evidence_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf#page=212",
+          "verbatim_anchor": "writes the session data to the session database at the completion"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q059",
+      "split": "held_out",
+      "category": "cross_section_reasoning",
+      "question": "How do WebSphere clones and a production-identical performance test environment fit into IBM's performance tuning methodology?",
+      "reference_answer": "IBM emphasizes tuning on hardware/software identical to production under representative load while horizontally scaling with physical JVM clones whose updates propagate upon server group restart.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+          "page": 48,
+          "evidence_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf#page=48",
+          "verbatim_anchor": "Changes to a server group are propagated to its clones when the server group is restarted"
+        },
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+          "page": 520,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf#page=520",
+          "verbatim_anchor": "hardware and software on the test system should be identical to the production"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q060",
+      "split": "held_out",
+      "category": "cross_section_reasoning",
+      "question": "How do WebSphere active/standby deployment managers and horizontal/vertical scaling jointly eliminate single points of failure?",
+      "reference_answer": "Horizontal and vertical application server scaling removes runtime SPOFs, while active/standby deployment managers sharing the master repository on a shared file system ensure administrative takeover without losing work.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+          "page": 224,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf#page=224",
+          "verbatim_anchor": "avoid a single point of failure (SPOF)"
+        },
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+          "page": 380,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf#page=380",
+          "verbatim_anchor": "High availability function is created by active and standby deployment managers"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q061",
+      "split": "dev",
+      "category": "cross_section_reasoning",
+      "question": "How do WebSphere core groups, HA policies, and core group bridge access points support cell-wide singleton failover?",
+      "reference_answer": "Each core group runs a coordinator and HA policies within its boundary (DefaultCoreGroup by default), singleton failover relies on the High Availability Manager enabled across cluster members, and multi-core-group cells communicate across bridge interfaces in Core Group Access Points.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "page": 575,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf#page=575",
+          "verbatim_anchor": "replication can occur only between members of the same core group"
+        },
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "page": 690,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf#page=690",
+          "verbatim_anchor": "Core group access points window"
+        },
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+          "page": 700,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf#page=700",
+          "verbatim_anchor": "High availability manager has to be enabled on all the members"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q062",
+      "split": "validation",
+      "category": "cross_section_reasoning",
+      "question": "When federating a secured application server profile into a deployment manager cell using `Generate Unique Ports`, what credentials and connection transport are required?",
+      "reference_answer": "If secured, administrators must supply credentials for both the application server and deployment manager, prefer default SOAP over deprecated RMI (or use `JSR160RMI`), and check `Generate Unique Ports` to prevent port conflicts.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "page": 115,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf#page=115",
+          "verbatim_anchor": "provide credentials for both the application server and the deployment manager"
+        },
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "page": 280,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf#page=280",
+          "verbatim_anchor": "Generate Unique Ports box"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q063",
+      "split": "dev",
+      "category": "cross_section_reasoning",
+      "question": "How do `Administrative agent` centralization and z/OS file system (`HFS`/`zFS`) choices affect managing multiple WebSphere environments?",
+      "reference_answer": "Administrative agent provides a centralized control point across multiple stand-alone servers sharing core binaries, while on z/OS clustered configuration data lives in `HFS` or `zFS` alongside `WLM APPLENV` cluster short names.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "page": 54,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf#page=54",
+          "verbatim_anchor": "Profiles share a single set of product core files"
+        },
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "page": 165,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf#page=165",
+          "verbatim_anchor": "The file system can be either HFS or zFS"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q064",
+      "split": "validation",
+      "category": "cross_section_reasoning",
+      "question": "How do EJB stateful session bean activation policies (`activate once` vs `activate at transaction boundary`) determine DRS failover readiness?",
+      "reference_answer": "Because DRS only replicates stateful session bean state upon passivation, beans configured with `activate once` are never passivated and lack replication opportunities, whereas `activate at transaction boundary` passivates after each transaction completes.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+          "page": 960,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf#page=960",
+          "verbatim_anchor": "configure the bean with an activate once policy, the bean is essentially never passivated"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q065",
+      "split": "dev",
+      "category": "cross_section_reasoning",
+      "question": "How does WebSphere connect JMS applications on a service integration bus to an external IBM WebSphere MQ queue-sharing group?",
+      "reference_answer": "WebSphere MQ can be integrated either as a foreign bus via server-to-server MQ link channels or as a bus member WebSphere MQ server connecting directly to queues on an MQ queue manager or z/OS queue-sharing group with message format conversion.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+          "page": 480,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf#page=480",
+          "verbatim_anchor": "sending messages to WebSphere MQ by using WebSphere MQ network as a foreign bus"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q066",
+      "split": "validation",
+      "category": "cross_section_reasoning",
+      "question": "How do WAS V8.5 Java batch job group/role security and external z/OS workload schedulers integrate safely?",
+      "reference_answer": "Group-and-role security requires both group affiliation match and role permission for job actions, while an external z/OS workload scheduler integrates securely with the WebSphere job scheduler to control enterprise batch jobs.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "page": 795,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf#page=795",
+          "verbatim_anchor": "user and job are members of the same group and the user's role permits"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q067",
+      "split": "held_out",
+      "category": "cross_section_reasoning",
+      "question": "How do WebSphere `Service mapping` and EJB `AutoLink` differ in decoupling service invocations vs Java EE EJB references?",
+      "reference_answer": "`Service mapping` (new in V8.5.5) intercepts service client calls to reroute endpoints and map operations/fields cleanly across service changes, whereas `AutoLink` resolves EJB references within EJB, web, or application client containers without explicit `ibm-ejb-jar.bnd.xml` bindings.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "page": 36,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf#page=36",
+          "verbatim_anchor": "Service mapping feature is designed to shield applications"
+        },
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "page": 850,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf#page=850",
+          "verbatim_anchor": "AutoLink feature handles only EJB references"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q068",
+      "split": "dev",
+      "category": "cross_section_reasoning",
+      "question": "How do `Independent administration` profiles and parallel WebSphere installations differ in maintenance isolation?",
+      "reference_answer": "Stand-alone profiles under a single installation share core product binaries (updating together cleanly), whereas separate parallel WebSphere installations on one host isolate fix packs independently so other installations stay online.",
+      "is_unanswerable": false,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+          "page": 290,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf#page=290",
+          "verbatim_anchor": "leaving the remaining installations on that system unaffected"
+        },
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "page": 54,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf#page=54",
+          "verbatim_anchor": "When the product is updated, all of the profiles are updated"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q069",
+      "split": "validation",
+      "category": "product_version",
+      "question": "Which DataPower firmware version introduced the `quiesce` function for controlled domain shutdown?",
+      "reference_answer": "DataPower firmware version 3.8.1 introduced the quiesce function.",
+      "is_unanswerable": false,
+      "product_version_tag": "DataPower 3.8.1",
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+          "page": 98,
+          "evidence_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf#page=98",
+          "verbatim_anchor": "DataPower firmware version 3.8.1 introduces the quiesce function"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q070",
+      "split": "dev",
+      "category": "product_version",
+      "question": "In WebSphere Application Server V8.5, what is the deprecation status of the `RMI` deployment manager connection method and what replacement is recommended if RMI-style transport is needed?",
+      "reference_answer": "RMI is deprecated in WebSphere Application Server V8.5; IBM recommends using the default SOAP method or `JSR160RMI` if you want to stick to RMI.",
+      "is_unanswerable": false,
+      "product_version_tag": "WAS V8.5",
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "page": 115,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf#page=115",
+          "verbatim_anchor": "deprecated in WebSphere Application Server V8.5. Use the JSR160RMI connection type"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q071",
+      "split": "validation",
+      "category": "product_version",
+      "question": "Which WebSphere Application Server release introduced the `Service mapping` feature to shield clients from minor service changes?",
+      "reference_answer": "Service mapping was introduced as a new feature in WebSphere Application Server V8.5.5.",
+      "is_unanswerable": false,
+      "product_version_tag": "WAS V8.5.5",
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "page": 36,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf#page=36",
+          "verbatim_anchor": "(New in V8.5.5) Service mapping"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q072",
+      "split": "dev",
+      "category": "product_version",
+      "question": "What Java SE level and IBM SDK version are optionally supported in the WebSphere Concepts guide for modern Java applications?",
+      "reference_answer": "WebSphere Application Server provides optional support for IBM WebSphere SDK Java Technology Edition Version 7.0, compliant with Java SE 7 APIs.",
+      "is_unanswerable": false,
+      "product_version_tag": "WAS V8.5.5",
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+          "page": 35,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf#page=35",
+          "verbatim_anchor": "IBM WebSphere SDK Java Technology Edition Version 7.0"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q073",
+      "split": "held_out",
+      "category": "product_version",
+      "question": "Which OSGi runtime framework and OSGi specification version does WebSphere Application Server V8.5 use for modular applications?",
+      "reference_answer": "WebSphere Application Server V8.5 uses Eclipse Equinox and implements OSGi V4.2, allowing OSGi applications to include EJBs and blueprint role security.",
+      "is_unanswerable": false,
+      "product_version_tag": "WAS V8.5",
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "page": 950,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf#page=950",
+          "verbatim_anchor": "Eclipse Equinox as the framework for OSGi applications and OSGi V4.2"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q074",
+      "split": "held_out",
+      "category": "product_version",
+      "question": "What client offering was marked deprecated in WebSphere Application Server V8.5 alongside the Application Client installation workflow?",
+      "reference_answer": "The Pluggable Application Client was deprecated in WebSphere Application Server V8.5.",
+      "is_unanswerable": false,
+      "product_version_tag": "WAS V8.5",
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "page": 85,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf#page=85",
+          "verbatim_anchor": "Deprecated feature: The Pluggable Application Client"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q075",
+      "split": "validation",
+      "category": "product_version",
+      "question": "How do the z/OS PSP Upgrade and Subset identifiers differ between WebSphere Application Server V8.0 and V8.5?",
+      "reference_answer": "WAS V8.0 uses Upgrade `WASAS800` / Subset `HBBO800`, whereas WAS V8.5 uses Upgrade `WASAS850` / Subset `HBBO850`.",
+      "is_unanswerable": false,
+      "product_version_tag": "WAS V8.5",
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+          "page": 179,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf#page=179",
+          "verbatim_anchor": "WASAS800 HBBO800"
+        },
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "page": 144,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf#page=144",
+          "verbatim_anchor": "WASAS850 HBBO850"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q076",
+      "split": "validation",
+      "category": "product_version",
+      "question": "According to Table 1-2 of the WebSphere Concepts guide, which Java EE version's technologies are detailed for WebSphere Application Server V8.5.5 Full Profile and Liberty?",
+      "reference_answer": "Table 1-2 details Java EE 6 technology support across WebSphere Application Server V8.5.5 Full Profile, Liberty profile, and Liberty Core.",
+      "is_unanswerable": false,
+      "product_version_tag": "WAS V8.5.5",
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+          "page": 35,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf#page=35",
+          "verbatim_anchor": "Table 1-2 Java EE 6 technology support in WebSphere Application Server V8.5.5"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q077",
+      "split": "dev",
+      "category": "product_version",
+      "question": "Which operating systems are additionally supported for development by the Liberty profile compared with the base application server?",
+      "reference_answer": "In development environments, the Liberty profile supports the same OSes as base plus Mac OS X and Ubuntu.",
+      "is_unanswerable": false,
+      "product_version_tag": "WAS V8.5.5",
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+          "page": 33,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf#page=33",
+          "verbatim_anchor": "plus Mac OS X operating system and Ubuntu"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q078",
+      "split": "dev",
+      "category": "product_version",
+      "question": "Which WebSphere ND version's Information Center is referenced for the DataPower Appliance Manager in the DataPower guide?",
+      "reference_answer": "The DataPower guide references the WebSphere Application Server Network Deployment V7 Information Center for the DataPower appliance manager overview.",
+      "is_unanswerable": false,
+      "product_version_tag": "WAS V7",
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+          "page": 268,
+          "evidence_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf#page=268",
+          "verbatim_anchor": "WebSphere Application Server Network Deployment V7 Information Center"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q079",
+      "split": "held_out",
+      "category": "product_version",
+      "question": "Which WebSphere Application Server V8 profile types are created together when choosing the `Cell` profile creation path in V8 / V8.5?",
+      "reference_answer": "Creating a Cell profile builds two profiles: a deployment manager profile and an application server profile federated into the new cell.",
+      "is_unanswerable": false,
+      "product_version_tag": "WAS V8.5",
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+          "page": 131,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf#page=131",
+          "verbatim_anchor": "deployment manager profile and an application server profile"
+        },
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "page": 108,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf#page=108",
+          "verbatim_anchor": "a deployment manager profile and an application server profile that is federated"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q080",
+      "split": "dev",
+      "category": "product_version",
+      "question": "Under WAS V8.5, which Installation Manager PSP Upgrade/Subset identifier remains identical across V8.0 and V8.5 z/OS tables?",
+      "reference_answer": "Installation Manager retains Upgrade `IIMZOSV1` and Subset `HGIN140` in both WAS V8.0 and WAS V8.5 Table 4-2.",
+      "is_unanswerable": false,
+      "product_version_tag": "WAS V8.5",
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+          "page": 179,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf#page=179",
+          "verbatim_anchor": "IIMZOSV1 HGIN140"
+        },
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "page": 144,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf#page=144",
+          "verbatim_anchor": "IIMZOSV1 HGIN140"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q081",
+      "split": "dev",
+      "category": "product_version",
+      "question": "In the WAS V8.5 Administration Guide, what URL path pattern points to the V8.5 Application Client InfoCenter documentation?",
+      "reference_answer": "The V8.5 guide references `http://pic.dhe.ibm.com/infocenter/wasinfo/v8r5/topic/...`.",
+      "is_unanswerable": false,
+      "product_version_tag": "WAS V8.5",
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "page": 85,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf#page=85",
+          "verbatim_anchor": "infocenter/wasinfo/v8r5"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q082",
+      "split": "dev",
+      "category": "product_version",
+      "question": "What WebSphere Application Server V8 z/OS cluster workload management identifier is assigned from the cluster short name?",
+      "reference_answer": "In WAS V8.5 z/OS cluster creation, the cluster short name becomes the `WLM APPLENV` name for all servers in the cluster.",
+      "is_unanswerable": false,
+      "product_version_tag": "WAS V8.5",
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "page": 165,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf#page=165",
+          "verbatim_anchor": "cluster short name is the WLM APPLENV name"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q083",
+      "split": "held_out",
+      "category": "product_version",
+      "question": "What new OSGi security and EJB integration capabilities are highlighted in WAS V8.5 Section 26.1?",
+      "reference_answer": "WAS V8.5 OSGi applications can contain Enterprise JavaBeans (EJBs) for direct invocation and specify user role security in a blueprint configuration file.",
+      "is_unanswerable": false,
+      "product_version_tag": "WAS V8.5",
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "page": 950,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf#page=950",
+          "verbatim_anchor": "A blueprint configuration file can specify a user role for security access"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q084",
+      "split": "validation",
+      "category": "product_version",
+      "question": "For legacy module reference resolution on WAS V8, which EJB and Web specification levels qualify for automatic target resolution?",
+      "reference_answer": "EJB 2 or earlier and Web 2.3 or earlier modules can use `Allow EJB reference targets to resolve automatically` during V8 deployment.",
+      "is_unanswerable": false,
+      "product_version_tag": "WAS V8",
+      "review_status": "pending_human_review",
+      "source_evidence": [
+        {
+          "doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+          "page": 845,
+          "evidence_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf#page=845",
+          "verbatim_anchor": "EJB 2 or earlier or Web 2.3 or earlier module"
+        }
+      ]
+    },
+    {
+      "question_id": "RB_Q085",
+      "split": "validation",
+      "category": "unanswerable",
+      "question": "What Kubernetes Helm chart annotation configures horizontal pod autoscaling for WebSphere Liberty on Red Hat OpenShift 4.16?",
+      "reference_answer": "INSUFFICIENT_EVIDENCE: None of the five local IBM Redbooks PDFs contain information about this topic.",
+      "is_unanswerable": true,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": []
+    },
+    {
+      "question_id": "RB_Q086",
+      "split": "held_out",
+      "category": "unanswerable",
+      "question": "Which NVIDIA CUDA toolkit version does DataPower XI50 require to accelerate XSLT transformations on H100 GPUs?",
+      "reference_answer": "INSUFFICIENT_EVIDENCE: None of the five local IBM Redbooks PDFs contain information about this topic.",
+      "is_unanswerable": true,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": []
+    },
+    {
+      "question_id": "RB_Q087",
+      "split": "held_out",
+      "category": "unanswerable",
+      "question": "What SQL syntax configures Qdrant HNSW vector index `ef_construct` parameters inside DB2 UDB Version 7?",
+      "reference_answer": "INSUFFICIENT_EVIDENCE: None of the five local IBM Redbooks PDFs contain information about this topic.",
+      "is_unanswerable": true,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": []
+    },
+    {
+      "question_id": "RB_Q088",
+      "split": "held_out",
+      "category": "unanswerable",
+      "question": "What is the exact hourly USD pricing for IBM watsonx.ai Granite 13B inference endpoints in WAS V8.5?",
+      "reference_answer": "INSUFFICIENT_EVIDENCE: None of the five local IBM Redbooks PDFs contain information about this topic.",
+      "is_unanswerable": true,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": []
+    },
+    {
+      "question_id": "RB_Q089",
+      "split": "dev",
+      "category": "unanswerable",
+      "question": "Which `wsadmin` Jython command enables HTTP/3 QUIC transport over UDP port 443 in WebSphere Application Server V8.0?",
+      "reference_answer": "INSUFFICIENT_EVIDENCE: None of the five local IBM Redbooks PDFs contain information about this topic.",
+      "is_unanswerable": true,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": []
+    },
+    {
+      "question_id": "RB_Q090",
+      "split": "dev",
+      "category": "unanswerable",
+      "question": "How do you configure Python 3.12 free-threaded `PYTHON_GIL=0` mode inside an OSGi V4.2 Equinox bundle on WAS V8.5?",
+      "reference_answer": "INSUFFICIENT_EVIDENCE: None of the five local IBM Redbooks PDFs contain information about this topic.",
+      "is_unanswerable": true,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": []
+    },
+    {
+      "question_id": "RB_Q091",
+      "split": "held_out",
+      "category": "unanswerable",
+      "question": "What AWS Graviton4 ARM64 compiler flags are required in Installation Manager `imcl` for DataPower firmware 3.8.1?",
+      "reference_answer": "INSUFFICIENT_EVIDENCE: None of the five local IBM Redbooks PDFs contain information about this topic.",
+      "is_unanswerable": true,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": []
+    },
+    {
+      "question_id": "RB_Q092",
+      "split": "dev",
+      "category": "unanswerable",
+      "question": "Which Apache Kafka Streams `commit.interval.ms` setting replaces Service Integration Bus foreign links in WAS V8?",
+      "reference_answer": "INSUFFICIENT_EVIDENCE: None of the five local IBM Redbooks PDFs contain information about this topic.",
+      "is_unanswerable": true,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": []
+    },
+    {
+      "question_id": "RB_Q093",
+      "split": "dev",
+      "category": "unanswerable",
+      "question": "What PostgreSQL 17 `shared_buffers` percentage is recommended inside the DataPower XB60 active/active load balancer?",
+      "reference_answer": "INSUFFICIENT_EVIDENCE: None of the five local IBM Redbooks PDFs contain information about this topic.",
+      "is_unanswerable": true,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": []
+    },
+    {
+      "question_id": "RB_Q094",
+      "split": "validation",
+      "category": "unanswerable",
+      "question": "Which Terraform provider version provisions DataPower standby groups automatically on Google Cloud Run?",
+      "reference_answer": "INSUFFICIENT_EVIDENCE: None of the five local IBM Redbooks PDFs contain information about this topic.",
+      "is_unanswerable": true,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": []
+    },
+    {
+      "question_id": "RB_Q095",
+      "split": "validation",
+      "category": "unanswerable",
+      "question": "How does WebSphere Application Server V8.5 AutoLink resolve GraphQL federation subgraphs in Node.js 22?",
+      "reference_answer": "INSUFFICIENT_EVIDENCE: None of the five local IBM Redbooks PDFs contain information about this topic.",
+      "is_unanswerable": true,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": []
+    },
+    {
+      "question_id": "RB_Q096",
+      "split": "dev",
+      "category": "unanswerable",
+      "question": "What TLS 1.3 post-quantum Kyber cipher suite ID is listed in DataPower Table 3-2 `pubcert:` settings?",
+      "reference_answer": "INSUFFICIENT_EVIDENCE: None of the five local IBM Redbooks PDFs contain information about this topic.",
+      "is_unanswerable": true,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": []
+    },
+    {
+      "question_id": "RB_Q097",
+      "split": "dev",
+      "category": "unanswerable",
+      "question": "Which Prometheus PromQL alert rule monitors `TPCDDATABP` buffer pools via Kubernetes ServiceMonitor?",
+      "reference_answer": "INSUFFICIENT_EVIDENCE: None of the five local IBM Redbooks PDFs contain information about this topic.",
+      "is_unanswerable": true,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": []
+    },
+    {
+      "question_id": "RB_Q098",
+      "split": "held_out",
+      "category": "unanswerable",
+      "question": "How many tokens per second does Command A Plus achieve on an IBM z/OS WLM `APPLENV` enclave?",
+      "reference_answer": "INSUFFICIENT_EVIDENCE: None of the five local IBM Redbooks PDFs contain information about this topic.",
+      "is_unanswerable": true,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": []
+    },
+    {
+      "question_id": "RB_Q099",
+      "split": "dev",
+      "category": "unanswerable",
+      "question": "What systemd unit flag in Ubuntu 24.04 automatically restarts `DefaultCoreGroup` without RACF profiles?",
+      "reference_answer": "INSUFFICIENT_EVIDENCE: None of the five local IBM Redbooks PDFs contain information about this topic.",
+      "is_unanswerable": true,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": []
+    },
+    {
+      "question_id": "RB_Q100",
+      "split": "validation",
+      "category": "unanswerable",
+      "question": "Which OpenTelemetry Collector YAML exporter ships DB2 UDB lock wait events directly to hosted Langfuse?",
+      "reference_answer": "INSUFFICIENT_EVIDENCE: None of the five local IBM Redbooks PDFs contain information about this topic.",
+      "is_unanswerable": true,
+      "product_version_tag": null,
+      "review_status": "pending_human_review",
+      "source_evidence": []
+    }
+  ],
+  "suite_sha256": "60f425cf7584d0d8c39644d90daca8332d649f383180240ad9e358708d609785"
+}

@@ -1,0 +1,30 @@
+{
+  "task": "TASK-DATA-02",
+  "gate": "pdf-audit",
+  "kind": "command",
+  "attempt": "5e279e22-7129-41da-a570-d7ae8e31fec4",
+  "command": "uv run python -m techassist.ingestion.audit_pdfs --verify --report reports/pdf_text_audit.json",
+  "started_at": "2026-12-05T18:50:18.379Z",
+  "observed_at": "2026-12-05T18:51:37.975Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "{\n  \"status\": \"verified\",\n  \"report\": \"reports/pdf_text_audit.json\",\n  \"dataset_version\": \"v1.1\",\n  \"total_pdfs\": 5,\n  \"total_pages\": 3554,\n  \"total_native_text_pages\": 3525,\n  \"total_selective_ocr_pages\": 17,\n  \"total_blank_pages\": 12,\n  \"ocr_rate_pct\": 0.48\n}\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": null,
+    "dirty": null
+  },
+  "source_hash": "0b0df6536337f0226af0faa01c8e73f4b8ed73cd9f64484a67135d7bc832aadc",
+  "before_hash": "0b0df6536337f0226af0faa01c8e73f4b8ed73cd9f64484a67135d7bc832aadc",
+  "config_hash": "907f2edfda94eb650ae5832e6e61c8e982ddeea846d41ad00346e9e3c5d0b6a4",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "d9140f1af0cfa32a40cb188fd6e3a53929b27616f498890fded767199e091bfb"
+}

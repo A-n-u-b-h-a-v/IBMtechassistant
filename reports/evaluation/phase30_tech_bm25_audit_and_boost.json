@@ -1,0 +1,1228 @@
+{
+  "experiment": "phase30_tech_bm25_audit_and_boost",
+  "collection": "techqa_wholedoc_v4large_1024d",
+  "phase25_parity_verified": true,
+  "cost_usd": 0.0,
+  "api_calls": 0,
+  "held_out_accessed": false,
+  "production_changed": false,
+  "tokenizer_probes": [
+    {
+      "probe": "error_code_ibm",
+      "input": "Error EJQAB0067E and WSP0005E and SQL1763N with AMQ9208",
+      "baseline_tokens": [
+        "error",
+        "ejqab0067e",
+        "and",
+        "wsp0005e",
+        "and",
+        "sql1763n",
+        "with",
+        "amq9208"
+      ],
+      "enhanced_added": [],
+      "extracted_ids": {
+        "error_codes": [
+          "amq9208",
+          "ejqab0067e",
+          "sql1763n",
+          "wsp0005e"
+        ]
+      }
+    },
+    {
+      "probe": "error_code_neg",
+      "input": "SQL error -4220 on AIX_LPAR with error=-4220",
+      "baseline_tokens": [
+        "sql",
+        "error",
+        "-4220",
+        "4220",
+        "on",
+        "aix_lpar",
+        "aix",
+        "lpar",
+        "with",
+        "error",
+        "-4220",
+        "4220"
+      ],
+      "enhanced_added": [],
+      "extracted_ids": {
+        "error_codes": [
+          "-4220"
+        ]
+      }
+    },
+    {
+      "probe": "error_code_hyph",
+      "input": "ORA-01017 and MQRC 2189 and HTTP-502",
+      "baseline_tokens": [
+        "ora-01017",
+        "ora",
+        "01017",
+        "and",
+        "mqrc",
+        "2189",
+        "and",
+        "http-502",
+        "http",
+        "502"
+      ],
+      "enhanced_added": [],
+      "extracted_ids": {
+        "error_codes": [
+          "http-502",
+          "ora-01017"
+        ]
+      }
+    },
+    {
+      "probe": "apar",
+      "input": "APAR JR55293, PM21697, IT18467, PI27310 and swg1JR55293",
+      "baseline_tokens": [
+        "apar",
+        "jr55293",
+        "pm21697",
+        "it18467",
+        "pi27310",
+        "and",
+        "swg1jr55293"
+      ],
+      "enhanced_added": [],
+      "extracted_ids": {
+        "apars": [
+          "it18467",
+          "jr55293",
+          "pi27310",
+          "pm21697"
+        ]
+      }
+    },
+    {
+      "probe": "cve",
+      "input": "Vulnerability CVE-2017-1694 and CVE-2015-4000",
+      "baseline_tokens": [
+        "vulnerability",
+        "cve-2017-1694",
+        "cve",
+        "2017",
+        "1694",
+        "and",
+        "cve-2015-4000",
+        "cve",
+        "2015",
+        "4000"
+      ],
+      "enhanced_added": [],
+      "extracted_ids": {
+        "cves": [
+          "cve-2015-4000",
+          "cve-2017-1694"
+        ]
+      }
+    },
+    {
+      "probe": "version_fixpack",
+      "input": "WAS 8.5.5.11, Portal V6.1.0.6, DataPower 7.5.2, 7.1.0.3-TIV-ITCAM",
+      "baseline_tokens": [
+        "was",
+        "8.5.5.11",
+        "portal",
+        "v6.1.0.6",
+        "datapower",
+        "data",
+        "power",
+        "7.5.2",
+        "7.1.0.3",
+        "-tiv-itcam",
+        "tiv",
+        "itcam"
+      ],
+      "enhanced_added": [
+        "6.1",
+        "6.1.0",
+        "6.1.0.6",
+        "7.1",
+        "7.1.0",
+        "7.5",
+        "8.5",
+        "8.5.5"
+      ],
+      "extracted_ids": {
+        "versions": [
+          "6.1.0.6",
+          "7.1.0.3-tiv",
+          "7.5.2",
+          "8.5.5.11"
+        ],
+        "products": [
+          "datapower",
+          "itcam",
+          "portal"
+        ]
+      }
+    },
+    {
+      "probe": "version_slash",
+      "input": "DB2 V9.5/V9.7 and V6.1.0.5/V6.1.5.2 and 11gR2/12c",
+      "baseline_tokens": [
+        "db2",
+        "v9.5/v9.7",
+        "v9",
+        "v9",
+        "and",
+        "v6.1.0.5/v6.1.5.2",
+        "v6",
+        "v6",
+        "and",
+        "11gr2/12c",
+        "11gr2",
+        "12c"
+      ],
+      "enhanced_added": [
+        "6.1",
+        "6.1.0",
+        "6.1.0.5",
+        "6.1.5",
+        "6.1.5.2",
+        "9.5",
+        "9.7"
+      ],
+      "extracted_ids": {
+        "versions": [
+          "6.1.0.5",
+          "6.1.5.2",
+          "9.5",
+          "9.7"
+        ],
+        "products": [
+          "db2"
+        ]
+      }
+    },
+    {
+      "probe": "version_wildcard",
+      "input": "WebSphere 7.0.0.x and BPM 8.5.x",
+      "baseline_tokens": [
+        "websphere",
+        "web",
+        "sphere",
+        "7.0.0",
+        "x",
+        "and",
+        "bpm",
+        "8.5",
+        "x"
+      ],
+      "enhanced_added": [
+        "7.0"
+      ],
+      "extracted_ids": {
+        "versions": [
+          "7.0.0",
+          "8.5"
+        ],
+        "products": [
+          "bpm",
+          "websphere"
+        ]
+      }
+    },
+    {
+      "probe": "cli_and_prop",
+      "input": "store.puma_default.user.fbadefault.filter and nco_confpack -export",
+      "baseline_tokens": [
+        "store.puma_default.user.fbadefault.filter",
+        "store",
+        "puma",
+        "default",
+        "user",
+        "fbadefault",
+        "filter",
+        "and",
+        "nco_confpack",
+        "nco",
+        "confpack",
+        "-export",
+        "export"
+      ],
+      "enhanced_added": [],
+      "extracted_ids": {}
+    },
+    {
+      "probe": "fixpack_words",
+      "input": "Fix Pack 4, FP12, 7.5.0.5_IF06",
+      "baseline_tokens": [
+        "fix",
+        "pack",
+        "4",
+        "fp12",
+        "7.5.0.5",
+        "if06"
+      ],
+      "enhanced_added": [
+        "7.5"
+      ],
+      "extracted_ids": {
+        "versions": [
+          "7.5.0"
+        ],
+        "fixpacks": [
+          "fix pack 4",
+          "fp12"
+        ]
+      }
+    }
+  ],
+  "bm25_standalone_r24": {
+    "base": {
+      "hits": 229,
+      "recall@24": 0.7484
+    },
+    "enh_tok": {
+      "hits": 235,
+      "recall@24": 0.768
+    },
+    "id_bm25_2x": {
+      "hits": 229,
+      "recall@24": 0.7484
+    },
+    "enh_plus_2x": {
+      "hits": 228,
+      "recall@24": 0.7451
+    }
+  },
+  "arms": {
+    "baseline_ll": {
+      "n_answerable": 306,
+      "rrf_r24": 0.8693,
+      "rrf_r24_hits": 266,
+      "hit@1": 0.549,
+      "hit@1_hits": 168,
+      "hit@8": 0.781,
+      "hit@8_hits": 239,
+      "mrr@8": 0.6254
+    },
+    "arm_a_enh_tok": {
+      "n_answerable": 306,
+      "rrf_r24": 0.8758,
+      "rrf_r24_hits": 268,
+      "hit@1": 0.5686,
+      "hit@1_hits": 174,
+      "hit@8": 0.7974,
+      "hit@8_hits": 244,
+      "mrr@8": 0.6417
+    },
+    "arm_b_id_bm25_2x": {
+      "n_answerable": 306,
+      "rrf_r24": 0.8693,
+      "rrf_r24_hits": 266,
+      "hit@1": 0.5425,
+      "hit@1_hits": 166,
+      "hit@8": 0.7876,
+      "hit@8_hits": 241,
+      "mrr@8": 0.6262
+    },
+    "arm_ab_enh_plus_2x": {
+      "n_answerable": 306,
+      "rrf_r24": 0.8758,
+      "rrf_r24_hits": 268,
+      "hit@1": 0.549,
+      "hit@1_hits": 168,
+      "hit@8": 0.7908,
+      "hit@8_hits": 242,
+      "mrr@8": 0.6285
+    },
+    "arm_c_post_rrf_002": {
+      "n_answerable": 306,
+      "rrf_r24": 0.866,
+      "rrf_r24_hits": 265,
+      "hit@1": 0.5359,
+      "hit@1_hits": 164,
+      "hit@8": 0.7712,
+      "hit@8_hits": 236,
+      "mrr@8": 0.6141
+    },
+    "arm_c_post_rrf_004": {
+      "n_answerable": 306,
+      "rrf_r24": 0.8627,
+      "rrf_r24_hits": 264,
+      "hit@1": 0.5294,
+      "hit@1_hits": 162,
+      "hit@8": 0.768,
+      "hit@8_hits": 235,
+      "mrr@8": 0.6065
+    }
+  },
+  "paired_vs_baseline": {
+    "arm_a_enh_tok": {
+      "rrf_r24": {
+        "gained": 2,
+        "lost": 0,
+        "net": 2,
+        "gained_ids": [
+          "TRAIN_Q121",
+          "TRAIN_Q579"
+        ],
+        "lost_ids": []
+      },
+      "hit@8": {
+        "gained": 5,
+        "lost": 0,
+        "net": 5,
+        "gained_ids": [
+          "DEV_Q013",
+          "DEV_Q149",
+          "TRAIN_Q339",
+          "TRAIN_Q367",
+          "TRAIN_Q562"
+        ],
+        "lost_ids": []
+      }
+    },
+    "arm_b_id_bm25_2x": {
+      "rrf_r24": {
+        "gained": 0,
+        "lost": 0,
+        "net": 0,
+        "gained_ids": [],
+        "lost_ids": []
+      },
+      "hit@8": {
+        "gained": 2,
+        "lost": 0,
+        "net": 2,
+        "gained_ids": [
+          "TRAIN_Q319",
+          "TRAIN_Q339"
+        ],
+        "lost_ids": []
+      }
+    },
+    "arm_ab_enh_plus_2x": {
+      "rrf_r24": {
+        "gained": 2,
+        "lost": 0,
+        "net": 2,
+        "gained_ids": [
+          "TRAIN_Q121",
+          "TRAIN_Q579"
+        ],
+        "lost_ids": []
+      },
+      "hit@8": {
+        "gained": 5,
+        "lost": 2,
+        "net": 3,
+        "gained_ids": [
+          "DEV_Q013",
+          "TRAIN_Q319",
+          "TRAIN_Q339",
+          "TRAIN_Q367",
+          "TRAIN_Q433"
+        ],
+        "lost_ids": [
+          "TRAIN_Q260",
+          "TRAIN_Q372"
+        ]
+      }
+    },
+    "arm_c_post_rrf_002": {
+      "rrf_r24": {
+        "gained": 1,
+        "lost": 2,
+        "net": -1,
+        "gained_ids": [
+          "TRAIN_Q049"
+        ],
+        "lost_ids": [
+          "DEV_Q027",
+          "TRAIN_Q160"
+        ]
+      },
+      "hit@8": {
+        "gained": 1,
+        "lost": 4,
+        "net": -3,
+        "gained_ids": [
+          "TRAIN_Q450"
+        ],
+        "lost_ids": [
+          "TRAIN_Q050",
+          "TRAIN_Q160",
+          "TRAIN_Q272",
+          "TRAIN_Q372"
+        ]
+      }
+    },
+    "arm_c_post_rrf_004": {
+      "rrf_r24": {
+        "gained": 1,
+        "lost": 3,
+        "net": -2,
+        "gained_ids": [
+          "TRAIN_Q049"
+        ],
+        "lost_ids": [
+          "DEV_Q027",
+          "TRAIN_Q160",
+          "TRAIN_Q372"
+        ]
+      },
+      "hit@8": {
+        "gained": 1,
+        "lost": 5,
+        "net": -4,
+        "gained_ids": [
+          "TRAIN_Q450"
+        ],
+        "lost_ids": [
+          "TRAIN_Q017",
+          "TRAIN_Q050",
+          "TRAIN_Q160",
+          "TRAIN_Q272",
+          "TRAIN_Q372"
+        ]
+      }
+    }
+  },
+  "remaining_rrf24_misses_audit": {
+    "total_misses": 40,
+    "share_rare_id_with_gold": 4,
+    "share_error_code": 0,
+    "share_apar": 0,
+    "share_version": 4,
+    "share_product": 24,
+    "rows": [
+      {
+        "question_id": "DEV_Q014",
+        "gold_docs": [
+          "swg21138332.txt"
+        ],
+        "dense_r24": null,
+        "bm25_r24": null,
+        "query_rare_ids": {},
+        "shared_ids_with_gold": {
+          "products": [
+            "websphere"
+          ]
+        }
+      },
+      {
+        "question_id": "DEV_Q055",
+        "gold_docs": [
+          "swg21412846.txt"
+        ],
+        "dense_r24": null,
+        "bm25_r24": null,
+        "query_rare_ids": {},
+        "shared_ids_with_gold": {
+          "products": [
+            "db2"
+          ]
+        }
+      },
+      {
+        "question_id": "DEV_Q067",
+        "gold_docs": [
+          "swg21615427.txt"
+        ],
+        "dense_r24": null,
+        "bm25_r24": null,
+        "query_rare_ids": {
+          "error_codes": [
+            "cwlnd0004w",
+            "wsvr0605w"
+          ]
+        },
+        "shared_ids_with_gold": {
+          "products": [
+            "bpm"
+          ]
+        }
+      },
+      {
+        "question_id": "DEV_Q068",
+        "gold_docs": [
+          "swg21162896.txt"
+        ],
+        "dense_r24": 21,
+        "bm25_r24": null,
+        "query_rare_ids": {},
+        "shared_ids_with_gold": {}
+      },
+      {
+        "question_id": "DEV_Q077",
+        "gold_docs": [
+          "swg21592093.txt"
+        ],
+        "dense_r24": null,
+        "bm25_r24": null,
+        "query_rare_ids": {},
+        "shared_ids_with_gold": {
+          "products": [
+            "spss"
+          ]
+        }
+      },
+      {
+        "question_id": "DEV_Q110",
+        "gold_docs": [
+          "swg21220832.txt"
+        ],
+        "dense_r24": null,
+        "bm25_r24": null,
+        "query_rare_ids": {},
+        "shared_ids_with_gold": {
+          "products": [
+            "websphere"
+          ]
+        }
+      },
+      {
+        "question_id": "DEV_Q132",
+        "gold_docs": [
+          "swg21653905.txt"
+        ],
+        "dense_r24": 21,
+        "bm25_r24": null,
+        "query_rare_ids": {},
+        "shared_ids_with_gold": {
+          "products": [
+            "itcam"
+          ]
+        }
+      },
+      {
+        "question_id": "DEV_Q210",
+        "gold_docs": [
+          "swg21067352.txt"
+        ],
+        "dense_r24": null,
+        "bm25_r24": 17,
+        "query_rare_ids": {
+          "error_codes": [
+            "adml3000e"
+          ]
+        },
+        "shared_ids_with_gold": {}
+      },
+      {
+        "question_id": "DEV_Q240",
+        "gold_docs": [
+          "swg21986219.txt"
+        ],
+        "dense_r24": null,
+        "bm25_r24": null,
+        "query_rare_ids": {
+          "versions": [
+            "8.4",
+            "9.0"
+          ]
+        },
+        "shared_ids_with_gold": {}
+      },
+      {
+        "question_id": "DEV_Q262",
+        "gold_docs": [
+          "swg21412846.txt"
+        ],
+        "dense_r24": null,
+        "bm25_r24": null,
+        "query_rare_ids": {},
+        "shared_ids_with_gold": {
+          "products": [
+            "db2"
+          ]
+        }
+      },
+      {
+        "question_id": "DEV_Q283",
+        "gold_docs": [
+          "swg21592093.txt"
+        ],
+        "dense_r24": null,
+        "bm25_r24": null,
+        "query_rare_ids": {},
+        "shared_ids_with_gold": {
+          "products": [
+            "spss"
+          ]
+        }
+      },
+      {
+        "question_id": "TRAIN_Q024",
+        "gold_docs": [
+          "swg21592093.txt"
+        ],
+        "dense_r24": null,
+        "bm25_r24": null,
+        "query_rare_ids": {},
+        "shared_ids_with_gold": {
+          "products": [
+            "spss"
+          ]
+        }
+      },
+      {
+        "question_id": "TRAIN_Q033",
+        "gold_docs": [
+          "swg21591076.txt"
+        ],
+        "dense_r24": null,
+        "bm25_r24": null,
+        "query_rare_ids": {},
+        "shared_ids_with_gold": {}
+      },
+      {
+        "question_id": "TRAIN_Q044",
+        "gold_docs": [
+          "swg21592093.txt"
+        ],
+        "dense_r24": null,
+        "bm25_r24": null,
+        "query_rare_ids": {},
+        "shared_ids_with_gold": {
+          "products": [
+            "spss"
+          ]
+        }
+      },
+      {
+        "question_id": "TRAIN_Q049",
+        "gold_docs": [
+          "swg22012345.txt"
+        ],
+        "dense_r24": 20,
+        "bm25_r24": null,
+        "query_rare_ids": {
+          "cves": [
+            "cve-2017-1731",
+            "cve-2017-1741"
+          ],
+          "versions": [
+            "8.5"
+          ]
+        },
+        "shared_ids_with_gold": {
+          "cves": [
+            "cve-2017-1731"
+          ],
+          "versions": [
+            "8.5"
+          ],
+          "products": [
+            "websphere"
+          ]
+        }
+      },
+      {
+        "question_id": "TRAIN_Q058",
+        "gold_docs": [
+          "swg1PI37248.txt"
+        ],
+        "dense_r24": null,
+        "bm25_r24": null,
+        "query_rare_ids": {
+          "versions": [
+            "8.5"
+          ]
+        },
+        "shared_ids_with_gold": {}
+      },
+      {
+        "question_id": "TRAIN_Q097",
+        "gold_docs": [
+          "swg21067352.txt"
+        ],
+        "dense_r24": 22,
+        "bm25_r24": 18,
+        "query_rare_ids": {},
+        "shared_ids_with_gold": {}
+      },
+      {
+        "question_id": "TRAIN_Q121",
+        "gold_docs": [
+          "swg21514810.txt"
+        ],
+        "dense_r24": null,
+        "bm25_r24": null,
+        "query_rare_ids": {
+          "versions": [
+            "3.9"
+          ],
+          "fixpacks": [
+            "fp 2016",
+            "fp4",
+            "if1"
+          ]
+        },
+        "shared_ids_with_gold": {
+          "versions": [
+            "3.9"
+          ]
+        }
+      },
+      {
+        "question_id": "TRAIN_Q124",
+        "gold_docs": [
+          "swg1PI37248.txt"
+        ],
+        "dense_r24": null,
+        "bm25_r24": null,
+        "query_rare_ids": {
+          "versions": [
+            "8.5",
+            "8.5.5.5"
+          ]
+        },
+        "shared_ids_with_gold": {
+          "versions": [
+            "8.5.5.5"
+          ],
+          "products": [
+            "websphere"
+          ]
+        }
+      },
+      {
+        "question_id": "TRAIN_Q187",
+        "gold_docs": [
+          "swg21163875.txt"
+        ],
+        "dense_r24": null,
+        "bm25_r24": null,
+        "query_rare_ids": {},
+        "shared_ids_with_gold": {}
+      },
+      {
+        "question_id": "TRAIN_Q225",
+        "gold_docs": [
+          "swg21569953.txt"
+        ],
+        "dense_r24": null,
+        "bm25_r24": null,
+        "query_rare_ids": {
+          "versions": [
+            "7.0.0.2"
+          ]
+        },
+        "shared_ids_with_gold": {
+          "products": [
+            "portal"
+          ]
+        }
+      },
+      {
+        "question_id": "TRAIN_Q259",
+        "gold_docs": [
+          "swg21220832.txt"
+        ],
+        "dense_r24": null,
+        "bm25_r24": null,
+        "query_rare_ids": {},
+        "shared_ids_with_gold": {
+          "products": [
+            "websphere"
+          ]
+        }
+      },
+      {
+        "question_id": "TRAIN_Q283",
+        "gold_docs": [
+          "swg22005197.txt"
+        ],
+        "dense_r24": null,
+        "bm25_r24": null,
+        "query_rare_ids": {},
+        "shared_ids_with_gold": {}
+      },
+      {
+        "question_id": "TRAIN_Q286",
+        "gold_docs": [
+          "swg21986219.txt"
+        ],
+        "dense_r24": null,
+        "bm25_r24": null,
+        "query_rare_ids": {
+          "versions": [
+            "8.4",
+            "9.0"
+          ]
+        },
+        "shared_ids_with_gold": {}
+      },
+      {
+        "question_id": "TRAIN_Q294",
+        "gold_docs": [
+          "swg27048530.txt"
+        ],
+        "dense_r24": null,
+        "bm25_r24": null,
+        "query_rare_ids": {
+          "error_codes": [
+            "ize0106e"
+          ]
+        },
+        "shared_ids_with_gold": {
+          "products": [
+            "cics"
+          ]
+        }
+      },
+      {
+        "question_id": "TRAIN_Q299",
+        "gold_docs": [
+          "swg21138332.txt"
+        ],
+        "dense_r24": null,
+        "bm25_r24": null,
+        "query_rare_ids": {},
+        "shared_ids_with_gold": {
+          "products": [
+            "websphere"
+          ]
+        }
+      },
+      {
+        "question_id": "TRAIN_Q306",
+        "gold_docs": [
+          "swg21966637.txt"
+        ],
+        "dense_r24": 13,
+        "bm25_r24": null,
+        "query_rare_ids": {},
+        "shared_ids_with_gold": {
+          "products": [
+            "spss"
+          ]
+        }
+      },
+      {
+        "question_id": "TRAIN_Q314",
+        "gold_docs": [
+          "swg21687172.txt"
+        ],
+        "dense_r24": null,
+        "bm25_r24": null,
+        "query_rare_ids": {},
+        "shared_ids_with_gold": {}
+      },
+      {
+        "question_id": "TRAIN_Q333",
+        "gold_docs": [
+          "swg21498780.txt"
+        ],
+        "dense_r24": 19,
+        "bm25_r24": null,
+        "query_rare_ids": {},
+        "shared_ids_with_gold": {}
+      },
+      {
+        "question_id": "TRAIN_Q351",
+        "gold_docs": [
+          "swg21163875.txt"
+        ],
+        "dense_r24": null,
+        "bm25_r24": null,
+        "query_rare_ids": {},
+        "shared_ids_with_gold": {}
+      },
+      {
+        "question_id": "TRAIN_Q352",
+        "gold_docs": [
+          "swg21425772.txt"
+        ],
+        "dense_r24": null,
+        "bm25_r24": null,
+        "query_rare_ids": {},
+        "shared_ids_with_gold": {
+          "products": [
+            "websphere"
+          ]
+        }
+      },
+      {
+        "question_id": "TRAIN_Q387",
+        "gold_docs": [
+          "swg21660890.txt"
+        ],
+        "dense_r24": null,
+        "bm25_r24": null,
+        "query_rare_ids": {},
+        "shared_ids_with_gold": {}
+      },
+      {
+        "question_id": "TRAIN_Q421",
+        "gold_docs": [
+          "swg21592093.txt"
+        ],
+        "dense_r24": null,
+        "bm25_r24": null,
+        "query_rare_ids": {},
+        "shared_ids_with_gold": {
+          "products": [
+            "spss"
+          ]
+        }
+      },
+      {
+        "question_id": "TRAIN_Q430",
+        "gold_docs": [
+          "swg21985946.txt"
+        ],
+        "dense_r24": null,
+        "bm25_r24": null,
+        "query_rare_ids": {
+          "versions": [
+            "3.1.2.1",
+            "3.1.3.0"
+          ]
+        },
+        "shared_ids_with_gold": {}
+      },
+      {
+        "question_id": "TRAIN_Q460",
+        "gold_docs": [
+          "swg21592093.txt"
+        ],
+        "dense_r24": null,
+        "bm25_r24": 21,
+        "query_rare_ids": {},
+        "shared_ids_with_gold": {
+          "products": [
+            "spss"
+          ]
+        }
+      },
+      {
+        "question_id": "TRAIN_Q478",
+        "gold_docs": [
+          "swg21634612.txt"
+        ],
+        "dense_r24": null,
+        "bm25_r24": null,
+        "query_rare_ids": {},
+        "shared_ids_with_gold": {}
+      },
+      {
+        "question_id": "TRAIN_Q505",
+        "gold_docs": [
+          "swg21592093.txt"
+        ],
+        "dense_r24": null,
+        "bm25_r24": null,
+        "query_rare_ids": {},
+        "shared_ids_with_gold": {
+          "products": [
+            "spss"
+          ]
+        }
+      },
+      {
+        "question_id": "TRAIN_Q579",
+        "gold_docs": [
+          "swg21507587.txt"
+        ],
+        "dense_r24": null,
+        "bm25_r24": null,
+        "query_rare_ids": {
+          "versions": [
+            "10.9.5"
+          ]
+        },
+        "shared_ids_with_gold": {
+          "products": [
+            "spss"
+          ]
+        }
+      },
+      {
+        "question_id": "TRAIN_Q584",
+        "gold_docs": [
+          "swg22012345.txt"
+        ],
+        "dense_r24": null,
+        "bm25_r24": null,
+        "query_rare_ids": {
+          "cves": [
+            "cve-2017-1741"
+          ],
+          "versions": [
+            "9.0.0.0"
+          ]
+        },
+        "shared_ids_with_gold": {
+          "versions": [
+            "9.0.0.0"
+          ],
+          "products": [
+            "websphere"
+          ]
+        }
+      },
+      {
+        "question_id": "TRAIN_Q596",
+        "gold_docs": [
+          "swg24043057.txt"
+        ],
+        "dense_r24": null,
+        "bm25_r24": null,
+        "query_rare_ids": {
+          "error_codes": [
+            "lx8263"
+          ],
+          "versions": [
+            "07.30.01.00"
+          ]
+        },
+        "shared_ids_with_gold": {
+          "products": [
+            "itcam",
+            "mq",
+            "websphere"
+          ]
+        }
+      }
+    ]
+  },
+  "dev60_five_misses": [
+    {
+      "question_id": "DEV_Q067",
+      "baseline_ll": {
+        "rrf24_rank": null,
+        "top8_rank": null
+      },
+      "arm_a_enh_tok": {
+        "rrf24_rank": null,
+        "top8_rank": null
+      },
+      "arm_b_id_bm25_2x": {
+        "rrf24_rank": null,
+        "top8_rank": null
+      },
+      "arm_ab_enh_plus_2x": {
+        "rrf24_rank": null,
+        "top8_rank": null
+      },
+      "arm_c_post_rrf_002": {
+        "rrf24_rank": null,
+        "top8_rank": null
+      },
+      "arm_c_post_rrf_004": {
+        "rrf24_rank": null,
+        "top8_rank": null
+      }
+    },
+    {
+      "question_id": "TRAIN_Q033",
+      "baseline_ll": {
+        "rrf24_rank": null,
+        "top8_rank": null
+      },
+      "arm_a_enh_tok": {
+        "rrf24_rank": null,
+        "top8_rank": null
+      },
+      "arm_b_id_bm25_2x": {
+        "rrf24_rank": null,
+        "top8_rank": null
+      },
+      "arm_ab_enh_plus_2x": {
+        "rrf24_rank": null,
+        "top8_rank": null
+      },
+      "arm_c_post_rrf_002": {
+        "rrf24_rank": null,
+        "top8_rank": null
+      },
+      "arm_c_post_rrf_004": {
+        "rrf24_rank": null,
+        "top8_rank": null
+      }
+    },
+    {
+      "question_id": "TRAIN_Q121",
+      "baseline_ll": {
+        "rrf24_rank": null,
+        "top8_rank": null
+      },
+      "arm_a_enh_tok": {
+        "rrf24_rank": 22,
+        "top8_rank": null
+      },
+      "arm_b_id_bm25_2x": {
+        "rrf24_rank": null,
+        "top8_rank": null
+      },
+      "arm_ab_enh_plus_2x": {
+        "rrf24_rank": 19,
+        "top8_rank": null
+      },
+      "arm_c_post_rrf_002": {
+        "rrf24_rank": null,
+        "top8_rank": null
+      },
+      "arm_c_post_rrf_004": {
+        "rrf24_rank": null,
+        "top8_rank": null
+      }
+    },
+    {
+      "question_id": "TRAIN_Q352",
+      "baseline_ll": {
+        "rrf24_rank": null,
+        "top8_rank": null
+      },
+      "arm_a_enh_tok": {
+        "rrf24_rank": null,
+        "top8_rank": null
+      },
+      "arm_b_id_bm25_2x": {
+        "rrf24_rank": null,
+        "top8_rank": null
+      },
+      "arm_ab_enh_plus_2x": {
+        "rrf24_rank": null,
+        "top8_rank": null
+      },
+      "arm_c_post_rrf_002": {
+        "rrf24_rank": null,
+        "top8_rank": null
+      },
+      "arm_c_post_rrf_004": {
+        "rrf24_rank": null,
+        "top8_rank": null
+      }
+    },
+    {
+      "question_id": "TRAIN_Q478",
+      "baseline_ll": {
+        "rrf24_rank": null,
+        "top8_rank": null
+      },
+      "arm_a_enh_tok": {
+        "rrf24_rank": null,
+        "top8_rank": null
+      },
+      "arm_b_id_bm25_2x": {
+        "rrf24_rank": null,
+        "top8_rank": null
+      },
+      "arm_ab_enh_plus_2x": {
+        "rrf24_rank": null,
+        "top8_rank": null
+      },
+      "arm_c_post_rrf_002": {
+        "rrf24_rank": null,
+        "top8_rank": null
+      },
+      "arm_c_post_rrf_004": {
+        "rrf24_rank": null,
+        "top8_rank": null
+      }
+    }
+  ],
+  "total_wall_s": 586.0
+}

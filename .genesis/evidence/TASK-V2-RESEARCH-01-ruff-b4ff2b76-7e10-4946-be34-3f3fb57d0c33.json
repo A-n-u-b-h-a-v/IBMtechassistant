@@ -1,0 +1,30 @@
+{
+  "task": "TASK-V2-RESEARCH-01",
+  "gate": "ruff",
+  "kind": "command",
+  "attempt": "b4ff2b76-7e10-4946-be34-3f3fb57d0c33",
+  "command": "uv run ruff check src tests",
+  "started_at": "2026-12-13T20:33:35.415Z",
+  "observed_at": "2026-12-13T20:36:56.147Z",
+  "exit_code": 1,
+  "signal": null,
+  "stdout": "BLE001 Do not catch blind exception: `Exception`\n   --> src/techassist/experiments/v2_phase5_pools_and_rerankers.py:329:16\n    |\n327 |             r2_lats.append((time.perf_counter() - t0) * 1000.0)\n328 |             r2_pq[q.question_id] = _score_top8(q, reranked)\n329 |         except Exception:\n    |                ^^^^^^^^^\n330 |             r2_errors += 1\n331 |             r2_pq[q.question_id] = r0_pq[q.question_id]\n    |\n\nFound 1 error.\n",
+  "stderr": "",
+  "failure": "source-mutated",
+  "receipt": null,
+  "revision": {
+    "commit": null,
+    "dirty": null
+  },
+  "source_hash": "8d18b2a4570937937f6cf6453636d8dc872ab01694f0464f00c5ea872c47365d",
+  "before_hash": "cdaf6261dadc9341b226acd2dacedc097bdb5acdd632216dbedddbe616379701",
+  "config_hash": "a5d2285f194603a4b0c8995a136e99a2142dab445afbbbb35bc5a04a61748dc2",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "6822b81bc61a11682b4cb02b2f80504bd27ea4086353645e68422d72e0bcc485"
+}

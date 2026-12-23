@@ -1,0 +1,30 @@
+{
+  "task": "TASK-READY-05B",
+  "gate": "api-safeguard-tests",
+  "kind": "command",
+  "attempt": "e7ee6986-5b85-4232-aa01-618ef0688cb5",
+  "command": "uv run pytest tests/rag/test_api_qa_e2e.py -m \"not live_inference\"",
+  "started_at": "2026-12-07T13:49:33.788Z",
+  "observed_at": "2026-12-07T13:51:42.364Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0\ncachedir: .cache/pytest\nrootdir: /home/anubhav/Desktop/TechAssist\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0, Faker-40.69.0, langsmith-0.16.8\ncollected 8 items / 1 deselected / 7 selected\n\ntests/rag/test_api_qa_e2e.py .......                                     [100%]\n\n======================= 7 passed, 1 deselected in 11.19s =======================\n",
+  "stderr": "Failed to export spans batch code: 401, reason: Unauthorized\n",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": null,
+    "dirty": null
+  },
+  "source_hash": "83b09b5118e16fa447832afde69a9bb668b8ddc9cbb0c099abb0e24d7e9abc6b",
+  "before_hash": "83b09b5118e16fa447832afde69a9bb668b8ddc9cbb0c099abb0e24d7e9abc6b",
+  "config_hash": "139a1a64a353e6cd210d66cc368e041fdc0a4fc247b07d18135c03b0255c80ba",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "dd3aa247a11a861b30b9e3cdbd72a265b19bf7980439b784ea882fc14d127786"
+}

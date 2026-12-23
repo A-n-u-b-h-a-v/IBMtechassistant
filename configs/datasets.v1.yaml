@@ -1,0 +1,27 @@
+dataset_version: v1
+split_seed: 42
+corpus_checksums_file: data/manifests/v1/corpus_checksums.tsv
+knowledge_corpora:
+- id: nvidia_techqa_rag_eval_corpus
+  dataset_id: nvidia_techqa_rag_eval
+  source_dir: corpus
+- id: ibm_redbooks_pdfs
+  dataset_id: ibm_redbooks_pdfs
+  source_glob: '*.pdf'
+- id: ibm_watsonx_docs_qa_corpus
+  dataset_id: ibm_watsonx_docs_qa
+  source_parquet: .cache/datasets/ibm_watsonx_docs_qa/corpus/train-00000-of-00001.parquet
+benchmark_suites:
+  techqa_rag_eval_v1:
+    manifest: data/manifests/v1/splits/techqa_rag_eval_v1.json
+    held_out_locked: true
+    excluded_from_knowledge_index: true
+  watsonx_docs_qa_v1:
+    manifest: data/manifests/v1/splits/watsonx_docs_qa_v1.json
+    held_out_locked: true
+    excluded_from_knowledge_index: true
+excluded_or_deferred:
+- dataset_id: techmanualqa_350_700
+  reason: Source consumer product manual PDFs absent; 350 is strict subset of 700.
+- dataset_id: ibm_techqa_full_optional
+  reason: Deferred optional scalability dataset per SPEC.md.

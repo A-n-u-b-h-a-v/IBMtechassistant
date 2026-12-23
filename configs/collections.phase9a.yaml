@@ -1,0 +1,35 @@
+collections:
+  v2_doc2:
+    ibm_watsonx_docs_qa_corpus:
+      collection_name: techassist_v2_cand__ibm_watsonx_docs_qa_corpus__v2_0__voyage1024
+      config_path: configs/v2_doc2.yaml
+      config_sha256: 6ffd3131630838f925a4db8deeadee9c4030cd42216180a54101b496b9fa5a2f
+      dataset_version: v1.1
+      ingestion_profile: v1_2_fixed
+      retrieval_mode: hybrid_rrf
+      top_k: 8
+      expected_points: 5968
+      suite_id: watsonx_docs_qa_v1.1
+      benchmark_status: official_approved
+    ibm_redbooks_pdfs:
+      collection_name: techassist_v2_cand__ibm_redbooks_pdfs__v2_0__voyage1024
+      config_path: configs/v2_doc2.yaml
+      config_sha256: 6ffd3131630838f925a4db8deeadee9c4030cd42216180a54101b496b9fa5a2f
+      dataset_version: v1.1
+      ingestion_profile: v1_2_fixed
+      retrieval_mode: hybrid_rrf
+      top_k: 8
+      expected_points: 6383
+      suite_id: redbooks_eval_v1
+      benchmark_status: provisional_pending_human_review
+    nvidia_techqa_rag_eval_corpus:
+      collection_name: techassist_v2_cand__nvidia_techqa_rag_eval_corpus__v2_0__voyage1024
+      config_path: configs/v2_doc2.yaml
+      config_sha256: 6ffd3131630838f925a4db8deeadee9c4030cd42216180a54101b496b9fa5a2f
+      dataset_version: v1.1
+      ingestion_profile: v1_2_fixed
+      retrieval_mode: hybrid_rrf
+      top_k: 8
+      expected_points: 145159
+      suite_id: techqa_rag_eval_v1.1
+      benchmark_status: official_approved

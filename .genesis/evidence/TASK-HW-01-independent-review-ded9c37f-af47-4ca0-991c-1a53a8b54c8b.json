@@ -1,0 +1,13 @@
+{
+  "task": "TASK-HW-01",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "ded9c37f-af47-4ca0-991c-1a53a8b54c8b",
+  "human": "anubhav",
+  "reason": "Approved TASK-HW-01 independent-review based on reported hardware feasibility benchmarks, executable verification gates, and documented fallback decisions (adopting bge-small provisional baseline, Docling 10-page resumable batches with audit-gated selective OCR, hosted-only Langfuse if free-tier verified with local JSONL canonical telemetry, and versioned checkpoint keys).",
+  "observed_at": "2026-12-05T16:11:03.220Z",
+  "source_hash": "208806578812e78ddad9d938ec7f2d6ebc051591b99d589c6bf9758448f63ef5",
+  "config_hash": "81afa77c459a36aaaddbb271fab59470a15f0118bf12e4a0f8c2431239e57407",
+  "reviewed_proofs": "821ec6cdc9e2907f25c5df17b286b6866b777a2a29120f70d8556110d4347202",
+  "hash": "ed7ff4d7fe0dac6a073c7585ec5d5105b5725ceaf40afd62617951d5c3858fab"
+}

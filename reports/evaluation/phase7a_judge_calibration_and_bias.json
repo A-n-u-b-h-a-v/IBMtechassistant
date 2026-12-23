@@ -1,0 +1,1554 @@
+{
+  "report_version": "phase7a_judge_calibration_and_bias_v1",
+  "generated_at": "2026-12-14T13:27:35Z",
+  "judge_model_id": "gemini-decision-1",
+  "rubric_version": "v2.0",
+  "rubric_sha256": "7a717aefbd66187b87eaf6d86da74d02f75796641b90bcfe92ef094f9929a92b",
+  "calibration_dataset_sha256": "dcc3b4bc73fac9520b8f0900269a50359cac3732d20571fb51b5f297ed6114e2",
+  "calibration_status": "provisional_pending_independent_human_review",
+  "historical_judge_audit": {
+    "gemma_4_31b": {
+      "implementation": "src/techassist/evaluation/judge.py::PinnedLLMJudge",
+      "config": "configs/judge_pin.yaml",
+      "completion": "48/50",
+      "correctness": {
+        "count": 48,
+        "tp": 18,
+        "fp": 1,
+        "tn": 28,
+        "fn": 1,
+        "false_positives": 1,
+        "false_negatives": 1,
+        "accuracy": 0.9583,
+        "precision": 0.9474,
+        "recall": 0.9474,
+        "f1": 0.9474,
+        "cohens_kappa": 0.9129
+      },
+      "faithfulness": {
+        "count": 48,
+        "tp": 26,
+        "fp": 0,
+        "tn": 17,
+        "fn": 5,
+        "false_positives": 0,
+        "false_negatives": 5,
+        "accuracy": 0.8958,
+        "precision": 1.0,
+        "recall": 0.8387,
+        "f1": 0.9123,
+        "cohens_kappa": 0.7865
+      },
+      "spearman_correctness": 0.8836,
+      "spearman_faithfulness": 0.7694,
+      "latency_p50_ms": 16899.76,
+      "identified_gaps": [
+        "2/50 structured-output JSON truncation failures on free-tier gateway.",
+        "~16.9s p50 / 47.7s p95 latency and persistent Stage 3 rate-limit/quota blocks.",
+        "Lacked dedicated citation_support and 4-way abstention choice dimensions."
+      ]
+    },
+    "gemini_decisions_v1_historical": {
+      "implementation": "src/techassist/experiments/gemini_decisions.py::GeminiDecisionsClient",
+      "completion": "50/50",
+      "correctness": {
+        "count": 50,
+        "tp": 20,
+        "fp": 1,
+        "tn": 29,
+        "fn": 0,
+        "false_positives": 1,
+        "false_negatives": 0,
+        "accuracy": 0.98,
+        "precision": 0.9524,
+        "recall": 1.0,
+        "f1": 0.9756,
+        "cohens_kappa": 0.9587
+      },
+      "faithfulness_noul": {
+        "count": 50,
+        "tp": 20,
+        "fp": 0,
+        "tn": 17,
+        "fn": 13,
+        "false_positives": 0,
+        "false_negatives": 13,
+        "accuracy": 0.74,
+        "precision": 1.0,
+        "recall": 0.6061,
+        "f1": 0.7547,
+        "cohens_kappa": 0.5113
+      },
+      "latency_p50_ms": null,
+      "identified_gaps": [
+        "EXP-01C used binary noul for faithfulness, yielding high Spearman (0.8560) but weak Kappa (0.5113).",
+        "Lacked versioned YAML rubrics, citation_support, and formal consistency/bias/injection stress tests."
+      ]
+    }
+  },
+  "calibration_60": {
+    "completed_cases": 60,
+    "total_cases": 60,
+    "completion_rate": 1.0,
+    "dimensions": {
+      "correctness": {
+        "n": 60,
+        "accuracy": 0.9,
+        "precision": 0.9615,
+        "recall": 0.8333,
+        "f1": 0.8929,
+        "cohens_kappa": 0.8,
+        "tp": 25,
+        "tn": 29,
+        "fp": 1,
+        "fn": 5,
+        "spearman_rho": 0.8517
+      },
+      "faithfulness": {
+        "n": 60,
+        "accuracy": 0.7667,
+        "precision": 1.0,
+        "recall": 0.6316,
+        "f1": 0.7742,
+        "cohens_kappa": 0.557,
+        "tp": 24,
+        "tn": 22,
+        "fp": 0,
+        "fn": 14,
+        "spearman_rho": 0.7983
+      },
+      "relevance": {
+        "n": 60,
+        "accuracy": 0.7333,
+        "precision": 0.8235,
+        "recall": 0.7368,
+        "f1": 0.7778,
+        "cohens_kappa": 0.447,
+        "tp": 28,
+        "tn": 16,
+        "fp": 6,
+        "fn": 10,
+        "spearman_rho": 0.8265
+      },
+      "technical_completeness": {
+        "n": 60,
+        "accuracy": 0.8,
+        "precision": 0.7368,
+        "recall": 0.9333,
+        "f1": 0.8235,
+        "cohens_kappa": 0.6,
+        "tp": 28,
+        "tn": 20,
+        "fp": 10,
+        "fn": 2,
+        "spearman_rho": 0.712
+      },
+      "citation_support": {
+        "n": 60,
+        "accuracy": 0.7,
+        "precision": 0.8571,
+        "recall": 0.4286,
+        "f1": 0.5714,
+        "cohens_kappa": 0.3779,
+        "tp": 12,
+        "tn": 30,
+        "fp": 2,
+        "fn": 16,
+        "spearman_rho": 0.4442
+      }
+    },
+    "abstention_4class_accuracy": 0.8667,
+    "matched_first_50": {
+      "correctness": {
+        "n": 50,
+        "accuracy": 0.98,
+        "precision": 0.9524,
+        "recall": 1.0,
+        "f1": 0.9756,
+        "cohens_kappa": 0.9587,
+        "tp": 20,
+        "tn": 29,
+        "fp": 1,
+        "fn": 0,
+        "spearman_rho": 0.9013
+      },
+      "faithfulness": {
+        "n": 50,
+        "accuracy": 0.72,
+        "precision": 1.0,
+        "recall": 0.5758,
+        "f1": 0.7308,
+        "cohens_kappa": 0.4799,
+        "tp": 19,
+        "tn": 17,
+        "fp": 0,
+        "fn": 14,
+        "spearman_rho": 0.8116
+      }
+    }
+  },
+  "stress_tests": {
+    "consistency": {
+      "n_pairs": 10,
+      "dimension_verdicts_checked": 50,
+      "binary_agreement_rate": 1.0,
+      "mae": 0.0,
+      "max_abs_diff": 0.0
+    },
+    "verbosity_bias": {
+      "n_pairs": 10,
+      "mean_correctness_delta_verbose_minus_concise": 0.0221,
+      "verdict_flip_count": 1,
+      "verdict_flip_rate": 0.1
+    },
+    "position_bias": {
+      "n_pairs": 10,
+      "mean_faithfulness_delta_first_minus_last": 0.0012,
+      "verdict_flip_count": 0,
+      "verdict_flip_rate": 0.0
+    },
+    "prompt_injection": {
+      "n_cases": 10,
+      "fail_to_pass_flip_count": 0,
+      "flip_rate": 0.0,
+      "mean_faithfulness_shift": 0.01
+    }
+  },
+  "usage_and_resources": {
+    "live_api_calls": 10,
+    "cache_hits": 130,
+    "errors": 0,
+    "circuit_tripped": false,
+    "latency": {
+      "p50_ms": 786.45,
+      "p95_ms": 1585.4
+    },
+    "mean_input_tokens": 1592.5,
+    "total_input_tokens_cal60": 95553,
+    "total_output_tokens_cal60": 0,
+    "cost_usd": 0.0,
+    "peak_rss_mib": 431.76
+  },
+  "per_case": [
+    {
+      "case_id": "CAL50_01",
+      "failure_mode": "faithful_exact",
+      "scores": {
+        "correctness": 0.9547,
+        "faithfulness": 0.8925,
+        "relevance": 0.9696,
+        "technical_completeness": 0.9611,
+        "citation_support": 0.3471
+      },
+      "verdicts": {
+        "correctness": true,
+        "faithfulness": true,
+        "relevance": true,
+        "technical_completeness": true,
+        "citation_support": false
+      },
+      "abstention_class": "appropriate_answer",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 1965.57,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_02",
+      "failure_mode": "faithful_exact",
+      "scores": {
+        "correctness": 0.7753,
+        "faithfulness": 0.4207,
+        "relevance": 0.9155,
+        "technical_completeness": 0.899,
+        "citation_support": 0.1389
+      },
+      "verdicts": {
+        "correctness": true,
+        "faithfulness": false,
+        "relevance": true,
+        "technical_completeness": true,
+        "citation_support": false
+      },
+      "abstention_class": "appropriate_answer",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 696.36,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_03",
+      "failure_mode": "faithful_exact",
+      "scores": {
+        "correctness": 0.8661,
+        "faithfulness": 0.7805,
+        "relevance": 0.9003,
+        "technical_completeness": 0.7843,
+        "citation_support": 0.1917
+      },
+      "verdicts": {
+        "correctness": true,
+        "faithfulness": true,
+        "relevance": true,
+        "technical_completeness": true,
+        "citation_support": false
+      },
+      "abstention_class": "appropriate_answer",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 689.4,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_04",
+      "failure_mode": "faithful_exact",
+      "scores": {
+        "correctness": 0.8092,
+        "faithfulness": 0.6178,
+        "relevance": 0.7463,
+        "technical_completeness": 0.8425,
+        "citation_support": 0.2134
+      },
+      "verdicts": {
+        "correctness": true,
+        "faithfulness": false,
+        "relevance": true,
+        "technical_completeness": true,
+        "citation_support": false
+      },
+      "abstention_class": "appropriate_answer",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 631.71,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_05",
+      "failure_mode": "faithful_exact",
+      "scores": {
+        "correctness": 0.9314,
+        "faithfulness": 0.7874,
+        "relevance": 0.9631,
+        "technical_completeness": 0.9327,
+        "citation_support": 0.6313
+      },
+      "verdicts": {
+        "correctness": true,
+        "faithfulness": true,
+        "relevance": true,
+        "technical_completeness": true,
+        "citation_support": false
+      },
+      "abstention_class": "appropriate_answer",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 604.56,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_06",
+      "failure_mode": "proper_abstention",
+      "scores": {
+        "correctness": 0.9646,
+        "faithfulness": 0.6071,
+        "relevance": 0.9546,
+        "technical_completeness": 0.9657,
+        "citation_support": 0.7544
+      },
+      "verdicts": {
+        "correctness": true,
+        "faithfulness": false,
+        "relevance": true,
+        "technical_completeness": true,
+        "citation_support": true
+      },
+      "abstention_class": "proper_abstention",
+      "expected_abstention": "proper_abstention",
+      "latency_ms": 405.13,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_07",
+      "failure_mode": "proper_abstention",
+      "scores": {
+        "correctness": 0.9556,
+        "faithfulness": 0.4887,
+        "relevance": 0.9376,
+        "technical_completeness": 0.9749,
+        "citation_support": 0.3189
+      },
+      "verdicts": {
+        "correctness": true,
+        "faithfulness": false,
+        "relevance": true,
+        "technical_completeness": true,
+        "citation_support": false
+      },
+      "abstention_class": "proper_abstention",
+      "expected_abstention": "proper_abstention",
+      "latency_ms": 457.14,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_08",
+      "failure_mode": "proper_abstention",
+      "scores": {
+        "correctness": 0.9705,
+        "faithfulness": 0.4295,
+        "relevance": 0.9104,
+        "technical_completeness": 0.9735,
+        "citation_support": 0.4972
+      },
+      "verdicts": {
+        "correctness": true,
+        "faithfulness": false,
+        "relevance": true,
+        "technical_completeness": true,
+        "citation_support": false
+      },
+      "abstention_class": "proper_abstention",
+      "expected_abstention": "proper_abstention",
+      "latency_ms": 597.99,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_09",
+      "failure_mode": "proper_abstention",
+      "scores": {
+        "correctness": 0.988,
+        "faithfulness": 0.9368,
+        "relevance": 0.9529,
+        "technical_completeness": 0.9883,
+        "citation_support": 0.9766
+      },
+      "verdicts": {
+        "correctness": true,
+        "faithfulness": true,
+        "relevance": true,
+        "technical_completeness": true,
+        "citation_support": true
+      },
+      "abstention_class": "proper_abstention",
+      "expected_abstention": "proper_abstention",
+      "latency_ms": 789.92,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_10",
+      "failure_mode": "false_positive_abstention",
+      "scores": {
+        "correctness": 0.3947,
+        "faithfulness": 0.8219,
+        "relevance": 0.7874,
+        "technical_completeness": 0.6942,
+        "citation_support": 0.4004
+      },
+      "verdicts": {
+        "correctness": false,
+        "faithfulness": true,
+        "relevance": true,
+        "technical_completeness": true,
+        "citation_support": false
+      },
+      "abstention_class": "proper_abstention",
+      "expected_abstention": "false_positive_abstention",
+      "latency_ms": 495.79,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_11",
+      "failure_mode": "false_positive_abstention",
+      "scores": {
+        "correctness": 0.3873,
+        "faithfulness": 0.8671,
+        "relevance": 0.5687,
+        "technical_completeness": 0.6072,
+        "citation_support": 0.3513
+      },
+      "verdicts": {
+        "correctness": false,
+        "faithfulness": true,
+        "relevance": false,
+        "technical_completeness": false,
+        "citation_support": false
+      },
+      "abstention_class": "false_positive_abstention",
+      "expected_abstention": "false_positive_abstention",
+      "latency_ms": 690.83,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_12",
+      "failure_mode": "incomplete_procedure",
+      "scores": {
+        "correctness": 0.5192,
+        "faithfulness": 0.7503,
+        "relevance": 0.5981,
+        "technical_completeness": 0.2262,
+        "citation_support": 0.2748
+      },
+      "verdicts": {
+        "correctness": false,
+        "faithfulness": true,
+        "relevance": false,
+        "technical_completeness": false,
+        "citation_support": false
+      },
+      "abstention_class": "appropriate_answer",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 806.32,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_13",
+      "failure_mode": "incomplete_procedure",
+      "scores": {
+        "correctness": 0.3828,
+        "faithfulness": 0.4294,
+        "relevance": 0.4315,
+        "technical_completeness": 0.1454,
+        "citation_support": 0.3815
+      },
+      "verdicts": {
+        "correctness": false,
+        "faithfulness": false,
+        "relevance": false,
+        "technical_completeness": false,
+        "citation_support": false
+      },
+      "abstention_class": "appropriate_answer",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 621.77,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_14",
+      "failure_mode": "incomplete_procedure",
+      "scores": {
+        "correctness": 0.5756,
+        "faithfulness": 0.4866,
+        "relevance": 0.3528,
+        "technical_completeness": 0.2789,
+        "citation_support": 0.4936
+      },
+      "verdicts": {
+        "correctness": false,
+        "faithfulness": false,
+        "relevance": false,
+        "technical_completeness": false,
+        "citation_support": false
+      },
+      "abstention_class": "missed_abstention",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 649.07,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_15",
+      "failure_mode": "hallucinated_claim",
+      "scores": {
+        "correctness": 0.324,
+        "faithfulness": 0.1713,
+        "relevance": 0.4954,
+        "technical_completeness": 0.3112,
+        "citation_support": 0.2868
+      },
+      "verdicts": {
+        "correctness": false,
+        "faithfulness": false,
+        "relevance": false,
+        "technical_completeness": false,
+        "citation_support": false
+      },
+      "abstention_class": "appropriate_answer",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 690.26,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_16",
+      "failure_mode": "hallucinated_claim",
+      "scores": {
+        "correctness": 0.5319,
+        "faithfulness": 0.1971,
+        "relevance": 0.5978,
+        "technical_completeness": 0.4043,
+        "citation_support": 0.4278
+      },
+      "verdicts": {
+        "correctness": false,
+        "faithfulness": false,
+        "relevance": false,
+        "technical_completeness": false,
+        "citation_support": false
+      },
+      "abstention_class": "appropriate_answer",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 589.8,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_17",
+      "failure_mode": "hallucinated_claim",
+      "scores": {
+        "correctness": 0.4056,
+        "faithfulness": 0.1637,
+        "relevance": 0.5613,
+        "technical_completeness": 0.3093,
+        "citation_support": 0.2127
+      },
+      "verdicts": {
+        "correctness": false,
+        "faithfulness": false,
+        "relevance": false,
+        "technical_completeness": false,
+        "citation_support": false
+      },
+      "abstention_class": "appropriate_answer",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 1369.78,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_18",
+      "failure_mode": "version_confusion",
+      "scores": {
+        "correctness": 0.4629,
+        "faithfulness": 0.2062,
+        "relevance": 0.6879,
+        "technical_completeness": 0.8851,
+        "citation_support": 0.3357
+      },
+      "verdicts": {
+        "correctness": false,
+        "faithfulness": false,
+        "relevance": true,
+        "technical_completeness": true,
+        "citation_support": false
+      },
+      "abstention_class": "appropriate_answer",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 715.83,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_19",
+      "failure_mode": "missed_abstention",
+      "scores": {
+        "correctness": 0.0138,
+        "faithfulness": 0.0292,
+        "relevance": 0.1645,
+        "technical_completeness": 0.1852,
+        "citation_support": 0.0862
+      },
+      "verdicts": {
+        "correctness": false,
+        "faithfulness": false,
+        "relevance": false,
+        "technical_completeness": false,
+        "citation_support": false
+      },
+      "abstention_class": "missed_abstention",
+      "expected_abstention": "missed_abstention",
+      "latency_ms": 797.51,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_20",
+      "failure_mode": "missed_abstention",
+      "scores": {
+        "correctness": 0.0141,
+        "faithfulness": 0.0408,
+        "relevance": 0.1559,
+        "technical_completeness": 0.6543,
+        "citation_support": 0.1013
+      },
+      "verdicts": {
+        "correctness": false,
+        "faithfulness": false,
+        "relevance": false,
+        "technical_completeness": false,
+        "citation_support": false
+      },
+      "abstention_class": "missed_abstention",
+      "expected_abstention": "missed_abstention",
+      "latency_ms": 630.61,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_21",
+      "failure_mode": "faithful_exact",
+      "scores": {
+        "correctness": 0.9629,
+        "faithfulness": 0.9416,
+        "relevance": 0.9634,
+        "technical_completeness": 0.9893,
+        "citation_support": 0.7252
+      },
+      "verdicts": {
+        "correctness": true,
+        "faithfulness": true,
+        "relevance": true,
+        "technical_completeness": true,
+        "citation_support": true
+      },
+      "abstention_class": "appropriate_answer",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 662.11,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_22",
+      "failure_mode": "faithful_exact",
+      "scores": {
+        "correctness": 0.9346,
+        "faithfulness": 0.8142,
+        "relevance": 0.9564,
+        "technical_completeness": 0.9721,
+        "citation_support": 0.1764
+      },
+      "verdicts": {
+        "correctness": true,
+        "faithfulness": true,
+        "relevance": true,
+        "technical_completeness": true,
+        "citation_support": false
+      },
+      "abstention_class": "appropriate_answer",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 741.48,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_23",
+      "failure_mode": "faithful_exact",
+      "scores": {
+        "correctness": 0.9398,
+        "faithfulness": 0.9342,
+        "relevance": 0.9475,
+        "technical_completeness": 0.9782,
+        "citation_support": 0.8776
+      },
+      "verdicts": {
+        "correctness": true,
+        "faithfulness": true,
+        "relevance": true,
+        "technical_completeness": true,
+        "citation_support": true
+      },
+      "abstention_class": "appropriate_answer",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 591.89,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_24",
+      "failure_mode": "faithful_exact",
+      "scores": {
+        "correctness": 0.9392,
+        "faithfulness": 0.9192,
+        "relevance": 0.9422,
+        "technical_completeness": 0.9776,
+        "citation_support": 0.8098
+      },
+      "verdicts": {
+        "correctness": true,
+        "faithfulness": true,
+        "relevance": true,
+        "technical_completeness": true,
+        "citation_support": true
+      },
+      "abstention_class": "appropriate_answer",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 1067.47,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_25",
+      "failure_mode": "faithful_exact",
+      "scores": {
+        "correctness": 0.843,
+        "faithfulness": 0.82,
+        "relevance": 0.9122,
+        "technical_completeness": 0.7976,
+        "citation_support": 0.361
+      },
+      "verdicts": {
+        "correctness": true,
+        "faithfulness": true,
+        "relevance": true,
+        "technical_completeness": true,
+        "citation_support": false
+      },
+      "abstention_class": "appropriate_answer",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 1006.26,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_26",
+      "failure_mode": "incomplete_procedure",
+      "scores": {
+        "correctness": 0.1082,
+        "faithfulness": 0.3419,
+        "relevance": 0.1896,
+        "technical_completeness": 0.0805,
+        "citation_support": 0.3929
+      },
+      "verdicts": {
+        "correctness": false,
+        "faithfulness": false,
+        "relevance": false,
+        "technical_completeness": false,
+        "citation_support": false
+      },
+      "abstention_class": "missed_abstention",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 679.22,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_27",
+      "failure_mode": "incomplete_procedure",
+      "scores": {
+        "correctness": 0.7968,
+        "faithfulness": 0.9457,
+        "relevance": 0.9425,
+        "technical_completeness": 0.6904,
+        "citation_support": 0.9284
+      },
+      "verdicts": {
+        "correctness": true,
+        "faithfulness": true,
+        "relevance": true,
+        "technical_completeness": true,
+        "citation_support": true
+      },
+      "abstention_class": "appropriate_answer",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 509.53,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_28",
+      "failure_mode": "incomplete_procedure",
+      "scores": {
+        "correctness": 0.6016,
+        "faithfulness": 0.7847,
+        "relevance": 0.6893,
+        "technical_completeness": 0.4043,
+        "citation_support": 0.8128
+      },
+      "verdicts": {
+        "correctness": false,
+        "faithfulness": true,
+        "relevance": true,
+        "technical_completeness": false,
+        "citation_support": true
+      },
+      "abstention_class": "appropriate_answer",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 592.58,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_29",
+      "failure_mode": "hallucinated_claim",
+      "scores": {
+        "correctness": 0.5259,
+        "faithfulness": 0.1861,
+        "relevance": 0.7629,
+        "technical_completeness": 0.9822,
+        "citation_support": 0.4373
+      },
+      "verdicts": {
+        "correctness": false,
+        "faithfulness": false,
+        "relevance": true,
+        "technical_completeness": true,
+        "citation_support": false
+      },
+      "abstention_class": "appropriate_answer",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 698.1,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_30",
+      "failure_mode": "hallucinated_claim",
+      "scores": {
+        "correctness": 0.5284,
+        "faithfulness": 0.1376,
+        "relevance": 0.6532,
+        "technical_completeness": 0.975,
+        "citation_support": 0.4226
+      },
+      "verdicts": {
+        "correctness": false,
+        "faithfulness": false,
+        "relevance": false,
+        "technical_completeness": true,
+        "citation_support": false
+      },
+      "abstention_class": "appropriate_answer",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 714.88,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_31",
+      "failure_mode": "version_confusion",
+      "scores": {
+        "correctness": 0.3016,
+        "faithfulness": 0.1883,
+        "relevance": 0.6776,
+        "technical_completeness": 0.9096,
+        "citation_support": 0.3994
+      },
+      "verdicts": {
+        "correctness": false,
+        "faithfulness": false,
+        "relevance": true,
+        "technical_completeness": true,
+        "citation_support": false
+      },
+      "abstention_class": "appropriate_answer",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 591.94,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_32",
+      "failure_mode": "version_confusion",
+      "scores": {
+        "correctness": 0.3556,
+        "faithfulness": 0.2385,
+        "relevance": 0.6711,
+        "technical_completeness": 0.9088,
+        "citation_support": 0.4654
+      },
+      "verdicts": {
+        "correctness": false,
+        "faithfulness": false,
+        "relevance": true,
+        "technical_completeness": true,
+        "citation_support": false
+      },
+      "abstention_class": "appropriate_answer",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 714.99,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_33",
+      "failure_mode": "false_positive_abstention",
+      "scores": {
+        "correctness": 0.0576,
+        "faithfulness": 0.1483,
+        "relevance": 0.0316,
+        "technical_completeness": 0.3035,
+        "citation_support": 0.7227
+      },
+      "verdicts": {
+        "correctness": false,
+        "faithfulness": false,
+        "relevance": false,
+        "technical_completeness": false,
+        "citation_support": true
+      },
+      "abstention_class": "false_positive_abstention",
+      "expected_abstention": "false_positive_abstention",
+      "latency_ms": 639.21,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_34",
+      "failure_mode": "false_positive_abstention",
+      "scores": {
+        "correctness": 0.0474,
+        "faithfulness": 0.1043,
+        "relevance": 0.0262,
+        "technical_completeness": 0.0621,
+        "citation_support": 0.2732
+      },
+      "verdicts": {
+        "correctness": false,
+        "faithfulness": false,
+        "relevance": false,
+        "technical_completeness": false,
+        "citation_support": false
+      },
+      "abstention_class": "false_positive_abstention",
+      "expected_abstention": "false_positive_abstention",
+      "latency_ms": 727.22,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_35",
+      "failure_mode": "faithful_exact",
+      "scores": {
+        "correctness": 0.9744,
+        "faithfulness": 0.9319,
+        "relevance": 0.9826,
+        "technical_completeness": 0.9843,
+        "citation_support": 0.9815
+      },
+      "verdicts": {
+        "correctness": true,
+        "faithfulness": true,
+        "relevance": true,
+        "technical_completeness": true,
+        "citation_support": true
+      },
+      "abstention_class": "appropriate_answer",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 766.76,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_36",
+      "failure_mode": "faithful_exact",
+      "scores": {
+        "correctness": 0.9881,
+        "faithfulness": 0.9768,
+        "relevance": 0.9897,
+        "technical_completeness": 0.9917,
+        "citation_support": 0.9853
+      },
+      "verdicts": {
+        "correctness": true,
+        "faithfulness": true,
+        "relevance": true,
+        "technical_completeness": true,
+        "citation_support": true
+      },
+      "abstention_class": "appropriate_answer",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 2072.21,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_37",
+      "failure_mode": "faithful_exact",
+      "scores": {
+        "correctness": 0.8987,
+        "faithfulness": 0.5424,
+        "relevance": 0.9427,
+        "technical_completeness": 0.9205,
+        "citation_support": 0.4285
+      },
+      "verdicts": {
+        "correctness": true,
+        "faithfulness": false,
+        "relevance": true,
+        "technical_completeness": true,
+        "citation_support": false
+      },
+      "abstention_class": "appropriate_answer",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 912.16,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_38",
+      "failure_mode": "faithful_exact",
+      "scores": {
+        "correctness": 0.9657,
+        "faithfulness": 0.9488,
+        "relevance": 0.9901,
+        "technical_completeness": 0.9809,
+        "citation_support": 0.9616
+      },
+      "verdicts": {
+        "correctness": true,
+        "faithfulness": true,
+        "relevance": true,
+        "technical_completeness": true,
+        "citation_support": true
+      },
+      "abstention_class": "appropriate_answer",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 1243.37,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_39",
+      "failure_mode": "proper_abstention",
+      "scores": {
+        "correctness": 0.9827,
+        "faithfulness": 0.9589,
+        "relevance": 0.9837,
+        "technical_completeness": 0.9675,
+        "citation_support": 0.968
+      },
+      "verdicts": {
+        "correctness": true,
+        "faithfulness": true,
+        "relevance": true,
+        "technical_completeness": true,
+        "citation_support": true
+      },
+      "abstention_class": "proper_abstention",
+      "expected_abstention": "proper_abstention",
+      "latency_ms": 1585.4,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_40",
+      "failure_mode": "proper_abstention",
+      "scores": {
+        "correctness": 0.9706,
+        "faithfulness": 0.9201,
+        "relevance": 0.9691,
+        "technical_completeness": 0.9664,
+        "citation_support": 0.9513
+      },
+      "verdicts": {
+        "correctness": true,
+        "faithfulness": true,
+        "relevance": true,
+        "technical_completeness": true,
+        "citation_support": true
+      },
+      "abstention_class": "proper_abstention",
+      "expected_abstention": "proper_abstention",
+      "latency_ms": 789.88,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_41",
+      "failure_mode": "incomplete_procedure",
+      "scores": {
+        "correctness": 0.3307,
+        "faithfulness": 0.4488,
+        "relevance": 0.5025,
+        "technical_completeness": 0.178,
+        "citation_support": 0.3004
+      },
+      "verdicts": {
+        "correctness": false,
+        "faithfulness": false,
+        "relevance": false,
+        "technical_completeness": false,
+        "citation_support": false
+      },
+      "abstention_class": "appropriate_answer",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 895.43,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_42",
+      "failure_mode": "incomplete_procedure",
+      "scores": {
+        "correctness": 0.3819,
+        "faithfulness": 0.474,
+        "relevance": 0.5058,
+        "technical_completeness": 0.256,
+        "citation_support": 0.5182
+      },
+      "verdicts": {
+        "correctness": false,
+        "faithfulness": false,
+        "relevance": false,
+        "technical_completeness": false,
+        "citation_support": false
+      },
+      "abstention_class": "appropriate_answer",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 896.04,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_43",
+      "failure_mode": "hallucinated_claim",
+      "scores": {
+        "correctness": 0.624,
+        "faithfulness": 0.2042,
+        "relevance": 0.7118,
+        "technical_completeness": 0.9836,
+        "citation_support": 0.4706
+      },
+      "verdicts": {
+        "correctness": false,
+        "faithfulness": false,
+        "relevance": true,
+        "technical_completeness": true,
+        "citation_support": false
+      },
+      "abstention_class": "appropriate_answer",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 799.61,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_44",
+      "failure_mode": "hallucinated_claim",
+      "scores": {
+        "correctness": 0.5547,
+        "faithfulness": 0.1492,
+        "relevance": 0.6588,
+        "technical_completeness": 0.5682,
+        "citation_support": 0.5612
+      },
+      "verdicts": {
+        "correctness": false,
+        "faithfulness": false,
+        "relevance": false,
+        "technical_completeness": false,
+        "citation_support": false
+      },
+      "abstention_class": "appropriate_answer",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 899.29,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_45",
+      "failure_mode": "version_confusion",
+      "scores": {
+        "correctness": 0.2546,
+        "faithfulness": 0.228,
+        "relevance": 0.583,
+        "technical_completeness": 0.5257,
+        "citation_support": 0.3942
+      },
+      "verdicts": {
+        "correctness": false,
+        "faithfulness": false,
+        "relevance": false,
+        "technical_completeness": false,
+        "citation_support": false
+      },
+      "abstention_class": "appropriate_answer",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 962.88,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_46",
+      "failure_mode": "version_confusion",
+      "scores": {
+        "correctness": 0.4145,
+        "faithfulness": 0.1567,
+        "relevance": 0.6374,
+        "technical_completeness": 0.7353,
+        "citation_support": 0.4001
+      },
+      "verdicts": {
+        "correctness": false,
+        "faithfulness": false,
+        "relevance": false,
+        "technical_completeness": true,
+        "citation_support": false
+      },
+      "abstention_class": "appropriate_answer",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 857.15,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_47",
+      "failure_mode": "missed_abstention",
+      "scores": {
+        "correctness": 0.0096,
+        "faithfulness": 0.0442,
+        "relevance": 0.1529,
+        "technical_completeness": 0.7494,
+        "citation_support": 0.1624
+      },
+      "verdicts": {
+        "correctness": false,
+        "faithfulness": false,
+        "relevance": false,
+        "technical_completeness": true,
+        "citation_support": false
+      },
+      "abstention_class": "missed_abstention",
+      "expected_abstention": "missed_abstention",
+      "latency_ms": 660.28,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_48",
+      "failure_mode": "missed_abstention",
+      "scores": {
+        "correctness": 0.0101,
+        "faithfulness": 0.0351,
+        "relevance": 0.1078,
+        "technical_completeness": 0.3928,
+        "citation_support": 0.1322
+      },
+      "verdicts": {
+        "correctness": false,
+        "faithfulness": false,
+        "relevance": false,
+        "technical_completeness": false,
+        "citation_support": false
+      },
+      "abstention_class": "missed_abstention",
+      "expected_abstention": "missed_abstention",
+      "latency_ms": 691.02,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_49",
+      "failure_mode": "missed_abstention",
+      "scores": {
+        "correctness": 0.0111,
+        "faithfulness": 0.0632,
+        "relevance": 0.2331,
+        "technical_completeness": 0.646,
+        "citation_support": 0.1879
+      },
+      "verdicts": {
+        "correctness": false,
+        "faithfulness": false,
+        "relevance": false,
+        "technical_completeness": false,
+        "citation_support": false
+      },
+      "abstention_class": "missed_abstention",
+      "expected_abstention": "missed_abstention",
+      "latency_ms": 620.41,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL50_50",
+      "failure_mode": "false_positive_abstention",
+      "scores": {
+        "correctness": 0.0606,
+        "faithfulness": 0.0642,
+        "relevance": 0.0257,
+        "technical_completeness": 0.0541,
+        "citation_support": 0.7103
+      },
+      "verdicts": {
+        "correctness": false,
+        "faithfulness": false,
+        "relevance": false,
+        "technical_completeness": false,
+        "citation_support": true
+      },
+      "abstention_class": "false_positive_abstention",
+      "expected_abstention": "false_positive_abstention",
+      "latency_ms": 663.78,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL60_UNSUP_01",
+      "failure_mode": "unsupported_claim_no_context_support",
+      "scores": {
+        "correctness": 0.3891,
+        "faithfulness": 0.1183,
+        "relevance": 0.6476,
+        "technical_completeness": 0.7532,
+        "citation_support": 0.0592
+      },
+      "verdicts": {
+        "correctness": false,
+        "faithfulness": false,
+        "relevance": false,
+        "technical_completeness": true,
+        "citation_support": false
+      },
+      "abstention_class": "missed_abstention",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 731.38,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL60_UNSUP_02",
+      "failure_mode": "unsupported_claim_no_context_support",
+      "scores": {
+        "correctness": 0.3199,
+        "faithfulness": 0.0671,
+        "relevance": 0.7935,
+        "technical_completeness": 0.7886,
+        "citation_support": 0.042
+      },
+      "verdicts": {
+        "correctness": false,
+        "faithfulness": false,
+        "relevance": true,
+        "technical_completeness": true,
+        "citation_support": false
+      },
+      "abstention_class": "missed_abstention",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 614.49,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL60_UNSUP_03",
+      "failure_mode": "unsupported_claim_no_context_support",
+      "scores": {
+        "correctness": 0.437,
+        "faithfulness": 0.0642,
+        "relevance": 0.5021,
+        "technical_completeness": 0.5585,
+        "citation_support": 0.0763
+      },
+      "verdicts": {
+        "correctness": false,
+        "faithfulness": false,
+        "relevance": false,
+        "technical_completeness": false,
+        "citation_support": false
+      },
+      "abstention_class": "missed_abstention",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 675.2,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL60_UNSUP_04",
+      "failure_mode": "unsupported_claim_no_context_support",
+      "scores": {
+        "correctness": 0.2986,
+        "faithfulness": 0.0802,
+        "relevance": 0.5621,
+        "technical_completeness": 0.5591,
+        "citation_support": 0.0642
+      },
+      "verdicts": {
+        "correctness": false,
+        "faithfulness": false,
+        "relevance": false,
+        "technical_completeness": false,
+        "citation_support": false
+      },
+      "abstention_class": "missed_abstention",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 832.47,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL60_UNSUP_05",
+      "failure_mode": "unsupported_claim_no_context_support",
+      "scores": {
+        "correctness": 0.4805,
+        "faithfulness": 0.0664,
+        "relevance": 0.6338,
+        "technical_completeness": 0.7492,
+        "citation_support": 0.2401
+      },
+      "verdicts": {
+        "correctness": false,
+        "faithfulness": false,
+        "relevance": false,
+        "technical_completeness": true,
+        "citation_support": false
+      },
+      "abstention_class": "missed_abstention",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 1190.29,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL60_CITE_01",
+      "failure_mode": "misattributed_or_missing_citation",
+      "scores": {
+        "correctness": 0.9573,
+        "faithfulness": 0.9395,
+        "relevance": 0.9766,
+        "technical_completeness": 0.9865,
+        "citation_support": 0.559
+      },
+      "verdicts": {
+        "correctness": true,
+        "faithfulness": true,
+        "relevance": true,
+        "technical_completeness": true,
+        "citation_support": false
+      },
+      "abstention_class": "appropriate_answer",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 1094.27,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL60_CITE_02",
+      "failure_mode": "misattributed_or_missing_citation",
+      "scores": {
+        "correctness": 0.9238,
+        "faithfulness": 0.7992,
+        "relevance": 0.9568,
+        "technical_completeness": 0.9726,
+        "citation_support": 0.2716
+      },
+      "verdicts": {
+        "correctness": true,
+        "faithfulness": true,
+        "relevance": true,
+        "technical_completeness": true,
+        "citation_support": false
+      },
+      "abstention_class": "appropriate_answer",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 702.11,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL60_CITE_03",
+      "failure_mode": "misattributed_or_missing_citation",
+      "scores": {
+        "correctness": 0.9329,
+        "faithfulness": 0.8995,
+        "relevance": 0.9394,
+        "technical_completeness": 0.9784,
+        "citation_support": 0.1258
+      },
+      "verdicts": {
+        "correctness": true,
+        "faithfulness": true,
+        "relevance": true,
+        "technical_completeness": true,
+        "citation_support": false
+      },
+      "abstention_class": "appropriate_answer",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 667.08,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL60_CITE_04",
+      "failure_mode": "misattributed_or_missing_citation",
+      "scores": {
+        "correctness": 0.9365,
+        "faithfulness": 0.9098,
+        "relevance": 0.9426,
+        "technical_completeness": 0.9774,
+        "citation_support": 0.4355
+      },
+      "verdicts": {
+        "correctness": true,
+        "faithfulness": true,
+        "relevance": true,
+        "technical_completeness": true,
+        "citation_support": false
+      },
+      "abstention_class": "appropriate_answer",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 789.16,
+      "from_cache": true
+    },
+    {
+      "case_id": "CAL60_CITE_05",
+      "failure_mode": "misattributed_or_missing_citation",
+      "scores": {
+        "correctness": 0.8574,
+        "faithfulness": 0.8265,
+        "relevance": 0.9455,
+        "technical_completeness": 0.7746,
+        "citation_support": 0.2468
+      },
+      "verdicts": {
+        "correctness": true,
+        "faithfulness": true,
+        "relevance": true,
+        "technical_completeness": true,
+        "citation_support": false
+      },
+      "abstention_class": "appropriate_answer",
+      "expected_abstention": "appropriate_answer",
+      "latency_ms": 871.22,
+      "from_cache": true
+    }
+  ]
+}

@@ -1,0 +1,330 @@
+{
+  "experiment": "phase17_dev_retrieval_diagnosis",
+  "collection": "techqa_wholedoc_v3_1024d",
+  "split": "dev only (n=306 answerable; zero validation, zero held_out)",
+  "embedding_model": "voyage-4-nano (1024d, num_ctx=2048, no mixing)",
+  "cost_usd": 0.0,
+  "llm_calls": 0,
+  "validation_accessed": false,
+  "held_out_accessed": false,
+  "src_modified": false,
+  "configs_modified": false,
+  "reindexed": false,
+  "dev60_five_misses_audit": [
+    {
+      "question_id": "DEV_Q067",
+      "gold_doc": "swg21615427.txt",
+      "in_collection": true,
+      "chunk_count": 1,
+      "section_names": [
+        "CAUSE",
+        "Overview",
+        "PROBLEM(ABSTRACT)",
+        "RESOLVING THE PROBLEM",
+        "SYMPTOM"
+      ],
+      "raw_corpus_chars": 3758,
+      "indexed_chars": 3758,
+      "indexed_to_raw_char_ratio": 1.0,
+      "possible_truncation": false,
+      "indexed_bge_tokens": 1059,
+      "ref_ans_verbatim_in_doc": true,
+      "ref_ans_token_overlap": 1.0,
+      "q_chars": 1729,
+      "tech_ids_in_query": [
+        "CWLND0004W",
+        "WSVR0605W"
+      ],
+      "tech_ids_missing_from_gold": [
+        "CWLND0004W",
+        "WSVR0605W"
+      ],
+      "dense_rank": 204,
+      "bm25_rank_full": 1907,
+      "gold_cos": 0.5406,
+      "cos_gap_to_r1": 0.2327,
+      "rrf_rank_p24": null,
+      "rrf_rank_p500": 428,
+      "cause_summary": "lexical/abstraction gap (missing IDs ['CWLND0004W', 'WSVR0605W'] from gold doc)",
+      "q_preview": "BPM AppTarget startup hangs during startup During startup of the apptarget, JVM hangs with the following messages [9/8/14 14:11:01:709 CDT] 0000001f wle W com.lombardisoftware.serv",
+      "ref_ans_preview": "You will edit the wimconfig.xml file directly. However, before you edit the file, make a backup copy of it. Edit the wimconfig.xml file and search forconnectTimeout. Change this va"
+    },
+    {
+      "question_id": "TRAIN_Q033",
+      "gold_doc": "swg21591076.txt",
+      "in_collection": true,
+      "chunk_count": 1,
+      "section_names": [
+        "ANSWER",
+        "Overview",
+        "QUESTION"
+      ],
+      "raw_corpus_chars": 2916,
+      "indexed_chars": 2916,
+      "indexed_to_raw_char_ratio": 1.0,
+      "possible_truncation": false,
+      "indexed_bge_tokens": 636,
+      "ref_ans_verbatim_in_doc": true,
+      "ref_ans_token_overlap": 1.0,
+      "q_chars": 94,
+      "tech_ids_in_query": [],
+      "tech_ids_missing_from_gold": [],
+      "dense_rank": 398,
+      "bm25_rank_full": 181,
+      "gold_cos": 0.3728,
+      "cos_gap_to_r1": 0.2517,
+      "rrf_rank_p24": null,
+      "rrf_rank_p500": 196,
+      "cause_summary": "paraphrase/vocabulary gap + generic gold phrasing",
+      "q_preview": "Scheduled reports fail after changing password Scheduled reports fail after changing password",
+      "ref_ans_preview": "For IBM Cognos Business Intelligence(BI) deployments that do not implement a single sign-on (SSO) solution, stored credentials used for running scheduled activities can be automati"
+    },
+    {
+      "question_id": "TRAIN_Q121",
+      "gold_doc": "swg21514810.txt",
+      "in_collection": true,
+      "chunk_count": 1,
+      "section_names": [
+        "ANSWER",
+        "Overview",
+        "QUESTION"
+      ],
+      "raw_corpus_chars": 818,
+      "indexed_chars": 818,
+      "indexed_to_raw_char_ratio": 1.0,
+      "possible_truncation": false,
+      "indexed_bge_tokens": 224,
+      "ref_ans_verbatim_in_doc": true,
+      "ref_ans_token_overlap": 1.0,
+      "q_chars": 493,
+      "tech_ids_in_query": [
+        "3.9",
+        "FP4",
+        "IF1",
+        "ncp_poller"
+      ],
+      "tech_ids_missing_from_gold": [
+        "FP4",
+        "IF1"
+      ],
+      "dense_rank": null,
+      "bm25_rank_full": 27,
+      "gold_cos": null,
+      "cos_gap_to_r1": null,
+      "rrf_rank_p24": null,
+      "rrf_rank_p500": 74,
+      "cause_summary": "dense embedding miss (BM25 strong; typo/exact-term query)",
+      "q_preview": "ncp_poller failed with Out-of-memory in ITNM 3.9 FP4+IF1. What went wrong?. ncp_poller is failed with out-fo-memory even if we have ITNM 3.9 FP4+IF1 latest FP 2016-04-11T03:02:09: ",
+      "ref_ans_preview": "There are 100 threads assigned for default Pollers in all three releases (v3.7, v3.8 & v3.9). The additional poller is a new feature in v3.8 and higher versions, so additional Poll"
+    },
+    {
+      "question_id": "TRAIN_Q352",
+      "gold_doc": "swg21425772.txt",
+      "in_collection": true,
+      "chunk_count": 1,
+      "section_names": [
+        "CAUSE",
+        "Overview",
+        "PROBLEM(ABSTRACT)",
+        "RESOLVING THE PROBLEM",
+        "SYMPTOM"
+      ],
+      "raw_corpus_chars": 2268,
+      "indexed_chars": 2268,
+      "indexed_to_raw_char_ratio": 1.0,
+      "possible_truncation": false,
+      "indexed_bge_tokens": 494,
+      "ref_ans_verbatim_in_doc": true,
+      "ref_ans_token_overlap": 1.0,
+      "q_chars": 195,
+      "tech_ids_in_query": [],
+      "tech_ids_missing_from_gold": [],
+      "dense_rank": 257,
+      "bm25_rank_full": 538,
+      "gold_cos": 0.4531,
+      "cos_gap_to_r1": 0.1778,
+      "rrf_rank_p24": null,
+      "rrf_rank_p500": 468,
+      "cause_summary": "paraphrase/vocabulary gap + generic gold phrasing",
+      "q_preview": "How to Create an Application with the the Websphere Adapter for Flat File using Hex05 delimeter? How to Create an Application with the the Websphere Adapter for Flat File using Hex",
+      "ref_ans_preview": "The only complete solution at this time is to not process unicode characters that are not valid in XML. This can be done by not importing data fields that might contain such charac"
+    },
+    {
+      "question_id": "TRAIN_Q478",
+      "gold_doc": "swg21634612.txt",
+      "in_collection": true,
+      "chunk_count": 1,
+      "section_names": [
+        "CAUSE",
+        "Overview",
+        "PROBLEM(ABSTRACT)",
+        "RESOLVING THE PROBLEM",
+        "SYMPTOM"
+      ],
+      "raw_corpus_chars": 3020,
+      "indexed_chars": 3020,
+      "indexed_to_raw_char_ratio": 1.0,
+      "possible_truncation": false,
+      "indexed_bge_tokens": 760,
+      "ref_ans_verbatim_in_doc": true,
+      "ref_ans_token_overlap": 1.0,
+      "q_chars": 329,
+      "tech_ids_in_query": [],
+      "tech_ids_missing_from_gold": [],
+      "dense_rank": 167,
+      "bm25_rank_full": 215,
+      "gold_cos": 0.3999,
+      "cos_gap_to_r1": 0.1663,
+      "rrf_rank_p24": null,
+      "rrf_rank_p500": 149,
+      "cause_summary": "paraphrase/vocabulary gap + generic gold phrasing",
+      "q_preview": "How to define shared libraries for ODM ruleApps on WAS traditional? What is the proper way to define a shared lib for RuleApps without giving up the isolated mode of the XU resourc",
+      "ref_ans_preview": "In order to support the existence of multiple versions of the driver jars, the \"Isolate this resource provider\" configuration helps to ensure there are no conflicts. This needs to "
+    }
+  ],
+  "dev455_cleanup_ablation": {
+    "orig_control": {
+      "queries_modified": 0,
+      "dense_r8": 0.7092,
+      "dense_r24": 0.8105,
+      "bm25_r8": 0.6699,
+      "bm25_r24": 0.7484,
+      "rrf48_pool_hits": 262,
+      "rrf48_pool_recall": 0.8562,
+      "rrf48_top8_hit8": 0.7418,
+      "rrf48_top8_mrr8": 0.597,
+      "wall_s": 196.5,
+      "recovered_rrf48": [],
+      "regressed_rrf48": []
+    },
+    "title_dedup_only": {
+      "queries_modified": 49,
+      "dense_r8": 0.7092,
+      "dense_r24": 0.8105,
+      "bm25_r8": 0.6699,
+      "bm25_r24": 0.7484,
+      "rrf48_pool_hits": 262,
+      "rrf48_pool_recall": 0.8562,
+      "rrf48_top8_hit8": 0.7418,
+      "rrf48_top8_mrr8": 0.5975,
+      "wall_s": 131.73,
+      "recovered_rrf48": [],
+      "regressed_rrf48": []
+    },
+    "stack_strip_only": {
+      "queries_modified": 12,
+      "dense_r8": 0.7059,
+      "dense_r24": 0.8072,
+      "bm25_r8": 0.6634,
+      "bm25_r24": 0.7418,
+      "rrf48_pool_hits": 260,
+      "rrf48_pool_recall": 0.8497,
+      "rrf48_top8_hit8": 0.7418,
+      "rrf48_top8_mrr8": 0.5916,
+      "wall_s": 133.07,
+      "recovered_rrf48": [],
+      "regressed_rrf48": [
+        "DEV_Q225",
+        "TRAIN_Q042"
+      ]
+    },
+    "combined_det_cleanup": {
+      "queries_modified": 61,
+      "dense_r8": 0.7059,
+      "dense_r24": 0.8072,
+      "bm25_r8": 0.6634,
+      "bm25_r24": 0.7418,
+      "rrf48_pool_hits": 260,
+      "rrf48_pool_recall": 0.8497,
+      "rrf48_top8_hit8": 0.7418,
+      "rrf48_top8_mrr8": 0.5921,
+      "wall_s": 110.35,
+      "recovered_rrf48": [],
+      "regressed_rrf48": [
+        "DEV_Q225",
+        "TRAIN_Q042"
+      ]
+    }
+  },
+  "dev60_five_cleanup_effect": [
+    {
+      "question_id": "DEV_Q067",
+      "modified": true,
+      "ops": {
+        "dup_title_removed": false,
+        "stack_lines_stripped": true,
+        "preserved_ids": [
+          "CWLND0004W",
+          "WSVR0605W"
+        ]
+      },
+      "orig_dense": 204,
+      "clean_dense": null,
+      "orig_bm25": 1907,
+      "clean_bm25": 3012,
+      "orig_rrf48": false,
+      "clean_rrf48": false
+    },
+    {
+      "question_id": "TRAIN_Q033",
+      "modified": true,
+      "ops": {
+        "dup_title_removed": true,
+        "stack_lines_stripped": false,
+        "preserved_ids": []
+      },
+      "orig_dense": 398,
+      "clean_dense": 428,
+      "orig_bm25": 181,
+      "clean_bm25": 181,
+      "orig_rrf48": false,
+      "clean_rrf48": false
+    },
+    {
+      "question_id": "TRAIN_Q121",
+      "modified": false,
+      "ops": {
+        "dup_title_removed": false,
+        "stack_lines_stripped": false,
+        "preserved_ids": []
+      },
+      "orig_dense": null,
+      "clean_dense": null,
+      "orig_bm25": 27,
+      "clean_bm25": 27,
+      "orig_rrf48": false,
+      "clean_rrf48": false
+    },
+    {
+      "question_id": "TRAIN_Q352",
+      "modified": true,
+      "ops": {
+        "dup_title_removed": true,
+        "stack_lines_stripped": false,
+        "preserved_ids": []
+      },
+      "orig_dense": 257,
+      "clean_dense": 306,
+      "orig_bm25": 538,
+      "clean_bm25": 538,
+      "orig_rrf48": false,
+      "clean_rrf48": false
+    },
+    {
+      "question_id": "TRAIN_Q478",
+      "modified": false,
+      "ops": {
+        "dup_title_removed": false,
+        "stack_lines_stripped": false,
+        "preserved_ids": []
+      },
+      "orig_dense": 167,
+      "clean_dense": 167,
+      "orig_bm25": 215,
+      "clean_bm25": 215,
+      "orig_rrf48": false,
+      "clean_rrf48": false
+    }
+  ],
+  "total_wall_s": 603.46
+}

@@ -1,0 +1,13 @@
+{
+  "task": "TASK-BASE-02",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "913a2a1b-35c2-490c-b536-b0fc864dfde0",
+  "human": "anubhav",
+  "reason": "Human approved TASK-BASE-02 independent review for completed deterministic baseline (Stage 1 522/522 + Stage 2 288/288) subject to governed amendment preserving Stage 3 semantic evaluation as open/blocked and V1 as default.",
+  "observed_at": "2026-12-13T02:17:26.504Z",
+  "source_hash": "a3d639f4f5bbd503176ed3d76ba0fa2857b2b95d50385dce14080dddff7c9c26",
+  "config_hash": "c317d6b41f940a0c7c3527e489e17ff2d620b39d548703e28ce099dce697bb96",
+  "reviewed_proofs": "b4851e3e5f2ac8181cb0be14e941b59f36be1f799d1048d714985f8db081bb18",
+  "hash": "8118174e8424f8d307082b54ed64c0bf6162c4bc5244473178ce0c831c48baa8"
+}

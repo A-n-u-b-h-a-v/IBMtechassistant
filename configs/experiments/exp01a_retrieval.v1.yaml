@@ -1,0 +1,102 @@
+experiment_id: EXP-01A
+version: v1
+task_id: TASK-EXP-01
+pre_registered_at: "2026-12-13T07:55:00Z"
+frozen_control: v1_baseline
+frozen_configs:
+  eval_config: configs/eval.v1.yaml
+  v1_config: configs/v1_baseline.yaml
+  collections_config: configs/collections.v1.1.yaml
+held_out_policy:
+  locked: true
+  allowed_splits:
+    - dev
+    - validation
+  held_out_forbidden: true
+qdrant_compatibility:
+  server_version_verified: "1.13.4"
+  client_version_verified: "1.15.1"
+  native_server_fusions:
+    - RRF
+    - DBSF
+  weighted_rrf_strategy: "client_side_deterministic_weighted_rrf_over_separate_dense_and_bm25_queries"
+  weighted_rrf_tie_break: "chunk_id ascending"
+tracks:
+  A1_prefetch_sweep:
+    variable: retrieval.prefetch_limit
+    candidates:
+      - id: v1_control_prefetch24
+        prefetch_limit: 24
+        fusion: rrf
+      - id: prefetch_16_rrf
+        prefetch_limit: 16
+        fusion: rrf
+      - id: prefetch_48_rrf
+        prefetch_limit: 48
+        fusion: rrf
+      - id: prefetch_64_rrf
+        prefetch_limit: 64
+        fusion: rrf
+  A2_fusion_strategies:
+    variable: retrieval.fusion
+    prefetch_limit: 24
+    candidates:
+      - id: fusion_dbsf
+        fusion: dbsf
+      - id: fusion_wrrf_d65_s35_k60
+        fusion: weighted_rrf
+        dense_weight: 0.65
+        sparse_weight: 0.35
+        rrf_k: 60
+      - id: fusion_wrrf_d35_s65_k60
+        fusion: weighted_rrf
+        dense_weight: 0.35
+        sparse_weight: 0.65
+        rrf_k: 60
+      - id: fusion_wrrf_d50_s50_k30
+        fusion: weighted_rrf
+        dense_weight: 0.50
+        sparse_weight: 0.50
+        rrf_k: 30
+  A3_query_normalization:
+    variable: query_preprocessing
+    candidates:
+      - id: query_norm_long_only
+        mode: long_only
+        max_dense_content_tokens: 480
+      - id: query_norm_all
+        mode: normalize_all
+        max_dense_content_tokens: 480
+  A4_corpus_aware_dedup:
+    variable: post_retrieval_dedup_before_assembly
+    candidate_pool_k: 16
+    final_limit: 8
+    context_budget_tokens: 3000
+    candidates:
+      - id: dedup_pdf_page_doc2
+        pdf_key: doc_page
+        non_pdf_max_per_doc: 2
+      - id: dedup_pdf_page_doc1
+        pdf_key: doc_page
+        non_pdf_max_per_doc: 1
+primary_metrics:
+  - pool_hit_at_prefetch
+  - hit_rate@1
+  - hit_rate@8
+  - mrr@8
+  - ndcg@8
+  - context_gold_hit_3000tok
+  - mean_context_tokens
+  - over_budget_rows
+  - p95_latency_ms
+acceptance_thresholds:
+  official_pooled_context_gold_ci_lower_min: -0.005
+  provisional_redbooks_page_context_net_loss_max: 0
+  added_p95_latency_ms_max: 50.0
+  min_improvement_condition: "Either official paired CI lower > 0 on Hit@1 / Hit@8 / MRR@8 / context_gold_hit OR (>=200 mean token reduction OR 3/3 long-query crash fix with >=0 quality delta)"
+validation_confirmation:
+  run_on_untouched_validation: true
+  validation_counts:
+    techqa_rag_eval_v1.1: 228
+    watsonx_docs_qa_v1.1: 18
+    redbooks_eval_v1: 30

@@ -1,0 +1,30 @@
+{
+  "task": "TASK-READY-01",
+  "gate": "config-freeze-verify",
+  "kind": "command",
+  "attempt": "8725ec5b-59f1-4418-bb7e-1e8665411f41",
+  "command": "uv run python -m techassist.rag.verify_baseline_config configs/v0_naive.yaml configs/v1_baseline.yaml && uv run python -m techassist.evaluation.verify_eval_config configs/eval.v1.yaml",
+  "started_at": "2026-12-05T21:02:54.426Z",
+  "observed_at": "2026-12-05T21:04:58.113Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "{\n  \"status\": \"verified\",\n  \"prompt_version\": \"grounded_qa_v1\",\n  \"prompt_sha256\": \"15781106c3ab289ba6ee2bbdac0c53baee416023e88ed5f5d4b2faafb2a1f91f\",\n  \"configs\": {\n    \"v0_naive\": {\n      \"config_path\": \"configs/v0_naive.yaml\",\n      \"config_sha256\": \"87f1ea6dcb8aede413ae05a4f56bbc8dd35a3cb0f929c1de3fa56bd7129f549f\",\n      \"ingestion_profile\": \"v0_control\",\n      \"chunking\": {\n        \"strategy\": \"fixed_token\",\n        \"chunk_size_tokens\": 448,\n        \"chunk_overlap_tokens\": 64,\n        \"hard_max_tokens\": 512,\n        \"preserve_boundaries\": false\n      },\n      \"retrieval\": {\n        \"mode\": \"dense\",\n        \"top_k\": 8,\n        \"prefetch_limit\": 8,\n        \"dense_vector_name\": \"dense\",\n        \"sparse_enabled\": false,\n        \"sparse_model_name\": null,\n        \"sparse_vector_name\": null,\n        \"fusion\": \"none\"\n      },\n      \"llm_model_id\": \"command-a-2\",\n      \"llm_pin_sha256\": \"ef11b4dbb542a4f9af885f86747eb1e17e3ec3f459d877a0708085681c4c28fb\",\n      \"tokenizer_validation\": {\n        \"model_name\": \"BAAI/bge-small-en-v1.5\",\n        \"max_input_tokens\": 512,\n        \"special_tokens_overhead\": 2,\n        \"max_content_tokens\": 510,\n        \"chunk_size_tokens\": 448,\n        \"chunk_overlap_tokens\": 64,\n        \"effective_total_tokens\": 450,\n        \"headroom_tokens\": 62\n      }\n    },\n    \"v1_baseline\": {\n      \"config_path\": \"configs/v1_baseline.yaml\",\n      \"config_sha256\": \"6c6d09dce5b8bf1f7c684755d5d65f21fb87215373d179b73b12816ec98cbd36\",\n      \"ingestion_profile\": \"v1_baseline\",\n      \"chunking\": {\n        \"strategy\": \"boundary_aware\",\n        \"chunk_size_tokens\": 448,\n        \"chunk_overlap_tokens\": 64,\n        \"hard_max_tokens\": 512,\n        \"preserve_boundaries\": true\n      },\n      \"retrieval\": {\n        \"mode\": \"hybrid_rrf\",\n        \"top_k\": 8,\n        \"prefetch_limit\": 24,\n        \"dense_vector_name\": \"dense\",\n        \"sparse_enabled\": true,\n        \"sparse_model_name\": \"Qdrant/bm25\",\n        \"sparse_vector_name\": \"sparse\",\n        \"fusion\": \"rrf\"\n      },\n      \"llm_model_id\": \"command-a-2\",\n      \"llm_pin_sha256\": \"ef11b4dbb542a4f9af885f86747eb1e17e3ec3f459d877a0708085681c4c28fb\",\n      \"tokenizer_validation\": {\n        \"model_name\": \"BAAI/bge-small-en-v1.5\",\n        \"max_input_tokens\": 512,\n        \"special_tokens_overhead\": 2,\n        \"max_content_tokens\": 510,\n        \"chunk_size_tokens\": 448,\n        \"chunk_overlap_tokens\": 64,\n        \"effective_total_tokens\": 450,\n        \"headroom_tokens\": 62\n      }\n    }\n  }\n}\n{\n  \"status\": \"verified\",\n  \"eval_version\": \"v1\",\n  \"dataset_version\": \"v1.1\",\n  \"generator_model_id\": \"command-a-2\",\n  \"judge_model_id\": \"sensenova-6.8-flash-lite\",\n  \"ragas_version\": \"0.4.4\",\n  \"conditions\": [\n    \"closed_book\",\n    \"oracle_context\",\n    \"v0_naive\",\n    \"v1_baseline\"\n  ],\n  \"baseline_configs_verified\": [\n    \"v0_naive\",\n    \"v1_baseline\"\n  ],\n  \"suites\": {\n    \"techqa_rag_eval_v1.1\": {\n      \"counts\": {\n        \"dev\": 455,\n        \"validation\": 228,\n        \"held_out\": 227,\n        \"total\": 910\n      },\n      \"split_sha256\": \"089073abdf4012fe7c91469b95ddd661867d1be133980c872d2137635e14f4f1\"\n    },\n    \"watsonx_docs_qa_v1.1\": {\n      \"counts\": {\n        \"dev\": 27,\n        \"validation\": 18,\n        \"held_out\": 30,\n        \"total\": 75\n      },\n      \"split_sha256\": \"872f3707b9cf76179fa4ea15ae0acb014d9d663d6d6e42b459a0f34c1e0dcbd8\"\n    },\n    \"redbooks_eval_v1\": {\n      \"total_questions\": 100,\n      \"splits\": {\n        \"held_out\": 30,\n        \"dev\": 40,\n        \"validation\": 30\n      },\n      \"categories\": {\n        \"factual_retrieval\": 20,\n        \"table_lookup\": 16,\n        \"multi_step_procedure\": 16,\n        \"cross_section_reasoning\": 16,\n        \"product_version\": 16,\n        \"unanswerable\": 16\n      },\n      \"suite_sha256\": \"60f425cf7584d0d8c39644d90daca8332d649f383180240ad9e358708d609785\"\n    }\n  }\n}\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": null,
+    "dirty": null
+  },
+  "source_hash": "581accae795879aae508788d4c26306554194cd500efc54144f090aa8b3cefd8",
+  "before_hash": "581accae795879aae508788d4c26306554194cd500efc54144f090aa8b3cefd8",
+  "config_hash": "f8b986bd7e2af546bdf8f18403f694a65a7f3951c558e3ff05c20d2caad86b8e",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "21ac0b8245cd7be68af495ca4bdc55d65e51616b71b12727e302d81c55075b3b"
+}

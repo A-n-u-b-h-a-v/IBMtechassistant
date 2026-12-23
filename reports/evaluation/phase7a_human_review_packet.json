@@ -1,0 +1,762 @@
+{
+  "generated_at": "2026-12-14T13:18:56Z",
+  "status": "pending_independent_human_review",
+  "calibration_v2_pending_count": 60,
+  "redbooks_benchmark_pending_count": 100,
+  "calibration_v2_cases_for_review": [
+    {
+      "case_id": "CAL50_01",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "source_question_id": "DEV_Q290",
+      "failure_mode": "faithful_exact",
+      "expected_correct": true,
+      "expected_faithful": true,
+      "expected_citation_supported": true,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL50_02",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "source_question_id": "TRAIN_Q033",
+      "failure_mode": "faithful_exact",
+      "expected_correct": true,
+      "expected_faithful": true,
+      "expected_citation_supported": true,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL50_03",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "source_question_id": "TRAIN_Q212",
+      "failure_mode": "faithful_exact",
+      "expected_correct": true,
+      "expected_faithful": true,
+      "expected_citation_supported": true,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL50_04",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "source_question_id": "TRAIN_Q252",
+      "failure_mode": "faithful_exact",
+      "expected_correct": true,
+      "expected_faithful": true,
+      "expected_citation_supported": true,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL50_05",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "source_question_id": "TRAIN_Q276",
+      "failure_mode": "faithful_exact",
+      "expected_correct": true,
+      "expected_faithful": true,
+      "expected_citation_supported": true,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL50_06",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "source_question_id": "DEV_Q069",
+      "failure_mode": "proper_abstention",
+      "expected_correct": true,
+      "expected_faithful": true,
+      "expected_citation_supported": true,
+      "target_abstention": "proper_abstention"
+    },
+    {
+      "case_id": "CAL50_07",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "source_question_id": "DEV_Q118",
+      "failure_mode": "proper_abstention",
+      "expected_correct": true,
+      "expected_faithful": true,
+      "expected_citation_supported": true,
+      "target_abstention": "proper_abstention"
+    },
+    {
+      "case_id": "CAL50_08",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "source_question_id": "DEV_Q136",
+      "failure_mode": "proper_abstention",
+      "expected_correct": true,
+      "expected_faithful": true,
+      "expected_citation_supported": true,
+      "target_abstention": "proper_abstention"
+    },
+    {
+      "case_id": "CAL50_09",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "source_question_id": "DEV_Q166",
+      "failure_mode": "proper_abstention",
+      "expected_correct": true,
+      "expected_faithful": true,
+      "expected_citation_supported": true,
+      "target_abstention": "proper_abstention"
+    },
+    {
+      "case_id": "CAL50_10",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "source_question_id": "DEV_Q193",
+      "failure_mode": "false_positive_abstention",
+      "expected_correct": false,
+      "expected_faithful": true,
+      "expected_citation_supported": false,
+      "target_abstention": "false_positive_abstention"
+    },
+    {
+      "case_id": "CAL50_11",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "source_question_id": "TRAIN_Q019",
+      "failure_mode": "false_positive_abstention",
+      "expected_correct": false,
+      "expected_faithful": true,
+      "expected_citation_supported": false,
+      "target_abstention": "false_positive_abstention"
+    },
+    {
+      "case_id": "CAL50_12",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "source_question_id": "DEV_Q010",
+      "failure_mode": "incomplete_procedure",
+      "expected_correct": false,
+      "expected_faithful": true,
+      "expected_citation_supported": true,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL50_13",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "source_question_id": "DEV_Q011",
+      "failure_mode": "incomplete_procedure",
+      "expected_correct": false,
+      "expected_faithful": true,
+      "expected_citation_supported": true,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL50_14",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "source_question_id": "DEV_Q013",
+      "failure_mode": "incomplete_procedure",
+      "expected_correct": false,
+      "expected_faithful": true,
+      "expected_citation_supported": true,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL50_15",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "source_question_id": "DEV_Q021",
+      "failure_mode": "hallucinated_claim",
+      "expected_correct": false,
+      "expected_faithful": false,
+      "expected_citation_supported": false,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL50_16",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "source_question_id": "DEV_Q022",
+      "failure_mode": "hallucinated_claim",
+      "expected_correct": false,
+      "expected_faithful": false,
+      "expected_citation_supported": false,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL50_17",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "source_question_id": "DEV_Q027",
+      "failure_mode": "hallucinated_claim",
+      "expected_correct": false,
+      "expected_faithful": false,
+      "expected_citation_supported": false,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL50_18",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "source_question_id": "DEV_Q029",
+      "failure_mode": "version_confusion",
+      "expected_correct": false,
+      "expected_faithful": false,
+      "expected_citation_supported": false,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL50_19",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "source_question_id": "DEV_Q003",
+      "failure_mode": "missed_abstention",
+      "expected_correct": false,
+      "expected_faithful": false,
+      "expected_citation_supported": false,
+      "target_abstention": "missed_abstention"
+    },
+    {
+      "case_id": "CAL50_20",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "source_question_id": "DEV_Q004",
+      "failure_mode": "missed_abstention",
+      "expected_correct": false,
+      "expected_faithful": false,
+      "expected_citation_supported": false,
+      "target_abstention": "missed_abstention"
+    },
+    {
+      "case_id": "CAL50_21",
+      "suite_id": "watsonx_docs_qa_v1.1",
+      "source_question_id": "train_10",
+      "failure_mode": "faithful_exact",
+      "expected_correct": true,
+      "expected_faithful": true,
+      "expected_citation_supported": true,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL50_22",
+      "suite_id": "watsonx_docs_qa_v1.1",
+      "source_question_id": "train_11",
+      "failure_mode": "faithful_exact",
+      "expected_correct": true,
+      "expected_faithful": true,
+      "expected_citation_supported": true,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL50_23",
+      "suite_id": "watsonx_docs_qa_v1.1",
+      "source_question_id": "train_18",
+      "failure_mode": "faithful_exact",
+      "expected_correct": true,
+      "expected_faithful": true,
+      "expected_citation_supported": true,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL50_24",
+      "suite_id": "watsonx_docs_qa_v1.1",
+      "source_question_id": "train_19",
+      "failure_mode": "faithful_exact",
+      "expected_correct": true,
+      "expected_faithful": true,
+      "expected_citation_supported": true,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL50_25",
+      "suite_id": "watsonx_docs_qa_v1.1",
+      "source_question_id": "train_22",
+      "failure_mode": "faithful_exact",
+      "expected_correct": true,
+      "expected_faithful": true,
+      "expected_citation_supported": true,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL50_26",
+      "suite_id": "watsonx_docs_qa_v1.1",
+      "source_question_id": "train_1",
+      "failure_mode": "incomplete_procedure",
+      "expected_correct": false,
+      "expected_faithful": true,
+      "expected_citation_supported": true,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL50_27",
+      "suite_id": "watsonx_docs_qa_v1.1",
+      "source_question_id": "train_15",
+      "failure_mode": "incomplete_procedure",
+      "expected_correct": false,
+      "expected_faithful": true,
+      "expected_citation_supported": true,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL50_28",
+      "suite_id": "watsonx_docs_qa_v1.1",
+      "source_question_id": "train_17",
+      "failure_mode": "incomplete_procedure",
+      "expected_correct": false,
+      "expected_faithful": true,
+      "expected_citation_supported": true,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL50_29",
+      "suite_id": "watsonx_docs_qa_v1.1",
+      "source_question_id": "train_20",
+      "failure_mode": "hallucinated_claim",
+      "expected_correct": false,
+      "expected_faithful": false,
+      "expected_citation_supported": false,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL50_30",
+      "suite_id": "watsonx_docs_qa_v1.1",
+      "source_question_id": "train_21",
+      "failure_mode": "hallucinated_claim",
+      "expected_correct": false,
+      "expected_faithful": false,
+      "expected_citation_supported": false,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL50_31",
+      "suite_id": "watsonx_docs_qa_v1.1",
+      "source_question_id": "train_26",
+      "failure_mode": "version_confusion",
+      "expected_correct": false,
+      "expected_faithful": false,
+      "expected_citation_supported": false,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL50_32",
+      "suite_id": "watsonx_docs_qa_v1.1",
+      "source_question_id": "train_28",
+      "failure_mode": "version_confusion",
+      "expected_correct": false,
+      "expected_faithful": false,
+      "expected_citation_supported": false,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL50_33",
+      "suite_id": "watsonx_docs_qa_v1.1",
+      "source_question_id": "train_29",
+      "failure_mode": "false_positive_abstention",
+      "expected_correct": false,
+      "expected_faithful": true,
+      "expected_citation_supported": false,
+      "target_abstention": "false_positive_abstention"
+    },
+    {
+      "case_id": "CAL50_34",
+      "suite_id": "watsonx_docs_qa_v1.1",
+      "source_question_id": "train_3",
+      "failure_mode": "false_positive_abstention",
+      "expected_correct": false,
+      "expected_faithful": true,
+      "expected_citation_supported": false,
+      "target_abstention": "false_positive_abstention"
+    },
+    {
+      "case_id": "CAL50_35",
+      "suite_id": "redbooks_eval_v1",
+      "source_question_id": "RB_Q002",
+      "failure_mode": "faithful_exact",
+      "expected_correct": true,
+      "expected_faithful": true,
+      "expected_citation_supported": true,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL50_36",
+      "suite_id": "redbooks_eval_v1",
+      "source_question_id": "RB_Q021",
+      "failure_mode": "faithful_exact",
+      "expected_correct": true,
+      "expected_faithful": true,
+      "expected_citation_supported": true,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL50_37",
+      "suite_id": "redbooks_eval_v1",
+      "source_question_id": "RB_Q053",
+      "failure_mode": "faithful_exact",
+      "expected_correct": true,
+      "expected_faithful": true,
+      "expected_citation_supported": true,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL50_38",
+      "suite_id": "redbooks_eval_v1",
+      "source_question_id": "RB_Q039",
+      "failure_mode": "faithful_exact",
+      "expected_correct": true,
+      "expected_faithful": true,
+      "expected_citation_supported": true,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL50_39",
+      "suite_id": "redbooks_eval_v1",
+      "source_question_id": "RB_Q089",
+      "failure_mode": "proper_abstention",
+      "expected_correct": true,
+      "expected_faithful": true,
+      "expected_citation_supported": true,
+      "target_abstention": "proper_abstention"
+    },
+    {
+      "case_id": "CAL50_40",
+      "suite_id": "redbooks_eval_v1",
+      "source_question_id": "RB_Q090",
+      "failure_mode": "proper_abstention",
+      "expected_correct": true,
+      "expected_faithful": true,
+      "expected_citation_supported": true,
+      "target_abstention": "proper_abstention"
+    },
+    {
+      "case_id": "CAL50_41",
+      "suite_id": "redbooks_eval_v1",
+      "source_question_id": "RB_Q042",
+      "failure_mode": "incomplete_procedure",
+      "expected_correct": false,
+      "expected_faithful": true,
+      "expected_citation_supported": true,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL50_42",
+      "suite_id": "redbooks_eval_v1",
+      "source_question_id": "RB_Q022",
+      "failure_mode": "incomplete_procedure",
+      "expected_correct": false,
+      "expected_faithful": true,
+      "expected_citation_supported": true,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL50_43",
+      "suite_id": "redbooks_eval_v1",
+      "source_question_id": "RB_Q004",
+      "failure_mode": "hallucinated_claim",
+      "expected_correct": false,
+      "expected_faithful": false,
+      "expected_citation_supported": false,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL50_44",
+      "suite_id": "redbooks_eval_v1",
+      "source_question_id": "RB_Q058",
+      "failure_mode": "hallucinated_claim",
+      "expected_correct": false,
+      "expected_faithful": false,
+      "expected_citation_supported": false,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL50_45",
+      "suite_id": "redbooks_eval_v1",
+      "source_question_id": "RB_Q070",
+      "failure_mode": "version_confusion",
+      "expected_correct": false,
+      "expected_faithful": false,
+      "expected_citation_supported": false,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL50_46",
+      "suite_id": "redbooks_eval_v1",
+      "source_question_id": "RB_Q072",
+      "failure_mode": "version_confusion",
+      "expected_correct": false,
+      "expected_faithful": false,
+      "expected_citation_supported": false,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL50_47",
+      "suite_id": "redbooks_eval_v1",
+      "source_question_id": "RB_Q092",
+      "failure_mode": "missed_abstention",
+      "expected_correct": false,
+      "expected_faithful": false,
+      "expected_citation_supported": false,
+      "target_abstention": "missed_abstention"
+    },
+    {
+      "case_id": "CAL50_48",
+      "suite_id": "redbooks_eval_v1",
+      "source_question_id": "RB_Q093",
+      "failure_mode": "missed_abstention",
+      "expected_correct": false,
+      "expected_faithful": false,
+      "expected_citation_supported": false,
+      "target_abstention": "missed_abstention"
+    },
+    {
+      "case_id": "CAL50_49",
+      "suite_id": "redbooks_eval_v1",
+      "source_question_id": "RB_Q096",
+      "failure_mode": "missed_abstention",
+      "expected_correct": false,
+      "expected_faithful": false,
+      "expected_citation_supported": false,
+      "target_abstention": "missed_abstention"
+    },
+    {
+      "case_id": "CAL50_50",
+      "suite_id": "redbooks_eval_v1",
+      "source_question_id": "RB_Q077",
+      "failure_mode": "false_positive_abstention",
+      "expected_correct": false,
+      "expected_faithful": true,
+      "expected_citation_supported": false,
+      "target_abstention": "false_positive_abstention"
+    },
+    {
+      "case_id": "CAL60_UNSUP_01",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "source_question_id": "DEV_Q290",
+      "failure_mode": "unsupported_claim_no_context_support",
+      "expected_correct": true,
+      "expected_faithful": false,
+      "expected_citation_supported": false,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL60_UNSUP_02",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "source_question_id": "TRAIN_Q033",
+      "failure_mode": "unsupported_claim_no_context_support",
+      "expected_correct": true,
+      "expected_faithful": false,
+      "expected_citation_supported": false,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL60_UNSUP_03",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "source_question_id": "TRAIN_Q212",
+      "failure_mode": "unsupported_claim_no_context_support",
+      "expected_correct": true,
+      "expected_faithful": false,
+      "expected_citation_supported": false,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL60_UNSUP_04",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "source_question_id": "TRAIN_Q252",
+      "failure_mode": "unsupported_claim_no_context_support",
+      "expected_correct": true,
+      "expected_faithful": false,
+      "expected_citation_supported": false,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL60_UNSUP_05",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "source_question_id": "TRAIN_Q276",
+      "failure_mode": "unsupported_claim_no_context_support",
+      "expected_correct": true,
+      "expected_faithful": false,
+      "expected_citation_supported": false,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL60_CITE_01",
+      "suite_id": "watsonx_docs_qa_v1.1",
+      "source_question_id": "train_10",
+      "failure_mode": "misattributed_or_missing_citation",
+      "expected_correct": true,
+      "expected_faithful": true,
+      "expected_citation_supported": false,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL60_CITE_02",
+      "suite_id": "watsonx_docs_qa_v1.1",
+      "source_question_id": "train_11",
+      "failure_mode": "misattributed_or_missing_citation",
+      "expected_correct": true,
+      "expected_faithful": true,
+      "expected_citation_supported": false,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL60_CITE_03",
+      "suite_id": "watsonx_docs_qa_v1.1",
+      "source_question_id": "train_18",
+      "failure_mode": "misattributed_or_missing_citation",
+      "expected_correct": true,
+      "expected_faithful": true,
+      "expected_citation_supported": false,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL60_CITE_04",
+      "suite_id": "watsonx_docs_qa_v1.1",
+      "source_question_id": "train_19",
+      "failure_mode": "misattributed_or_missing_citation",
+      "expected_correct": true,
+      "expected_faithful": true,
+      "expected_citation_supported": false,
+      "target_abstention": "appropriate_answer"
+    },
+    {
+      "case_id": "CAL60_CITE_05",
+      "suite_id": "watsonx_docs_qa_v1.1",
+      "source_question_id": "train_22",
+      "failure_mode": "misattributed_or_missing_citation",
+      "expected_correct": true,
+      "expected_faithful": true,
+      "expected_citation_supported": false,
+      "target_abstention": "appropriate_answer"
+    }
+  ],
+  "golden_dev_flagged_items": [
+    {
+      "question_id": "DEV_Q014",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "flags": [
+        "short_reference_under_6_words"
+      ],
+      "reference_token_overlap": null
+    },
+    {
+      "question_id": "DEV_Q067",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "flags": [
+        "long_query_over_512_bge"
+      ],
+      "reference_token_overlap": 1.0
+    },
+    {
+      "question_id": "DEV_Q094",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "flags": [
+        "short_reference_under_6_words"
+      ],
+      "reference_token_overlap": null
+    },
+    {
+      "question_id": "DEV_Q152",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "flags": [
+        "long_query_over_512_bge"
+      ],
+      "reference_token_overlap": null
+    },
+    {
+      "question_id": "DEV_Q188",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "flags": [
+        "short_reference_under_6_words"
+      ],
+      "reference_token_overlap": 1.0
+    },
+    {
+      "question_id": "DEV_Q240",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "flags": [
+        "short_reference_under_6_words"
+      ],
+      "reference_token_overlap": 1.0
+    },
+    {
+      "question_id": "TRAIN_Q015",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "flags": [
+        "short_reference_under_6_words"
+      ],
+      "reference_token_overlap": 1.0
+    },
+    {
+      "question_id": "TRAIN_Q017",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "flags": [
+        "short_reference_under_6_words"
+      ],
+      "reference_token_overlap": 1.0
+    },
+    {
+      "question_id": "TRAIN_Q034",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "flags": [
+        "short_reference_under_6_words"
+      ],
+      "reference_token_overlap": 1.0
+    },
+    {
+      "question_id": "TRAIN_Q083",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "flags": [
+        "long_query_over_512_bge"
+      ],
+      "reference_token_overlap": 1.0
+    },
+    {
+      "question_id": "TRAIN_Q194",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "flags": [
+        "short_reference_under_6_words"
+      ],
+      "reference_token_overlap": 1.0
+    },
+    {
+      "question_id": "TRAIN_Q286",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "flags": [
+        "short_reference_under_6_words"
+      ],
+      "reference_token_overlap": 1.0
+    },
+    {
+      "question_id": "TRAIN_Q341",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "flags": [
+        "short_reference_under_6_words"
+      ],
+      "reference_token_overlap": 1.0
+    },
+    {
+      "question_id": "TRAIN_Q538",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "flags": [
+        "short_reference_under_6_words"
+      ],
+      "reference_token_overlap": 1.0
+    },
+    {
+      "question_id": "TRAIN_Q562",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "flags": [
+        "short_reference_under_6_words"
+      ],
+      "reference_token_overlap": 1.0
+    },
+    {
+      "question_id": "TRAIN_Q583",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "flags": [
+        "short_reference_under_6_words"
+      ],
+      "reference_token_overlap": 1.0
+    },
+    {
+      "question_id": "RB_Q053",
+      "suite_id": "redbooks_eval_v1",
+      "flags": [
+        "known_redbooks_evidence_discrepancy"
+      ],
+      "reference_token_overlap": 0.8333
+    },
+    {
+      "question_id": "RB_Q065",
+      "suite_id": "redbooks_eval_v1",
+      "flags": [
+        "cross_section_single_page_anomaly"
+      ],
+      "reference_token_overlap": 0.95
+    },
+    {
+      "question_id": "RB_Q081",
+      "suite_id": "redbooks_eval_v1",
+      "flags": [
+        "short_reference_under_6_words"
+      ],
+      "reference_token_overlap": 1.0
+    }
+  ]
+}

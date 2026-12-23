@@ -1,0 +1,13 @@
+{
+  "task": "TASK-EVAL-01",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "739e35b0-1be0-4e28-a4c9-c1add6608470",
+  "human": "anubhav",
+  "reason": "Approved TASK-EVAL-01 as evaluation infrastructure milestone; recorded 7 outstanding pre-baseline requirements.",
+  "observed_at": "2026-12-05T19:59:37.289Z",
+  "source_hash": "801a8825f932ccbc44dbd970fa48674990b125f1120f7b586cfdba2181e137df",
+  "config_hash": "5587725c05365a9c17deed227f409fdc9e9abe6d41a5cd6d40710e7098b41552",
+  "reviewed_proofs": "5d3956c3222a7017b5e8ef14cee683f9ae3f4edda89a10f60edbbdcdc99bb009",
+  "hash": "3f08f7cb326fd6f5ef441c5d6144fe98ba345918e8737bfceb66f62b6c3935e9"
+}

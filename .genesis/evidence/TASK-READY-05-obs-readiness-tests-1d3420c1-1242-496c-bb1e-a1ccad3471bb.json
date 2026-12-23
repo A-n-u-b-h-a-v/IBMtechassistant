@@ -1,0 +1,30 @@
+{
+  "task": "TASK-READY-05",
+  "gate": "obs-readiness-tests",
+  "kind": "command",
+  "attempt": "1d3420c1-1242-496c-bb1e-a1ccad3471bb",
+  "command": "uv run pytest tests/observability/ tests/security/",
+  "started_at": "2026-12-07T14:05:21.454Z",
+  "observed_at": "2026-12-07T14:07:38.678Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0\ncachedir: .cache/pytest\nrootdir: /home/anubhav/Desktop/TechAssist\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0, Faker-40.69.0, langsmith-0.16.8\ncollected 12 items\n\ntests/observability/test_baseline_readiness.py ....                      [ 33%]\ntests/observability/test_observability.py ....                           [ 66%]\ntests/security/test_prompt_injection.py ....                             [100%]\n\n============================== 12 passed in 5.71s ==============================\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": null,
+    "dirty": null
+  },
+  "source_hash": "4799d6e586fcedc1f62ba42267caa94bb3fa3e5ed358b366333456d3ccb8fef6",
+  "before_hash": "4799d6e586fcedc1f62ba42267caa94bb3fa3e5ed358b366333456d3ccb8fef6",
+  "config_hash": "a23b829173d70e01158d01b18a1541ab3eaa29ac62a4d4ecbe0a2cc2003464ea",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "bdf4a2e5bbd9fc062589e7c68fb94ed9be7614b1180ee5b58196f989800975fc"
+}

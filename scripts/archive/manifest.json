@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "archived_at_utc": "2026-12-20T08:42:33.495423+00:00",
+  "policy": "Moved zero-import, zero-reference historical CLI scripts out of active src/techassist/ without deleting bytes. Kept scripts referenced by .genesis/evidence, baseline_readiness, run_corpus_readiness, or PLAN.md in place.",
+  "total_files": 10,
+  "total_lines": 5679,
+  "entries": [
+    {
+      "original": "src/techassist/experiments/v2_phase6_addendum.py",
+      "archived": "scripts/archive/experiments/v2_phase6_addendum.py",
+      "bytes": 59439,
+      "sha256": "c84de786a452df38356c1a70d9d612abcbcf24037c1a17e1cf09225dc6771bd1"
+    },
+    {
+      "original": "src/techassist/evaluation/run_foundation_v12_rebaseline.py",
+      "archived": "scripts/archive/evaluation/run_foundation_v12_rebaseline.py",
+      "bytes": 38018,
+      "sha256": "b1535fda014e4ef8828f9762a5c453977898deb52618d9c21fd29821293d3fff"
+    },
+    {
+      "original": "src/techassist/evaluation/phase7a_calibration_repair.py",
+      "archived": "scripts/archive/evaluation/phase7a_calibration_repair.py",
+      "bytes": 30667,
+      "sha256": "1c2bd36fca19d97b8204a71ecd6c78bde36c318edcef98a55f43fd22498fb48b"
+    },
+    {
+      "original": "src/techassist/indexing/benchmark_throughput.py",
+      "archived": "scripts/archive/indexing/benchmark_throughput.py",
+      "bytes": 20920,
+      "sha256": "a73a4268d48ca0d03ccfe7f00ac002a8625f5a4d23941dc1aecb74b2446f6bc1"
+    },
+    {
+      "original": "src/techassist/observability/phase7c_verify.py",
+      "archived": "scripts/archive/observability/phase7c_verify.py",
+      "bytes": 28704,
+      "sha256": "487e63a336b992563cb4ba2b9e17ade7dd58641fb3bbfd48bb6e3834627b9d7b"
+    },
+    {
+      "original": "src/techassist/experiments/v2_phase1_4_addendum.py",
+      "archived": "scripts/archive/experiments/v2_phase1_4_addendum.py",
+      "bytes": 20876,
+      "sha256": "03873edbaa1cca95e514c2a2a0fe2c685c3c8ddf8d5fd56d0d9eb978234e76c1"
+    },
+    {
+      "original": "src/techassist/experiments/v2_phase5_official_retrieval.py",
+      "archived": "scripts/archive/experiments/v2_phase5_official_retrieval.py",
+      "bytes": 17888,
+      "sha256": "00a003d528f449cc1f8cdbe2ed1cce299b53cb33b21e5b4e36d501ed127c06c5"
+    },
+    {
+      "original": "src/techassist/experiments/v2_phase1_embedding_feasibility.py",
+      "archived": "scripts/archive/experiments/v2_phase1_embedding_feasibility.py",
+      "bytes": 14172,
+      "sha256": "7ed57e70bde12595b916d32c3a2de616c8609a8525b8bf1522125b54ba227ed4"
+    },
+    {
+      "original": "src/techassist/datasets/build_manifests.py",
+      "archived": "scripts/archive/datasets/build_manifests.py",
+      "bytes": 10685,
+      "sha256": "e393209ae30160114882ed025d30b29d36ce3bcde3a63797d5a058461a1fbb3b"
+    },
+    {
+      "original": "src/techassist/indexing/validate_bounded.py",
+      "archived": "scripts/archive/indexing/validate_bounded.py",
+      "bytes": 10226,
+      "sha256": "769b8537a56f59f186868e0111b2be3810224e566478118e5f86b1e76d2fd676"
+    }
+  ]
+}

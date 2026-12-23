@@ -1,0 +1,30 @@
+{
+  "task": "TASK-BASE-01",
+  "gate": "baseline-tests",
+  "kind": "command",
+  "attempt": "14cd639d-231f-45a7-aa22-91d00a7d82e6",
+  "command": "uv run pytest tests/chunking/ tests/indexing/ tests/rag/",
+  "started_at": "2026-12-05T19:19:59.657Z",
+  "observed_at": "2026-12-05T19:21:03.927Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0\ncachedir: .cache/pytest\nrootdir: /home/anubhav/Desktop/TechAssist\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0, Faker-40.69.0, langsmith-0.16.8\ncollected 14 items\n\ntests/chunking/test_chunker.py ..                                        [ 14%]\ntests/chunking/test_truncation_guard.py .....                            [ 50%]\ntests/indexing/test_qdrant_indexing.py ...                               [ 71%]\ntests/rag/test_baseline_pipeline.py ....                                 [100%]\n\n============================== 14 passed in 2.52s ==============================\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": null,
+    "dirty": null
+  },
+  "source_hash": "467f021e0709941d8d26cbaa4d56ff7fb09586b63d1b01d811c5bb8ceffd5944",
+  "before_hash": "467f021e0709941d8d26cbaa4d56ff7fb09586b63d1b01d811c5bb8ceffd5944",
+  "config_hash": "22a42ab93e77f3fadd9a5a5f10bd014b056a883d288e48a8a80a91f6f3855113",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "49aa00a12d2492b0d38a5e543c23eed666e151c4e1550fc4b7a355cbbb1d9a30"
+}

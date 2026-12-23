@@ -1,0 +1,28 @@
+ingestion_schema_version: v1
+dataset_version: v1.1
+datasets_config: configs/datasets.v1.1.yaml
+pdf_audit_report: reports/pdf_text_audit.json
+cache_root: .cache/ingestion
+
+audit_thresholds:
+  min_native_chars_for_text_page: 40
+  min_alnum_ratio: 0.45
+  min_image_coverage_for_ocr: 0.15
+  image_dominant_coverage_threshold: 0.50
+  image_dominant_max_chars: 150
+
+profiles:
+  v0_control:
+    pdf_backend: pymupdf
+    pdf_ocr_mode: "off"
+    pdf_batch_size_pages: 50
+    do_table_structure: false
+    watsonx_format: document
+    doc_batch_size: 500
+  v1_baseline:
+    pdf_backend: docling
+    pdf_ocr_mode: audit_gated
+    pdf_batch_size_pages: 10
+    do_table_structure: true
+    watsonx_format: html
+    doc_batch_size: 250

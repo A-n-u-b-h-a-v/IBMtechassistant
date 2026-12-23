@@ -1,0 +1,128 @@
+{
+  "provenance": "AI-assisted draft review of exact Phase 9A packed contexts (30 dev questions); NOT independent human ground truth.",
+  "total_questions": 30,
+  "answerable_n": 25,
+  "unanswerable_n": 5,
+  "per_system": {
+    "v1_2_fixed": {
+      "answerable_passage_sufficiency": {
+        "insufficient": 4,
+        "sufficient": 19,
+        "partial": 2
+      },
+      "answerable_sufficient_rate": 0.76,
+      "answerable_sufficient_or_partial_rate": 0.84,
+      "unanswerable_label_counts": {
+        "unanswerable_ok": 5
+      },
+      "doc_page_hit_vs_passage_sufficiency": {
+        "TN_gold_miss_and_insufficient": 2,
+        "FP_gold_hit_but_insufficient": 2,
+        "TP_gold_hit_and_sufficient": 17,
+        "TN_gold_miss_and_partial": 1,
+        "FN_gold_miss_but_sufficient": 2,
+        "FP_gold_hit_but_partial": 1
+      },
+      "gold_hit_overstatement_count": 3,
+      "gold_hit_total": 20,
+      "gold_hit_overstatement_rate": 0.15,
+      "mean_provisional_judge_correctness_by_label": {
+        "insufficient": 0.6416,
+        "partial": 0.7159,
+        "sufficient": 0.8654,
+        "unanswerable_ok": 0.8089
+      }
+    },
+    "v2_doc2": {
+      "answerable_passage_sufficiency": {
+        "sufficient": 15,
+        "insufficient": 4,
+        "partial": 6
+      },
+      "answerable_sufficient_rate": 0.6,
+      "answerable_sufficient_or_partial_rate": 0.84,
+      "unanswerable_label_counts": {
+        "unanswerable_ok": 5
+      },
+      "doc_page_hit_vs_passage_sufficiency": {
+        "TP_gold_hit_and_sufficient": 13,
+        "FP_gold_hit_but_insufficient": 3,
+        "TN_gold_miss_and_partial": 1,
+        "FP_gold_hit_but_partial": 5,
+        "FN_gold_miss_but_sufficient": 2,
+        "TN_gold_miss_and_insufficient": 1
+      },
+      "gold_hit_overstatement_count": 8,
+      "gold_hit_total": 21,
+      "gold_hit_overstatement_rate": 0.381,
+      "mean_provisional_judge_correctness_by_label": {
+        "insufficient": 0.6736,
+        "partial": 0.7278,
+        "sufficient": 0.8094,
+        "unanswerable_ok": 0.8643
+      }
+    }
+  },
+  "paired_answerable_sufficiency_delta": {
+    "n": 25,
+    "v1_2_better_count": 5,
+    "v2_better_count": 1,
+    "tied_count": 19,
+    "v1_2_better": [
+      "PL30_05:DEV_Q290(sufficient>insufficient)",
+      "PL30_16:TRAIN_Q011(sufficient>partial)",
+      "PL30_17:train_26(sufficient>partial)",
+      "PL30_19:RB_Q061(sufficient>partial)",
+      "PL30_20:TRAIN_Q569(sufficient>partial)"
+    ],
+    "v2_better": [
+      "PL30_02:DEV_Q193(sufficient>insufficient)"
+    ]
+  },
+  "false_positive_gold_hits": {
+    "v1_2_fixed": [
+      "PL30_03:DEV_Q206(insufficient)",
+      "PL30_21:TRAIN_Q291(insufficient)",
+      "PL30_28:RB_Q053(partial)"
+    ],
+    "v2_doc2": [
+      "PL30_03:DEV_Q206(insufficient)",
+      "PL30_05:DEV_Q290(insufficient)",
+      "PL30_16:TRAIN_Q011(partial)",
+      "PL30_17:train_26(partial)",
+      "PL30_19:RB_Q061(partial)",
+      "PL30_20:TRAIN_Q569(partial)",
+      "PL30_21:TRAIN_Q291(insufficient)",
+      "PL30_28:RB_Q053(partial)"
+    ]
+  },
+  "false_negative_gold_misses": {
+    "v1_2_fixed": [
+      "PL30_17:train_26",
+      "PL30_27:train_29"
+    ],
+    "v2_doc2": [
+      "PL30_18:RB_Q058",
+      "PL30_27:train_29"
+    ]
+  },
+  "generator_false_abstentions_on_sufficient": {
+    "v1_2_fixed": [
+      "PL30_04:TRAIN_Q576",
+      "PL30_07:TRAIN_Q019"
+    ],
+    "v2_doc2": [
+      "PL30_02:DEV_Q193",
+      "PL30_04:TRAIN_Q576",
+      "PL30_07:TRAIN_Q019"
+    ]
+  },
+  "missed_abstentions_on_unanswerable": {
+    "v1_2_fixed": [
+      "PL30_10:DEV_Q118"
+    ],
+    "v2_doc2": [
+      "PL30_01:DEV_Q166"
+    ]
+  }
+}

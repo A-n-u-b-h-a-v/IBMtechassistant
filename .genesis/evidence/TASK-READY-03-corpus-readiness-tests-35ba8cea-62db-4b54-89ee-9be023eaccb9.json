@@ -1,0 +1,30 @@
+{
+  "task": "TASK-READY-03",
+  "gate": "corpus-readiness-tests",
+  "kind": "command",
+  "attempt": "35ba8cea-62db-4b54-89ee-9be023eaccb9",
+  "command": "uv run pytest tests/ingestion/ tests/indexing/",
+  "started_at": "2026-12-07T05:25:55.290Z",
+  "observed_at": "2026-12-07T05:27:46.058Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0\ncachedir: .cache/pytest\nrootdir: /home/anubhav/Desktop/TechAssist\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0, Faker-40.69.0, langsmith-0.16.8\ncollected 18 items\n\ntests/ingestion/test_ingestion_pipeline.py ........                      [ 44%]\ntests/ingestion/test_ocr_inspection.py ..                                [ 55%]\ntests/indexing/test_corpus_readiness.py .....                            [ 83%]\ntests/indexing/test_qdrant_indexing.py ...                               [100%]\n\n============================== 18 passed in 3.13s ==============================\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": null,
+    "dirty": null
+  },
+  "source_hash": "fa02a7e970cc4938068cc4b700a0415cdce65b6b2a70f091207a4dd3134c1c39",
+  "before_hash": "fa02a7e970cc4938068cc4b700a0415cdce65b6b2a70f091207a4dd3134c1c39",
+  "config_hash": "22d601aae5a4037735c1baf84709634d4347f02d4790a3a21f94a387729f791d",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "558db5ec42f06d7a5b4efca0743d9a87f8cf561e0c471420de3d9102a3b118bf"
+}

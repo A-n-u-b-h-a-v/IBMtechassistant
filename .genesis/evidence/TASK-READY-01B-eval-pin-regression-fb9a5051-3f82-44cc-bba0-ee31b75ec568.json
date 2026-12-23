@@ -1,0 +1,30 @@
+{
+  "task": "TASK-READY-01B",
+  "gate": "eval-pin-regression",
+  "kind": "command",
+  "attempt": "fb9a5051-3f82-44cc-bba0-ee31b75ec568",
+  "command": "uv run pytest tests/evaluation/test_runner_cache_and_ragas.py",
+  "started_at": "2026-12-05T21:54:57.600Z",
+  "observed_at": "2026-12-05T21:56:39.789Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0\ncachedir: .cache/pytest\nrootdir: /home/anubhav/Desktop/TechAssist\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0, Faker-40.69.0, langsmith-0.16.8\ncollected 4 items\n\ntests/evaluation/test_runner_cache_and_ragas.py ....                     [100%]\n\n=============================== warnings summary ===============================\n.venv/lib/python3.12/site-packages/ragas/llms/base.py:32\n  /home/anubhav/Desktop/TechAssist/.venv/lib/python3.12/site-packages/ragas/llms/base.py:32: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.\n    from langchain_community.chat_models.vertexai import ChatVertexAI\n\ntests/evaluation/test_runner_cache_and_ragas.py::test_pinned_judge_and_ragas_error_isolation\n  /home/anubhav/Desktop/TechAssist/src/techassist/evaluation/ragas_adapter.py:73: DeprecationWarning: LangchainLLMWrapper is deprecated and will be removed in a future version. Use llm_factory instead: from openai import OpenAI; from ragas.llms import llm_factory; llm = llm_factory('gpt-4o-mini', client=OpenAI(api_key='[REDACTED]'))\n    ragas_llm = LangchainLLMWrapper(langchain_llm)\n\ntests/evaluation/test_runner_cache_and_ragas.py::test_pinned_judge_and_ragas_error_isolation\n  /home/anubhav/Desktop/TechAssist/.venv/lib/python3.12/site-packages/ragas/utils.py:113: DeprecationWarning: LangchainLLMWrapper is deprecated and will be removed in a future version. Use llm_factory instead: from openai import OpenAI; from ragas.llms import llm_factory; client = OpenAI(api_key='[REDACTED]'); llm = llm_factory('gpt-4o-mini', client=client)\n    return self.new_target(*args, **kwargs)\n\ntests/evaluation/test_runner_cache_and_ragas.py::test_pinned_judge_and_ragas_error_isolation\n  /home/anubhav/Desktop/TechAssist/src/techassist/evaluation/ragas_adapter.py:74: DeprecationWarning: LangchainEmbeddingsWrapper is deprecated and will be removed in a future version. Use the modern embedding providers instead: embedding_factory('openai', model='text-embedding-3-small', client=openai_client) or from ragas.embeddings import OpenAIEmbeddings, GoogleEmbeddings, HuggingFaceEmbeddings\n    ragas_emb = LangchainEmbeddingsWrapper(embeddings)\n\ntests/evaluation/test_runner_cache_and_ragas.py::test_pinned_judge_and_ragas_error_isolation\n  /home/anubhav/Desktop/TechAssist/.venv/lib/python3.12/site-packages/ragas/utils.py:113: DeprecationWarning: LangchainEmbeddingsWrapper is deprecated and will be removed in a future version. Use the modern embedding providers instead: embedding_factory('openai', model='text-embedding-3-small', client=openai_client) or from ragas.embeddings import OpenAIEmbeddings, GoogleEmbeddings, HuggingFaceEmbeddings\n    return self.new_target(*args, **kwargs)\n\ntests/evaluation/test_runner_cache_and_ragas.py::test_pinned_judge_and_ragas_error_isolation\n  /home/anubhav/Desktop/TechAssist/.venv/lib/python3.12/site-packages/ragas/_analytics.py:278: DeprecationWarning: evaluate() is deprecated and will be removed in a future version. Use the @experiment decorator instead. See https://docs.ragas.io/en/latest/concepts/experiment/ for more information.\n    result = func(*args, **kwargs)\n\ntests/evaluation/test_runner_cache_and_ragas.py::test_pinned_judge_and_ragas_error_isolation\n  /home/anubhav/Desktop/TechAssist/.venv/lib/python3.12/site-packages/ragas/evaluation.py:457: DeprecationWarning: aevaluate() is deprecated and will be removed in a future version. Use the @experiment decorator instead. See https://docs.ragas.io/en/latest/concepts/experiment/ for more information.\n    return await aevaluate(\n\ntests/evaluation/test_runner_cache_and_ragas.py::test_pinned_judge_and_ragas_error_isolation\n  /home/anubhav/Desktop/TechAssist/.venv/lib/python3.12/site-packages/ragas/evaluation.py:161: DeprecationWarning: LangchainEmbeddingsWrapper is deprecated and will be removed in a future version. Use the modern embedding providers instead: embedding_factory('openai', model='text-embedding-3-small', client=openai_client) or from ragas.embeddings import OpenAIEmbeddings, GoogleEmbeddings, HuggingFaceEmbeddings\n    embeddings = LangchainEmbeddingsWrapper(embeddings)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n======================== 4 passed, 8 warnings in 8.39s =========================\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": null,
+    "dirty": null
+  },
+  "source_hash": "57464d2caa190361197225919979d5c43d06f3a0ae367c4ee30ce5aa3fd64167",
+  "before_hash": "57464d2caa190361197225919979d5c43d06f3a0ae367c4ee30ce5aa3fd64167",
+  "config_hash": "435ae14d276644b1cc2d5b1374975cda85094f9cd57131800a92ba83d54e25c6",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "4248dd8dcf47a89e8c1aacbda5fa8b75f10a3632f6d6d82c1f2b0ae3a71f712d"
+}

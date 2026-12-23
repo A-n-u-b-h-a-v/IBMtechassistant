@@ -1,0 +1,34 @@
+{
+  "task": "TASK-LLM-01",
+  "gate": "llm-pin-check",
+  "kind": "command",
+  "attempt": "2292b69e-1ed4-411d-9fde-9e59894d48ef",
+  "command": "uv run python -m techassist.llm.verify_pin --config configs/llm_pin.yaml",
+  "started_at": "2026-12-05T16:36:43.201Z",
+  "observed_at": "2026-12-05T16:37:42.441Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "LLM pin configuration verified cleanly: configs/llm_pin.yaml\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": null,
+    "dirty": null
+  },
+  "source_hash": "b8373a4c27e3aabfd6391ea9699bfe32145223b12cc73c5d9f78f3ec0ef98f3c",
+  "before_hash": "b8373a4c27e3aabfd6391ea9699bfe32145223b12cc73c5d9f78f3ec0ef98f3c",
+  "config_hash": "3992e166d4d66b823f7ef9221ecfd28e14811b416faaed8063934f481e361a90",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {
+      "FREELLMAPI_API_KEY": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74",
+      "FREELLMAPI_BASE_URL": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74",
+      "OLLAMA_HOST": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74"
+    }
+  },
+  "hash": "dfb068e1be6936a71a587c82ac46b85b096ab0f58fcbe1b8b97fd1d1d2694b7f"
+}

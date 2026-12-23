@@ -1,0 +1,607 @@
+{
+  "report_version": "v1",
+  "gate_name": "TASK-READY-05_baseline_readiness_gate",
+  "generated_at": "2026-12-07T17:00:31Z",
+  "all_checks_passed": true,
+  "gate_status": "ready_for_human_review",
+  "official_baseline_execution_authorized": false,
+  "cost_usd": 0.0,
+  "llm_calls": 0,
+  "collections_and_indexes": {
+    "passed": true,
+    "registry_path": "configs/collections.v1.1.yaml",
+    "registered_count": 6,
+    "total_points": 288137,
+    "expected_total_points": 288137,
+    "full_corpus_index_report_complete": true,
+    "collections": [
+      {
+        "pipeline_id": "v0_naive",
+        "corpus_id": "ibm_redbooks_pdfs",
+        "suite_id": "redbooks_eval_v1",
+        "benchmark_status": "provisional_pending_human_review",
+        "collection_name": "techassist_v0__ibm_redbooks_pdfs__v1_1__3b87ce3b",
+        "config_path": "configs/v0_naive.yaml",
+        "config_sha256": "3b87ce3b35f50cd61f0e9450fa919b3ffbe9d12a5f553ba81a94832b2b7af084",
+        "exists": true,
+        "status": "green",
+        "points_count": 5190,
+        "expected_points": 5190,
+        "verified": true
+      },
+      {
+        "pipeline_id": "v0_naive",
+        "corpus_id": "ibm_watsonx_docs_qa_corpus",
+        "suite_id": "watsonx_docs_qa_v1.1",
+        "benchmark_status": "official_approved",
+        "collection_name": "techassist_v0__ibm_watsonx_docs_qa_corpus__v1_1__3b87ce3b",
+        "config_path": "configs/v0_naive.yaml",
+        "config_sha256": "3b87ce3b35f50cd61f0e9450fa919b3ffbe9d12a5f553ba81a94832b2b7af084",
+        "exists": true,
+        "status": "green",
+        "points_count": 2955,
+        "expected_points": 2955,
+        "verified": true
+      },
+      {
+        "pipeline_id": "v0_naive",
+        "corpus_id": "nvidia_techqa_rag_eval_corpus",
+        "suite_id": "techqa_rag_eval_v1.1",
+        "benchmark_status": "official_approved",
+        "collection_name": "techassist_v0__nvidia_techqa_rag_eval_corpus__v1_1__3b87ce3b",
+        "config_path": "configs/v0_naive.yaml",
+        "config_sha256": "3b87ce3b35f50cd61f0e9450fa919b3ffbe9d12a5f553ba81a94832b2b7af084",
+        "exists": true,
+        "status": "green",
+        "points_count": 126279,
+        "expected_points": 126279,
+        "verified": true
+      },
+      {
+        "pipeline_id": "v1_baseline",
+        "corpus_id": "ibm_redbooks_pdfs",
+        "suite_id": "redbooks_eval_v1",
+        "benchmark_status": "provisional_pending_human_review",
+        "collection_name": "techassist_v1__ibm_redbooks_pdfs__v1_1__cf01cb6d",
+        "config_path": "configs/v1_baseline.yaml",
+        "config_sha256": "cf01cb6dca2e9d9f8b066173c9800809f2a07da8439c23b3e1ce9fb46293ae68",
+        "exists": true,
+        "status": "green",
+        "points_count": 6318,
+        "expected_points": 6318,
+        "verified": true
+      },
+      {
+        "pipeline_id": "v1_baseline",
+        "corpus_id": "ibm_watsonx_docs_qa_corpus",
+        "suite_id": "watsonx_docs_qa_v1.1",
+        "benchmark_status": "official_approved",
+        "collection_name": "techassist_v1__ibm_watsonx_docs_qa_corpus__v1_1__cf01cb6d",
+        "config_path": "configs/v1_baseline.yaml",
+        "config_sha256": "cf01cb6dca2e9d9f8b066173c9800809f2a07da8439c23b3e1ce9fb46293ae68",
+        "exists": true,
+        "status": "green",
+        "points_count": 5870,
+        "expected_points": 5870,
+        "verified": true
+      },
+      {
+        "pipeline_id": "v1_baseline",
+        "corpus_id": "nvidia_techqa_rag_eval_corpus",
+        "suite_id": "techqa_rag_eval_v1.1",
+        "benchmark_status": "official_approved",
+        "collection_name": "techassist_v1__nvidia_techqa_rag_eval_corpus__v1_1__cf01cb6d",
+        "config_path": "configs/v1_baseline.yaml",
+        "config_sha256": "cf01cb6dca2e9d9f8b066173c9800809f2a07da8439c23b3e1ce9fb46293ae68",
+        "exists": true,
+        "status": "green",
+        "points_count": 141525,
+        "expected_points": 141525,
+        "verified": true
+      }
+    ]
+  },
+  "api_safeguards_and_eval_isolation": {
+    "passed": true,
+    "spoofed_prefix_collection_rejected": true,
+    "benchmark_split_top_k_override_blocked": true,
+    "benchmark_split_collection_override_blocked": true,
+    "held_out_split_blocked": true,
+    "held_out_collection_blocked": true,
+    "eval_runner_isolated_from_api_overrides": true
+  },
+  "ingestion_eval_and_pins": {
+    "passed": true,
+    "selective_ocr_candidates_inspected": 17,
+    "preserved_native_count": 16,
+    "selective_ocr_enabled_count": 1,
+    "pdf_text_audit_sha256": "e3df8b41872c718fe5109e41c2ff79667fb4755a1fb4f6fab1dbb992c4541bf8",
+    "pdf_text_audit_sha256_match": true,
+    "eval_config_status": "verified",
+    "eval_version": "v1.1",
+    "dataset_version": "v1.1",
+    "generator_pin": {
+      "model_id": "sensenova-6.8-flash-lite",
+      "temperature": 0.0,
+      "max_tokens": 1024,
+      "allow_fallback": false,
+      "status": "frozen_baseline_generator"
+    },
+    "judge_pin": {
+      "model_id": "gemma-4-31b",
+      "temperature": 0.0,
+      "max_tokens": 2048,
+      "allow_fallback": false,
+      "status": "provisional_pending_independent_human_review"
+    },
+    "ragas_version_pin": "0.4.4",
+    "deepeval_installed": false,
+    "eval_methodology_freeze_sha256": "677620dcf86057b823c857208ccbc3628d9835f903f3a2fb49c57ca51d736e15",
+    "held_out_locked_until_task": "TASK-FINAL-01",
+    "held_out_access_blocked_suites": [
+      "redbooks_eval_v1",
+      "techqa_rag_eval_v1.1",
+      "watsonx_docs_qa_v1.1"
+    ],
+    "eval_suites": {
+      "techqa_rag_eval_v1.1": {
+        "counts": {
+          "dev": 455,
+          "validation": 228,
+          "held_out": 227,
+          "total": 910
+        },
+        "split_sha256": "089073abdf4012fe7c91469b95ddd661867d1be133980c872d2137635e14f4f1"
+      },
+      "watsonx_docs_qa_v1.1": {
+        "counts": {
+          "dev": 27,
+          "validation": 18,
+          "held_out": 30,
+          "total": 75
+        },
+        "split_sha256": "872f3707b9cf76179fa4ea15ae0acb014d9d663d6d6e42b459a0f34c1e0dcbd8"
+      },
+      "redbooks_eval_v1": {
+        "total_questions": 100,
+        "splits": {
+          "held_out": 30,
+          "dev": 40,
+          "validation": 30
+        },
+        "categories": {
+          "factual_retrieval": 20,
+          "table_lookup": 16,
+          "multi_step_procedure": 16,
+          "cross_section_reasoning": 16,
+          "product_version": 16,
+          "unanswerable": 16
+        },
+        "suite_sha256": "60f425cf7584d0d8c39644d90daca8332d649f383180240ad9e358708d609785"
+      }
+    }
+  },
+  "observability_and_langfuse": {
+    "passed": true,
+    "verification_report_path": "reports/langfuse_verification_v1.json",
+    "canonical_jsonl_enabled": true,
+    "canonical_jsonl_path": ".cache/traces/techassist_traces.jsonl",
+    "local_jsonl_persisted": true,
+    "secret_leak_detected": false,
+    "resolved_host": "https://jp.cloud.langfuse.com",
+    "langfuse_status": "active_hosted",
+    "remote_trace_verified": true,
+    "remote_span_count": 2,
+    "remote_synthetic_secret_redacted": true,
+    "remote_secret_leak_detected": false
+  },
+  "redbooks_blank_page_audit": {
+    "passed": true,
+    "audit_report_path": "reports/redbooks_v0_v1_blank_page_audit.json",
+    "total_pages": 3554,
+    "v0_blank_count": 12,
+    "v1_blank_count": 79,
+    "v1_only_blank_count": 67,
+    "classification_counts": {
+      "running_header_only_blank_verso": 67,
+      "short_non_header_fragment": 0,
+      "substantive_text_loss": 0
+    },
+    "benchmark_page_overlap": 0,
+    "meaningful_evidence_lost": false,
+    "index_rebuild_required": false
+  },
+  "retrieval_only_independence": {
+    "passed": true,
+    "sample_per_suite": 3,
+    "llm_calls": 0,
+    "judge_calls": 0,
+    "cost_usd": 0.0,
+    "runs": [
+      {
+        "suite_id": "techqa_rag_eval_v1.1",
+        "condition": "v0_naive",
+        "collection_name": "techassist_v0__nvidia_techqa_rag_eval_corpus__v1_1__3b87ce3b",
+        "benchmark_status": "official_approved",
+        "question_count": 3,
+        "answerable_evaluated": 2,
+        "retrieval_p50_ms": 21.9,
+        "retrieval_p95_ms": 21.9,
+        "retrieval_metrics": {
+          "hit_rate@1": 0.5,
+          "hit_rate@3": 0.5,
+          "hit_rate@5": 0.5,
+          "hit_rate@8": 0.5,
+          "mrr@1": 0.5,
+          "mrr@3": 0.5,
+          "mrr@5": 0.5,
+          "mrr@8": 0.5,
+          "ndcg@1": 0.5,
+          "ndcg@3": 0.5,
+          "ndcg@5": 0.5,
+          "ndcg@8": 0.5,
+          "precision@1": 0.5,
+          "precision@3": 0.1666,
+          "precision@5": 0.1,
+          "precision@8": 0.0625,
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@8": 0.5
+        },
+        "passed": true
+      },
+      {
+        "suite_id": "techqa_rag_eval_v1.1",
+        "condition": "v1_baseline",
+        "collection_name": "techassist_v1__nvidia_techqa_rag_eval_corpus__v1_1__cf01cb6d",
+        "benchmark_status": "official_approved",
+        "question_count": 3,
+        "answerable_evaluated": 2,
+        "retrieval_p50_ms": 33.51,
+        "retrieval_p95_ms": 33.51,
+        "retrieval_metrics": {
+          "hit_rate@1": 0.5,
+          "hit_rate@3": 0.5,
+          "hit_rate@5": 0.5,
+          "hit_rate@8": 0.5,
+          "mrr@1": 0.5,
+          "mrr@3": 0.5,
+          "mrr@5": 0.5,
+          "mrr@8": 0.5,
+          "ndcg@1": 0.5,
+          "ndcg@3": 0.5,
+          "ndcg@5": 0.5,
+          "ndcg@8": 0.5,
+          "precision@1": 0.5,
+          "precision@3": 0.1666,
+          "precision@5": 0.1,
+          "precision@8": 0.0625,
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@8": 0.5
+        },
+        "passed": true
+      },
+      {
+        "suite_id": "watsonx_docs_qa_v1.1",
+        "condition": "v0_naive",
+        "collection_name": "techassist_v0__ibm_watsonx_docs_qa_corpus__v1_1__3b87ce3b",
+        "benchmark_status": "official_approved",
+        "question_count": 3,
+        "answerable_evaluated": 3,
+        "retrieval_p50_ms": 12.86,
+        "retrieval_p95_ms": 12.86,
+        "retrieval_metrics": {
+          "hit_rate@1": 1.0,
+          "hit_rate@3": 1.0,
+          "hit_rate@5": 1.0,
+          "hit_rate@8": 1.0,
+          "mrr@1": 1.0,
+          "mrr@3": 1.0,
+          "mrr@5": 1.0,
+          "mrr@8": 1.0,
+          "ndcg@1": 1.0,
+          "ndcg@3": 1.0,
+          "ndcg@5": 1.0,
+          "ndcg@8": 1.0,
+          "precision@1": 1.0,
+          "precision@3": 0.7778,
+          "precision@5": 0.6,
+          "precision@8": 0.5417,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@8": 1.0
+        },
+        "passed": true
+      },
+      {
+        "suite_id": "watsonx_docs_qa_v1.1",
+        "condition": "v1_baseline",
+        "collection_name": "techassist_v1__ibm_watsonx_docs_qa_corpus__v1_1__cf01cb6d",
+        "benchmark_status": "official_approved",
+        "question_count": 3,
+        "answerable_evaluated": 3,
+        "retrieval_p50_ms": 18.09,
+        "retrieval_p95_ms": 18.09,
+        "retrieval_metrics": {
+          "hit_rate@1": 0.6667,
+          "hit_rate@3": 0.6667,
+          "hit_rate@5": 0.6667,
+          "hit_rate@8": 0.6667,
+          "mrr@1": 0.6667,
+          "mrr@3": 0.6667,
+          "mrr@5": 0.6667,
+          "mrr@8": 0.6667,
+          "ndcg@1": 0.6667,
+          "ndcg@3": 0.6667,
+          "ndcg@5": 0.6667,
+          "ndcg@8": 0.6667,
+          "precision@1": 0.6667,
+          "precision@3": 0.6667,
+          "precision@5": 0.5333,
+          "precision@8": 0.4583,
+          "recall@1": 0.6667,
+          "recall@3": 0.6667,
+          "recall@5": 0.6667,
+          "recall@8": 0.6667
+        },
+        "passed": true
+      },
+      {
+        "suite_id": "redbooks_eval_v1",
+        "condition": "v0_naive",
+        "collection_name": "techassist_v0__ibm_redbooks_pdfs__v1_1__3b87ce3b",
+        "benchmark_status": "provisional_pending_human_review",
+        "question_count": 3,
+        "answerable_evaluated": 3,
+        "retrieval_p50_ms": 16.56,
+        "retrieval_p95_ms": 16.56,
+        "retrieval_metrics": {
+          "hit_rate@1": 0.0,
+          "hit_rate@3": 0.3333,
+          "hit_rate@5": 0.3333,
+          "hit_rate@8": 0.3333,
+          "mrr@1": 0.0,
+          "mrr@3": 0.1667,
+          "mrr@5": 0.1667,
+          "mrr@8": 0.1667,
+          "ndcg@1": 0.0,
+          "ndcg@3": 0.0987,
+          "ndcg@5": 0.0987,
+          "ndcg@8": 0.1544,
+          "precision@1": 0.0,
+          "precision@3": 0.1111,
+          "precision@5": 0.0667,
+          "precision@8": 0.0833,
+          "recall@1": 0.0,
+          "recall@3": 0.1111,
+          "recall@5": 0.1111,
+          "recall@8": 0.2222
+        },
+        "passed": true
+      },
+      {
+        "suite_id": "redbooks_eval_v1",
+        "condition": "v1_baseline",
+        "collection_name": "techassist_v1__ibm_redbooks_pdfs__v1_1__cf01cb6d",
+        "benchmark_status": "provisional_pending_human_review",
+        "question_count": 3,
+        "answerable_evaluated": 3,
+        "retrieval_p50_ms": 16.71,
+        "retrieval_p95_ms": 16.71,
+        "retrieval_metrics": {
+          "hit_rate@1": 0.3333,
+          "hit_rate@3": 0.3333,
+          "hit_rate@5": 0.3333,
+          "hit_rate@8": 0.6667,
+          "mrr@1": 0.3333,
+          "mrr@3": 0.3333,
+          "mrr@5": 0.3333,
+          "mrr@8": 0.381,
+          "ndcg@1": 0.3333,
+          "ndcg@3": 0.2346,
+          "ndcg@5": 0.2346,
+          "ndcg@8": 0.3028,
+          "precision@1": 0.3333,
+          "precision@3": 0.2222,
+          "precision@5": 0.1333,
+          "precision@8": 0.125,
+          "recall@1": 0.1111,
+          "recall@3": 0.2222,
+          "recall@5": 0.2222,
+          "recall@8": 0.3889
+        },
+        "passed": true
+      }
+    ]
+  },
+  "baseline_execution_matrix": {
+    "target_task": "TASK-BASE-02",
+    "conditions": [
+      "closed_book",
+      "oracle_context",
+      "v0_naive",
+      "v1_baseline"
+    ],
+    "total_full_dev_questions": 522,
+    "total_representative_dev_questions": 72,
+    "suites": [
+      {
+        "suite_id": "techqa_rag_eval_v1.1",
+        "knowledge_corpus_id": "nvidia_techqa_rag_eval_corpus",
+        "benchmark_status": "official_approved",
+        "dev_total_questions": 455,
+        "validation_total_questions": 228,
+        "held_out_locked": true,
+        "representative_dev_sample_size": 30,
+        "representative_dev_answerable": 20,
+        "representative_dev_unanswerable": 10,
+        "e2e_generator_calls_4_conditions": 120,
+        "judge_calls_4_conditions_max": 120,
+        "ragas_calls_max_per_condition": 25
+      },
+      {
+        "suite_id": "watsonx_docs_qa_v1.1",
+        "knowledge_corpus_id": "ibm_watsonx_docs_qa_corpus",
+        "benchmark_status": "official_approved",
+        "dev_total_questions": 27,
+        "validation_total_questions": 18,
+        "held_out_locked": true,
+        "representative_dev_sample_size": 18,
+        "representative_dev_answerable": 18,
+        "representative_dev_unanswerable": 0,
+        "e2e_generator_calls_4_conditions": 72,
+        "judge_calls_4_conditions_max": 72,
+        "ragas_calls_max_per_condition": 18
+      },
+      {
+        "suite_id": "redbooks_eval_v1",
+        "knowledge_corpus_id": "ibm_redbooks_pdfs",
+        "benchmark_status": "provisional_pending_human_review",
+        "dev_total_questions": 40,
+        "validation_total_questions": 30,
+        "held_out_locked": true,
+        "representative_dev_sample_size": 24,
+        "representative_dev_answerable": 21,
+        "representative_dev_unanswerable": 3,
+        "e2e_generator_calls_4_conditions": 96,
+        "judge_calls_4_conditions_max": 96,
+        "ragas_calls_max_per_condition": 24
+      }
+    ],
+    "phases": {
+      "phase_a_retrieval_only": {
+        "conditions": [
+          "v0_naive",
+          "v1_baseline"
+        ],
+        "full_dev_queries_both_pipelines": 1044,
+        "representative_dev_queries_both_pipelines": 144,
+        "llm_calls": 0,
+        "judge_calls": 0,
+        "estimated_runtime_min": 0.58,
+        "cost_usd": 0.0
+      },
+      "phase_b_e2e_generation": {
+        "model_id": "sensenova-6.8-flash-lite",
+        "benchmark_split_selection": "representative_dev_sample",
+        "expected_api_calls": 288,
+        "max_tokens": 1024,
+        "temperature": 0.0,
+        "cold_estimated_runtime_min": 7.92,
+        "warm_cache_estimated_runtime_min": 0.5,
+        "cost_usd": 0.0
+      },
+      "phase_c_provisional_judge_and_ragas": {
+        "judge_model_id": "gemma-4-31b",
+        "metric_status": "provisional_judge_derived",
+        "pinned_judge_max_calls": 288,
+        "ragas_version": "0.4.4",
+        "ragas_max_sample_size_per_condition": 25,
+        "cold_estimated_runtime_min": 15.36,
+        "cost_usd": 0.0
+      }
+    },
+    "cache_reuse_policy": {
+      "cache_backend": "sqlite",
+      "cache_path": ".cache/evaluation/response_cache.sqlite",
+      "key_tuple": [
+        "model_id",
+        "prompt_sha256",
+        "input_sha256",
+        "temperature",
+        "max_tokens",
+        "extra_params_sha256"
+      ],
+      "resumable_per_question_jsonl_fsync": true,
+      "zero_redundant_calls_on_resume": true
+    },
+    "failure_handling_policy": {
+      "rate_limit_min_interval_s": 0.5,
+      "max_retries": 3,
+      "retry_backoff_base_s": 2.0,
+      "respect_retry_after": true,
+      "silent_model_fallback_allowed": false,
+      "infra_failure_separation": "Rate-limit, timeout, and gateway errors are tagged distinctly (infra_rate_limit, infra_timeout, infra_gateway_error) and excluded from semantic quality averages rather than imputed as 0.0."
+    }
+  },
+  "benchmark_and_metric_classification": {
+    "official_approved_benchmarks": [
+      {
+        "suite_id": "techqa_rag_eval_v1.1",
+        "corpus_id": "nvidia_techqa_rag_eval_corpus",
+        "splits_available_for_baseline": [
+          "dev",
+          "validation"
+        ],
+        "status": "official_approved"
+      },
+      {
+        "suite_id": "watsonx_docs_qa_v1.1",
+        "corpus_id": "ibm_watsonx_docs_qa_corpus",
+        "splits_available_for_baseline": [
+          "dev",
+          "validation"
+        ],
+        "status": "official_approved"
+      }
+    ],
+    "provisional_benchmarks": [
+      {
+        "suite_id": "redbooks_eval_v1",
+        "corpus_id": "ibm_redbooks_pdfs",
+        "status": "provisional_pending_independent_human_review",
+        "human_reviewed_count": 0,
+        "open_review_items": [
+          "RB_Q033 / RB_Q034 cross-split near-duplicate requires independent adjudication without exposing held_out content",
+          "RB_Q053 dev evidence discrepancy recorded for reviewer check",
+          "RB_Q064, RB_Q065, RB_Q066 cross_section_reasoning single-page category audit"
+        ],
+        "policy": "Report separately from official approved benchmarks; do not claim as human-reviewed benchmark quality."
+      }
+    ],
+    "official_deterministic_metrics": [
+      "hit_rate@k (k=1,3,5,8)",
+      "recall@k (k=1,3,5,8)",
+      "mrr@k (k=1,3,5,8)",
+      "ndcg@k (k=1,3,5,8)",
+      "citation_precision",
+      "citation_evidence_coverage",
+      "invalid_citation_rate",
+      "abstention_precision",
+      "abstention_recall",
+      "abstention_f1",
+      "token_f1",
+      "exact_match",
+      "completion_rate",
+      "product_version_accuracy",
+      "retrieval_p50_ms / retrieval_p95_ms / total_latency_ms",
+      "token_usage / cost_usd / peak_rss_mib"
+    ],
+    "provisional_judge_derived_metrics": [
+      {
+        "component": "PinnedLLMJudge (gemma-4-31b)",
+        "status": "provisional_calibrated_against_rubric_authored_labels",
+        "calibration_report": "reports/judge_calibration_gemma4_50_v1.json",
+        "reporting_rule": "Report conditional agreement on n=48 scored cases alongside 48/50 structured-output completion rate; keep correctness, faithfulness, and abstention quality conceptually separate."
+      },
+      {
+        "component": "Ragas 0.4.4 (faithfulness, answer_relevancy, context_precision, context_recall)",
+        "status": "provisional_judge_backed_complementary_signal"
+      },
+      {
+        "component": "Native G-Eval-style 3-criterion CoT diagnostic rubric",
+        "status": "optional_diagnostic_only_not_deepeval",
+        "deepeval_installed": false
+      }
+    ],
+    "strictly_locked_splits": {
+      "split": "held_out",
+      "locked_until_task": "TASK-FINAL-01",
+      "allow_held_out_access": false
+    }
+  }
+}

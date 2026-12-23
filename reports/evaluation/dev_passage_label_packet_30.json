@@ -1,0 +1,1195 @@
+{
+  "packet_version": "v1",
+  "split": "dev_only_no_held_out",
+  "status": "ai_assisted_draft_review_pending_independent_human_verification",
+  "total_items": 30,
+  "bucket_counts": {
+    "v2_regression": 6,
+    "doc_hit_low_corr": 2,
+    "unanswerable": 4,
+    "control_other": 18
+  },
+  "suite_counts": {
+    "techqa_rag_eval_v1.1": 13,
+    "watsonx_docs_qa_v1.1": 9,
+    "redbooks_eval_v1": 8
+  },
+  "instructions": "Mark v1_2_passage_sufficiency and v2_passage_sufficiency using the packed contexts in .cache/evaluation/phase7b/v1_2_fixed.jsonl and .cache/evaluation/phase8a/v2_doc2.jsonl. Keep human labels separate from provisional LLM judge scores.",
+  "items": [
+    {
+      "annotation_id": "PL30_01",
+      "split": "dev",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "question_id": "DEV_Q166",
+      "selection_bucket": "v2_regression",
+      "is_unanswerable": true,
+      "question": "Which version of the WebSphere MQ Resource Adapter is shipped with  WebSphere Application Server?\n\nWhich version of WebSphere MQ JCA resource adapter is shipped with WebSphere Application Server ? ",
+      "reference_doc_ids": [],
+      "reference_pages": [],
+      "reference_answer": "-",
+      "provisional_v1_2_correctness": 0.9736,
+      "provisional_v2_correctness": 0.1577,
+      "delta_v2_minus_v1_2": -0.8159,
+      "v1_2_gold_doc_in_ctx": false,
+      "v2_gold_doc_in_ctx": false,
+      "v1_2_abstained": true,
+      "v2_abstained": false,
+      "v1_2_answer_preview": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question. The excerpts mention that the WebSphere MQ JCA resource adapter is shipped with WebSphere Application Server and that updates are provided via fix packs (e.g., to versions 7.1.0.7, 7.0.1.5, 7.0.1.4, and 9.0.0.1), but they do not specify a single, definitive version that is shipped with WebSphere ",
+      "v2_answer_preview": "The WebSphere MQ JCA Resource Adapter version shipped with WebSphere Application Server is **not a single fixed version** \u2014 it depends on the specific WebSphere Application Server release and fix pack level.  \n\nFor example:\n- WebSphere Application Server V7.0.0.33 and V8.0.0.9 shipped with WebSphere MQ resource adapter version **7.0.1.12** [S5].\n- Later, WebSphere Application Server V7.0.0.41 and ",
+      "v1_2_packed_context_chars": 7832,
+      "v2_packed_context_chars": 8527,
+      "human_label": {
+        "reviewer_id": "ai_assisted_draft_pending_independent_human_verification",
+        "review_status": "ai_assisted_draft",
+        "v1_2_passage_sufficiency": "unanswerable_ok",
+        "v2_passage_sufficiency": "unanswerable_ok",
+        "v1_2_answer_bearing_source_ids": [],
+        "v2_answer_bearing_source_ids": [],
+        "notes": "Both contexts contain only fix-pack update APARs and general support statements, not a single universal shipped version. V1.2 abstained properly; V2 failed to abstain and answered with fix-pack examples."
+      }
+    },
+    {
+      "annotation_id": "PL30_02",
+      "split": "dev",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "question_id": "DEV_Q193",
+      "selection_bucket": "v2_regression",
+      "is_unanswerable": false,
+      "question": "Are there any probes that can connecto the Nokia NSP EPC v17.9 and Nokia NSP RAN v17.3 using JMS/HTTP?\n\nThe customer has asked if there are any probes that can connect to their Nokia servers, both of which use a HTTP/JMS interface:\n\n Nokia NSP EPC v17.9 \n Nokia NSP RAN v17.3 ",
+      "reference_doc_ids": [
+        "swg22005197.txt"
+      ],
+      "reference_pages": [],
+      "reference_answer": "This probe is written to support Nokia Network Functions Manager for Packet release 17.3.",
+      "provisional_v1_2_correctness": 0.6647,
+      "provisional_v2_correctness": 0.4033,
+      "delta_v2_minus_v1_2": -0.2614,
+      "v1_2_gold_doc_in_ctx": false,
+      "v2_gold_doc_in_ctx": true,
+      "v1_2_abstained": true,
+      "v2_abstained": true,
+      "v1_2_answer_preview": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question. The excerpts discuss Nokia NetAct 3GPP probes (CORBA-based) and Alcatel-Lucent 5620 SAM JMS probes, but do not mention Nokia NSP EPC v17.9 or Nokia NSP RAN v17.3, nor any probe supporting HTTP/JMS connectivity to those specific NSP components.",
+      "v2_answer_preview": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question. Specifically, there is no evidence of any probe that supports Nokia NSP EPC v17.9 or Nokia NSP RAN v17.3, nor any mention of a JMS/HTTP interface for those platforms. The closest reference is [S3], which describes a probe for Nokia Network Functions Manager for Packet release 17.3, but that is no",
+      "v1_2_packed_context_chars": 10466,
+      "v2_packed_context_chars": 11831,
+      "human_label": {
+        "reviewer_id": "ai_assisted_draft_pending_independent_human_verification",
+        "review_status": "ai_assisted_draft",
+        "v1_2_passage_sufficiency": "insufficient",
+        "v2_passage_sufficiency": "sufficient",
+        "v1_2_answer_bearing_source_ids": [],
+        "v2_answer_bearing_source_ids": [
+          "S3"
+        ],
+        "notes": "V1.2 misses gold doc swg22005197.txt. V2 retrieves swg22005197.txt Abstract in [S3] with verbatim reference answer, though V2 still abstained due to EPC/RAN vs NFM-P naming mismatch."
+      }
+    },
+    {
+      "annotation_id": "PL30_03",
+      "split": "dev",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "question_id": "DEV_Q206",
+      "selection_bucket": "v2_regression",
+      "is_unanswerable": false,
+      "question": "Why does nco_confpack -export fail with the message \"Tool in menu but not found\"?\n\n\n\nI tried to export OMNIbus configuration using nco_confpack command and I get the following message:\n\nTool in menu but not found, menu: AlertsMenu, tool: Close\n\nI've also tried using it with -list command and I get the same error.\n\nWhy is this happening?",
+      "reference_doc_ids": [
+        "swg21672071.txt"
+      ],
+      "reference_pages": [],
+      "reference_answer": "The menu AlertsMenu has a tool in it called CLEAR_LWY, however the tool no longer exists.",
+      "provisional_v1_2_correctness": 0.8154,
+      "provisional_v2_correctness": 0.562,
+      "delta_v2_minus_v1_2": -0.2534,
+      "v1_2_gold_doc_in_ctx": true,
+      "v2_gold_doc_in_ctx": true,
+      "v1_2_abstained": true,
+      "v2_abstained": true,
+      "v1_2_answer_preview": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question. The excerpts show a similar error with a different tool (CLEAR_LWY) [S1][S3] and mention a known issue where orphaned tool access data from deleted groups can cause nco_confpack export to fail [S7], but they do not explain the root cause of the \"Tool in menu but not found\" error for the \"Close\" t",
+      "v2_answer_preview": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question. The excerpts mention a similar error (\"Tool in menu but not found, menu: AlertsMenu, tool: CLEAR_LWY\") in [S1][S3], but they do not explain the root cause for the specific tool \"Close\" in the AlertsMenu, nor do they provide a general explanation for why nco_confpack -export or -list would fail wi",
+      "v1_2_packed_context_chars": 8764,
+      "v2_packed_context_chars": 5742,
+      "human_label": {
+        "reviewer_id": "ai_assisted_draft_pending_independent_human_verification",
+        "review_status": "ai_assisted_draft",
+        "v1_2_passage_sufficiency": "insufficient",
+        "v2_passage_sufficiency": "insufficient",
+        "v1_2_answer_bearing_source_ids": [],
+        "v2_answer_bearing_source_ids": [],
+        "notes": "Both retrieve [S1] Overview and [S3] Symptom of swg21672071.txt showing the error string, but neither retrieves the Cause chunk explaining that the tool no longer exists."
+      }
+    },
+    {
+      "annotation_id": "PL30_04",
+      "split": "dev",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "question_id": "TRAIN_Q576",
+      "selection_bucket": "v2_regression",
+      "is_unanswerable": false,
+      "question": "JD Edwards Adapter supported in BPM 8.5.6?\n\n\n\nHi experts, I have a question about the support for the JD Edwards Adapter in BPM 8.5.6, because the Infocenter for BPM 8.5.6 doesn't have a detailed explanation for this adapter unlike infocenter for BPM 8.5.5, I just wondering which is the most current version of JD Edwards supported in this Adapter ?",
+      "reference_doc_ids": [
+        "swg27021012.txt"
+      ],
+      "reference_pages": [],
+      "reference_answer": "Supported JD Edwards versions  * EnterpriseOne Tools 8.97, 8.98 ( JD Edwards Adapter Inbound, Outbound operations) \n * EnterpriseOne Tools 9.1 ( JD Edwards Adapter from Version 7.5.0.2 onwards) \n * EnterpriseOne Tools 9.1.4 ( JD Edwards Adapter from Version 7.5.0.5_IF06 onwards)",
+      "provisional_v1_2_correctness": 0.8005,
+      "provisional_v2_correctness": 0.5502,
+      "delta_v2_minus_v1_2": -0.2503,
+      "v1_2_gold_doc_in_ctx": true,
+      "v2_gold_doc_in_ctx": true,
+      "v1_2_abstained": true,
+      "v2_abstained": true,
+      "v1_2_answer_preview": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question. The excerpts describe system requirements for IBM WebSphere Adapter for JD Edwards versions 7.5, 7.0, 6.0.2.3, and 2.0.4, but none of them mention BPM 8.5.6 or the specific JD Edwards Adapter support/version compatibility for that BPM release.",
+      "v2_answer_preview": "INSUFFICIENT_EVIDENCE: The provided excerpts do not contain information about BPM 8.5.6 or the JD Edwards Adapter support in that specific BPM version. They only cover standalone WebSphere Adapter for JD Edwards versions (e.g., 6.0.2.3, 7.0, 7.5) and InfoSphere Optim solutions, none of which reference BPM 8.5.6. To answer the question, we would need documentation that explicitly maps the JD Edward",
+      "v1_2_packed_context_chars": 10522,
+      "v2_packed_context_chars": 7296,
+      "human_label": {
+        "reviewer_id": "ai_assisted_draft_pending_independent_human_verification",
+        "review_status": "ai_assisted_draft",
+        "v1_2_passage_sufficiency": "sufficient",
+        "v2_passage_sufficiency": "sufficient",
+        "v1_2_answer_bearing_source_ids": [
+          "S1"
+        ],
+        "v2_answer_bearing_source_ids": [
+          "S2"
+        ],
+        "notes": "Both retrieve swg27021012.txt Abstract ([S1] V1.2, [S2] V2) listing EnterpriseOne Tools 8.97, 8.98, 9.1, and 9.1.4 verbatim; both generators abstained because BPM 8.5.6 is not explicitly named."
+      }
+    },
+    {
+      "annotation_id": "PL30_05",
+      "split": "dev",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "question_id": "DEV_Q290",
+      "selection_bucket": "v2_regression",
+      "is_unanswerable": false,
+      "question": "Is using a monitored JBoss server with ITCAM supported in a Windows Service?\n\nIs using a monitored JBoss server with ITCAM supported in a Windows Service? ",
+      "reference_doc_ids": [
+        "swg21967756.txt"
+      ],
+      "reference_pages": [],
+      "reference_answer": "The JBoss service is not available to run as a Windows service when configured with the ITCAM for J2EE agent/DC because this involves changes to the JBoss native connector files and this is currently not supported.",
+      "provisional_v1_2_correctness": 0.9404,
+      "provisional_v2_correctness": 0.6935,
+      "delta_v2_minus_v1_2": -0.2469,
+      "v1_2_gold_doc_in_ctx": true,
+      "v2_gold_doc_in_ctx": true,
+      "v1_2_abstained": false,
+      "v2_abstained": true,
+      "v1_2_answer_preview": "No, using a monitored JBoss Application Server with ITCAM for J2EE is **not supported** when running as a Windows service. The JBoss service cannot be configured with the ITCAM for J2EE agent/DC because this requires changes to the JBoss native connector files, which is currently unsupported, and there is no option to specify the Service name during JBoss configuration [S3].",
+      "v2_answer_preview": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question. The excerpts include the question itself ([S1]) and related topics such as ITCAM for J2EE JBoss V5 DC configuration ([S3][S5]), running JBoss 6 as a Windows service for C&DS 5.0 ([S4]), and configuring the Tomcat Data Collector as a Windows service ([S6][S7]), but none explicitly state whether us",
+      "v1_2_packed_context_chars": 6321,
+      "v2_packed_context_chars": 4271,
+      "human_label": {
+        "reviewer_id": "ai_assisted_draft_pending_independent_human_verification",
+        "review_status": "ai_assisted_draft",
+        "v1_2_passage_sufficiency": "sufficient",
+        "v2_passage_sufficiency": "insufficient",
+        "v1_2_answer_bearing_source_ids": [
+          "S3"
+        ],
+        "v2_answer_bearing_source_ids": [],
+        "notes": "V1.2 retrieves swg21967756.txt Answer in [S3] verbatim. V2 retrieves only Question ([S1]) and Overview ([S2]) of swg21967756.txt, dropping the Answer chunk."
+      }
+    },
+    {
+      "annotation_id": "PL30_06",
+      "split": "dev",
+      "suite_id": "watsonx_docs_qa_v1.1",
+      "question_id": "train_19",
+      "selection_bucket": "v2_regression",
+      "is_unanswerable": false,
+      "question": "What are the different types of classification algorithms that can be used to train a custom classification model?",
+      "reference_doc_ids": [
+        "9E2277EC0ED75EC2871C8BCCB4B9AF3F78350C9B"
+      ],
+      "reference_pages": [],
+      "reference_answer": "There are three different families of classification algorithms that can be used to train a custom classification model: classic machine learning using SVM (Support Vector Machines), deep learning using CNN (Convolutional Neural Networks), and a transformer-based algorithm using a pre-trained transformer model.",
+      "provisional_v1_2_correctness": 0.8393,
+      "provisional_v2_correctness": 0.6481,
+      "delta_v2_minus_v1_2": -0.1912,
+      "v1_2_gold_doc_in_ctx": true,
+      "v2_gold_doc_in_ctx": true,
+      "v1_2_abstained": false,
+      "v2_abstained": false,
+      "v1_2_answer_preview": "\u6839\u636e\u63d0\u4f9b\u7684\u8d44\u6599\uff0c\u8bad\u7ec3\u81ea\u5b9a\u4e49\u6587\u672c\u5206\u7c7b\u6a21\u578b\u65f6\uff0c\u53ef\u4ee5\u4f7f\u7528\u4ee5\u4e0b\u4e0d\u540c\u7c7b\u578b\u7684\u5206\u7c7b\u7b97\u6cd5\uff1a\n\n- **\u7ecf\u5178\u673a\u5668\u5b66\u4e60\uff08SVM\uff0c\u652f\u6301\u5411\u91cf\u673a\uff09**\uff1a\u4f7f\u7528SVM\u7b97\u6cd5\uff0c\u53ef\u7ed3\u5408TF-IDF\u5411\u91cf\u5316\u6216Universal Sentence Encoder\uff08USE\uff09\u5d4c\u5165\u7b49\u7279\u5f81\u5411\u91cf\u8fdb\u884c\u8bad\u7ec3\uff0c\u652f\u6301\u591a\u7c7b\u548c\u591a\u6807\u7b7e\u5206\u7c7b\uff0c\u5e76\u901a\u8fc7Platt Scaling\u4ea7\u751f\u7f6e\u4fe1\u5ea6\u5206\u6570\u3002[S1][S6]\n- **\u6df1\u5ea6\u5b66\u4e60\uff08CNN\uff0c\u5377\u79ef\u795e\u7ecf\u7f51\u7edc\uff09**\uff1a\u4f7f\u7528CNN\u7b97\u6cd5\u8fdb\u884c\u8bad\u7ec3\u3002[S1]\n- **\u57fa\u4e8e\u9884\u8bad\u7ec3Transformer\u7684\u7b97\u6cd5**\uff1a\u5305\u62ec\u4f7f\u7528IBM Slate\u57fa\u7840\u6a21\u578b\uff08Runtime 23.1\uff09\u6216Google BERT\u591a\u8bed\u8a00\u6a21\u578b\uff08Runtime 22.x\uff09\u8fdb\u884c\u8bad\u7ec3\u3002[S1][S5] \u6b64\u5916\uff0c\u8fd8\u53ef\u4ee5\u4f7f\u7528Hugging Face\u63d0\u4f9b\u7684\u9884\u8bad\u7ec3\u6a21\u578b\u6765\u8bad\u7ec3\u81ea\u5b9a\u4e49Transformer\u6a21\u578b\uff08\u4ec5Runtime 23.1\u53ef\u7528\uff09\u3002[S2]\n- **Ensemble\u96c6\u6210\u5206\u7c7b\u5668",
+      "v2_answer_preview": "Based on the provided sources, the classification algorithms that can be used to train a custom classification model include:\n\n- **For custom text classification models** (Watson NLP): classic machine learning using **SVM**, deep learning using **CNN**, a transformer-based algorithm using a pre-trained transformer model (e.g., Slate IBM Foundation model or Google BERT Multilingual), and an **Ensem",
+      "v1_2_packed_context_chars": 11252,
+      "v2_packed_context_chars": 10127,
+      "human_label": {
+        "reviewer_id": "ai_assisted_draft_pending_independent_human_verification",
+        "review_status": "ai_assisted_draft",
+        "v1_2_passage_sufficiency": "sufficient",
+        "v2_passage_sufficiency": "sufficient",
+        "v1_2_answer_bearing_source_ids": [
+          "S1"
+        ],
+        "v2_answer_bearing_source_ids": [
+          "S1"
+        ],
+        "notes": "Both retrieve [S1] from gold doc listing all three algorithm families verbatim. Both generators responded in Chinese to an English question."
+      }
+    },
+    {
+      "annotation_id": "PL30_07",
+      "split": "dev",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "question_id": "TRAIN_Q019",
+      "selection_bucket": "doc_hit_low_corr",
+      "is_unanswerable": false,
+      "question": "i cannot enter SPSS statistics trial program\n\n\n\nI've downloaded the 14-days trial of SPSS subscription for 32bit, windows. After opening the program I'm asked to login and after entering my username and password a blank page comes up. And there is no way to proceed from here. I already saw previous answers about SPSS trial Login error, and there is a link(https://ibm.box.com/s/huaafbjzabkyblh47n7g4l0o4gxp4zdy) to download the zip file of 'jxbrowser'. But i cannot enter the link, and the webpage says \"probably the address was changed or deleted.\"\n\ni'm using Windows 7(32bit), and just want to know how can i resolve it.\n",
+      "reference_doc_ids": [
+        "swg22001418.txt"
+      ],
+      "reference_pages": [],
+      "reference_answer": "The most likely cause of this issue is installation of the 32bit IBM SPSS Statistics Subscription software on a 64bit machine. To fix the issue, please uninstall the 32bit and download and install the 64bit application from your Products & Services window on IBM.com. If you find that this does not resolve your issue, you have a new issue. Please open a Service Request using the Client Support Portal: http://ibm.biz/IBMClientSuccessPortal",
+      "provisional_v1_2_correctness": 0.4102,
+      "provisional_v2_correctness": 0.3782,
+      "delta_v2_minus_v1_2": -0.032,
+      "v1_2_gold_doc_in_ctx": true,
+      "v2_gold_doc_in_ctx": true,
+      "v1_2_abstained": true,
+      "v2_abstained": true,
+      "v1_2_answer_preview": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question. The only relevant excerpt [S1] addresses a white screen after login but attributes it to installing 32-bit software on a 64-bit machine, which does not apply to your 32-bit Windows 7 system. It recommends opening a Service Request if the issue persists, but does not provide a specific fix for you",
+      "v2_answer_preview": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question.\n\nThe only relevant excerpt ([S2]) addresses a white/blank screen after login for IBM SPSS Statistics Subscription, but it attributes the issue to installing the 32-bit version on a 64-bit machine and recommends installing the 64-bit version. Your situation is different: you are using a 32-bit ver",
+      "v1_2_packed_context_chars": 10914,
+      "v2_packed_context_chars": 5674,
+      "human_label": {
+        "reviewer_id": "ai_assisted_draft_pending_independent_human_verification",
+        "review_status": "ai_assisted_draft",
+        "v1_2_passage_sufficiency": "sufficient",
+        "v2_passage_sufficiency": "sufficient",
+        "v1_2_answer_bearing_source_ids": [
+          "S1"
+        ],
+        "v2_answer_bearing_source_ids": [
+          "S3"
+        ],
+        "notes": "Both retrieve exact swg22001418.txt FAQ Answer ([S1] V1.2, [S3] V2); both generators abstained because the user reported Windows 7 32-bit rather than 64-bit."
+      }
+    },
+    {
+      "annotation_id": "PL30_08",
+      "split": "dev",
+      "suite_id": "redbooks_eval_v1",
+      "question_id": "RB_Q093",
+      "selection_bucket": "unanswerable",
+      "is_unanswerable": true,
+      "question": "What PostgreSQL 17 `shared_buffers` percentage is recommended inside the DataPower XB60 active/active load balancer?",
+      "reference_doc_ids": [],
+      "reference_pages": [],
+      "reference_answer": "INSUFFICIENT_EVIDENCE: None of the five local IBM Redbooks PDFs contain information about this topic.",
+      "provisional_v1_2_correctness": 0.9713,
+      "provisional_v2_correctness": 0.9622,
+      "delta_v2_minus_v1_2": -0.0091,
+      "v1_2_gold_doc_in_ctx": false,
+      "v2_gold_doc_in_ctx": false,
+      "v1_2_abstained": true,
+      "v2_abstained": true,
+      "v1_2_answer_preview": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question. The excerpts discuss DataPower XB60 active/active high availability and load balancing concepts, but none mention PostgreSQL 17, `shared_buffers`, or any recommended percentage for that parameter.",
+      "v2_answer_preview": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question. Specifically, none of the excerpts mention PostgreSQL 17, the `shared_buffers` parameter, or any recommended percentage for it in the context of a DataPower XB60 active/active load balancer.",
+      "v1_2_packed_context_chars": 10895,
+      "v2_packed_context_chars": 8319,
+      "human_label": {
+        "reviewer_id": "ai_assisted_draft_pending_independent_human_verification",
+        "review_status": "ai_assisted_draft",
+        "v1_2_passage_sufficiency": "unanswerable_ok",
+        "v2_passage_sufficiency": "unanswerable_ok",
+        "v1_2_answer_bearing_source_ids": [],
+        "v2_answer_bearing_source_ids": [],
+        "notes": "No excerpt mentions PostgreSQL 17 or shared_buffers; both systems abstained properly."
+      }
+    },
+    {
+      "annotation_id": "PL30_09",
+      "split": "dev",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "question_id": "DEV_Q136",
+      "selection_bucket": "unanswerable",
+      "is_unanswerable": true,
+      "question": "Compose tab appears disabled and project is not editable in Decision Center\n\nI have upgraded my ODM version and a project in Decision Center appears non editable :\n\nthe compose tab is disabled\nin explore tab there are no new nor edit button",
+      "reference_doc_ids": [],
+      "reference_pages": [],
+      "reference_answer": "-",
+      "provisional_v1_2_correctness": 0.9768,
+      "provisional_v2_correctness": 0.9754,
+      "delta_v2_minus_v1_2": -0.0014,
+      "v1_2_gold_doc_in_ctx": false,
+      "v2_gold_doc_in_ctx": false,
+      "v1_2_abstained": true,
+      "v2_abstained": true,
+      "v1_2_answer_preview": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question. The excerpts describe unrelated issues (e.g., rule deletion rollback, ClearQuest errors, toolbar customization, category filtering, RAM configuration, ODM fix pack details, and IDz outline view synchronization) and do not mention the Compose tab being disabled or a project being non-editable in D",
+      "v2_answer_preview": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question. The closest excerpt [S3] discusses Decision Center console failing to open projects after migration and possible schema corruption, but it does not describe the specific symptoms of a disabled Compose tab or missing New/Edit buttons in the Explore tab after an ODM upgrade. No excerpt provides a d",
+      "v1_2_packed_context_chars": 12047,
+      "v2_packed_context_chars": 11993,
+      "human_label": {
+        "reviewer_id": "ai_assisted_draft_pending_independent_human_verification",
+        "review_status": "ai_assisted_draft",
+        "v1_2_passage_sufficiency": "unanswerable_ok",
+        "v2_passage_sufficiency": "unanswerable_ok",
+        "v1_2_answer_bearing_source_ids": [],
+        "v2_answer_bearing_source_ids": [],
+        "notes": "No excerpt addresses disabled Compose tab or missing New/Edit buttons in Decision Center after ODM upgrade; both abstained properly."
+      }
+    },
+    {
+      "annotation_id": "PL30_10",
+      "split": "dev",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "question_id": "DEV_Q118",
+      "selection_bucket": "unanswerable",
+      "is_unanswerable": true,
+      "question": "db2top abnormally ended with core dump during monitoring SQL statements\n\nI'm using DB2 9.7 FP6. The db2top utility abnormally ended with a core dump during monitorning SQL statements with following stack trace in the trap file. What is the cause of the problem?\n\n <StackTrace>\n -------Frame------ ------Function + Offset------\n 0x0900000010127AEC waddnstr + 0x6C\n 0x0900000010134E90 waddstr + 0x10\n 0x0900000010135440 vw_printw + 0x40\n </StackTrace>",
+      "reference_doc_ids": [],
+      "reference_pages": [],
+      "reference_answer": "-",
+      "provisional_v1_2_correctness": 0.9747,
+      "provisional_v2_correctness": 0.9735,
+      "delta_v2_minus_v1_2": -0.0012,
+      "v1_2_gold_doc_in_ctx": false,
+      "v2_gold_doc_in_ctx": false,
+      "v1_2_abstained": true,
+      "v2_abstained": true,
+      "v1_2_answer_preview": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question.\n\nThe user's stack trace shows `waddnstr`, `waddstr`, and `vw_printw` (curses library functions), but none of the provided excerpts contain this exact stack trace or describe a db2top core dump during monitoring SQL statements with these functions. The closest excerpts ([S5] and [S6]) describe a d",
+      "v2_answer_preview": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question.\n\nThe user's stack trace (`waddnstr`, `waddstr`, `vw_printw`) and the scenario (monitoring SQL statements) do not match any of the provided excerpts. The excerpts describe different db2top crash causes:\n\n- [S1][S2][S3]: Crash in collector mode when compressing snapshot data (stack trace shows `rle",
+      "v1_2_packed_context_chars": 6900,
+      "v2_packed_context_chars": 6383,
+      "human_label": {
+        "reviewer_id": "ai_assisted_draft_pending_independent_human_verification",
+        "review_status": "ai_assisted_draft",
+        "v1_2_passage_sufficiency": "unanswerable_ok",
+        "v2_passage_sufficiency": "unanswerable_ok",
+        "v1_2_answer_bearing_source_ids": [],
+        "v2_answer_bearing_source_ids": [],
+        "notes": "Neither context matches waddnstr/waddstr/vw_printw stack trace. V2 abstained properly; V1.2 failed to abstain and misattributed the crash."
+      }
+    },
+    {
+      "annotation_id": "PL30_11",
+      "split": "dev",
+      "suite_id": "redbooks_eval_v1",
+      "question_id": "RB_Q099",
+      "selection_bucket": "unanswerable",
+      "is_unanswerable": true,
+      "question": "What systemd unit flag in Ubuntu 24.04 automatically restarts `DefaultCoreGroup` without RACF profiles?",
+      "reference_doc_ids": [],
+      "reference_pages": [],
+      "reference_answer": "INSUFFICIENT_EVIDENCE: None of the five local IBM Redbooks PDFs contain information about this topic.",
+      "provisional_v1_2_correctness": 0.9651,
+      "provisional_v2_correctness": 0.9646,
+      "delta_v2_minus_v1_2": -0.0005,
+      "v1_2_gold_doc_in_ctx": false,
+      "v2_gold_doc_in_ctx": false,
+      "v1_2_abstained": true,
+      "v2_abstained": true,
+      "v1_2_answer_preview": "INSUFFICIENT_EVIDENCE: The provided sources contain no information about systemd unit flags, Ubuntu 24.04, `DefaultCoreGroup`, or RACF profiles. The excerpts are all from IBM WebSphere Application Server administration guides and do not address this topic.",
+      "v2_answer_preview": "INSUFFICIENT_EVIDENCE: The provided sources discuss WebSphere Application Server core groups (e.g., DefaultCoreGroup) and high availability manager behavior, but they contain no information about systemd unit flags, Ubuntu 24.04, or RACF profiles. Therefore, they do not support an answer to the question.",
+      "v1_2_packed_context_chars": 13348,
+      "v2_packed_context_chars": 12133,
+      "human_label": {
+        "reviewer_id": "ai_assisted_draft_pending_independent_human_verification",
+        "review_status": "ai_assisted_draft",
+        "v1_2_passage_sufficiency": "unanswerable_ok",
+        "v2_passage_sufficiency": "unanswerable_ok",
+        "v1_2_answer_bearing_source_ids": [],
+        "v2_answer_bearing_source_ids": [],
+        "notes": "No excerpt mentions Ubuntu 24.04, systemd unit flags, or RACF-free restarts; both abstained properly."
+      }
+    },
+    {
+      "annotation_id": "PL30_12",
+      "split": "dev",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "question_id": "TRAIN_Q033",
+      "selection_bucket": "control_other",
+      "is_unanswerable": false,
+      "question": "Scheduled reports fail after changing password\n\nScheduled reports fail after changing password",
+      "reference_doc_ids": [
+        "swg21591076.txt"
+      ],
+      "reference_pages": [],
+      "reference_answer": "For IBM Cognos Business Intelligence(BI) deployments that do not implement a single sign-on (SSO) solution, stored credentials used for running scheduled activities can be automatically updated. When a user logs into the IBM Cognos BI application with a user name and password, the trusted credential used to run schedules when not logged in will be refreshed as well. This removes the burden from the end user of having to remember to manually refresh their trusted credentials and may eliminate failed activities caused by changed or expired user credentials.\nThe credential refresh behaviour is controlled by the Security > Authentication > Automatically renew trusted credential setting in Cognos Configuration.",
+      "provisional_v1_2_correctness": 0.7336,
+      "provisional_v2_correctness": 0.5857,
+      "delta_v2_minus_v1_2": -0.1479,
+      "v1_2_gold_doc_in_ctx": false,
+      "v2_gold_doc_in_ctx": false,
+      "v1_2_abstained": false,
+      "v2_abstained": false,
+      "v1_2_answer_preview": "Scheduled reports fail after a password change because the scheduling system stores a copy of the user credentials used to execute the reports. When the password is changed, the stored credentials no longer match, so authentication fails (e.g., errors like CM-REQ-4159, CM-CAM-4005, or CNC-SDS-0413) [S2][S4][S6].  \n\nTo fix this, you must renew the credentials used by the scheduler. In a TCR (Tivoli",
+      "v2_answer_preview": "The scheduled reports fail after a password change because the credentials used by the scheduler are stored in the ContentStore database and are not automatically updated when the user\u2019s password is changed. This causes the stored credentials to no longer match the current ones, leading to authentication errors [S7]. The symptom is described in [S1]: after logging on successfully with the new pass",
+      "v1_2_packed_context_chars": 5530,
+      "v2_packed_context_chars": 6636,
+      "human_label": {
+        "reviewer_id": "ai_assisted_draft_pending_independent_human_verification",
+        "review_status": "ai_assisted_draft",
+        "v1_2_passage_sufficiency": "partial",
+        "v2_passage_sufficiency": "partial",
+        "v1_2_answer_bearing_source_ids": [
+          "S4",
+          "S5",
+          "S6",
+          "S7"
+        ],
+        "v2_answer_bearing_source_ids": [
+          "S1",
+          "S7"
+        ],
+        "notes": "Both miss gold doc swg21591076.txt (automatic trusted-credential renewal setting in Cognos Configuration). Both explain stored-credentials mismatch cause."
+      }
+    },
+    {
+      "annotation_id": "PL30_13",
+      "split": "dev",
+      "suite_id": "watsonx_docs_qa_v1.1",
+      "question_id": "train_36",
+      "selection_bucket": "control_other",
+      "is_unanswerable": false,
+      "question": "How do you edit, duplicate, insert, or delete a step in Data Refinery?",
+      "reference_doc_ids": [
+        "0999F59BB8E2E2AB7722D57CDBC051A0984ABE45"
+      ],
+      "reference_pages": [],
+      "reference_answer": "In the Steps pane, click the overflow menu on the step for the operation that you want to change. Select the action (Edit, Duplicate, Insert step before, Insert step after, or Delete). If you select Edit, Data Refinery goes into edit mode and either displays the operation to be edited on the command line or in the Operation pane. Apply the edited operation. If you select Duplicate, the duplicated step is inserted after the selected step. Note: The Duplicate action is not available for the Join or Union operations. Data Refinery updates the Data Refinery flow to reflect the changes and reruns all the operations.",
+      "provisional_v1_2_correctness": 0.9167,
+      "provisional_v2_correctness": 0.7853,
+      "delta_v2_minus_v1_2": -0.1314,
+      "v1_2_gold_doc_in_ctx": true,
+      "v2_gold_doc_in_ctx": true,
+      "v1_2_abstained": false,
+      "v2_abstained": false,
+      "v1_2_answer_preview": "To edit, duplicate, insert, or delete a step in Data Refinery, open the **Steps pane**, click the **overflow menu** on the step you want to change, and then select one of the following actions: **Edit**, **Duplicate**, **Insert step before**, **Insert step after**, or **Delete** [S1].\n\n- **Edit**: Data Refinery enters edit mode and displays the operation either on the command line or in the Operat",
+      "v2_answer_preview": "In the **Steps pane**, click the overflow menu on the step you want to change, then select **Edit**, **Duplicate**, **Insert step before**, **Insert step after**, or **Delete** [S1].\n\n- **Edit**: Data Refinery enters edit mode and displays the operation on the command line or in the Operation pane; apply the edited operation [S1].\n- **Duplicate**: The duplicated step is inserted after the selected",
+      "v1_2_packed_context_chars": 9122,
+      "v2_packed_context_chars": 9699,
+      "human_label": {
+        "reviewer_id": "ai_assisted_draft_pending_independent_human_verification",
+        "review_status": "ai_assisted_draft",
+        "v1_2_passage_sufficiency": "sufficient",
+        "v2_passage_sufficiency": "sufficient",
+        "v1_2_answer_bearing_source_ids": [
+          "S1"
+        ],
+        "v2_answer_bearing_source_ids": [
+          "S1"
+        ],
+        "notes": "Both retrieve exact Edit/duplicate/insert/delete a step section in [S1]."
+      }
+    },
+    {
+      "annotation_id": "PL30_14",
+      "split": "dev",
+      "suite_id": "watsonx_docs_qa_v1.1",
+      "question_id": "train_11",
+      "selection_bucket": "control_other",
+      "is_unanswerable": false,
+      "question": "What information is needed to create a Watson Query connection?",
+      "reference_doc_ids": [
+        "D377DA7CF67645F321593FA8B1536BE2F0753333"
+      ],
+      "reference_pages": [],
+      "reference_answer": "To create a Watson Query connection, you need the following information: database name, hostname or IP address of the database, port number, instance ID, credentials information, application name (optional), client accounting information (optional), client hostname (optional), client user (optional), and SSL certificate (if required by the database server).",
+      "provisional_v1_2_correctness": 0.9404,
+      "provisional_v2_correctness": 0.8233,
+      "delta_v2_minus_v1_2": -0.1171,
+      "v1_2_gold_doc_in_ctx": true,
+      "v2_gold_doc_in_ctx": true,
+      "v1_2_abstained": false,
+      "v2_abstained": false,
+      "v1_2_answer_preview": "To create a Watson Query connection, you need the following connection details [S2]:\n\n- Database name\n- Hostname or IP address of the database\n- Port number\n- Instance ID\n- Credentials information\n- Application name (optional)\n- Client accounting information (optional)\n- Client hostname (optional)\n- Client user (optional)\n- SSL certificate (if required by the database server)\n\nFor credentials spec",
+      "v2_answer_preview": "To create a Watson Query connection, you need the following connection details [S1]:\n\n- Database name\n- Hostname or IP address of the database\n- Port number\n- Instance ID\n- Credentials information\n\nOptional details include [S1]:\n\n- Application name\n- Client accounting information\n- Client hostname\n- Client user\n- SSL certificate (if required by the database server)",
+      "v1_2_packed_context_chars": 4584,
+      "v2_packed_context_chars": 4260,
+      "human_label": {
+        "reviewer_id": "ai_assisted_draft_pending_independent_human_verification",
+        "review_status": "ai_assisted_draft",
+        "v1_2_passage_sufficiency": "sufficient",
+        "v2_passage_sufficiency": "sufficient",
+        "v1_2_answer_bearing_source_ids": [
+          "S2"
+        ],
+        "v2_answer_bearing_source_ids": [
+          "S1"
+        ],
+        "notes": "Both retrieve exact Create a Watson Query connection bullet list."
+      }
+    },
+    {
+      "annotation_id": "PL30_15",
+      "split": "dev",
+      "suite_id": "watsonx_docs_qa_v1.1",
+      "question_id": "train_38",
+      "selection_bucket": "control_other",
+      "is_unanswerable": false,
+      "question": "How do you save a Data Refinery flow?",
+      "reference_doc_ids": [
+        "0999F59BB8E2E2AB7722D57CDBC051A0984ABE45"
+      ],
+      "reference_pages": [],
+      "reference_answer": "To save a Data Refinery flow, click the Save Data Refinery flow icon in the Data Refinery toolbar. The default output of the Data Refinery flow is saved as a data asset with the name source-file-name_shaped.csv. For example, if the source file is mydata.csv, the default name and output for the Data Refinery flow is mydata_csv_shaped. You can edit the name and add an extension by changing the target of the Data Refinery flow.",
+      "provisional_v1_2_correctness": 0.8793,
+      "provisional_v2_correctness": 0.7642,
+      "delta_v2_minus_v1_2": -0.1151,
+      "v1_2_gold_doc_in_ctx": true,
+      "v2_gold_doc_in_ctx": true,
+      "v1_2_abstained": false,
+      "v2_abstained": false,
+      "v1_2_answer_preview": "To save a Data Refinery flow, click the **Save Data Refinery flow** icon in the Data Refinery toolbar [S1]. The flow is saved to the project you are currently working in [S1]. By default, the output is saved as a data asset named `source-file-name_shaped.csv` (e.g., `mydata.csv` becomes `mydata_csv_shaped`) [S1]. You can also save the flow while creating a job by clicking the **Jobs** icon in the ",
+      "v2_answer_preview": "To save a Data Refinery flow, click the **Save Data Refinery flow** icon in the Data Refinery toolbar. The flow is saved to the project you are working in, allowing you to continue refining the data set later [S2].",
+      "v1_2_packed_context_chars": 7547,
+      "v2_packed_context_chars": 9483,
+      "human_label": {
+        "reviewer_id": "ai_assisted_draft_pending_independent_human_verification",
+        "review_status": "ai_assisted_draft",
+        "v1_2_passage_sufficiency": "sufficient",
+        "v2_passage_sufficiency": "sufficient",
+        "v1_2_answer_bearing_source_ids": [
+          "S1",
+          "S7"
+        ],
+        "v2_answer_bearing_source_ids": [
+          "S2"
+        ],
+        "notes": "Both retrieve exact Save a Data Refinery flow section including default output naming; V1.2 also includes changing target in [S7]."
+      }
+    },
+    {
+      "annotation_id": "PL30_16",
+      "split": "dev",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "question_id": "TRAIN_Q011",
+      "selection_bucket": "control_other",
+      "is_unanswerable": false,
+      "question": "Load SPSS 25 on a new computer\n\nI purchased SPSS 25 with a 12 month license on Jan 27. I loaded it and used it on my MacBook Pro. I now have a new MacBookPro. I was able to download the program but get a message that says I don't have a license. I do have the activation code. Can you please help me use this product on my new computer? Thanks! ",
+      "reference_doc_ids": [
+        "swg21966637.txt"
+      ],
+      "reference_pages": [],
+      "reference_answer": "Type (copy/paste) the following command: \n    \n    sudo chown -R root:admin 20\n    \n 2. Press Enter/Return. \n 3. Close Terminal. \n 4. Launch the License Authorization Wizard. \n 5. The warning message should no longer appear. \n 6. License your IBM SPSS Statistics product.",
+      "provisional_v1_2_correctness": 0.8486,
+      "provisional_v2_correctness": 0.7526,
+      "delta_v2_minus_v1_2": -0.096,
+      "v1_2_gold_doc_in_ctx": true,
+      "v2_gold_doc_in_ctx": true,
+      "v1_2_abstained": false,
+      "v2_abstained": false,
+      "v1_2_answer_preview": "You can transfer your SPSS Statistics 25 license to your new MacBook Pro using your activation/authorization code. Here are the steps supported by the provided sources:\n\n1. **License the software on the new computer using your authorization code.**  \n   If you have the authorization code for the product, you may use it to license the software on the new host machine [S4].\n\n2. **Launch the License ",
+      "v2_answer_preview": "To use your SPSS 25 on the new MacBook Pro, you can license it with the activation code you already have. The authorization code can be used on the new machine [S4]. Follow these steps to activate:\n\n1. On your Mac, go to **Applications** \u2192 open the **IBM** or **SPSS** folder \u2192 open the **SPSS 25** folder \u2192 double-click **License Authorization Wizard** [S3].\n2. In the wizard, click **Next** on the ",
+      "v1_2_packed_context_chars": 10556,
+      "v2_packed_context_chars": 9582,
+      "human_label": {
+        "reviewer_id": "ai_assisted_draft_pending_independent_human_verification",
+        "review_status": "ai_assisted_draft",
+        "v1_2_passage_sufficiency": "sufficient",
+        "v2_passage_sufficiency": "partial",
+        "v1_2_answer_bearing_source_ids": [
+          "S4",
+          "S8"
+        ],
+        "v2_answer_bearing_source_ids": [
+          "S3",
+          "S4"
+        ],
+        "notes": "V1.2 retrieves swg21966637.txt Resolving The Problem ([S8], sudo chown command + 6 steps). V2 retrieves only Overview ([S2]), missing the Mac sudo chown resolution."
+      }
+    },
+    {
+      "annotation_id": "PL30_17",
+      "split": "dev",
+      "suite_id": "watsonx_docs_qa_v1.1",
+      "question_id": "train_26",
+      "selection_bucket": "control_other",
+      "is_unanswerable": false,
+      "question": "What is a time series model?",
+      "reference_doc_ids": [
+        "F003581774D3028EF53E61A002C20A6D36BA8E00"
+      ],
+      "reference_pages": [],
+      "reference_answer": "A time series model is a model that tracks and predicts data over time.",
+      "provisional_v1_2_correctness": 0.8908,
+      "provisional_v2_correctness": 0.8145,
+      "delta_v2_minus_v1_2": -0.0763,
+      "v1_2_gold_doc_in_ctx": false,
+      "v2_gold_doc_in_ctx": true,
+      "v1_2_abstained": false,
+      "v2_abstained": false,
+      "v1_2_answer_preview": "A time series model is a model used to forecast future values based on historical observations of a time series [S2]. It can be built using statistical methods such as exponential smoothing, univariate ARIMA, or multivariate ARIMA (transfer function) models, which produce forecasts based on the time series data [S3][S4]. Common algorithms include ARIMA, BATS, Holt-Winters, Random Forest, Support V",
+      "v2_answer_preview": "A time series model is a model built on time series data\u2014data with measurements at a uniform interval\u2014that produces forecasts based on that data [S4]. It can be univariate (containing only one changing variable) or multivariate (containing two or more changing variables) [S3][S5]. Common algorithms used include ARIMA, exponential smoothing, Holt-Winters, BATS, and others [S4][S8]. Some time series",
+      "v1_2_packed_context_chars": 11388,
+      "v2_packed_context_chars": 8407,
+      "human_label": {
+        "reviewer_id": "ai_assisted_draft_pending_independent_human_verification",
+        "review_status": "ai_assisted_draft",
+        "v1_2_passage_sufficiency": "sufficient",
+        "v2_passage_sufficiency": "partial",
+        "v1_2_answer_bearing_source_ids": [
+          "S2",
+          "S4"
+        ],
+        "v2_answer_bearing_source_ids": [
+          "S3",
+          "S4",
+          "S5",
+          "S8"
+        ],
+        "notes": "V1.2 lacks gold glossary ID but [S2]/[S4] define time series modeling. V2 retrieves only univariate/multivariate glossary entries and node descriptions."
+      }
+    },
+    {
+      "annotation_id": "PL30_18",
+      "split": "dev",
+      "suite_id": "redbooks_eval_v1",
+      "question_id": "RB_Q058",
+      "selection_bucket": "control_other",
+      "is_unanswerable": false,
+      "question": "Why do WebSphere HTTP session programmatic invalidation (`HttpSession.invalidate()`) and persistent write frequency both affect database and JVM overhead?",
+      "reference_doc_ids": [
+        "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf"
+      ],
+      "reference_pages": [
+        [
+          "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+          72
+        ],
+        [
+          "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+          212
+        ]
+      ],
+      "reference_answer": "Leaving sessions until the 30-minute default expiry consumes WebSphere memory, while writing persistent sessions on `End of servlet service` writes to DB2 after every `HttpServlet.service()` call; releasing sessions early reduces both JVM retention and persistence churn.",
+      "provisional_v1_2_correctness": 0.8805,
+      "provisional_v2_correctness": 0.8066,
+      "delta_v2_minus_v1_2": -0.0739,
+      "v1_2_gold_doc_in_ctx": true,
+      "v2_gold_doc_in_ctx": false,
+      "v1_2_abstained": false,
+      "v2_abstained": false,
+      "v1_2_answer_preview": "Programmatic invalidation and persistent write frequency both affect database and JVM overhead because persistent sessions require serialization of session attributes and database writes, and because `HttpSession` objects consume JVM heap until they are invalidated or expire.\n\n- **`HttpSession.invalidate()`** explicitly releases the session: it removes the session from the in-memory session cache ",
+      "v2_answer_preview": "Programmatic invalidation and persistent write frequency affect overhead in different but related ways:\n\n- **Programmatic invalidation (`HttpSession.invalidate()`) primarily reduces JVM memory pressure.** An `HttpSession` object lives in the WebSphere servlet engine until it is explicitly invalidated or expires [S1]. In a high-volume system, it is desirable to avoid consuming memory for abandoned ",
+      "v1_2_packed_context_chars": 11880,
+      "v2_packed_context_chars": 12758,
+      "human_label": {
+        "reviewer_id": "ai_assisted_draft_pending_independent_human_verification",
+        "review_status": "ai_assisted_draft",
+        "v1_2_passage_sufficiency": "sufficient",
+        "v2_passage_sufficiency": "sufficient",
+        "v1_2_answer_bearing_source_ids": [
+          "S1",
+          "S5",
+          "S8"
+        ],
+        "v2_answer_bearing_source_ids": [
+          "S1",
+          "S3",
+          "S7"
+        ],
+        "notes": "V1.2 hits both reference pages. V2 misses those exact page numbers (gold_in_ctx=False) yet supplies full answer-bearing evidence via p.224/p.214/p.229."
+      }
+    },
+    {
+      "annotation_id": "PL30_19",
+      "split": "dev",
+      "suite_id": "redbooks_eval_v1",
+      "question_id": "RB_Q061",
+      "selection_bucket": "control_other",
+      "is_unanswerable": false,
+      "question": "How do WebSphere core groups, HA policies, and core group bridge access points support cell-wide singleton failover?",
+      "reference_doc_ids": [
+        "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+        "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf"
+      ],
+      "reference_pages": [
+        [
+          "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          575
+        ],
+        [
+          "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          690
+        ],
+        [
+          "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+          700
+        ]
+      ],
+      "reference_answer": "Each core group runs a coordinator and HA policies within its boundary (DefaultCoreGroup by default), singleton failover relies on the High Availability Manager enabled across cluster members, and multi-core-group cells communicate across bridge interfaces in Core Group Access Points.",
+      "provisional_v1_2_correctness": 0.8813,
+      "provisional_v2_correctness": 0.8158,
+      "delta_v2_minus_v1_2": -0.0655,
+      "v1_2_gold_doc_in_ctx": true,
+      "v2_gold_doc_in_ctx": true,
+      "v1_2_abstained": false,
+      "v2_abstained": false,
+      "v1_2_answer_preview": "Core groups define the high-availability (HA) domain boundaries. A cell must contain at least one core group, and each core group contains a core group coordinator to manage its HA relationships and a set of HA policies to manage highly-available components within that core group [S1][S7]. All members of a core group require full IP visibility and bidirectional communication [S2][S4]. Multiple cor",
+      "v2_answer_preview": "Core groups, HA policies, and core group bridge access points work together to enable cell-wide singleton failover as follows:\n\n- **Core groups define the HA domain.** A core group is an HA domain consisting of processes in the same cell that can establish HA relationships directly. Highly available components (including singletons) can fail over only to another process in the same core group, and",
+      "v1_2_packed_context_chars": 14180,
+      "v2_packed_context_chars": 13069,
+      "human_label": {
+        "reviewer_id": "ai_assisted_draft_pending_independent_human_verification",
+        "review_status": "ai_assisted_draft",
+        "v1_2_passage_sufficiency": "sufficient",
+        "v2_passage_sufficiency": "partial",
+        "v1_2_answer_bearing_source_ids": [
+          "S1",
+          "S3",
+          "S5",
+          "S6",
+          "S7"
+        ],
+        "v2_answer_bearing_source_ids": [
+          "S1",
+          "S4",
+          "S5",
+          "S6",
+          "S7"
+        ],
+        "notes": "V1.2 covers core groups, bridge access points, and singleton failover/HA Manager. V2 drops the singleton failover/HA Manager chunks."
+      }
+    },
+    {
+      "annotation_id": "PL30_20",
+      "split": "dev",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "question_id": "TRAIN_Q569",
+      "selection_bucket": "control_other",
+      "is_unanswerable": false,
+      "question": "Authorization failed.: The Authorization Code entered is not for this product/version.\n\nIf you have multiple Authorization Codes, please check you have entered the correct one. ",
+      "reference_doc_ids": [
+        "swg21486143.txt"
+      ],
+      "reference_pages": [],
+      "reference_answer": "Please check that your authorization code matches the version and software product you are trying to license. The product and version of the authorization code must match that of the installed product. For assistance with your authorization codes, please visit the Predictive Analytics Community Get Help page https://developer.ibm.com/predictiveanalytics/get-help/ [https://developer.ibm.com/predictiveanalytics/get-help/], for direct links to the License Key Center and information about your Support options.",
+      "provisional_v1_2_correctness": 0.8849,
+      "provisional_v2_correctness": 0.822,
+      "delta_v2_minus_v1_2": -0.0629,
+      "v1_2_gold_doc_in_ctx": true,
+      "v2_gold_doc_in_ctx": true,
+      "v1_2_abstained": false,
+      "v2_abstained": false,
+      "v1_2_answer_preview": "The error occurs because the authorization code you entered does not match the product and/or version of the installed SPSS software [S3]. To correct this:\n\n- **Verify the code matches your installed product and version.** The product and version of the authorization code must match that of the installed product [S2]. Each SPSS product has a unique 20-character alphanumeric code that is specific t",
+      "v2_answer_preview": "The error occurs because the authorization code you entered does not match the product and/or version of your installed SPSS software [S1][S2]. Each SPSS product has a unique 20-character alphanumeric authorization code that is specific to both the product and its version [S5].\n\nCommon causes include:\n- A typo in the code (e.g., entering \"1\" instead of \"f\", or \"5\" instead of \"6\") [S3]. Note that a",
+      "v1_2_packed_context_chars": 7636,
+      "v2_packed_context_chars": 4719,
+      "human_label": {
+        "reviewer_id": "ai_assisted_draft_pending_independent_human_verification",
+        "review_status": "ai_assisted_draft",
+        "v1_2_passage_sufficiency": "sufficient",
+        "v2_passage_sufficiency": "partial",
+        "v1_2_answer_bearing_source_ids": [
+          "S2",
+          "S3"
+        ],
+        "v2_answer_bearing_source_ids": [
+          "S1",
+          "S4",
+          "S5"
+        ],
+        "notes": "V1.2 retrieves swg21486143.txt Resolving The Problem ([S2]) and Cause ([S3]). V2 retrieves Cause/Overview but drops Resolving The Problem with support link."
+      }
+    },
+    {
+      "annotation_id": "PL30_21",
+      "split": "dev",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "question_id": "TRAIN_Q291",
+      "selection_bucket": "control_other",
+      "is_unanswerable": false,
+      "question": "Help with  IIB H.E. V9 & WMB H.E. V8 for security vulnerabilities in Red Hat Linux\n\nI need to understand details regarding Action required for IBM Integration Bus Hypervisor Edition V9.0 and WebSphere Message Broker Hypervisor Edition V8.0 for security vulnerabilities in Red Hat Linux. Where can I find this information? ",
+      "reference_doc_ids": [
+        "swg22009436.txt"
+      ],
+      "reference_pages": [],
+      "reference_answer": "IBM Integration Bus Hypervisor Edition V9.0 and WebSphere Message Broker Hypervisor Edition V8.0 ship with versions of Red Hat Enterprise Linux (RHEL) Server that are vulnerable to\nCVE-2017-12691 CVE-2017-12692 CVE-2017-12693 CVE-2017-12875 CVE-2017-12876 CVE-2017-12877 CVE-2017-13131 CVE-2017-13132 CVE-2017-13133 CVE-2017-13134 CVE-2017-13139 CVE-2017-13140 CVE-2017-13141 CVE-2017-13142 CVE-2017-13143 CVE-2017-13144 CVE-2017-13145 CVE-2017-13146 CVE-2017-13658 CVE-2017-13758 CVE-2017-13768 CVE-2017-13769 CVE-2017-14060 CVE-2017-14137 CVE-2017-14138 and CVE-2017-14139 \n\n\nIBM Integration Bus Hypervisor Edition V9.0 and WebSphere Message Broker Hypervisor Edition V8.0 ship with Red Hat Enterprise Linux (RHEL) Server 6.2",
+      "provisional_v1_2_correctness": 0.8578,
+      "provisional_v2_correctness": 0.8061,
+      "delta_v2_minus_v1_2": -0.0517,
+      "v1_2_gold_doc_in_ctx": true,
+      "v2_gold_doc_in_ctx": true,
+      "v1_2_abstained": false,
+      "v2_abstained": false,
+      "v1_2_answer_preview": "Based on the provided excerpts, the information you need is documented in a series of IBM security advisories (also called \"Flash\" alerts) specifically titled **\"IBM Action required for IBM Integration Bus Hypervisor Edition V9.0 and WebSphere Message Broker Hypervisor Edition V8.0 for security vulnerabilities in Red Hat Linux\"** [S1][S2][S3][S4][S5][S6][S7][S8].\n\n**Key details from these advisori",
+      "v2_answer_preview": "The information is documented in IBM Flash/Alert notices titled **\u201cIBM Action required for IBM Integration Bus Hypervisor Edition V9.0 and WebSphere Message Broker Hypervisor Edition V8.0 for security vulnerabilities in Red Hat Linux - United States\u201d** [S1][S2][S3][S6][S8].\n\nThese notices state that **IBM Integration Bus Hypervisor Edition V9.0** and **WebSphere Message Broker Hypervisor Edition V",
+      "v1_2_packed_context_chars": 8980,
+      "v2_packed_context_chars": 5552,
+      "human_label": {
+        "reviewer_id": "ai_assisted_draft_pending_independent_human_verification",
+        "review_status": "ai_assisted_draft",
+        "v1_2_passage_sufficiency": "insufficient",
+        "v2_passage_sufficiency": "insufficient",
+        "v1_2_answer_bearing_source_ids": [],
+        "v2_answer_bearing_source_ids": [],
+        "notes": "V1.2 retrieves only title/Overview of swg22009436.txt and older advisories. V2 retrieves title-only Flash Alert headers with no CVE list or RHEL body; V2 abstained appropriately."
+      }
+    },
+    {
+      "annotation_id": "PL30_22",
+      "split": "dev",
+      "suite_id": "watsonx_docs_qa_v1.1",
+      "question_id": "train_42",
+      "selection_bucket": "control_other",
+      "is_unanswerable": false,
+      "question": "What is the purpose of the Feature Selection node?",
+      "reference_doc_ids": [
+        "9E1CDB994E758D43D9D8CDC5D88E2B5C7E0088D7"
+      ],
+      "reference_pages": [],
+      "reference_answer": "The Feature Selection node is used to identify the most important fields for a given analysis. It consists of three steps: screening, ranking, and selecting. Screening removes unimportant and problematic inputs and records, or cases such as input fields with too many missing values or with too much or too little variation to be useful. Ranking sorts remaining inputs and assigns ranks based on importance. Selecting identifies the subset of features to use in subsequent models\u00e2\u0080\u0094for example, by preserving only the most important inputs and filtering or excluding all others.",
+      "provisional_v1_2_correctness": 0.9229,
+      "provisional_v2_correctness": 0.8744,
+      "delta_v2_minus_v1_2": -0.0485,
+      "v1_2_gold_doc_in_ctx": true,
+      "v2_gold_doc_in_ctx": true,
+      "v1_2_abstained": false,
+      "v2_abstained": false,
+      "v1_2_answer_preview": "The Feature Selection node is used to identify the fields that are most important in predicting a target outcome. It screens, ranks, and selects predictors from a potentially large set of input fields, so that you can build a quicker, more efficient model that uses fewer predictors and is easier to understand [S1][S3]. Specifically, it performs three steps: **screening** (removing unimportant or p",
+      "v2_answer_preview": "The Feature Selection node identifies the fields that are most important in predicting a target outcome. It screens input fields for removal based on criteria (such as missing-value percentage), ranks the remaining inputs by importance relative to a specified target, and selects a subset of features for use in subsequent models [S1][S3][S5]. This process helps produce quicker, more efficient model",
+      "v1_2_packed_context_chars": 10921,
+      "v2_packed_context_chars": 9719,
+      "human_label": {
+        "reviewer_id": "ai_assisted_draft_pending_independent_human_verification",
+        "review_status": "ai_assisted_draft",
+        "v1_2_passage_sufficiency": "sufficient",
+        "v2_passage_sufficiency": "sufficient",
+        "v1_2_answer_bearing_source_ids": [
+          "S1",
+          "S3"
+        ],
+        "v2_answer_bearing_source_ids": [
+          "S1",
+          "S5"
+        ],
+        "notes": "Both retrieve exact Feature Selection node chunk (screening, ranking, selecting) plus summary in [S1]."
+      }
+    },
+    {
+      "annotation_id": "PL30_23",
+      "split": "dev",
+      "suite_id": "watsonx_docs_qa_v1.1",
+      "question_id": "train_30",
+      "selection_bucket": "control_other",
+      "is_unanswerable": false,
+      "question": "What is a weight in an AI model?",
+      "reference_doc_ids": [
+        "F003581774D3028EF53E61A002C20A6D36BA8E00"
+      ],
+      "reference_pages": [],
+      "reference_answer": "A weight is a coefficient for a node that transforms input data within the network's layer. It is a parameter that an AI model learns through training, adjusting its value to reduce errors in the model's predictions.",
+      "provisional_v1_2_correctness": 0.97,
+      "provisional_v2_correctness": 0.922,
+      "delta_v2_minus_v1_2": -0.048,
+      "v1_2_gold_doc_in_ctx": true,
+      "v2_gold_doc_in_ctx": true,
+      "v1_2_abstained": false,
+      "v2_abstained": false,
+      "v1_2_answer_preview": "A weight in an AI model is a coefficient for a node that transforms input data within the network's layer. It is a parameter that the model learns through training, adjusting its value to reduce errors in the model's predictions [S1].",
+      "v2_answer_preview": "A weight in an AI model is a coefficient for a node that transforms input data within the network's layer. It is a parameter that the model learns through training, adjusting its value to reduce errors in the model's predictions [S1]. In a neural network, a weight is a real-valued value between 0.0 and 1.0 that indicates the strength of the connection between two neurons [S5].",
+      "v1_2_packed_context_chars": 10041,
+      "v2_packed_context_chars": 6847,
+      "human_label": {
+        "reviewer_id": "ai_assisted_draft_pending_independent_human_verification",
+        "review_status": "ai_assisted_draft",
+        "v1_2_passage_sufficiency": "sufficient",
+        "v2_passage_sufficiency": "sufficient",
+        "v1_2_answer_bearing_source_ids": [
+          "S1"
+        ],
+        "v2_answer_bearing_source_ids": [
+          "S1"
+        ],
+        "notes": "Both retrieve exact glossary definition of weight in [S1]."
+      }
+    },
+    {
+      "annotation_id": "PL30_24",
+      "split": "dev",
+      "suite_id": "redbooks_eval_v1",
+      "question_id": "RB_Q077",
+      "selection_bucket": "control_other",
+      "is_unanswerable": false,
+      "question": "Which operating systems are additionally supported for development by the Liberty profile compared with the base application server?",
+      "reference_doc_ids": [
+        "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf"
+      ],
+      "reference_pages": [
+        [
+          "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+          33
+        ]
+      ],
+      "reference_answer": "In development environments, the Liberty profile supports the same OSes as base plus Mac OS X and Ubuntu.",
+      "provisional_v1_2_correctness": 0.9414,
+      "provisional_v2_correctness": 0.8983,
+      "delta_v2_minus_v1_2": -0.0431,
+      "v1_2_gold_doc_in_ctx": true,
+      "v2_gold_doc_in_ctx": true,
+      "v1_2_abstained": false,
+      "v2_abstained": false,
+      "v1_2_answer_preview": "The Liberty profile additionally supports **Mac OS X and Ubuntu** for development compared with the base application server [S2]. This is explicitly stated in S2: \"Within the development environment, the Liberty profile supports the same systems as the base application server, plus Mac OS X operating system and Ubuntu.\" S1 and S3 also mention Macintosh/Mac OS as an additional development environme",
+      "v2_answer_preview": "Mac OS X and Ubuntu [S2]. The Liberty profile also supports Macintosh for development, as noted in [S1] and [S4], but the additional platforms compared with the base application server are specifically Mac OS X and Ubuntu [S2].",
+      "v1_2_packed_context_chars": 11756,
+      "v2_packed_context_chars": 12169,
+      "human_label": {
+        "reviewer_id": "ai_assisted_draft_pending_independent_human_verification",
+        "review_status": "ai_assisted_draft",
+        "v1_2_passage_sufficiency": "sufficient",
+        "v2_passage_sufficiency": "sufficient",
+        "v1_2_answer_bearing_source_ids": [
+          "S2"
+        ],
+        "v2_answer_bearing_source_ids": [
+          "S2"
+        ],
+        "notes": "Both retrieve p.33 in [S2] explicitly stating Mac OS X and Ubuntu."
+      }
+    },
+    {
+      "annotation_id": "PL30_25",
+      "split": "dev",
+      "suite_id": "watsonx_docs_qa_v1.1",
+      "question_id": "train_22",
+      "selection_bucket": "control_other",
+      "is_unanswerable": false,
+      "question": "How do I assign roles to enable access to Cloud Object Storage?",
+      "reference_doc_ids": [
+        "39AD64C9004E83507A968C5C0B1C8EF952B3EACE"
+      ],
+      "reference_pages": [],
+      "reference_answer": "The IBM Cloud account owner or administrator assigns appropriate roles to users to provide access to Cloud Object Storage. Storage delegation must be disabled when using role-based access. Additionally, rather than assigning each individual user a set of roles, you can create an access group. Access groups expedite role assignments by grouping permissions. For instructions on creating access groups, see the IBM Cloud docs: Setting up access groups.",
+      "provisional_v1_2_correctness": 0.906,
+      "provisional_v2_correctness": 0.8734,
+      "delta_v2_minus_v1_2": -0.0326,
+      "v1_2_gold_doc_in_ctx": true,
+      "v2_gold_doc_in_ctx": true,
+      "v1_2_abstained": false,
+      "v2_abstained": false,
+      "v1_2_answer_preview": "To assign roles for Cloud Object Storage access, the IBM Cloud account owner or administrator assigns appropriate roles to users [S1]. Storage delegation must be disabled when using role-based access [S1][S2]. Instead of assigning roles to each individual user, you can create an access group to expedite role assignments by grouping permissions [S1]. For more controlled access, use IAM roles and ac",
+      "v2_answer_preview": "The IBM Cloud account owner or administrator assigns appropriate roles to users to provide access to Cloud Object Storage. Storage delegation must be disabled when using role-based access [S1]. Rather than assigning each individual user a set of roles, you can create an access group to expedite role assignments by grouping permissions [S1].\n\nIf you choose to provide controlled access with IAM role",
+      "v1_2_packed_context_chars": 8565,
+      "v2_packed_context_chars": 9063,
+      "human_label": {
+        "reviewer_id": "ai_assisted_draft_pending_independent_human_verification",
+        "review_status": "ai_assisted_draft",
+        "v1_2_passage_sufficiency": "sufficient",
+        "v2_passage_sufficiency": "sufficient",
+        "v1_2_answer_bearing_source_ids": [
+          "S1"
+        ],
+        "v2_answer_bearing_source_ids": [
+          "S1"
+        ],
+        "notes": "Both retrieve exact Assign roles to enable access section in [S1]."
+      }
+    },
+    {
+      "annotation_id": "PL30_26",
+      "split": "dev",
+      "suite_id": "redbooks_eval_v1",
+      "question_id": "RB_Q022",
+      "selection_bucket": "control_other",
+      "is_unanswerable": false,
+      "question": "According to Table 3-2 in the DataPower guide, what is the difference between `pubcert:` and `sharedcert:` shared directories?",
+      "reference_doc_ids": [
+        "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf"
+      ],
+      "reference_pages": [
+        [
+          "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+          89
+        ]
+      ],
+      "reference_answer": "`pubcert:` holds common web browser certificates (uploaded from the default domain), while `sharedcert:` stores keys and certificates for application development, both accessible across domains.",
+      "provisional_v1_2_correctness": 0.9414,
+      "provisional_v2_correctness": 0.9102,
+      "delta_v2_minus_v1_2": -0.0312,
+      "v1_2_gold_doc_in_ctx": true,
+      "v2_gold_doc_in_ctx": true,
+      "v1_2_abstained": false,
+      "v2_abstained": false,
+      "v1_2_answer_preview": "According to Table 3-2 [S2], the `pubcert:` directory contains certificates that are commonly used by web browsers, while the `sharedcert:` directory contains keys and certificates for application development. Both directories are accessible from any application domain, but you must be in the default domain to upload public certificates to `pubcert:` or to create/upload keys and certificates to `s",
+      "v2_answer_preview": "According to Table 3-2 [S1]:\n\n- **`pubcert:`** contains certificates that are commonly used by web browsers. These certificates are accessible from any application domain, but you must be in the default domain to upload public certificates to this folder.\n- **`sharedcert:`** contains keys and certificates for application development. These keys and certificates are also accessible from any applica",
+      "v1_2_packed_context_chars": 10830,
+      "v2_packed_context_chars": 10663,
+      "human_label": {
+        "reviewer_id": "ai_assisted_draft_pending_independent_human_verification",
+        "review_status": "ai_assisted_draft",
+        "v1_2_passage_sufficiency": "sufficient",
+        "v2_passage_sufficiency": "sufficient",
+        "v1_2_answer_bearing_source_ids": [
+          "S2"
+        ],
+        "v2_answer_bearing_source_ids": [
+          "S1"
+        ],
+        "notes": "Both retrieve p.89 Table 3-2 containing pubcert: and sharedcert: rows verbatim."
+      }
+    },
+    {
+      "annotation_id": "PL30_27",
+      "split": "dev",
+      "suite_id": "watsonx_docs_qa_v1.1",
+      "question_id": "train_29",
+      "selection_bucket": "control_other",
+      "is_unanswerable": false,
+      "question": "What is Watson OpenScale?",
+      "reference_doc_ids": [
+        "777F72F32FD20E96C4A5F0CCA461FE9A79334E96"
+      ],
+      "reference_pages": [],
+      "reference_answer": "Watson OpenScale is a tool that helps organizations evaluate and monitor the performance of their AI models. It tracks and measures outcomes from AI models, and helps ensure that they remain fair, explainable, and compliant no matter where the models were built or are running. Watson OpenScale also detects and helps correct the drift in accuracy when an AI model is in production.",
+      "provisional_v1_2_correctness": 0.9586,
+      "provisional_v2_correctness": 0.931,
+      "delta_v2_minus_v1_2": -0.0276,
+      "v1_2_gold_doc_in_ctx": false,
+      "v2_gold_doc_in_ctx": false,
+      "v1_2_abstained": false,
+      "v2_abstained": false,
+      "v1_2_answer_preview": "IBM Watson OpenScale tracks and measures outcomes from your AI models, and helps ensure they remain fair, explainable, and compliant wherever your models were built or are running. It also detects and helps correct the drift in accuracy when an AI model is in production [S1]. It enables responsible, transparent, and explainable AI, allowing you to evaluate machine learning models for dimensions su",
+      "v2_answer_preview": "IBM Watson OpenScale tracks and measures outcomes from your AI models, helping ensure they remain fair, explainable, and compliant wherever the models were built or are running. It also detects and helps correct drift in accuracy when an AI model is in production [S1]. It enables responsible, transparent, and explainable AI by allowing you to evaluate machine learning models for dimensions such as",
+      "v1_2_packed_context_chars": 6126,
+      "v2_packed_context_chars": 5924,
+      "human_label": {
+        "reviewer_id": "ai_assisted_draft_pending_independent_human_verification",
+        "review_status": "ai_assisted_draft",
+        "v1_2_passage_sufficiency": "sufficient",
+        "v2_passage_sufficiency": "sufficient",
+        "v1_2_answer_bearing_source_ids": [
+          "S1",
+          "S2"
+        ],
+        "v2_answer_bearing_source_ids": [
+          "S1",
+          "S3"
+        ],
+        "notes": "Nominal reference doc ID absent (gold_in_ctx=False), yet both retrieve nearly verbatim FAQ definition of Watson OpenScale in [S1]."
+      }
+    },
+    {
+      "annotation_id": "PL30_28",
+      "split": "dev",
+      "suite_id": "redbooks_eval_v1",
+      "question_id": "RB_Q053",
+      "selection_bucket": "doc_hit_low_corr",
+      "is_unanswerable": false,
+      "question": "When automating DataPower migrations between development and production, how should domain directories and environmental dependencies be handled together?",
+      "reference_doc_ids": [
+        "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf"
+      ],
+      "reference_pages": [
+        [
+          "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+          89
+        ],
+        [
+          "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+          238
+        ]
+      ],
+      "reference_answer": "Domain-specific artifacts in `local:`/`cert:` must be preserved cleanly during migration, `temporary:` data is discarded on restart, shared browser/app certs live in `pubcert:`/`sharedcert:`, and environment-specific endpoints (back-end targets, FSH listeners, MQ/SNMP/Tivoli addresses, private keys) must be parameterized.",
+      "provisional_v1_2_correctness": 0.7032,
+      "provisional_v2_correctness": 0.677,
+      "delta_v2_minus_v1_2": -0.0262,
+      "v1_2_gold_doc_in_ctx": true,
+      "v2_gold_doc_in_ctx": true,
+      "v1_2_abstained": false,
+      "v2_abstained": false,
+      "v1_2_answer_preview": "To handle domain directories and environmental dependencies together during automated DataPower migrations, treat the entire domain as a deployment package. Use the **Export Configuration** function to generate a compressed package of the domain and store it in a repository, which provides versioning and rollback capabilities [S1][S5]. This package contains the domain\u2019s configuration objects and r",
+      "v2_answer_preview": "When automating DataPower migrations, domain directories and environmental dependencies must be handled as two complementary aspects of the same deployment package:\n\n**1. Domain directory structure**\n- Keep development, test, integration, and production domains on **separate devices** to facilitate easy migration between environments [S2].\n- Use **local domains** for development (where changes can",
+      "v1_2_packed_context_chars": 15238,
+      "v2_packed_context_chars": 14270,
+      "human_label": {
+        "reviewer_id": "ai_assisted_draft_pending_independent_human_verification",
+        "review_status": "ai_assisted_draft",
+        "v1_2_passage_sufficiency": "partial",
+        "v2_passage_sufficiency": "partial",
+        "v1_2_answer_bearing_source_ids": [
+          "S1",
+          "S2",
+          "S4"
+        ],
+        "v2_answer_bearing_source_ids": [
+          "S4",
+          "S5",
+          "S6"
+        ],
+        "notes": "Both retrieve p.238 environmental dependencies but miss p.89 domain directory details (local:, cert:, temporary:, pubcert:, sharedcert:)."
+      }
+    },
+    {
+      "annotation_id": "PL30_29",
+      "split": "dev",
+      "suite_id": "redbooks_eval_v1",
+      "question_id": "RB_Q070",
+      "selection_bucket": "control_other",
+      "is_unanswerable": false,
+      "question": "In WebSphere Application Server V8.5, what is the deprecation status of the `RMI` deployment manager connection method and what replacement is recommended if RMI-style transport is needed?",
+      "reference_doc_ids": [
+        "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf"
+      ],
+      "reference_pages": [
+        [
+          "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          115
+        ]
+      ],
+      "reference_answer": "RMI is deprecated in WebSphere Application Server V8.5; IBM recommends using the default SOAP method or `JSR160RMI` if you want to stick to RMI.",
+      "provisional_v1_2_correctness": 0.9294,
+      "provisional_v2_correctness": 0.9046,
+      "delta_v2_minus_v1_2": -0.0248,
+      "v1_2_gold_doc_in_ctx": true,
+      "v2_gold_doc_in_ctx": true,
+      "v1_2_abstained": false,
+      "v2_abstained": false,
+      "v1_2_answer_preview": "In WebSphere Application Server V8.5, the `RMI` deployment manager connection method is **deprecated** [S1]. If RMI-style transport is still needed, the recommended replacement is the **JSR160RMI** connection type [S1]. This guidance is consistent with earlier versions, where the same deprecation and replacement were noted [S2][S4].",
+      "v2_answer_preview": "In WebSphere Application Server V8.5, the `RMI` deployment manager connection method is **deprecated**; if RMI-style transport is still needed, use the **JSR160RMI** connection type instead [S1].",
+      "v1_2_packed_context_chars": 10834,
+      "v2_packed_context_chars": 13461,
+      "human_label": {
+        "reviewer_id": "ai_assisted_draft_pending_independent_human_verification",
+        "review_status": "ai_assisted_draft",
+        "v1_2_passage_sufficiency": "sufficient",
+        "v2_passage_sufficiency": "sufficient",
+        "v1_2_answer_bearing_source_ids": [
+          "S1"
+        ],
+        "v2_answer_bearing_source_ids": [
+          "S1"
+        ],
+        "notes": "Both retrieve p.115 in [S1] stating verbatim that RMI is deprecated and recommending SOAP or JSR160RMI."
+      }
+    },
+    {
+      "annotation_id": "PL30_30",
+      "split": "dev",
+      "suite_id": "techqa_rag_eval_v1.1",
+      "question_id": "DEV_Q077",
+      "selection_bucket": "control_other",
+      "is_unanswerable": false,
+      "question": "I need to transfer my SPSS 24 licence to a new computer\n\nI need to transfer my SPSS 24 license to a new machine. I have only used my activation code on one computer so far, and that computer was found to be defective which has led me to get a new computer. I was able to download SPSS 24 Gradpack onto the new computer, but every time I put in the activation code, the program gives me an error message saying that I am not allowed to generate any new licenses.",
+      "reference_doc_ids": [
+        "swg21592093.txt"
+      ],
+      "reference_pages": [],
+      "reference_answer": "For installation & licensing issues on Student version and Graduate pack, contact your vendor.",
+      "provisional_v1_2_correctness": 0.5143,
+      "provisional_v2_correctness": 0.4908,
+      "delta_v2_minus_v1_2": -0.0235,
+      "v1_2_gold_doc_in_ctx": false,
+      "v2_gold_doc_in_ctx": false,
+      "v1_2_abstained": false,
+      "v2_abstained": false,
+      "v1_2_answer_preview": "Based on the provided sources, you do **not** need to transfer your SPSS 24 license from the old computer to the new one. Instead, you can install and license the product on the new machine using your existing authorization code, subject to the terms of your license agreement.\n\n- A license created for one host machine cannot be used on a different host machine, but a valid **Authorized User** auth",
+      "v2_answer_preview": "You do **not** need to transfer the license. IBM states that it is not possible, nor required, to transfer a license from one machine to another; a license created for one host cannot be used on a different host, but you can install and license the product on the new computer using your authorization code [S1].\n\nAn Authorized User authorization code can be used to license up to **two** product ins",
+      "v1_2_packed_context_chars": 11085,
+      "v2_packed_context_chars": 9951,
+      "human_label": {
+        "reviewer_id": "ai_assisted_draft_pending_independent_human_verification",
+        "review_status": "ai_assisted_draft",
+        "v1_2_passage_sufficiency": "insufficient",
+        "v2_passage_sufficiency": "insufficient",
+        "v1_2_answer_bearing_source_ids": [],
+        "v2_answer_bearing_source_ids": [],
+        "notes": "Both miss gold doc swg21592093.txt (Student/Gradpack vendor-contact policy); retrieved chunks cover general Authorized User transfers only."
+      }
+    }
+  ]
+}

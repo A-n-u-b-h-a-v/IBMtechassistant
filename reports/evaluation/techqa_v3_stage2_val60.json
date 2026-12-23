@@ -1,0 +1,1113 @@
+{
+  "experiment": "techqa_v3_stage2_val60",
+  "split": "validation",
+  "n_total": 60,
+  "n_answerable": 40,
+  "n_unanswerable": 20,
+  "prompt_variant": "P0_en",
+  "prompt_version": "grounded_qa_v1_en",
+  "prompt_sha256": "f89481c661df9c02843a3e8bbd1078b85b2f35554579fc074054d90c188df433",
+  "cost_usd": 0.0,
+  "held_out_accessed": false,
+  "reindexed": false,
+  "swg2_prior_used": false,
+  "summary": {
+    "note": "Anti-circularity: lead with judge-free metrics; judge v2.1 scores on Candidate B are provisional & potentially circular (gemini-decision-1 used for both reranking and judging).",
+    "gemini_rerank_stage2_cache_hits": 60,
+    "gemini_rerank_stage2_live_calls": 0,
+    "gemini_rerank_stage2_errors": 0,
+    "gemini_rerank_stage1_live_latency_ref": {
+      "p50_ms": 2657.08,
+      "p95_ms": 49773.48,
+      "live_calls": 60,
+      "errors": 0
+    },
+    "generation_fresh_calls": 180,
+    "generation_reused_calls": 0,
+    "judge_live_calls": 180,
+    "judge_cache_hits": 0,
+    "judge_errors": 0,
+    "v2_cold_first_query_ms": 57169.07
+  },
+  "conditions": {
+    "v1_2_fixed_P0_en": {
+      "condition": "v1_2_fixed_P0_en",
+      "prompt_variant": "P0_en",
+      "prompt_version": "grounded_qa_v1_en",
+      "prompt_sha256": "f89481c661df9c02843a3e8bbd1078b85b2f35554579fc074054d90c188df433",
+      "judge_free_metrics": {
+        "n_total": 60,
+        "n_answerable": 40,
+        "n_unanswerable": 20,
+        "hit@1": 0.525,
+        "hit@8": 0.725,
+        "mrr@8": 0.5742,
+        "gold_answer_section_coverage": 0.3,
+        "gold_answer_section_count": 12,
+        "overview_or_symptom_only_rate": 0.1,
+        "overview_or_symptom_only_count": 4,
+        "other_section_only_count": 12,
+        "gold_doc_not_in_packed_count": 12,
+        "abstention": {
+          "tp": 11,
+          "fp": 10,
+          "fn": 9,
+          "tn": 30,
+          "precision": 0.5238,
+          "recall": 0.55,
+          "f1": 0.5366
+        },
+        "mean_token_f1_ans": 0.2716,
+        "citation_coverage_non_abstained_ans": 1.0,
+        "non_abstained_ans_count": 30,
+        "uncited_non_abstained_ans_count": 0,
+        "invalid_citation_refs_total": 0,
+        "macro_citation_doc_precision": 0.6078,
+        "macro_citation_doc_precision_n": 30,
+        "micro_citation_doc_precision": 0.5979,
+        "micro_citation_doc_precision_denom": 97,
+        "cjk_answer_count": 0,
+        "mean_packed_chunks": 7.82,
+        "mean_packed_tokens": 2244.4,
+        "latency_ms": {
+          "retrieval_p50": 24.51,
+          "retrieval_p95": 65.99,
+          "rerank_p50": 0.0,
+          "rerank_p95": 0.0,
+          "generation_p50": 11545.36,
+          "generation_p95": 38954.3
+        },
+        "errors": 0,
+        "rate_limit_429_hits": 5
+      },
+      "provisional_judge_v2_1_secondary": {
+        "provisional_and_potentially_circular": false,
+        "circularity_note": "Provisional LLM judge v2.1 (gemini-decision-1); wording drift observed in Phase 9C.",
+        "completed_ok": 60,
+        "total": 60,
+        "means_all_60": {
+          "context_relevance": 0.6986,
+          "faithfulness": 0.8642,
+          "relevance": 0.8808,
+          "correctness": 0.7451,
+          "technical_completeness": 0.8138,
+          "citation_support": 0.9008,
+          "correctness_answerable_only": 0.8045
+        }
+      }
+    },
+    "v2_doc2_sib_budget_P0_en": {
+      "condition": "v2_doc2_sib_budget_P0_en",
+      "prompt_variant": "P0_en",
+      "prompt_version": "grounded_qa_v1_en",
+      "prompt_sha256": "f89481c661df9c02843a3e8bbd1078b85b2f35554579fc074054d90c188df433",
+      "judge_free_metrics": {
+        "n_total": 60,
+        "n_answerable": 40,
+        "n_unanswerable": 20,
+        "hit@1": 0.575,
+        "hit@8": 0.75,
+        "mrr@8": 0.6229,
+        "gold_answer_section_coverage": 0.375,
+        "gold_answer_section_count": 15,
+        "overview_or_symptom_only_rate": 0.125,
+        "overview_or_symptom_only_count": 5,
+        "other_section_only_count": 9,
+        "gold_doc_not_in_packed_count": 11,
+        "abstention": {
+          "tp": 11,
+          "fp": 8,
+          "fn": 9,
+          "tn": 32,
+          "precision": 0.5789,
+          "recall": 0.55,
+          "f1": 0.5641
+        },
+        "mean_token_f1_ans": 0.2776,
+        "citation_coverage_non_abstained_ans": 1.0,
+        "non_abstained_ans_count": 32,
+        "uncited_non_abstained_ans_count": 0,
+        "invalid_citation_refs_total": 0,
+        "macro_citation_doc_precision": 0.5944,
+        "macro_citation_doc_precision_n": 32,
+        "micro_citation_doc_precision": 0.5196,
+        "micro_citation_doc_precision_denom": 102,
+        "cjk_answer_count": 0,
+        "mean_packed_chunks": 8.9,
+        "mean_packed_tokens": 2114.6,
+        "latency_ms": {
+          "retrieval_p50": 1058.94,
+          "retrieval_p95": 1881.17,
+          "rerank_p50": 0.0,
+          "rerank_p95": 0.0,
+          "generation_p50": 11004.69,
+          "generation_p95": 40822.33
+        },
+        "errors": 0,
+        "rate_limit_429_hits": 3
+      },
+      "provisional_judge_v2_1_secondary": {
+        "provisional_and_potentially_circular": false,
+        "circularity_note": "Provisional LLM judge v2.1 (gemini-decision-1); wording drift observed in Phase 9C.",
+        "completed_ok": 60,
+        "total": 60,
+        "means_all_60": {
+          "context_relevance": 0.7216,
+          "faithfulness": 0.8686,
+          "relevance": 0.8731,
+          "correctness": 0.7348,
+          "technical_completeness": 0.7934,
+          "citation_support": 0.9082,
+          "correctness_answerable_only": 0.7793
+        }
+      }
+    },
+    "v2_doc2_gemini_sib_P0_en": {
+      "condition": "v2_doc2_gemini_sib_P0_en",
+      "prompt_variant": "P0_en",
+      "prompt_version": "grounded_qa_v1_en",
+      "prompt_sha256": "f89481c661df9c02843a3e8bbd1078b85b2f35554579fc074054d90c188df433",
+      "judge_free_metrics": {
+        "n_total": 60,
+        "n_answerable": 40,
+        "n_unanswerable": 20,
+        "hit@1": 0.7,
+        "hit@8": 0.8,
+        "mrr@8": 0.7348,
+        "gold_answer_section_coverage": 0.425,
+        "gold_answer_section_count": 17,
+        "overview_or_symptom_only_rate": 0.075,
+        "overview_or_symptom_only_count": 3,
+        "other_section_only_count": 12,
+        "gold_doc_not_in_packed_count": 8,
+        "abstention": {
+          "tp": 7,
+          "fp": 8,
+          "fn": 13,
+          "tn": 32,
+          "precision": 0.4667,
+          "recall": 0.35,
+          "f1": 0.4
+        },
+        "mean_token_f1_ans": 0.2992,
+        "citation_coverage_non_abstained_ans": 1.0,
+        "non_abstained_ans_count": 32,
+        "uncited_non_abstained_ans_count": 0,
+        "invalid_citation_refs_total": 0,
+        "macro_citation_doc_precision": 0.5435,
+        "macro_citation_doc_precision_n": 32,
+        "micro_citation_doc_precision": 0.447,
+        "micro_citation_doc_precision_denom": 132,
+        "cjk_answer_count": 0,
+        "mean_packed_chunks": 8.67,
+        "mean_packed_tokens": 2215.5,
+        "latency_ms": {
+          "retrieval_p50": 1058.94,
+          "retrieval_p95": 1881.17,
+          "rerank_p50": 0.67,
+          "rerank_p95": 1.28,
+          "generation_p50": 13882.86,
+          "generation_p95": 33757.02
+        },
+        "errors": 0,
+        "rate_limit_429_hits": 11
+      },
+      "provisional_judge_v2_1_secondary": {
+        "provisional_and_potentially_circular": true,
+        "circularity_note": "Candidate B uses gemini-decision-1 for BOTH top-24 reranking and judge v2.1; treat judge scores as provisional and potentially circular.",
+        "completed_ok": 60,
+        "total": 60,
+        "means_all_60": {
+          "context_relevance": 0.7736,
+          "faithfulness": 0.8618,
+          "relevance": 0.8761,
+          "correctness": 0.7111,
+          "technical_completeness": 0.8612,
+          "citation_support": 0.9065,
+          "correctness_answerable_only": 0.8299
+        }
+      }
+    }
+  },
+  "paired_comparisons": {
+    "A_minus_v1_2": {
+      "judge_free_answerable_n40": {
+        "hit@1": {
+          "n": 40,
+          "base_mean": 0.525,
+          "cand_mean": 0.575,
+          "delta": 0.05,
+          "ci95": [
+            -0.075,
+            0.175
+          ],
+          "wins": 4,
+          "losses": 2,
+          "ties": 34
+        },
+        "hit@8": {
+          "n": 40,
+          "base_mean": 0.725,
+          "cand_mean": 0.75,
+          "delta": 0.025,
+          "ci95": [
+            -0.1,
+            0.125
+          ],
+          "wins": 3,
+          "losses": 2,
+          "ties": 35
+        },
+        "mrr@8": {
+          "n": 40,
+          "base_mean": 0.5742,
+          "cand_mean": 0.6229,
+          "delta": 0.0487,
+          "ci95": [
+            -0.0563,
+            0.1524
+          ],
+          "wins": 8,
+          "losses": 4,
+          "ties": 28
+        },
+        "gold_answer_section_coverage": {
+          "n": 40,
+          "base_mean": 0.3,
+          "cand_mean": 0.375,
+          "delta": 0.075,
+          "ci95": [
+            -0.025,
+            0.175
+          ],
+          "wins": 4,
+          "losses": 1,
+          "ties": 35
+        },
+        "token_f1": {
+          "n": 40,
+          "base_mean": 0.2716,
+          "cand_mean": 0.2776,
+          "delta": 0.0059,
+          "ci95": [
+            -0.0252,
+            0.0365
+          ],
+          "wins": 20,
+          "losses": 20,
+          "ties": 0
+        }
+      },
+      "provisional_judge_v2_1_all_n60": {
+        "context_relevance": {
+          "n": 60,
+          "base_mean": 0.6986,
+          "cand_mean": 0.7216,
+          "delta": 0.023,
+          "ci95": [
+            -0.0393,
+            0.083
+          ],
+          "wins": 27,
+          "losses": 33,
+          "ties": 0
+        },
+        "faithfulness": {
+          "n": 60,
+          "base_mean": 0.8642,
+          "cand_mean": 0.8686,
+          "delta": 0.0044,
+          "ci95": [
+            -0.0266,
+            0.0355
+          ],
+          "wins": 30,
+          "losses": 30,
+          "ties": 0
+        },
+        "relevance": {
+          "n": 60,
+          "base_mean": 0.8808,
+          "cand_mean": 0.8731,
+          "delta": -0.0077,
+          "ci95": [
+            -0.0432,
+            0.0254
+          ],
+          "wins": 29,
+          "losses": 31,
+          "ties": 0
+        },
+        "correctness": {
+          "n": 60,
+          "base_mean": 0.7451,
+          "cand_mean": 0.7348,
+          "delta": -0.0103,
+          "ci95": [
+            -0.0766,
+            0.0571
+          ],
+          "wins": 30,
+          "losses": 30,
+          "ties": 0
+        },
+        "technical_completeness": {
+          "n": 60,
+          "base_mean": 0.8138,
+          "cand_mean": 0.7934,
+          "delta": -0.0204,
+          "ci95": [
+            -0.0803,
+            0.0321
+          ],
+          "wins": 32,
+          "losses": 28,
+          "ties": 0
+        },
+        "citation_support": {
+          "n": 60,
+          "base_mean": 0.9008,
+          "cand_mean": 0.9082,
+          "delta": 0.0075,
+          "ci95": [
+            -0.0135,
+            0.0286
+          ],
+          "wins": 31,
+          "losses": 29,
+          "ties": 0
+        }
+      },
+      "provisional_and_potentially_circular": false
+    },
+    "B_minus_v1_2": {
+      "judge_free_answerable_n40": {
+        "hit@1": {
+          "n": 40,
+          "base_mean": 0.525,
+          "cand_mean": 0.7,
+          "delta": 0.175,
+          "ci95": [
+            0.05,
+            0.325
+          ],
+          "wins": 8,
+          "losses": 1,
+          "ties": 31
+        },
+        "hit@8": {
+          "n": 40,
+          "base_mean": 0.725,
+          "cand_mean": 0.8,
+          "delta": 0.075,
+          "ci95": [
+            -0.025,
+            0.2
+          ],
+          "wins": 4,
+          "losses": 1,
+          "ties": 35
+        },
+        "mrr@8": {
+          "n": 40,
+          "base_mean": 0.5742,
+          "cand_mean": 0.7348,
+          "delta": 0.1606,
+          "ci95": [
+            0.0504,
+            0.2806
+          ],
+          "wins": 10,
+          "losses": 3,
+          "ties": 27
+        },
+        "gold_answer_section_coverage": {
+          "n": 40,
+          "base_mean": 0.3,
+          "cand_mean": 0.425,
+          "delta": 0.125,
+          "ci95": [
+            0.0,
+            0.25
+          ],
+          "wins": 6,
+          "losses": 1,
+          "ties": 33
+        },
+        "token_f1": {
+          "n": 40,
+          "base_mean": 0.2716,
+          "cand_mean": 0.2992,
+          "delta": 0.0276,
+          "ci95": [
+            -0.0044,
+            0.0584
+          ],
+          "wins": 24,
+          "losses": 16,
+          "ties": 0
+        }
+      },
+      "provisional_judge_v2_1_all_n60": {
+        "context_relevance": {
+          "n": 60,
+          "base_mean": 0.6986,
+          "cand_mean": 0.7736,
+          "delta": 0.075,
+          "ci95": [
+            0.0261,
+            0.1244
+          ],
+          "wins": 31,
+          "losses": 29,
+          "ties": 0
+        },
+        "faithfulness": {
+          "n": 60,
+          "base_mean": 0.8642,
+          "cand_mean": 0.8618,
+          "delta": -0.0024,
+          "ci95": [
+            -0.0306,
+            0.0256
+          ],
+          "wins": 31,
+          "losses": 29,
+          "ties": 0
+        },
+        "relevance": {
+          "n": 60,
+          "base_mean": 0.8808,
+          "cand_mean": 0.8761,
+          "delta": -0.0048,
+          "ci95": [
+            -0.0374,
+            0.024
+          ],
+          "wins": 28,
+          "losses": 32,
+          "ties": 0
+        },
+        "correctness": {
+          "n": 60,
+          "base_mean": 0.7451,
+          "cand_mean": 0.7111,
+          "delta": -0.0341,
+          "ci95": [
+            -0.1007,
+            0.0232
+          ],
+          "wins": 28,
+          "losses": 32,
+          "ties": 0
+        },
+        "technical_completeness": {
+          "n": 60,
+          "base_mean": 0.8138,
+          "cand_mean": 0.8612,
+          "delta": 0.0474,
+          "ci95": [
+            -0.0065,
+            0.1013
+          ],
+          "wins": 30,
+          "losses": 30,
+          "ties": 0
+        },
+        "citation_support": {
+          "n": 60,
+          "base_mean": 0.9008,
+          "cand_mean": 0.9065,
+          "delta": 0.0057,
+          "ci95": [
+            -0.0112,
+            0.0263
+          ],
+          "wins": 26,
+          "losses": 34,
+          "ties": 0
+        }
+      },
+      "provisional_and_potentially_circular": true
+    },
+    "B_minus_A": {
+      "judge_free_answerable_n40": {
+        "hit@1": {
+          "n": 40,
+          "base_mean": 0.575,
+          "cand_mean": 0.7,
+          "delta": 0.125,
+          "ci95": [
+            0.0,
+            0.25
+          ],
+          "wins": 6,
+          "losses": 1,
+          "ties": 33
+        },
+        "hit@8": {
+          "n": 40,
+          "base_mean": 0.75,
+          "cand_mean": 0.8,
+          "delta": 0.05,
+          "ci95": [
+            -0.05,
+            0.15
+          ],
+          "wins": 3,
+          "losses": 1,
+          "ties": 36
+        },
+        "mrr@8": {
+          "n": 40,
+          "base_mean": 0.6229,
+          "cand_mean": 0.7348,
+          "delta": 0.1119,
+          "ci95": [
+            0.0129,
+            0.2198
+          ],
+          "wins": 10,
+          "losses": 1,
+          "ties": 29
+        },
+        "gold_answer_section_coverage": {
+          "n": 40,
+          "base_mean": 0.375,
+          "cand_mean": 0.425,
+          "delta": 0.05,
+          "ci95": [
+            0.0,
+            0.125
+          ],
+          "wins": 2,
+          "losses": 0,
+          "ties": 38
+        },
+        "token_f1": {
+          "n": 40,
+          "base_mean": 0.2776,
+          "cand_mean": 0.2992,
+          "delta": 0.0217,
+          "ci95": [
+            -0.0095,
+            0.0545
+          ],
+          "wins": 20,
+          "losses": 19,
+          "ties": 1
+        }
+      },
+      "provisional_judge_v2_1_all_n60": {
+        "context_relevance": {
+          "n": 60,
+          "base_mean": 0.7216,
+          "cand_mean": 0.7736,
+          "delta": 0.052,
+          "ci95": [
+            0.0145,
+            0.0942
+          ],
+          "wins": 33,
+          "losses": 27,
+          "ties": 0
+        },
+        "faithfulness": {
+          "n": 60,
+          "base_mean": 0.8686,
+          "cand_mean": 0.8618,
+          "delta": -0.0068,
+          "ci95": [
+            -0.0328,
+            0.0161
+          ],
+          "wins": 30,
+          "losses": 30,
+          "ties": 0
+        },
+        "relevance": {
+          "n": 60,
+          "base_mean": 0.8731,
+          "cand_mean": 0.8761,
+          "delta": 0.0029,
+          "ci95": [
+            -0.0309,
+            0.0376
+          ],
+          "wins": 31,
+          "losses": 29,
+          "ties": 0
+        },
+        "correctness": {
+          "n": 60,
+          "base_mean": 0.7348,
+          "cand_mean": 0.7111,
+          "delta": -0.0238,
+          "ci95": [
+            -0.0914,
+            0.0366
+          ],
+          "wins": 25,
+          "losses": 35,
+          "ties": 0
+        },
+        "technical_completeness": {
+          "n": 60,
+          "base_mean": 0.7934,
+          "cand_mean": 0.8612,
+          "delta": 0.0678,
+          "ci95": [
+            0.0072,
+            0.1319
+          ],
+          "wins": 29,
+          "losses": 31,
+          "ties": 0
+        },
+        "citation_support": {
+          "n": 60,
+          "base_mean": 0.9082,
+          "cand_mean": 0.9065,
+          "delta": -0.0018,
+          "ci95": [
+            -0.0202,
+            0.0152
+          ],
+          "wins": 34,
+          "losses": 25,
+          "ties": 1
+        }
+      },
+      "provisional_and_potentially_circular": true
+    }
+  },
+  "eyeball_check_B_vs_v1_2": {
+    "selection_rule": "Sorted by paired provisional correctness delta (B - v1_2_fixed), tie-break on token_f1 delta. Includes full answers & retrieved doc/sections for independent human verification.",
+    "top_5_wins_B_vs_v1_2": [
+      {
+        "question_id": "DEV_Q218",
+        "is_unanswerable": false,
+        "reference_doc_ids": [
+          "swg21984588.txt"
+        ],
+        "question": "Why is MQ pattern showing installed MQ version as 8.0.0.2, instead of 8.0.0.4 when client tries to deploy pattern at the MQ 8.0.0.4 version in PureApplication System?\n\nIn the pattern, it was clearly showing MQ version 8.0.0.4. After deployment, client checked the MQ version on the Virtual Machine and it shows 8.0.0.2 instead.\n",
+        "reference_answer": "A new maintenance.py lifecycle script is available to enable installation and migration of the latest maintenance level of IBM MQ contained in the pattern-type.",
+        "correctness_delta_B_minus_v1_2": 0.3511,
+        "token_f1_delta_B_minus_v1_2": 0.0623,
+        "v1_2_correctness": 0.5549,
+        "B_correctness": 0.906,
+        "v1_2_token_f1": 0.176,
+        "B_token_f1": 0.2383,
+        "v1_2_abstained": false,
+        "B_abstained": false,
+        "v1_2_hit@8": 1.0,
+        "B_hit@8": 1.0,
+        "v1_2_gold_answer_sec": 0.0,
+        "B_gold_answer_sec": 1.0,
+        "v1_2_retrieved_docs_sections": [
+          "swg1IT23719.txt [Overview]",
+          "swg1IT23719.txt [Overview]",
+          "swg1IT15066.txt [Overview]",
+          "swg1IT15252.txt [Overview]",
+          "swg1IT18829.txt [Overview]",
+          "swg1IT23719.txt [Overview]",
+          "swg1IT06605.txt [Overview]"
+        ],
+        "B_retrieved_docs_sections": [
+          "swg21984588.txt [Cause]",
+          "swg21984588.txt [Resolving The Problem]",
+          "swg1IT15252.txt [Overview]",
+          "swg1IT15252.txt [Overview]",
+          "swg1IT15066.txt [Overview]",
+          "swg1IT23719.txt [Overview]",
+          "swg1IT23719.txt [Overview]"
+        ],
+        "v1_2_answer": "The behavior you are seeing is a known program error documented in IBM APAR IT15252 [S4]. The PureApplication System storehouse may show both MQ 8.0.0.4 and MQ 8.0.0.2 packages as available, but when you attempt to deploy a pattern configured for MQ 8.0.0.4, the system deploys MQ 8.0.0.2 instead. Trace data confirms that `mq-8.0.0.2.tar.gz` is downloaded from the storehouse and installed [S4]. The APAR is closed as a program error, and no local fix is listed in the provided excerpt [S4].",
+        "B_answer": "The issue is a known defect (APAR IT15252) caused by an interface change in IBM PureApplication System 2.1.2.0 and 2.2.0.0 and later. When deploying an MQ pattern that specifies 8.0.0.4, the installation appears to succeed, but the base MQ 8.0.0.2 is installed and the subsequent fixpack update to 8.0.0.4 is not applied [S1][S4]. The trace confirms that `mq-8.0.0.2.tar.gz` is downloaded and installed instead of 8.0.0.4 [S4]. This affects MQ PureApplication System pattern-types 1.0.0.2 and earlier [S1].\n\nThe resolution is to obtain the updated `maintenance.py` lifecycle script from IBM Fix Central (fix ID `1.0.0.2-WS-MQ-Pure-LAIT15252`) to enable installation and migration of the latest maintenance level [S2]. The permanent fix is targeted for MQ 8.0.0.6, where the maintenance lifecycle processing was updated to check for the correct object type [S3]."
+      },
+      {
+        "question_id": "TRAIN_Q337",
+        "is_unanswerable": false,
+        "reference_doc_ids": [
+          "swg21192546.txt"
+        ],
+        "question": "Why does the other instance of my multi-instance qmgr seem to hang after a failover?\n\nQueue manager will not start after failover.",
+        "reference_answer": "Rename the file amqalchk.fil, which is found under mq\\qmgrs\\qmgrname\\ on the shared drive (to something like amqalchk.fil_OLD); then restart the queue manager.",
+        "correctness_delta_B_minus_v1_2": 0.3419,
+        "token_f1_delta_B_minus_v1_2": 0.0325,
+        "v1_2_correctness": 0.3471,
+        "B_correctness": 0.689,
+        "v1_2_token_f1": 0.1258,
+        "B_token_f1": 0.1583,
+        "v1_2_abstained": false,
+        "B_abstained": false,
+        "v1_2_hit@8": 0.0,
+        "B_hit@8": 1.0,
+        "v1_2_gold_answer_sec": 0.0,
+        "B_gold_answer_sec": 1.0,
+        "v1_2_retrieved_docs_sections": [
+          "swg1IC91839.txt [Overview]",
+          "swg1IC91839.txt [Overview]",
+          "swg1IV32041.txt [Overview]",
+          "swg1IC91839.txt [Overview]",
+          "swg27020934.txt [Abstract]",
+          "swg1IT22860.txt [Overview]",
+          "swg1PK53055.txt [Overview]"
+        ],
+        "B_retrieved_docs_sections": [
+          "swg21192546.txt [Resolving The Problem]",
+          "swg21192546.txt [Cause]",
+          "swg1IC91839.txt [Overview]",
+          "swg1IT17083.txt [Overview]",
+          "swg1IC91839.txt [Overview]",
+          "swg21421805.txt [Question]",
+          "swg1IT06446.txt [Overview]",
+          "swg1IT24396.txt [Overview]"
+        ],
+        "v1_2_answer": "The standby instance does not automatically start after a failover/reboot because the required check for `AutoPermitStandby` on queue manager startup was omitted [S1][S2]. This is a program error (APAR IC91839) affecting WebSphere MQ V7.1/V7.5 multi-instance queue managers on Windows [S1][S2]. Even when `qm.ini` contains `InstanceData: AutoPermitStandby=Yes`, the instance fails to start as standby after the system hosting the active instance is rebooted [S2].\n\nThe local fix is to start the second instance manually after the reboot has completed [S1][S2]. The permanent fix is available in WebSphere MQ V7.5 Fix Pack 7.5.0.3 (and V7.1 Fix Pack 7.1.0.4), which adds the required check so the queue manager starts as expected when `AutoPermitStandby` is specified [S2][S4].",
+        "B_answer": "The standby instance of a multi-instance queue manager may fail to start (appear to hang) after a failover due to several documented causes:\n\n- **Program error in the AutoPermitStandby check**: In WebSphere MQ V7.1/V7.5, the required check for `AutoPermitStandby` on queue manager start-up was omitted. As a result, the standby instance does **not** automatically start after a system restart/reboot, even if `InstanceData:AutoPermitStandby=Yes` is set in `qm.ini`. The local fix is to start the second instance manually after the reboot has completed [S3][S5].\n\n- **Liveness monitor thread error**: When a shared file system becomes unavailable, the liveness monitor thread is supposed to end the queue manager. However, an unexpected additional error condition can occur because a queue manager resource is unavailable from the liveness monitor thread, which may cause the instance to hang during failover [S4].\n\n- **Logger failure at restart**: A logger failure due to missing or damaged logs can prevent the queue manager from starting after failover. The workaround is to rename the `amqalchk.fil` file (found under `mq\\qmgrs\\qmgrname\\` on the shared drive) and then restart the queue manager [S1][S2].\n\n- **Mismatched MQ installation names**: In a Microsoft Cluster Server (MSCS) environment, if the MQ installation name on the cluster nodes is not the same, the queue manager will not start on the secondary server after a failover [S7].\n\nIf the issue persists after applying the relevant local fix, check the Failure Data Capture (FDC) records for additional error details [S4]."
+      },
+      {
+        "question_id": "TRAIN_Q116",
+        "is_unanswerable": false,
+        "reference_doc_ids": [
+          "swg21426787.txt"
+        ],
+        "question": "Why does my upgrade to Portal 8001 CF14 fail with the following errors, ADMA5008E, ADMA0063E, ADMA5069E, WASX7017E?\n\nWhy does my upgrade to Portal 8001 CF14 fail with the following errors, ADMA5008E, ADMA0063E, ADMA5069E, WASX7017E?",
+        "reference_answer": "This exception can happen during ejbdeploy after the WebSphere Application Server has been upgraded, and old OSGI cache remains for the ejbdeploy tool. The OSGI class of the ejbdeploy tool contains class information within the deploytool folder and can become stale if the content inside deploytool has changed.",
+        "correctness_delta_B_minus_v1_2": 0.2786,
+        "token_f1_delta_B_minus_v1_2": 0.0431,
+        "v1_2_correctness": 0.6817,
+        "B_correctness": 0.9603,
+        "v1_2_token_f1": 0.1587,
+        "B_token_f1": 0.2018,
+        "v1_2_abstained": true,
+        "B_abstained": true,
+        "v1_2_hit@8": 0.0,
+        "B_hit@8": 0.0,
+        "v1_2_gold_answer_sec": 0.0,
+        "B_gold_answer_sec": 0.0,
+        "v1_2_retrieved_docs_sections": [
+          "swg21903554.txt [Overview]",
+          "swg21696379.txt [Overview]",
+          "swg21696379.txt [Problem]",
+          "swg21903554.txt [Problem]",
+          "swg21681745.txt [Environment]",
+          "swg21696074.txt [Environment]",
+          "swg21696074.txt [Problem]",
+          "swg21696379.txt [Cause]"
+        ],
+        "B_retrieved_docs_sections": [
+          "swg21691034.txt [Cause]",
+          "swg21691034.txt [Problem]",
+          "swg21691034.txt [Resolving The Problem]",
+          "swg21691034.txt [Diagnosing The Problem]",
+          "swg21696074.txt [Problem]",
+          "swg21696074.txt [Overview]",
+          "swg21675907.txt [Symptom]",
+          "swg21696379.txt [Symptom]",
+          "swg21696379.txt [Symptom]",
+          "swg21903554.txt [Symptom]"
+        ],
+        "v1_2_answer": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question. Specifically, none of the excerpts describe an upgrade to Portal 8001 CF14 failing with the exact error set ADMA5008E, ADMA0063E, ADMA5069E, and WASX7017E. [S5] mentions ADMA5069E but in the context of a CF12 upgrade on AIX, and [S1] mentions WASX7017E but for a CF13-to-CF16 upgrade. No excerpt references ADMA5008E or ADMA0063E, and no cause is provided for this specific combination of errors.",
+        "B_answer": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question. The excerpts reference different error codes (e.g., TASK001X, NoClassDefFoundError, EJPSD0028E, EJPXB0019E, WASX7023E, WASX7213I, WASX8011W, EJPXD0015W) and a different upgrade scenario (CF13 to CF16) for WASX7017E [S10]. None of the excerpts mention the specific combination of ADMA5008E, ADMA0063E, ADMA5069E, and WASX7017E during a Portal 8001 CF14 upgrade."
+      },
+      {
+        "question_id": "TRAIN_Q572",
+        "is_unanswerable": false,
+        "reference_doc_ids": [
+          "swg21976896.txt"
+        ],
+        "question": "Help with Security Bulletin: Multiple vulnerabilities in IBM Java Runtime affect IBM WebSphere MQ (CVE-2016-0475)\n\nI need to understand details regarding Security Bulletin: Multiple vulnerabilities in IBM Java Runtime affect IBM WebSphere MQ (CVE-2016-0475). Where can I find this information? ",
+        "reference_answer": "CVEID: CVE-2016-0475 [http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2016-0475]\nDESCRIPTION: An unspecified vulnerability in Oracle Java SE Java SE Embedded and Jrockit related to the Libraries component has partial confidentiality impact, partial integrity impact, and no availability impact.\nCVSS Base Score: 5.8\nCVSS Temporal Score: See https://exchange.xforce.ibmcloud.com/vulnerabilities/109946 [https://exchange.xforce.ibmcloud.com/vulnerabilities/109946] for the current score\nCVSS Environmental Score*: Undefined\nCVSS Vector: (AV:N/AC:M/Au:N/C:P/I:P/A:N)",
+        "correctness_delta_B_minus_v1_2": 0.2649,
+        "token_f1_delta_B_minus_v1_2": 0.2499,
+        "v1_2_correctness": 0.6748,
+        "B_correctness": 0.9397,
+        "v1_2_token_f1": 0.1863,
+        "B_token_f1": 0.4362,
+        "v1_2_abstained": false,
+        "B_abstained": false,
+        "v1_2_hit@8": 1.0,
+        "B_hit@8": 1.0,
+        "v1_2_gold_answer_sec": 0.0,
+        "B_gold_answer_sec": 0.0,
+        "v1_2_retrieved_docs_sections": [
+          "swg21976896.txt [Overview]",
+          "swg21976896.txt [Related Information]",
+          "swg21976442.txt [Overview]",
+          "swg21976342.txt [Overview]",
+          "swg21976896.txt [Summary]",
+          "swg21982566.txt [Related Information]",
+          "swg21982566.txt [Overview]",
+          "swg21694094.txt [Related Information]"
+        ],
+        "B_retrieved_docs_sections": [
+          "swg21976896.txt [Overview]",
+          "swg21976896.txt [Summary]",
+          "swg21982284.txt [Overview]",
+          "swg21982284.txt [References]",
+          "swg21976342.txt [Overview]",
+          "swg21975918.txt [Overview]",
+          "swg21977523.txt [Related Information]",
+          "swg21976366.txt [Overview]"
+        ],
+        "v1_2_answer": "The information you are looking for is in the IBM Security Bulletin document identified as **swg21976896**, titled *\"IBM Security Bulletin: Multiple vulnerabilities in IBM Java Runtime affect IBM WebSphere MQ (CVE-2016-0475, CVE-2015-7575, CVE-2016-0448) - United States\"* [S1]. This bulletin explicitly covers CVE-2016-0475 among the listed vulnerabilities [S1]. A Japanese translation of the bulletin is also available at the URL provided in the \"Related Information\" section [S2].\n\nHowever, the provided excerpts only confirm the bulletin's existence and scope; they do not contain detailed technical information about CVE-2016-0475 itself. To obtain the full vulnerability details, you would need to access the complete bulletin document (swg21976896) directly.",
+        "B_answer": "The information you need is in the IBM Security Bulletin **swg21976896** [S1][S2]. It provides the following details for **CVE-2016-0475**:\n\n- **Description:** An unspecified vulnerability in Oracle Java SE, Java SE Embedded, and Jrockit related to the Libraries component, with partial confidentiality and integrity impact and no availability impact [S2].\n- **CVSS Base Score:** 5.8 [S2].\n- **CVSS Vector:** `(AV:N/AC:M/Au:N/C:P/I:P/A:N)` [S2].\n- **Affected products:** IBM JRE 7 provided by IBM WebSphere MQ 8.0.0.4 and earlier, and IBM JRE 6 provided by IBM WebSphere MQ 7.5.0.5 and 7.1.0.7 and earlier, on all platforms except IBM i and z/OS [S2].\n\nThe original English bulletin is available at:  \n`http://www.ibm.com/support/docview.wss?uid=swg21976896` [S4]\n\nA Japanese translation is also available at:  \n`http://www.ibm.com/support/docview.wss?uid=swg21982284` [S3][S4]"
+      },
+      {
+        "question_id": "DEV_Q012",
+        "is_unanswerable": false,
+        "reference_doc_ids": [
+          "swg21959723.txt"
+        ],
+        "question": "I receive the following during UDX compilation Can't exec \"/nz/kit/bin/adm/nzudxcompile\": Argument list too long\n\n",
+        "reference_answer": "This ARG_MAX kernel parameter adjusted to much larger from kernel release version 2.6.23, that is 2621440 (http://www.in-ulm.de/~mascheck/various/argmax [http://www.in-ulm.de/~mascheck/various/argmax]). \n\nBut we support upto Redhat 5.11 in Twinfin which is less than kernel release 2.6.23. So we have no way to allow ARG_MAX larger than 131072 at this time.",
+        "correctness_delta_B_minus_v1_2": 0.2644,
+        "token_f1_delta_B_minus_v1_2": 0.1749,
+        "v1_2_correctness": 0.6235,
+        "B_correctness": 0.8879,
+        "v1_2_token_f1": 0.197,
+        "B_token_f1": 0.3719,
+        "v1_2_abstained": false,
+        "B_abstained": false,
+        "v1_2_hit@8": 1.0,
+        "B_hit@8": 1.0,
+        "v1_2_gold_answer_sec": 1.0,
+        "B_gold_answer_sec": 1.0,
+        "v1_2_retrieved_docs_sections": [
+          "swg21959723.txt [Overview]",
+          "swg21959723.txt [Symptom]",
+          "swg21697329.txt [NPS setup -- do not edit below this line -- initarp]",
+          "swg21679139.txt [Answer]",
+          "swg21959723.txt [Diagnosing The Problem]",
+          "swg21571232.txt [Answer]",
+          "swg21959723.txt [Cause]",
+          "swg21697329.txt [Resolving The Problem]"
+        ],
+        "B_retrieved_docs_sections": [
+          "swg21959723.txt [Overview]",
+          "swg21959723.txt [Cause]",
+          "swg21959723.txt [Resolving The Problem]",
+          "swg21959723.txt [Diagnosing The Problem]",
+          "swg21415101.txt [Overview]",
+          "swg21415101.txt [Symptom]",
+          "swg21980250.txt [Answer]",
+          "swg21980250.txt [Related Information]",
+          "swg21599305.txt [Resolving The Problem]",
+          "swg21599305.txt [Cause]"
+        ],
+        "v1_2_answer": "The error occurs because the `nzudxcompile` command is being invoked with more command-line arguments than the system’s `ARG_MAX` limit allows [S1][S2][S7].  \n\n- The symptom is that `nzudxcompile` returns an **“Argument list too long”** error and aborts [S2].  \n- The cause is that the `ARG_MAX` configuration parameter limits the number of arguments in a command line; in this case, the client used **more than 131072 arguments** with many program `*.c` files [S7].  \n- To diagnose, you can check the `ARG_MAX` value with:  \n  `$ getconf ARG_MAX`  \n  which returns `131072` in the provided example [S5].  \n\nThe provided excerpts do not contain a specific resolution or workaround for this error, but they clearly identify the root cause as exceeding the `ARG_MAX` limit due to an excessive number of source files passed to the compiler.",
+        "B_answer": "The error occurs because the `ARG_MAX` kernel parameter limits the number of arguments allowed on the command line; in this case, the client used more than 131072 arguments with many program `*.c` files [S2]. You can confirm the current limit with:\n\n```\n$ getconf ARG_MAX\n131072\n```\n\n[S4]\n\nThe `ARG_MAX` kernel parameter was increased to 2621440 starting with kernel release 2.6.23, but the supported Red Hat 5.11 in Twinfin is below that release, so there is no way to allow `ARG_MAX` larger than 131072 at this time [S3].\n\nAs a best practice, develop and compile your UDX on a Netezza host or development appliance first; `nzudxcompile` is used to compile the source object files for a UDX, and compilation must be done on the Netezza host [S7]."
+      }
+    ],
+    "top_5_regressions_B_vs_v1_2": [
+      {
+        "question_id": "TRAIN_Q412",
+        "is_unanswerable": true,
+        "reference_doc_ids": [],
+        "question": "Can't delete BPD instances in Process Designer\n\nI'm not sure what is wrong with some BPD instances.\nWhen an instance is Active, but seems to not be able determine the next activity, I can't delete that instance in the Process Designer.\nEvery time I try to delete or terminate the instance, this message appears \"Delete BPD Instances (0%)\", but it get stuck there and nothing happens.\n\nI checked the Event Monitor, and there are few Jobs scheduled there... All show the same message: Notify BPD xxxxx of notification. Is this a tip what could be going wrong?\n\n\nWhat is the possible solution to this issue?",
+        "reference_answer": "-",
+        "correctness_delta_B_minus_v1_2": -0.8316,
+        "token_f1_delta_B_minus_v1_2": 0.0,
+        "v1_2_correctness": 0.9674,
+        "B_correctness": 0.1358,
+        "v1_2_token_f1": 0.0,
+        "B_token_f1": 0.0,
+        "v1_2_abstained": true,
+        "B_abstained": false,
+        "v1_2_hit@8": 0.0,
+        "B_hit@8": 0.0,
+        "v1_2_gold_answer_sec": 0.0,
+        "B_gold_answer_sec": 0.0,
+        "v1_2_retrieved_docs_sections": [
+          "swg1JR52449.txt [Overview]",
+          "swg1IV80139.txt [Problem]",
+          "swg1JR44937.txt [Overview]",
+          "swg1JR47860.txt [Overview]",
+          "swg1JR44937.txt [Overview]",
+          "swg21439813.txt [Resolving The Problem]",
+          "swg1IV80139.txt [Problem]"
+        ],
+        "B_retrieved_docs_sections": [
+          "swg21666766.txt [Cause]",
+          "swg21666766.txt [Overview]",
+          "swg21666766.txt [Resolving The Problem]",
+          "swg1JR44699.txt [Overview]",
+          "swg1JR46453.txt [Overview]",
+          "swg1JR44937.txt [Overview]",
+          "swg1JR46453.txt [Overview]",
+          "swg1JR51636.txt [Overview]",
+          "swg1JR44937.txt [Overview]"
+        ],
+        "v1_2_answer": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question. The excerpts discuss related BPD instance deletion issues (e.g., deadlock [S1], iFix packaging [S3][S5], slow bulk deletion [S5]) and Event Manager task problems causing stuck instances [S4][S6], but none address the specific \"Delete BPD Instances (0%)\" stuck message or the \"Notify BPD\" jobs in the Event Monitor in the context of deleting instances from Process Designer. A specific solution for this exact symptom is not provided.",
+        "B_answer": "Based on the provided evidence, the symptom of being stuck at \"Delete BPD Instances (0%)\" when deleting from the Process Designer is consistent with a known regression described in APAR JR44937. This APAR states that after applying JR44699, customers are unable to delete process instances from the Process Designer Inspector view [S6]. The fix for JR44937 is available in Version 8.0.1 Fix Pack 1 [S9].\n\nIf you have not applied JR44699, the underlying cause is likely the inefficient stored procedures used for BPD instance deletion, which repeatedly delete dynamic ad hoc groups and cause severe performance degradation or hangs [S1][S2]. The resolution for that performance issue is to apply APAR JR46456 by running the SQL statements between the `/* START of phase ProcUpgradeTo8012 */` and `/* END of phase ProcUpgradeTo8012 */` markers in the `upgradeSchema_ProcessServer.sql` file, as described in [S3]. Additionally, JR46453 documents hung threads in `processDeletedUserGroups` during deletion, which can produce similar symptoms [S5][S7].\n\nThe \"Notify BPD xxxxx of notification\" jobs in the Event Monitor are not specifically addressed in the provided excerpts, but the deletion hang itself is consistent with the known issues above."
+      },
+      {
+        "question_id": "TRAIN_Q432",
+        "is_unanswerable": true,
+        "reference_doc_ids": [],
+        "question": "Maintenance Manager login with LDAP\n\n I\"m trying to set up NENU to run on a 9.0.1 application. I've created the application and configured the ruleset but it will not connect to the application.\n\nIn the Knowledge base it says that if using LDAP to leave the UserID, Password and Station ID blank.\n\nI have tried this in multiple configuration but it simply will not connect and says the Userid and Password are invalid.\n\nAnyone have expedite on how to connect using LDAP?\n\nHere is the error message when using a userid\n\nRunning SetupOpenApplication Action...\n16:07:24.569 (47) t:1C90 p:53A7028 !!! ERROR !!!: Cannot login to application:'APPLICATIONAME', server:'tms', admin:'tmadmin', engine:'tmengine', user name:'ntprod\\svc_datacap_tst', station:'btcedcswd212v'. Error message from aTM:'Login name and/or password invalid.\nPlease try again.'\n16:07:24.569 (0) t:1C90 p:53A7028 Running SetupDisconnectAll Action...\n\nIf I remove the username, password and station, the error message is the same except the userID has xxx.com\\svc_datacap_tst as the userid which is incorrect. ",
+        "reference_answer": "-",
+        "correctness_delta_B_minus_v1_2": -0.8103,
+        "token_f1_delta_B_minus_v1_2": 0.0,
+        "v1_2_correctness": 0.9724,
+        "B_correctness": 0.1621,
+        "v1_2_token_f1": 0.0,
+        "B_token_f1": 0.0,
+        "v1_2_abstained": true,
+        "B_abstained": false,
+        "v1_2_hit@8": 0.0,
+        "B_hit@8": 0.0,
+        "v1_2_gold_answer_sec": 0.0,
+        "B_gold_answer_sec": 0.0,
+        "v1_2_retrieved_docs_sections": [
+          "swg21242708.txt [Symptom]",
+          "swg21680253.txt [Resolving The Problem]",
+          "swg1JR38864.txt [Overview]",
+          "swg21645492.txt [Symptom]",
+          "swg21979744.txt [Overview]",
+          "swg21587930.txt [search result]",
+          "swg21979742.txt [Overview]"
+        ],
+        "B_retrieved_docs_sections": [
+          "swg22011153.txt [Cause]",
+          "swg21499021.txt [Answer]",
+          "swg21499021.txt [Cause]",
+          "swg22011153.txt [Question]",
+          "swg22011153.txt [Answer]",
+          "swg21504212.txt [Overview]",
+          "swg21979744.txt [Overview]",
+          "swg21979742.txt [Overview]",
+          "swg21484441.txt [Overview]"
+        ],
+        "v1_2_answer": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question.\n\nThe user is asking specifically about configuring **NENU** (a Datacap component) to connect to a 9.0.1 application using LDAP authentication, and why leaving UserID/Password/Station ID blank still results in \"Login name and/or password invalid.\"\n\nThe provided excerpts cover LDAP authentication issues for **other IBM products**:\n- [S1] ClearQuest LDAP validation errors\n- [S2] WebSphere Application Server (WAS) LDAP login failures\n- [S3] A specific APAR about blank-password LDAP simple bind\n- [S4] CLM application LDAP referral issues\n- [S5][S7] Taskmaster Webclient Upload service login failures (same error message, but for a different service)\n- [S6] NPS LDAP authentication setup\n\n**What is missing:** No excerpt provides NENU-specific configuration guidance, nor explains how NENU's LDAP integration should be set up (e.g., what fields to populate, how the application ruleset should be configured, or why blank credentials might be rejected). The excerpts do not address the NENU/Datacap product at all.",
+        "B_answer": "The error you're seeing is consistent with the `EnableLDAP` setting in the Datacap RV2 `web.config`. For Datacap 9.0.1, when `EnableLDAP` is set to `true`, it causes a blank USERID to be passed to the Datacap server [S1]. The setting is only intended to be enabled when ActiveX is used to obtain the user name and password; otherwise it should be set back to `false` [S1].\n\nThe fix is to locate `\\Datacap\\RV2\\web.config`, change:\n\n```xml\n<add key=\"EnableLDAP\" value=\"true\"/>\n```\n\nto:\n\n```xml\n<add key=\"EnableLDAP\" value=\"false\"/>\n```\n\nThen restart IIS for RV2 and verify that the Datacap server receives the logon USERID and password [S5].\n\nAdditionally, for AD/LDAP authentication, ensure Taskmaster Server Manager is configured correctly: select the **Taskmaster** tab, click **Show advanced**, set **Authentication system** to the desired authentication, and edit the **Authentication path template** if necessary [S2]. For native AD authentication, the LDAP template should be:\n\n```\nWinNT://<%domain%>/<%user%>\n```\n\nFor typical LDAP authentication, use:\n\n```\nLDAP://CN=<%user%>,CN=Users,DC=<%domain%>,dc=Com\n```\n\nTo force Taskmaster Client to try AD/LDAP authentication first, use the shortcut:\n\n```\ntmclient.exe –nta\n```\n\n[S2]\n\nThe log excerpt showing empty UID/PWD and an LLLDAP template error is consistent with the `EnableLDAP=true` problem [S4]."
+      },
+      {
+        "question_id": "TRAIN_Q480",
+        "is_unanswerable": true,
+        "reference_doc_ids": [],
+        "question": "Whether IBM Case Manager is using Apache Struts?\n\nWhether IBM Case Manager is using Apache Struts? If yes, could you let us know which version? ",
+        "reference_answer": "-",
+        "correctness_delta_B_minus_v1_2": -0.8096,
+        "token_f1_delta_B_minus_v1_2": 0.0,
+        "v1_2_correctness": 0.9751,
+        "B_correctness": 0.1655,
+        "v1_2_token_f1": 0.0,
+        "B_token_f1": 0.0,
+        "v1_2_abstained": true,
+        "B_abstained": false,
+        "v1_2_hit@8": 0.0,
+        "B_hit@8": 0.0,
+        "v1_2_gold_answer_sec": 0.0,
+        "B_gold_answer_sec": 0.0,
+        "v1_2_retrieved_docs_sections": [
+          "swg22000583.txt [Abstract]",
+          "isg3T1020894.txt [Summary]",
+          "swg22000583.txt [Overview]",
+          "swg21675266.txt [Summary]",
+          "swg1PK40663.txt [Overview]",
+          "swg1PM25560.txt [Overview]",
+          "swg22001186.txt [Answer]",
+          "swg1PM25562.txt [Overview]"
+        ],
+        "B_retrieved_docs_sections": [
+          "swg22000583.txt [Abstract]",
+          "swg22000583.txt [Overview]",
+          "swg21697185.txt [Diagnosing The Problem]",
+          "swg22000122.txt [Abstract]",
+          "swg21667254.txt [Summary]",
+          "swg22001230.txt [Answer]",
+          "swg21678359.txt [Summary]",
+          "swg1JR50221.txt [Overview]"
+        ],
+        "v1_2_answer": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question. The only relevant excerpt ([S1]) states that IBM Case Manager is not vulnerable to the Apache Struts 2.x vulnerability (CVE-2017-5638), but it does not confirm whether IBM Case Manager uses Apache Struts at all, nor does it specify any version. No other excerpt addresses IBM Case Manager's use of Apache Struts. Missing: explicit evidence of Apache Struts usage by IBM Case Manager and, if applicable, the specific version.",
+        "B_answer": "Yes, IBM Case Manager uses Apache Struts. The stack trace in [S3] shows IBM Case Manager classes (`com.ibm.ecm.struts.actions.PluginAction`, `com.ibm.ecm.struts.controller.ControllerServlet`) invoking `org.apache.struts.action.RequestProcessor` and `org.apache.struts.action.ActionServlet`, which are Apache Struts classes [S3].\n\nRegarding the version: the presence of `org.apache.struts.action.ActionServlet` and `org.apache.struts.action.RequestProcessor` in the stack trace indicates **Struts 1.x**, as these classes are part of the Struts 1.x architecture (Struts 2 uses a different framework based on filters and interceptors) [S3]. This is consistent with [S1], which states that IBM Case Manager is **not** vulnerable to the Apache Struts 2.x vulnerability (CVE-2017-5638) [S1].\n\nHowever, the provided excerpts do **not** specify the exact Struts version number (e.g., 1.3.10) used by IBM Case Manager. [S5] mentions Struts 1.x in the context of WebSphere Application Server, and [S8] mentions Struts V1.x up to 1.3.10 in the context of IBM BPM, but neither provides the specific version for Case Manager. Therefore, the exact version cannot be determined from the available evidence."
+      },
+      {
+        "question_id": "TRAIN_Q539",
+        "is_unanswerable": true,
+        "reference_doc_ids": [],
+        "question": "Why is Installation Manager hanging during install. The install screen just clocks forever with no errors.\n\nI am trying to Install Installation Manager 1.6.1 (64 bit) on RHEL 6.6.\n\nOur System Admin Has confirmed that all required RPMs are installed . Taken few javacores and they show following thread as hung :\n\n3XMTHREADINFO \"main\" J9VMThread:0x00007F4C500AD000, j9thread_t:0x00007F4C50053B60, java/lang/Thread:0x00007F4C2A1E4410, state:CW, prio=63XMTHREADINFO1 (native thread ID:0x2BFB, native priority:0x6, native policy:UNKNOWN)3XMTHREADINFO2 (native stack address range from:0x00007F4C56D40000, to:0x00007F4C57741000, size:0xA01000)3XMTHREADINFO3 Java callstack:4XESTACKTRACE at org/eclipse/swt/internal/gtk/OS._gtk_enumerate_printers(Native Method)4XESTACKTRACE at\n...\nESTACKTRACE at com/ibm/cic/common/ui/internal/views/AbstractCicWizardView.setWizard(AbstractCicWizardView.java:666)\n\nHow do I resolve the problem ?\n",
+        "reference_answer": "-",
+        "correctness_delta_B_minus_v1_2": -0.7573,
+        "token_f1_delta_B_minus_v1_2": 0.0,
+        "v1_2_correctness": 0.9566,
+        "B_correctness": 0.1993,
+        "v1_2_token_f1": 0.0,
+        "B_token_f1": 0.0,
+        "v1_2_abstained": true,
+        "B_abstained": false,
+        "v1_2_hit@8": 0.0,
+        "B_hit@8": 0.0,
+        "v1_2_gold_answer_sec": 0.0,
+        "B_gold_answer_sec": 0.0,
+        "v1_2_retrieved_docs_sections": [
+          "swg21690056.txt [Cause]",
+          "swg21431957.txt [Symptom]",
+          "swg21694334.txt [Overview]",
+          "swg1IC87709.txt [Overview]",
+          "swg21431957.txt [Cause]",
+          "swg1PJ40291.txt [Overview]",
+          "swg21431957.txt [Related Information]",
+          "swg1LO76551.txt [stkbase=0x042d0000, total stksize=262144, used stksize=7444]"
+        ],
+        "B_retrieved_docs_sections": [
+          "swg21690056.txt [Resolving The Problem]",
+          "swg21690056.txt [Cause]",
+          "swg1PI29110.txt [Overview]",
+          "swg1PI29110.txt [Overview]",
+          "swg21505470.txt [Symptom]",
+          "swg21431957.txt [Cause]",
+          "swg21694334.txt [Overview]",
+          "swg1IY99643.txt [Overview]"
+        ],
+        "v1_2_answer": "INSUFFICIENT_EVIDENCE: The provided sources do not contain enough information to answer this question. The excerpts describe different issues (e.g., IM GUI crashes on RHEL 6 [S1], IM hangs on AIX due to Eclipse/X reflection [S2][S5]) but do not address the specific hang in `org/eclipse/swt/internal/gtk/OS._gtk_enumerate_printers` on RHEL 6.6 with Installation Manager 1.6.1. No resolution is provided for this exact stack trace.",
+        "B_answer": "The hang you are seeing is consistent with a known Eclipse/SWT GTK-cairo defect that affects IBM Installation Manager GUI on RHEL 6. The javacore stack trace you provided — `main` thread stuck in `org/eclipse/swt/internal/gtk/OS._gtk_enumerate_printers` and `AbstractCicWizardView.setWizard` — matches the known failure mode [S1][S2].\n\n**Root cause:**  \nThe Eclipse defect occurs on Linux systems where the GTK version is **2.24 or higher** and the `cairo` library version is **lower than 1.9.4** [S2]. This causes the Installation Manager GUI to hang or crash while advancing through wizard screens on RHEL 6 [S1][S2][S3].\n\n**Resolution options:**\n\n1. **Upgrade IBM Installation Manager to 1.8.2 or later** — the issue is fixed in IM 1.8.2 [S1][S3].  \n   (Later fixes are also available through IM 1.8.5 and fix packs [S3].)\n\n2. **Upgrade the `cairo` library to at least 1.9.4** if upgrading IM is not an option [S1][S2][S4].  \n   Example for 64-bit RHEL 6:\n   ```\n   rpm -U cairo-1.10.2-3.el6.x86_64.rpm\n   ```\n   [S1]\n\n3. **Add the following lines to the bottom of `IBMIM.ini`** as a local workaround:\n   ```\n   -Dorg.eclipse.swt.internal.gtk.useCairo=false\n   -Dorg.eclipse.swt.internal.gtk.cairoGraphics=false\n   ```\n   [S4]\n\n4. **Run Installation Manager in command-line, console, or Web UI mode** instead of GUI mode [S1][S4].\n\nTo confirm the environment matches the known cause, you can check the installed versions with:\n```\nrpm -q gtk2\nrpm -q cairo\n```\n[S2]"
+      },
+      {
+        "question_id": "TRAIN_Q274",
+        "is_unanswerable": false,
+        "reference_doc_ids": [
+          "swg21649807.txt"
+        ],
+        "question": "Error when using profilePath parameter with BPMConfig to create a profile\n\nWhen creating a profile using the BPMConfig command and the -profilePath parameter to define a custom directory to store the profile data, the creation fails with the following error message if the directory already exists (even if it is empty):\ncom.ibm.bpm.config.BPMConfig.main(): The profile path <profile_path> must not exist.....",
+        "reference_answer": "Note: If you are creating the profile makes sure a profilePath value does not exist.",
+        "correctness_delta_B_minus_v1_2": -0.2897,
+        "token_f1_delta_B_minus_v1_2": -0.0059,
+        "v1_2_correctness": 0.9246,
+        "B_correctness": 0.6349,
+        "v1_2_token_f1": 0.1268,
+        "B_token_f1": 0.1209,
+        "v1_2_abstained": false,
+        "B_abstained": false,
+        "v1_2_hit@8": 1.0,
+        "B_hit@8": 1.0,
+        "v1_2_gold_answer_sec": 1.0,
+        "B_gold_answer_sec": 0.0,
+        "v1_2_retrieved_docs_sections": [
+          "swg1JR51714.txt [Overview]",
+          "swg1JR51714.txt [Overview]",
+          "swg1JR51714.txt [Overview]",
+          "swg1JR51714.txt [Overview]",
+          "swg1JR53173.txt [Overview]",
+          "swg21649807.txt [Answer]",
+          "swg1JR53173.txt [Overview]"
+        ],
+        "B_retrieved_docs_sections": [
+          "swg1JR51714.txt [Overview]",
+          "swg1JR51714.txt [Overview]",
+          "swg1JR53173.txt [Overview]",
+          "swg1JR53173.txt [Overview]",
+          "swg1JR47785.txt [Overview]",
+          "swg1JR47760.txt [Overview]",
+          "swg21649807.txt [Overview]"
+        ],
+        "v1_2_answer": "The error occurs because `BPMConfig` requires that the profile path you specify (via `-profilePath` or the `bpm.dmgr.profilePath` / `bpm.de.node.#.profilePath` properties) **does not already exist** — even an empty directory causes the validation to fail [S1][S2]. The command expects to create the profile directory itself.\n\n**Resolution:**  \n- Use a **non-existing** profile path when you want to set a custom directory for the profile data [S3].  \n- The **parent directory** of the profile path must exist, and you must have write privileges to create the new directory [S6].  \n- For example, if you want the profile at `/usr/BPM850profiles/myProfile`, create `/usr/BPM850profiles` but **do not** create `/usr/BPM850profiles/myProfile` [S6].  \n- In general, you can create a profile only when the profileHome folder does not exist [S4].",
+        "B_answer": "The error you are seeing is a known issue documented in **APAR JR51714** [S1][S2]. The root cause is that `BPMConfig` performs a validation check that requires the specified profile path **not to exist** — even if the directory is empty — and fails with `The profile path <profilePath> must not exist` when the directory is already present [S1][S2].\n\nThe APAR is **closed as a program error**, indicating this is a product defect rather than a user misconfiguration [S1][S2]. The provided excerpts do **not** contain a workaround or fix for this specific error. (Note: [S3][S4] describe a related but different issue about profiles created at non-default locations not being recognized by `BPMConfig -create`; that workaround — specifying `bpm.dmgr.profilePath` and `bpm.de.node.#.profilePath` in the properties file — does **not** address the \"must not exist\" validation error you are encountering.)\n\nIf you need a resolution, please consult the full APAR JR51714 documentation or contact IBM support, as the excerpts here do not provide a fix."
+      }
+    ]
+  },
+  "total_wall_s": 6285.84
+}

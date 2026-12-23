@@ -1,0 +1,40 @@
+{
+  "report_version": "v2_phase5_structure_audit_v1",
+  "generated_at": "2026-12-13T20:33:54Z",
+  "watsonx_docs_qa": {
+    "unique_doc_ids": 1144,
+    "parsed_section_units": 4910,
+    "doc_bge_tokens_p50": 441,
+    "doc_bge_tokens_p90": 1512,
+    "doc_bge_tokens_p99": 4850,
+    "section_unit_bge_tokens_p50": 79,
+    "section_unit_bge_tokens_p90": 394,
+    "total_tables": 495,
+    "total_code_blocks": 737,
+    "units_with_headings_rate": 1.0
+  },
+  "techqa_rag_eval": {
+    "unique_doc_ids": 28481,
+    "parsed_section_units": 80858,
+    "doc_chars_p50": 3166,
+    "doc_chars_p90": 6682,
+    "doc_chars_p99": 9623,
+    "sample_n_docs": 2000,
+    "sample_doc_bge_tokens_p50": 892,
+    "sample_doc_bge_tokens_p90": 1997,
+    "sample_doc_bge_tokens_p99": 3024,
+    "sample_docs_with_error_codes_rate": 0.6775,
+    "sample_top_technote_sections": {
+      "problem": 2789,
+      "error": 1232,
+      "resolving the problem": 394,
+      "cause": 179,
+      "abstract": 124,
+      "environment": 112,
+      "symptom": 75,
+      "solution": 25,
+      "diagnosis": 2
+    },
+    "sample_avg_technical_bm25_tokens_per_unit": 67.0
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "task": "TASK-READY-01",
+  "gate": "gen-reliability-tests",
+  "kind": "command",
+  "attempt": "02c72872-ce3b-4a43-8d11-efad49dfb15e",
+  "command": "uv run pytest tests/llm/ tests/rag/",
+  "started_at": "2026-12-05T22:05:06.960Z",
+  "observed_at": "2026-12-05T22:07:43.701Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0\ncachedir: .cache/pytest\nrootdir: /home/anubhav/Desktop/TechAssist\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0, Faker-40.69.0, langsmith-0.16.8\ncollected 17 items\n\ntests/llm/test_generation_reliability.py ........                        [ 47%]\ntests/llm/test_llm_adapter.py .....                                      [ 76%]\ntests/rag/test_baseline_pipeline.py ....                                 [100%]\n\n============================== 17 passed in 2.65s ==============================\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": null,
+    "dirty": null
+  },
+  "source_hash": "d77aabdbcc1d1cef5a1fd45c21c7d627109435ef7cee67e74bcebc7eae4a7d46",
+  "before_hash": "d77aabdbcc1d1cef5a1fd45c21c7d627109435ef7cee67e74bcebc7eae4a7d46",
+  "config_hash": "0bdfd374ff05c30c92ab79e13cd0718fee9d2c6a43823bfd2a6671595c139933",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "dbb4e1ddc569f80b8684b8bb402dfbb390a8609218fd314e735120ec39bd4363"
+}

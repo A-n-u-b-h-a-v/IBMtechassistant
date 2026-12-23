@@ -1,0 +1,66 @@
+{
+  "experiment": "phase24b_voyage_full_build",
+  "model": "voyage-4-large",
+  "input_type": "document",
+  "output_dimension": 1024,
+  "endpoint": "https://api.voyageai.com/v1/embeddings",
+  "batch_api_used": false,
+  "cache_model_key": "voyage-4-large::dim=1024::api::document",
+  "hard_token_cap": 40000000,
+  "peak_committed_plus_pending_tokens": 33049403,
+  "embedding_ops": {
+    "global_unique_hashes": 56376,
+    "reused_from_cache": 1000,
+    "newly_embedded_unique": 55376,
+    "batches": 709,
+    "new_bge_tokens": 33391423,
+    "new_voyage_tokens": 33007326,
+    "voyage_to_bge_ratio": 0.9885,
+    "pct_of_200m_free_this_run": 16.5,
+    "est_lifetime_voyage4large_tokens_incl_prior": 33624326,
+    "est_lifetime_pct_of_200m_free": 16.81,
+    "embed_wall_s": 806.16,
+    "effective_sustained_tpm": 2456620.0,
+    "rate_limit_429_hits": 0,
+    "retries": 0,
+    "errors": 0,
+    "expected_cost_usd": 0.0
+  },
+  "collections": {
+    "techqa": {
+      "destination_collection": "techqa_wholedoc_v4large_1024d",
+      "pre_existing_points": 0,
+      "newly_upserted": 44160,
+      "final_points_count": 44160,
+      "bad_vectors": 0,
+      "upsert_wall_s": 45.9
+    },
+    "watsonx": {
+      "destination_collection": "watsonx_v2_v4large_1024d",
+      "pre_existing_points": 0,
+      "newly_upserted": 5968,
+      "final_points_count": 5968,
+      "bad_vectors": 0,
+      "upsert_wall_s": 6.28
+    },
+    "redbooks": {
+      "destination_collection": "redbooks_v2_v4large_1024d",
+      "pre_existing_points": 0,
+      "newly_upserted": 6383,
+      "final_points_count": 6383,
+      "bad_vectors": 0,
+      "upsert_wall_s": 5.61
+    }
+  },
+  "integrity": {
+    "total_points_built": 56511,
+    "total_bad_vectors": 0,
+    "original_collections_count": 36,
+    "final_collections_count": 39,
+    "all_original_collections_intact": true,
+    "held_out_accessed": false,
+    "src_or_defaults_modified": false,
+    "api_keys_exposed": false
+  },
+  "total_wall_s": 872.29
+}

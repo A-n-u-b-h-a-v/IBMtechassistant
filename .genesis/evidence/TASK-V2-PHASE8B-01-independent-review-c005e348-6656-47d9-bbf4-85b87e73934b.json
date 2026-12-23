@@ -1,0 +1,13 @@
+{
+  "task": "TASK-V2-PHASE8B-01",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "c005e348-6656-47d9-bbf4-85b87e73934b",
+  "human": "User",
+  "reason": "User approved TASK-V2-PHASE8B-01 as completed experimental research; P2 rejected, v2_doc2+P0 retained, P1 preserved as inconclusive.",
+  "observed_at": "2026-12-14T22:27:03.918Z",
+  "source_hash": "ad552dc487c9ef4405b14214e3e1297ef399b57c4e46f2510206c06ab3b78d02",
+  "config_hash": "849583d30b0028185ab070c3b1ba5c4e217889db2179393ba136e2069c5750f1",
+  "reviewed_proofs": "b59e9d68c8e8a1624787baab48e0de714e119b9f8e14e4a948669524a2364933",
+  "hash": "8b1642adb742d4d32402da10ab72d7a6be7ec37438a63d66802a9e0dc70e2f48"
+}

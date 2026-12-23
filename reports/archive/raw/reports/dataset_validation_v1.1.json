@@ -1,0 +1,345 @@
+{
+  "manifest_version": "v1.1",
+  "supersedes_version": "v1",
+  "version_change_reason": "Corrected v1 cross-split exact/near-duplicate question leakage in techqa_rag_eval and dev/validation document overlap in watsonx_docs_qa via Union-Find clustering over normalized/near-duplicate questions and document content SHA-256 hashes; preserved v1 immutable.",
+  "generated_at": "2026-12-05T14:39:36Z",
+  "config_path": "configs/datasets.v1.1.yaml",
+  "config_sha256": "af8868d53074bbed5e58ff9523b7ad0ecbb6553a9302183433252fa9e449414d",
+  "datasets": [
+    {
+      "dataset_id": "nvidia_techqa_rag_eval",
+      "dataset_version": "v1.1",
+      "role": "knowledge_and_qa",
+      "status": "acquired",
+      "source_url": "https://huggingface.co/datasets/nvidia/TechQA-RAG-Eval",
+      "files": [
+        {
+          "path": "corpus.zip",
+          "size_bytes": 45814227,
+          "sha256": "c06aa287dcc1abf8db6b49b8495df095db73342d729f6451ac330785245d10be"
+        },
+        {
+          "path": ".cache/datasets/nvidia_techqa_rag_eval/README.md",
+          "size_bytes": 2113,
+          "sha256": "8d85191f81a748f2a66bb32cecb972727e69fcc0541c1f936c4debfa4823190b"
+        },
+        {
+          "path": ".cache/datasets/nvidia_techqa_rag_eval/train.json",
+          "size_bytes": 4019332,
+          "sha256": "69d97231509482ed6bd5ec1c4bc0607acb82a88d11169eb8383592d0ca8b93c7"
+        }
+      ],
+      "license_provenance": {
+        "dataset_license": "Apache-2.0",
+        "source_redistribution_status": "apache-2.0_verify_ibm_attribution",
+        "redistribution_notes": "NVIDIA TechQA-RAG-Eval is licensed under Apache-2.0; underlying IBM TechQA technotes retain IBM copyright notices and attribution requirements."
+      },
+      "validation": {
+        "record_count": 29391,
+        "malformed_count": 0,
+        "duplicate_id_count": 0,
+        "duplicate_content_count": 23,
+        "overlap_findings": {
+          "corpus_file_count": 28481,
+          "qa_record_count": 910,
+          "answerable_count": 610,
+          "is_impossible_count": 300,
+          "duplicate_question_texts": 20,
+          "duplicate_corpus_content_files": 3
+        },
+        "evidence_mapping": {
+          "corpus_tree_sha256": "368c5921a217cbb3740ac720bb35b7ff32d4a1ad346a5c06843bfaa4762a7351",
+          "unique_referenced_filenames": 496,
+          "mapped_answerable_questions": 610,
+          "missing_referenced_filenames_count": 0,
+          "missing_referenced_filenames": []
+        },
+        "anomalies": [
+          "3 duplicate-content files detected across corpus/",
+          "20 duplicate question_text entries detected in train.json"
+        ]
+      },
+      "notes": [
+        "Primary benchmark suite for IBM technote RAG and abstention (is_impossible=True).",
+        "train.json is kept in .cache/datasets/ and excluded from all knowledge indexes."
+      ]
+    },
+    {
+      "dataset_id": "ibm_redbooks_pdfs",
+      "dataset_version": "v1.1",
+      "role": "knowledge_corpus",
+      "status": "acquired",
+      "source_url": "local://IBM_Redbooks_PDFs",
+      "files": [
+        {
+          "path": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+          "size_bytes": 5885905,
+          "sha256": "19a1e918391b50eb975201c06194dd4788c875892c6fdeedbfc01d18381d419e"
+        },
+        {
+          "path": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+          "size_bytes": 5463901,
+          "sha256": "703d109f45966243d090f517ef22caa8eb2ae1c04de52ece569f724ec643b852"
+        },
+        {
+          "path": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+          "size_bytes": 12804140,
+          "sha256": "8015d8a117a9b316a48329535a4b94fa969273429805218e53237a082b5dd454"
+        },
+        {
+          "path": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+          "size_bytes": 6440395,
+          "sha256": "84386a8512eea753d7037f2de2c8a736be6cbb0b76557b6d8b7324c1330b5364"
+        },
+        {
+          "path": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "size_bytes": 11756087,
+          "sha256": "1fe2018aa8d5b221c27210b6f0e94a9a2199b2563329b4fd69c4bebf6fb1c44b"
+        }
+      ],
+      "license_provenance": {
+        "dataset_license": "IBM Redbooks Proprietary",
+        "source_redistribution_status": "restricted_do_not_redistribute",
+        "redistribution_notes": "IBM Redbooks PDFs are proprietary IBM publications retained locally for document-intelligence and retrieval evaluation only; do not redistribute."
+      },
+      "validation": {
+        "record_count": 5,
+        "malformed_count": 0,
+        "duplicate_id_count": 0,
+        "duplicate_content_count": 0,
+        "overlap_findings": {
+          "pdf_filenames": [
+            "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+            "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+            "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+            "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+            "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf"
+          ]
+        },
+        "evidence_mapping": {
+          "page_level_audit_deferred_to": "TASK-DATA-02"
+        },
+        "anomalies": []
+      },
+      "notes": [
+        "Used for PDF layout intelligence, Docling vs PyMuPDF benchmarking, and selective OCR."
+      ]
+    },
+    {
+      "dataset_id": "ibm_watsonx_docs_qa",
+      "dataset_version": "v1.1",
+      "role": "knowledge_and_qa",
+      "status": "acquired",
+      "source_url": "https://huggingface.co/datasets/ibm-research/watsonxDocsQA",
+      "files": [
+        {
+          "path": ".cache/datasets/ibm_watsonx_docs_qa/README.md",
+          "size_bytes": 4704,
+          "sha256": "3d8916e25a009beba17524505f3b766b90da551f41743e73b116e7146ac3461d"
+        },
+        {
+          "path": ".cache/datasets/ibm_watsonx_docs_qa/corpus/train-00000-of-00001.parquet",
+          "size_bytes": 6027066,
+          "sha256": "fb56d7c847f576d72f32669b01feb47e38788b7e91deeecdcdbcc2b9995fdd6b"
+        },
+        {
+          "path": ".cache/datasets/ibm_watsonx_docs_qa/question_answers/train-00000-of-00001.parquet",
+          "size_bytes": 35202,
+          "sha256": "73c81739e29b2e5fac82accb43d7b3a7f319e047ae56f421dd8d3804f0742bb1"
+        },
+        {
+          "path": ".cache/datasets/ibm_watsonx_docs_qa/question_answers/test-00000-of-00001.parquet",
+          "size_bytes": 22872,
+          "sha256": "bea3bd567eb95b29b3d3e4b185ed6bb0bad114b897ac42c9bac3f4fec054a18a"
+        }
+      ],
+      "license_provenance": {
+        "dataset_license": "Apache-2.0",
+        "source_redistribution_status": "apache-2.0_verify_ibm_docs_terms",
+        "redistribution_notes": "Dataset released by IBM Research under Apache-2.0; verify IBM documentation attribution before any downstream bundle redistribution."
+      },
+      "validation": {
+        "record_count": 1219,
+        "malformed_count": 0,
+        "duplicate_id_count": 0,
+        "duplicate_content_count": 0,
+        "overlap_findings": {
+          "corpus_doc_count": 1144,
+          "qa_train_count": 45,
+          "qa_test_count": 30,
+          "format_availability": {
+            "document": 1144,
+            "md_document": 1144,
+            "html_document": 1144
+          },
+          "train_test_exact_question_overlap": 0
+        },
+        "evidence_mapping": {
+          "mapped_qa_records": 75,
+          "total_qa_records": 75,
+          "missing_doc_ids": []
+        },
+        "anomalies": []
+      },
+      "notes": [
+        "Supports multi-format ingestion validation (HTML, Markdown, plain text).",
+        "Official test split (30 QA pairs) is locked as held_out."
+      ]
+    },
+    {
+      "dataset_id": "techmanualqa_350_700",
+      "dataset_version": "v1.1",
+      "role": "qa_benchmark",
+      "status": "partial_missing_source_docs",
+      "source_url": "local://TechManualQA_350_and_700",
+      "files": [
+        {
+          "path": "TechManualQA_350.zip",
+          "size_bytes": 98911,
+          "sha256": "fb8876fb4d27881074320234ed72d54a668b11c0d05e8091aa1ec2852194a956"
+        },
+        {
+          "path": "TechManualQA_350/TechManualQA_350.jsonl",
+          "size_bytes": 252087,
+          "sha256": "892caa4d323c216a58810931a4b2340ec2ea5d2e932563b4d6c6bebe7308d188"
+        },
+        {
+          "path": "TechManualQA_350/LICENSE",
+          "size_bytes": 577,
+          "sha256": "b2cfddee2735c28643eb177dafac1f16d755d130d457aca49b6d47c2766b15f9"
+        },
+        {
+          "path": "TechManualQA_700.zip",
+          "size_bytes": 167389,
+          "sha256": "1d02da895c84eceb1f3ac87aafa64f32af7d0373d9869730a0049ef9e4c22e17"
+        },
+        {
+          "path": "TechManualQA_700/TechManualQA_700.jsonl",
+          "size_bytes": 693107,
+          "sha256": "775d776cf5e40815f2e0a80e5d02987d4ff9b2265ab728c20181d81fe3f9af9e"
+        },
+        {
+          "path": "TechManualQA_700/LICENSE",
+          "size_bytes": 577,
+          "sha256": "b2cfddee2735c28643eb177dafac1f16d755d130d457aca49b6d47c2766b15f9"
+        }
+      ],
+      "license_provenance": {
+        "dataset_license": "CC BY 4.0",
+        "source_redistribution_status": "third_party_oem_manuals_absent_restricted",
+        "redistribution_notes": "QA annotations are CC BY 4.0, whereas the 20 underlying consumer product manuals are third-party OEM manuals not included in this repository and carry separate copyright/redistribution restrictions."
+      },
+      "validation": {
+        "record_count": 1050,
+        "malformed_count": 0,
+        "duplicate_id_count": 350,
+        "duplicate_content_count": 0,
+        "overlap_findings": {
+          "count_350": 350,
+          "count_700": 700,
+          "unique_docs_350": 10,
+          "unique_docs_700": 20,
+          "subset_350_in_700": true,
+          "shared_doc_ids": [
+            "bosch_oven.pdf",
+            "dewalt_saw.pdf",
+            "dyson_v12.pdf",
+            "electrolux_oven.pdf",
+            "heat_pump_dryer.pdf",
+            "hilti_hammer.pdf",
+            "makita_drill.pdf",
+            "miele_dishwasher.pdf",
+            "omron_monitor.pdf",
+            "prusa_3d-printer.pdf"
+          ],
+          "shared_question_id_count": 350
+        },
+        "evidence_mapping": {
+          "source_pdfs_present_locally": 0,
+          "source_pdfs_expected": 20,
+          "missing_source_doc_ids": [
+            "apple_watch.pdf",
+            "bosch_oven.pdf",
+            "dell_coffeemaker.pdf",
+            "dewalt_saw.pdf",
+            "dji_mavic_pro.pdf",
+            "dyson_v12.pdf",
+            "electrolux_oven.pdf",
+            "ford_mach_e.pdf",
+            "heat_pump_dryer.pdf",
+            "hilti_hammer.pdf",
+            "laptop_lenovo_tc_x1.pdf",
+            "lg_home_theater.pdf",
+            "makita_drill.pdf",
+            "miele_dishwasher.pdf",
+            "nintendo_2ds_xl.pdf",
+            "omron_monitor.pdf",
+            "prusa_3d-printer.pdf",
+            "samsung_phone_zfold.pdf",
+            "spot_boston_dynamics.pdf",
+            "tesla_model_s.pdf"
+          ]
+        },
+        "anomalies": [
+          "Source consumer product manual PDFs (20 manuals) are NOT present in repository",
+          "TechManualQA-350 is NOT independent of TechManualQA-700 (strict subset: 10/20 docs, 350/350 question_ids)"
+        ]
+      },
+      "notes": [
+        "Excluded from v1 RAG benchmark runs until/unless source PDFs are legally acquired.",
+        "Useful reference for schema/human-annotation audit conventions."
+      ]
+    },
+    {
+      "dataset_id": "ibm_techqa_full_optional",
+      "dataset_version": "v1.1",
+      "role": "deferred_optional",
+      "status": "deferred_optional",
+      "source_url": "https://github.com/IBM/TechQA",
+      "files": [],
+      "license_provenance": {
+        "dataset_license": "Apache-2.0 (IBM TechQA repository)",
+        "source_redistribution_status": "deferred_verify_before_acquisition",
+        "redistribution_notes": "Optional later scalability dataset per SPEC.md; not acquired for v1."
+      },
+      "validation": {
+        "record_count": 0,
+        "malformed_count": 0,
+        "duplicate_id_count": 0,
+        "duplicate_content_count": 0,
+        "overlap_findings": {
+          "deferred_reason": "Optional scalability dataset beyond v1 scope"
+        },
+        "evidence_mapping": {},
+        "anomalies": []
+      },
+      "notes": [
+        "Deferred to optional scalability benchmarking if needed in later phases."
+      ]
+    }
+  ],
+  "benchmark_suites": [
+    "techqa_rag_eval_v1.1",
+    "watsonx_docs_qa_v1.1"
+  ],
+  "isolation_checks": {
+    "benchmark_qa_excluded_from_knowledge_index": true,
+    "held_out_splits_locked": true,
+    "knowledge_file_count_checked": 28487,
+    "corpus_checksums_path": "data/manifests/v1.1/corpus_checksums.tsv",
+    "corpus_checksums_sha256": "368c5921a217cbb3740ac720bb35b7ff32d4a1ad346a5c06843bfaa4762a7351"
+  },
+  "corpus_isolation": {
+    "disjoint_corpora_enforced": true,
+    "corpora_file_counts": {
+      "nvidia_techqa_rag_eval_corpus": 28481,
+      "ibm_redbooks_pdfs": 5,
+      "ibm_watsonx_docs_qa_corpus": 1
+    },
+    "suite_to_corpus_binding": {
+      "techqa_rag_eval_v1.1": "nvidia_techqa_rag_eval_corpus",
+      "watsonx_docs_qa_v1.1": "ibm_watsonx_docs_qa_corpus",
+      "proposed_redbooks_eval_v1": "ibm_redbooks_pdfs"
+    }
+  }
+}

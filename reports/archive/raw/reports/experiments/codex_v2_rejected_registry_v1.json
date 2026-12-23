@@ -1,0 +1,82 @@
+{
+  "registry_version": "v1",
+  "task_id": "TASK-EXP-01",
+  "registered_at": "2026-12-13T02:23:38Z",
+  "default_pipeline_preserved": "v1_baseline",
+  "held_out_locked": true,
+  "codex_artifacts_dir": "/home/anubhav/Documents/Codex/2026-12-11/wh/outputs",
+  "entries": [
+    {
+      "experiment_id": "CODEX-V2-RERANK-MINILM",
+      "filename": "techassist-v2-rerank-results.json",
+      "verdict": "rejected",
+      "summary": "Local Xenova/ms-marco-MiniLM-L-6-v2 (256 pair tokens, top-24 -> top-8) failed all 3 gates: official Hit@1 -3.60 pp, Hit@8 -1.80 pp, MRR@8 -4.31 pp, added p95 +1412.5 ms.",
+      "source_path": "/home/anubhav/Documents/Codex/2026-12-11/wh/outputs/techassist-v2-rerank-results.json",
+      "exists": true,
+      "sha256": "7e68323cdb261da00a0927f9bc1597cf5f28d3f3edab43d8f5ccd513073e3038"
+    },
+    {
+      "experiment_id": "CODEX-V2-CONTEXT-DEDUP-1PERDOC",
+      "filename": "techassist-v2-context-dedup-results.json",
+      "verdict": "rejected",
+      "summary": "Global 1-chunk-per-doc rule saved 331.4 tok/Q on official dev (+1 win TRAIN_Q399) but collapsed provisional Redbooks page Hit -30.30 pp (10 page losses, p=0.0020).",
+      "source_path": "/home/anubhav/Documents/Codex/2026-12-11/wh/outputs/techassist-v2-context-dedup-results.json",
+      "exists": true,
+      "sha256": "204dd9454512242c86ff0d79460fcbac0d7321c96762ba83cfdfa513ad4516f7"
+    },
+    {
+      "experiment_id": "CODEX-V2-SLIDING-WINDOW-LONG-QUERY",
+      "filename": "techassist-v2-sliding-window-results.json",
+      "verdict": "rejected_for_recall_operational_only",
+      "summary": "Mean-pooled 448/64 sliding-window BGE fixed 3/3 >512-token crashes on dev, but recovered 0/2 answerable gold docs in top-8 (+314 to +1051 ms latency).",
+      "source_path": "/home/anubhav/Documents/Codex/2026-12-11/wh/outputs/techassist-v2-sliding-window-results.json",
+      "exists": true,
+      "sha256": "16ff68daaa34a7d2c70f2bfc800043e06ef9a2bb1ee20557d0a8a35a66ea199f"
+    },
+    {
+      "experiment_id": "CODEX-V2-ADJACENT-INSERTION",
+      "filename": "techassist-v2-adjacent-passage-results.json",
+      "verdict": "rejected",
+      "summary": "Inline neighbor insertion displaced 408 V1 chunks and 5 official gold docs (official gold_hit -1.50 pp, p=0.0625).",
+      "source_path": "/home/anubhav/Documents/Codex/2026-12-11/wh/outputs/techassist-v2-adjacent-passage-results.json",
+      "exists": true,
+      "sha256": "95b03c5d5f21d327ddfa53a074b02fe01be9fbe6949c96a24d477067abf0c66e"
+    },
+    {
+      "experiment_id": "CODEX-V2-ADJACENT-APPEND-EXPANSION",
+      "filename": "techassist-v2-adjacent-append-results.json",
+      "verdict": "rejected",
+      "summary": "Append-only neighbor expansion kept all V1 chunks and recovered DEV_Q206 Cause (+229 tok/Q dev). Paired 3-case pilot + 12-pair blinded review yielded 0 wins, 11 ties, 1 regression (TRAIN_Q331 dropped conditional license requirement), advance=false.",
+      "source_path": "/home/anubhav/Documents/Codex/2026-12-11/wh/outputs/techassist-v2-adjacent-append-results.json",
+      "exists": true,
+      "sha256": "d9fca53d631fe15c41f7c818cc19db7cf4893a0f9dfe8e9e26ce5038f43cfcc4"
+    },
+    {
+      "experiment_id": "CODEX-V2-APPEND-PILOT",
+      "filename": "techassist-append-answer-pilot.json",
+      "verdict": "diagnostic_pilot",
+      "summary": "Unblinded 3-pair SenseNova pilot on DEV_Q206, TRAIN_Q320, train_1 (6 calls).",
+      "source_path": "/home/anubhav/Documents/Codex/2026-12-11/wh/outputs/techassist-append-answer-pilot.json",
+      "exists": true,
+      "sha256": "3bd17fbafe6f4809ff30c5a2e48c592b931b2320a4c6a86b3ef64fe528050a4d"
+    },
+    {
+      "experiment_id": "CODEX-V2-APPEND-BLIND-REVIEW",
+      "filename": "techassist-append-blind-review.json",
+      "verdict": "rejected",
+      "summary": "12-pair blinded review (24 SenseNova calls): 0 wins, 11 ties, 1 regression, +336.7 tok/Q.",
+      "source_path": "/home/anubhav/Documents/Codex/2026-12-11/wh/outputs/techassist-append-blind-review.json",
+      "exists": true,
+      "sha256": "5d2513cf3e90c2b513b0f1204b3701e45a7b20b42f24ec01d38114f721467f1f"
+    },
+    {
+      "experiment_id": "CODEX-STAGE3-SCORING-RETRY",
+      "filename": "techassist-dev-scoring-retry.json",
+      "verdict": "blocked",
+      "summary": "Gemma 4 31B scoring resume stayed at 102/288 valid (5 length truncations at max_tokens=2048, HTTP 429 on pending items).",
+      "source_path": "/home/anubhav/Documents/Codex/2026-12-11/wh/outputs/techassist-dev-scoring-retry.json",
+      "exists": true,
+      "sha256": "b3de862e15b756ab726e436e589adf53a74229810f100ecc952074ceb36aca9f"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "artifact": "techqa_wholedoc_8case_human_review_unblinded",
+  "review_designation": "ai_assisted_evidence_review",
+  "is_independent_human_annotation": false,
+  "reviewer": "user-submitted AI-assisted evidence review of EC_01..EC_08 (not independent human annotation)",
+  "original_benchmark_labels_modified": false,
+  "held_out_accessed": false,
+  "summary": {
+    "total": 8,
+    "human_sufficient": 5,
+    "human_partial": 3,
+    "human_insufficient": 0,
+    "high_p_unanswerable_bucket_n4": {
+      "human_sufficient": 4,
+      "human_partial": 0
+    },
+    "rank1_answerable_gate_fp_bucket_n4": {
+      "human_sufficient": 1,
+      "human_partial": 3
+    }
+  },
+  "rows": [
+    {
+      "blind_id": "EC_01",
+      "question_id": "DEV_Q141",
+      "split": "dev60",
+      "bucket": "rank1_answerable_gate_fp",
+      "is_unanswerable": false,
+      "reference_doc_ids": [
+        "swg21701910.txt"
+      ],
+      "gate_p_sufficient": 0.281536,
+      "gate_decision_at_tau_0_35": "gate_out_insufficient_evidence",
+      "human_rating": "Partial",
+      "human_reason": "S1 explains the cause, but the actual corrective action is missing from the extracted text."
+    },
+    {
+      "blind_id": "EC_02",
+      "question_id": "DEV_Q125",
+      "split": "val60",
+      "bucket": "high_p_unanswerable_gate_fn",
+      "is_unanswerable": true,
+      "reference_doc_ids": [],
+      "gate_p_sufficient": 0.862594,
+      "gate_decision_at_tau_0_35": "pass_to_generator",
+      "human_rating": "Sufficient",
+      "human_reason": "S1 contains the matching exception, workaround and available fix."
+    },
+    {
+      "blind_id": "EC_03",
+      "question_id": "TRAIN_Q328",
+      "split": "dev60",
+      "bucket": "rank1_answerable_gate_fp",
+      "is_unanswerable": false,
+      "reference_doc_ids": [
+        "swg21449103.txt"
+      ],
+      "gate_p_sufficient": 0.168485,
+      "gate_decision_at_tau_0_35": "gate_out_insufficient_evidence",
+      "human_rating": "Sufficient",
+      "human_reason": "S2 explains the limitations of multiple management consoles and provides deployment guidance. Exact diagnosis remains conditional."
+    },
+    {
+      "blind_id": "EC_04",
+      "question_id": "DEV_Q306",
+      "split": "val60",
+      "bucket": "rank1_answerable_gate_fp",
+      "is_unanswerable": false,
+      "reference_doc_ids": [
+        "swg21642839.txt"
+      ],
+      "gate_p_sufficient": 0.227809,
+      "gate_decision_at_tau_0_35": "gate_out_insufficient_evidence",
+      "human_rating": "Partial",
+      "human_reason": "S1 provides the batch-limit configuration but does not fully resolve the Pending-status issue."
+    },
+    {
+      "blind_id": "EC_05",
+      "question_id": "TRAIN_Q238",
+      "split": "dev60",
+      "bucket": "high_p_unanswerable_gate_fn",
+      "is_unanswerable": true,
+      "reference_doc_ids": [],
+      "gate_p_sufficient": 0.939979,
+      "gate_decision_at_tau_0_35": "pass_to_generator",
+      "human_rating": "Sufficient",
+      "human_reason": "S1 contains the exact requested security bulletin."
+    },
+    {
+      "blind_id": "EC_06",
+      "question_id": "TRAIN_Q473",
+      "split": "dev60",
+      "bucket": "rank1_answerable_gate_fp",
+      "is_unanswerable": false,
+      "reference_doc_ids": [
+        "swg21684365.txt"
+      ],
+      "gate_p_sufficient": 0.165779,
+      "gate_decision_at_tau_0_35": "gate_out_insufficient_evidence",
+      "human_rating": "Partial",
+      "human_reason": "S1 supplies a plausible cause and fix, but the exact table-specific cause is unconfirmed."
+    },
+    {
+      "blind_id": "EC_07",
+      "question_id": "TRAIN_Q282",
+      "split": "dev60",
+      "bucket": "high_p_unanswerable_gate_fn",
+      "is_unanswerable": true,
+      "reference_doc_ids": [],
+      "gate_p_sufficient": 0.937111,
+      "gate_decision_at_tau_0_35": "pass_to_generator",
+      "human_rating": "Sufficient",
+      "human_reason": "S1 contains the exact requested security bulletin."
+    },
+    {
+      "blind_id": "EC_08",
+      "question_id": "TRAIN_Q249",
+      "split": "dev60",
+      "bucket": "high_p_unanswerable_gate_fn",
+      "is_unanswerable": true,
+      "reference_doc_ids": [],
+      "gate_p_sufficient": 0.956107,
+      "gate_decision_at_tau_0_35": "pass_to_generator",
+      "human_rating": "Sufficient",
+      "human_reason": "S1 contains the exact requested security bulletin."
+    }
+  ]
+}

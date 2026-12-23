@@ -1,0 +1,13 @@
+{
+  "task": "TASK-EXP-01",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "a3bc9367-d387-4bf9-9777-a9f1a15e26dd",
+  "human": "anubhav",
+  "reason": "Human explicitly approved TASK-EXP-01 as exploratory experimentation milestone; V1 remains default.",
+  "observed_at": "2026-12-13T08:15:59.887Z",
+  "source_hash": "61dade19149d3962f3e631e4d282babd8e798cb1d899b6a4525a47e77ad131d8",
+  "config_hash": "fcc1ce64830f0849fa34fa3145968c21d304f6ce10a8687de5589f55d0c6c0d1",
+  "reviewed_proofs": "e02e6ac7854fc95c09faeb68f7efa014717ad68c890c0d6a4e1f77d2a64d62a7",
+  "hash": "8d6a77506d7e3885c141d0b24722094a3f6d458af0c4e3f2a18089de2a683539"
+}

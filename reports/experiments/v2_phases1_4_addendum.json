@@ -1,0 +1,509 @@
+{
+  "report_version": "v2_phases1_4_addendum_v1",
+  "generated_at": "2026-12-13T20:31:58Z",
+  "evidence_status": "exploratory_provisional_not_promoted",
+  "cost_usd": 0.0,
+  "process_tree_ram": {
+    "before": {
+      "python_rss_mib": 305.46,
+      "ollama_rss_mib": 75.82,
+      "ollama_process_count": 2,
+      "combined_python_plus_ollama_rss_mib": 381.28,
+      "host_mem_available_mib": 1620.0,
+      "host_swap_used_mib": 4403.8
+    },
+    "during_voyage_2048d": {
+      "python_rss_mib": 306.65,
+      "ollama_rss_mib": 72.39,
+      "ollama_process_count": 2,
+      "combined_python_plus_ollama_rss_mib": 379.04,
+      "host_mem_available_mib": 2150.1,
+      "host_swap_used_mib": 4401.1
+    }
+  },
+  "latency_reconciliation": {
+    "bge_small_384d": {
+      "uncached_p50_ms": 7.55,
+      "uncached_p95_ms": 9.25,
+      "cached_p50_ms": 0.28,
+      "cached_p95_ms": 0.35
+    },
+    "voyage_4_nano_1024d": {
+      "uncached_p50_ms": 29.61,
+      "uncached_p95_ms": 34.25,
+      "cached_p50_ms": 0.15,
+      "cached_p95_ms": 0.22
+    },
+    "voyage_4_nano_2048d": {
+      "uncached_p50_ms": 30.79,
+      "uncached_p95_ms": 34.73,
+      "cached_p50_ms": 0.14,
+      "cached_p95_ms": 0.22
+    }
+  },
+  "arms": {
+    "arm5_v2chunk_448_voyage2048": {
+      "arm_id": "arm5_v2chunk_448_voyage2048",
+      "answerable_count": 33,
+      "metrics": {
+        "hit_rate@1": 0.4545,
+        "hit_rate@3": 0.7879,
+        "hit_rate@5": 0.8182,
+        "hit_rate@8": 0.8485,
+        "mrr@1": 0.4545,
+        "mrr@3": 0.6111,
+        "mrr@5": 0.6187,
+        "mrr@8": 0.6237,
+        "ndcg@1": 0.4545,
+        "ndcg@3": 0.6279,
+        "ndcg@5": 0.641,
+        "ndcg@8": 0.6518,
+        "precision@1": 0.4545,
+        "precision@3": 0.3131,
+        "precision@5": 0.2242,
+        "precision@8": 0.1742,
+        "recall@1": 0.4192,
+        "recall@3": 0.7374,
+        "recall@5": 0.7677,
+        "recall@8": 0.798,
+        "unique_precision@1": 0.4545,
+        "unique_precision@3": 0.2828,
+        "unique_precision@5": 0.1758,
+        "unique_precision@8": 0.1136
+      },
+      "span_complete_in_packed_context_rate": 0.7273,
+      "wrong_version_top3_rate": 0.7778,
+      "wrong_version_checked": 9,
+      "survival_funnel": {
+        "index_present_rate": 1.0,
+        "dense_top24_rate": 0.9091,
+        "sparse_top24_rate": 0.9394,
+        "union_top24_rate": 0.9394,
+        "fused_top8_rate": 0.8485,
+        "packed_context_rate": 0.8485
+      },
+      "latency_p50_ms": 11.96,
+      "latency_p95_ms": 16.19,
+      "indexing": {
+        "collection_name": "techassist_v2exp__redbooks__arm5_448_v2048",
+        "reused_existing": true,
+        "points_count": 6429,
+        "wall_time_s": 0.0,
+        "throughput_chunks_per_sec": 0.0,
+        "peak_rss_mib": 504.9,
+        "mem_available_after_mib": 1398.5,
+        "swap_delta_mib": 0.0
+      },
+      "max_bge_content_tokens": 448,
+      "avg_bge_content_tokens": 387.4
+    },
+    "ablation_noprefix_same_bounds_v2048": {
+      "arm_id": "ablation_noprefix_same_bounds_v2048",
+      "answerable_count": 33,
+      "metrics": {
+        "hit_rate@1": 0.3939,
+        "hit_rate@3": 0.8788,
+        "hit_rate@5": 0.8788,
+        "hit_rate@8": 0.9091,
+        "mrr@1": 0.3939,
+        "mrr@3": 0.6162,
+        "mrr@5": 0.6162,
+        "mrr@8": 0.6205,
+        "ndcg@1": 0.3939,
+        "ndcg@3": 0.6646,
+        "ndcg@5": 0.6646,
+        "ndcg@8": 0.6747,
+        "precision@1": 0.3939,
+        "precision@3": 0.3333,
+        "precision@5": 0.2121,
+        "precision@8": 0.1553,
+        "recall@1": 0.3788,
+        "recall@3": 0.8283,
+        "recall@5": 0.8283,
+        "recall@8": 0.8586,
+        "unique_precision@1": 0.3939,
+        "unique_precision@3": 0.3131,
+        "unique_precision@5": 0.1879,
+        "unique_precision@8": 0.1212
+      },
+      "span_complete_in_packed_context_rate": 0.7879,
+      "wrong_version_top3_rate": 0.6667,
+      "wrong_version_checked": 9,
+      "survival_funnel": {
+        "index_present_rate": 1.0,
+        "dense_top24_rate": 0.9697,
+        "sparse_top24_rate": 0.9394,
+        "union_top24_rate": 0.9697,
+        "fused_top8_rate": 0.9091,
+        "packed_context_rate": 0.9091
+      },
+      "latency_p50_ms": 12.19,
+      "latency_p95_ms": 15.34,
+      "indexing": {
+        "collection_name": "techassist_v2exp__redbooks__ablation_noprefix_samebounds_v2048",
+        "reused_existing": true,
+        "points_count": 6429,
+        "wall_time_s": 0.0,
+        "throughput_chunks_per_sec": 0.0,
+        "peak_rss_mib": 505.53,
+        "mem_available_after_mib": 1386.5,
+        "swap_delta_mib": 0.0
+      },
+      "max_bge_content_tokens": 434,
+      "avg_bge_content_tokens": 346.5
+    },
+    "arm6_v2small_200_280_voyage2048": {
+      "arm_id": "arm6_v2small_200_280_voyage2048",
+      "answerable_count": 33,
+      "metrics": {
+        "hit_rate@1": 0.5455,
+        "hit_rate@3": 0.7879,
+        "hit_rate@5": 0.9091,
+        "hit_rate@8": 0.9394,
+        "mrr@1": 0.5455,
+        "mrr@3": 0.6616,
+        "mrr@5": 0.6889,
+        "mrr@8": 0.6939,
+        "ndcg@1": 0.5455,
+        "ndcg@3": 0.6568,
+        "ndcg@5": 0.7063,
+        "ndcg@8": 0.7219,
+        "precision@1": 0.5455,
+        "precision@3": 0.3434,
+        "precision@5": 0.2364,
+        "precision@8": 0.1894,
+        "recall@1": 0.4798,
+        "recall@3": 0.7374,
+        "recall@5": 0.8586,
+        "recall@8": 0.899,
+        "unique_precision@1": 0.5455,
+        "unique_precision@3": 0.2828,
+        "unique_precision@5": 0.1939,
+        "unique_precision@8": 0.1288
+      },
+      "span_complete_in_packed_context_rate": 0.7879,
+      "wrong_version_top3_rate": 0.8889,
+      "wrong_version_checked": 9,
+      "survival_funnel": {
+        "index_present_rate": 1.0,
+        "dense_top24_rate": 0.9697,
+        "sparse_top24_rate": 0.9697,
+        "union_top24_rate": 0.9697,
+        "fused_top8_rate": 0.9394,
+        "packed_context_rate": 0.9394
+      },
+      "latency_p50_ms": 13.13,
+      "latency_p95_ms": 14.62,
+      "indexing": {
+        "collection_name": "techassist_v2exp__redbooks__arm6_v2small_v2048",
+        "reused_existing": true,
+        "points_count": 9829,
+        "wall_time_s": 0.0,
+        "throughput_chunks_per_sec": 0.0,
+        "peak_rss_mib": 505.53,
+        "mem_available_after_mib": 1345.0,
+        "swap_delta_mib": 0.0
+      },
+      "max_bge_content_tokens": 448,
+      "avg_bge_content_tokens": 287.0
+    }
+  },
+  "identical_boundary_prefix_paired_delta_with_minus_without": {
+    "hit_rate@1": {
+      "n": 33,
+      "v0_mean": 0.3939,
+      "v1_mean": 0.4545,
+      "delta_v1_minus_v0": 0.0606,
+      "ci95_low": -0.0606,
+      "ci95_high": 0.1818,
+      "wins_v1": 3,
+      "ties": 29,
+      "losses_v1": 1,
+      "permutation_p_value": 0.6185,
+      "mcnemar_b_v1_only": 3,
+      "mcnemar_c_v0_only": 1,
+      "mcnemar_p_value": 0.625
+    },
+    "hit_rate@8": {
+      "n": 33,
+      "v0_mean": 0.9091,
+      "v1_mean": 0.8485,
+      "delta_v1_minus_v0": -0.0606,
+      "ci95_low": -0.1515,
+      "ci95_high": 0.0,
+      "wins_v1": 0,
+      "ties": 31,
+      "losses_v1": 2,
+      "permutation_p_value": 0.5064,
+      "mcnemar_b_v1_only": 0,
+      "mcnemar_c_v0_only": 2,
+      "mcnemar_p_value": 0.5
+    },
+    "mrr@8": {
+      "n": 33,
+      "v0_mean": 0.6205,
+      "v1_mean": 0.6237,
+      "delta_v1_minus_v0": 0.0032,
+      "ci95_low": -0.0851,
+      "ci95_high": 0.0862,
+      "wins_v1": 4,
+      "ties": 23,
+      "losses_v1": 6,
+      "permutation_p_value": 0.9458
+    }
+  },
+  "pymupdf_span_verification": {
+    "questions_checked": 33,
+    "questions_all_anchors_verified_pymupdf": 33,
+    "total_anchors": 155,
+    "matched_anchors_pymupdf": 155,
+    "anchor_match_rate": 1.0,
+    "discrepancies": []
+  },
+  "unanswerable_misleading_evidence_analysis": {
+    "arm1_v12_bge384": {
+      "answerable_n": 33,
+      "unanswerable_n": 7,
+      "answerable_dense_top1_mean": 0.8377,
+      "unanswerable_dense_top1_mean": 0.7392,
+      "dense_top1_mean_margin": 0.0985,
+      "dense_top1_auroc": 0.9913,
+      "answerable_rrf_top1_mean": 0.03138,
+      "unanswerable_rrf_top1_mean": 0.02567,
+      "unanswerable_cases": [
+        {
+          "question_id": "RB_Q089",
+          "dense_top1": 0.7548,
+          "rrf_top1": 0.03102,
+          "top1_doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+          "top1_page": 385
+        },
+        {
+          "question_id": "RB_Q090",
+          "dense_top1": 0.7321,
+          "rrf_top1": 0.03252,
+          "top1_doc_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+          "top1_page": 391
+        },
+        {
+          "question_id": "RB_Q092",
+          "dense_top1": 0.7525,
+          "rrf_top1": 0.02832,
+          "top1_doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+          "top1_page": 710
+        },
+        {
+          "question_id": "RB_Q093",
+          "dense_top1": 0.7737,
+          "rrf_top1": 0.01639,
+          "top1_doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+          "top1_page": 378
+        },
+        {
+          "question_id": "RB_Q096",
+          "dense_top1": 0.7223,
+          "rrf_top1": 0.02623,
+          "top1_doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+          "top1_page": 8
+        },
+        {
+          "question_id": "RB_Q097",
+          "dense_top1": 0.7335,
+          "rrf_top1": 0.02879,
+          "top1_doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+          "top1_page": 11
+        },
+        {
+          "question_id": "RB_Q099",
+          "dense_top1": 0.7051,
+          "rrf_top1": 0.01639,
+          "top1_doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+          "top1_page": 692
+        }
+      ]
+    },
+    "arm3_v12_voyage1024": {
+      "answerable_n": 33,
+      "unanswerable_n": 7,
+      "answerable_dense_top1_mean": 0.6123,
+      "unanswerable_dense_top1_mean": 0.4531,
+      "dense_top1_mean_margin": 0.1591,
+      "dense_top1_auroc": 0.9697,
+      "answerable_rrf_top1_mean": 0.03189,
+      "unanswerable_rrf_top1_mean": 0.02883,
+      "unanswerable_cases": [
+        {
+          "question_id": "RB_Q089",
+          "dense_top1": 0.5074,
+          "rrf_top1": 0.03068,
+          "top1_doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "top1_page": 305
+        },
+        {
+          "question_id": "RB_Q090",
+          "dense_top1": 0.384,
+          "rrf_top1": 0.03126,
+          "top1_doc_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+          "top1_page": 392
+        },
+        {
+          "question_id": "RB_Q092",
+          "dense_top1": 0.495,
+          "rrf_top1": 0.02881,
+          "top1_doc_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+          "top1_page": 14
+        },
+        {
+          "question_id": "RB_Q093",
+          "dense_top1": 0.4591,
+          "rrf_top1": 0.03132,
+          "top1_doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+          "top1_page": 378
+        },
+        {
+          "question_id": "RB_Q096",
+          "dense_top1": 0.4223,
+          "rrf_top1": 0.03178,
+          "top1_doc_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+          "top1_page": 15
+        },
+        {
+          "question_id": "RB_Q097",
+          "dense_top1": 0.4986,
+          "rrf_top1": 0.03154,
+          "top1_doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+          "top1_page": 353
+        },
+        {
+          "question_id": "RB_Q099",
+          "dense_top1": 0.4054,
+          "rrf_top1": 0.01639,
+          "top1_doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "top1_page": 682
+        }
+      ]
+    },
+    "arm4_v12_voyage2048": {
+      "answerable_n": 33,
+      "unanswerable_n": 7,
+      "answerable_dense_top1_mean": 0.6105,
+      "unanswerable_dense_top1_mean": 0.438,
+      "dense_top1_mean_margin": 0.1725,
+      "dense_top1_auroc": 0.9784,
+      "answerable_rrf_top1_mean": 0.0319,
+      "unanswerable_rrf_top1_mean": 0.02889,
+      "unanswerable_cases": [
+        {
+          "question_id": "RB_Q089",
+          "dense_top1": 0.4885,
+          "rrf_top1": 0.03101,
+          "top1_doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "top1_page": 305
+        },
+        {
+          "question_id": "RB_Q090",
+          "dense_top1": 0.3767,
+          "rrf_top1": 0.03089,
+          "top1_doc_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+          "top1_page": 591
+        },
+        {
+          "question_id": "RB_Q092",
+          "dense_top1": 0.4608,
+          "rrf_top1": 0.03021,
+          "top1_doc_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+          "top1_page": 14
+        },
+        {
+          "question_id": "RB_Q093",
+          "dense_top1": 0.4567,
+          "rrf_top1": 0.03252,
+          "top1_doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+          "top1_page": 378
+        },
+        {
+          "question_id": "RB_Q096",
+          "dense_top1": 0.3977,
+          "rrf_top1": 0.0311,
+          "top1_doc_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+          "top1_page": 15
+        },
+        {
+          "question_id": "RB_Q097",
+          "dense_top1": 0.4923,
+          "rrf_top1": 0.03009,
+          "top1_doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+          "top1_page": 251
+        },
+        {
+          "question_id": "RB_Q099",
+          "dense_top1": 0.3933,
+          "rrf_top1": 0.01639,
+          "top1_doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "top1_page": 682
+        }
+      ]
+    },
+    "arm6_v2small_200_280_voyage2048": {
+      "answerable_n": 33,
+      "unanswerable_n": 7,
+      "answerable_dense_top1_mean": 0.6155,
+      "unanswerable_dense_top1_mean": 0.4497,
+      "dense_top1_mean_margin": 0.1658,
+      "dense_top1_auroc": 0.9654,
+      "answerable_rrf_top1_mean": 0.0312,
+      "unanswerable_rrf_top1_mean": 0.03039,
+      "unanswerable_cases": [
+        {
+          "question_id": "RB_Q089",
+          "dense_top1": 0.5537,
+          "rrf_top1": 0.02904,
+          "top1_doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+          "top1_page": 5
+        },
+        {
+          "question_id": "RB_Q090",
+          "dense_top1": 0.3873,
+          "rrf_top1": 0.03102,
+          "top1_doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "top1_page": 5
+        },
+        {
+          "question_id": "RB_Q092",
+          "dense_top1": 0.4826,
+          "rrf_top1": 0.03028,
+          "top1_doc_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+          "top1_page": 468
+        },
+        {
+          "question_id": "RB_Q093",
+          "dense_top1": 0.4483,
+          "rrf_top1": 0.03279,
+          "top1_doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+          "top1_page": 212
+        },
+        {
+          "question_id": "RB_Q096",
+          "dense_top1": 0.3811,
+          "rrf_top1": 0.02941,
+          "top1_doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+          "top1_page": 289
+        },
+        {
+          "question_id": "RB_Q097",
+          "dense_top1": 0.4974,
+          "rrf_top1": 0.03252,
+          "top1_doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+          "top1_page": 353
+        },
+        {
+          "question_id": "RB_Q099",
+          "dense_top1": 0.3974,
+          "rrf_top1": 0.02765,
+          "top1_doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+          "top1_page": 5
+        }
+      ]
+    }
+  }
+}

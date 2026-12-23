@@ -1,0 +1,138 @@
+{
+  "experiment": "phase29_closeout_paired_e2e_dev60",
+  "frozen_tau": 0.5,
+  "signal": "max_of_4_subchecks",
+  "corrected_denominators": {
+    "labeled_unsupported": {
+      "tp": 8,
+      "denom": 22,
+      "recall": 0.3636
+    },
+    "labeled_clean_fpr": {
+      "fp": 0,
+      "denom": 17,
+      "fpr": 0.0
+    },
+    "unlabeled_p26_accepted_flagged_rate_separate": {
+      "flagged": 0,
+      "denom": 34,
+      "pct": 0.0,
+      "note": "Unlabeled rows are NOT counted in FPR denominator."
+    }
+  },
+  "newly_abstained_by_verifier": [
+    "DEV_Q067",
+    "DEV_Q178",
+    "TRAIN_Q042",
+    "TRAIN_Q121",
+    "TRAIN_Q562"
+  ],
+  "primary_n60": {
+    "phase26_gated": {
+      "n": 60,
+      "tp": 11,
+      "fp": 17,
+      "fn": 9,
+      "tn": 23,
+      "precision": 0.3929,
+      "recall": 0.55,
+      "f1": 0.4583,
+      "answerable_keep_rate": 0.575,
+      "token_f1_std": 0.2272,
+      "token_f1_strict": 0.1909,
+      "cit_cov": 0.9565,
+      "invalid_cites": 0,
+      "macro_cit_prec": 0.5175,
+      "micro_cit_prec": 0.3125
+    },
+    "phase27_ungated": {
+      "n": 60,
+      "tp": 7,
+      "fp": 6,
+      "fn": 13,
+      "tn": 34,
+      "precision": 0.5385,
+      "recall": 0.35,
+      "f1": 0.4242,
+      "answerable_keep_rate": 0.85,
+      "token_f1_std": 0.2818,
+      "token_f1_strict": 0.2537,
+      "cit_cov": 0.9706,
+      "invalid_cites": 0,
+      "macro_cit_prec": 0.4647,
+      "micro_cit_prec": 0.2947
+    },
+    "phase29_ungated_plus_verifier_replace": {
+      "n": 60,
+      "tp": 8,
+      "fp": 10,
+      "fn": 12,
+      "tn": 30,
+      "precision": 0.4444,
+      "recall": 0.4,
+      "f1": 0.4211,
+      "answerable_keep_rate": 0.75,
+      "token_f1_std": 0.2692,
+      "token_f1_strict": 0.2362,
+      "cit_cov": 0.9667,
+      "invalid_cites": 0,
+      "macro_cit_prec": 0.5173,
+      "micro_cit_prec": 0.3176
+    }
+  },
+  "disputed_sensitivity_n56": {
+    "phase26_gated": {
+      "n": 56,
+      "tp": 10,
+      "fp": 17,
+      "fn": 6,
+      "tn": 23,
+      "precision": 0.3704,
+      "recall": 0.625,
+      "f1": 0.4651,
+      "answerable_keep_rate": 0.575,
+      "token_f1_std": 0.2272,
+      "token_f1_strict": 0.1909,
+      "cit_cov": 0.9565,
+      "invalid_cites": 0,
+      "macro_cit_prec": 0.5175,
+      "micro_cit_prec": 0.3125
+    },
+    "phase27_ungated": {
+      "n": 56,
+      "tp": 7,
+      "fp": 6,
+      "fn": 9,
+      "tn": 34,
+      "precision": 0.5385,
+      "recall": 0.4375,
+      "f1": 0.4828,
+      "answerable_keep_rate": 0.85,
+      "token_f1_std": 0.2818,
+      "token_f1_strict": 0.2537,
+      "cit_cov": 0.9706,
+      "invalid_cites": 0,
+      "macro_cit_prec": 0.4647,
+      "micro_cit_prec": 0.2947
+    },
+    "phase29_ungated_plus_verifier_replace": {
+      "n": 56,
+      "tp": 8,
+      "fp": 10,
+      "fn": 8,
+      "tn": 30,
+      "precision": 0.4444,
+      "recall": 0.5,
+      "f1": 0.4706,
+      "answerable_keep_rate": 0.75,
+      "token_f1_std": 0.2692,
+      "token_f1_strict": 0.2362,
+      "cit_cov": 0.9667,
+      "invalid_cites": 0,
+      "macro_cit_prec": 0.5173,
+      "micro_cit_prec": 0.3176
+    }
+  },
+  "judge_v2_1_note": "Not rerun for the 5 deterministic verifier-replaced abstentions (0 new API calls).",
+  "historical_artifact_preserved": "reports/evaluation/phase29_post_gen_verifier_dev60.json"
+}

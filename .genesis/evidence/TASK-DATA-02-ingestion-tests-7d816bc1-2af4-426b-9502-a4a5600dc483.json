@@ -1,0 +1,30 @@
+{
+  "task": "TASK-DATA-02",
+  "gate": "ingestion-tests",
+  "kind": "command",
+  "attempt": "7d816bc1-2af4-426b-9502-a4a5600dc483",
+  "command": "uv run pytest tests/ingestion/",
+  "started_at": "2026-12-05T18:48:27.622Z",
+  "observed_at": "2026-12-05T18:49:37.135Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0\ncachedir: .cache/pytest\nrootdir: /home/anubhav/Desktop/TechAssist\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0, Faker-40.69.0, langsmith-0.16.8\ncollected 8 items\n\ntests/ingestion/test_ingestion_pipeline.py ........                      [100%]\n\n============================== 8 passed in 1.06s ===============================\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": null,
+    "dirty": null
+  },
+  "source_hash": "0b0df6536337f0226af0faa01c8e73f4b8ed73cd9f64484a67135d7bc832aadc",
+  "before_hash": "0b0df6536337f0226af0faa01c8e73f4b8ed73cd9f64484a67135d7bc832aadc",
+  "config_hash": "907f2edfda94eb650ae5832e6e61c8e982ddeea846d41ad00346e9e3c5d0b6a4",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "a77f6dc713e34c9b7711197534dd9c072a820fcec82fd91887b1e2e29bba2138"
+}

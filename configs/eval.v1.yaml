@@ -1,0 +1,74 @@
+eval_version: v1.1
+frozen: true
+dataset_version: v1.1
+generator_pin_config: configs/llm_pin.yaml
+judge_pin_config: configs/judge_pin.yaml
+v0_config: configs/v0_naive.yaml
+v1_config: configs/v1_baseline.yaml
+conditions:
+- closed_book
+- oracle_context
+- v0_naive
+- v1_baseline
+held_out_policy:
+  locked_until_task: TASK-FINAL-01
+  allow_held_out_access: false
+execution:
+  seed: 42
+  retrieval_ks:
+  - 1
+  - 3
+  - 5
+  - 8
+  rate_limit_min_interval_s: 0.5
+  max_retries: 3
+  retry_backoff_base_s: 2.0
+  respect_retry_after: true
+  cache_dir: .cache/evaluation
+  runs_dir: .cache/evaluation/runs
+ragas:
+  enabled: true
+  ragas_version_pin: 0.4.4
+  metrics:
+  - faithfulness
+  - answer_relevancy
+  - context_precision
+  - context_recall
+  max_sample_size: 25
+suites:
+  techqa_rag_eval_v1.1:
+    suite_id: techqa_rag_eval_v1.1
+    dataset_id: nvidia_techqa_rag_eval
+    knowledge_corpus_id: nvidia_techqa_rag_eval_corpus
+    manifest_path: data/manifests/v1.1/splits/techqa_rag_eval_v1.1.json
+    eval_format: json_split
+    representative_dev_sample_size: 30
+    has_unanswerable_labels: true
+    has_product_version_tags: false
+    has_page_references: false
+    held_out_locked: true
+    excluded_from_knowledge_index: true
+  watsonx_docs_qa_v1.1:
+    suite_id: watsonx_docs_qa_v1.1
+    dataset_id: ibm_watsonx_docs_qa
+    knowledge_corpus_id: ibm_watsonx_docs_qa_corpus
+    manifest_path: data/manifests/v1.1/splits/watsonx_docs_qa_v1.1.json
+    eval_format: json_split
+    representative_dev_sample_size: 18
+    has_unanswerable_labels: false
+    has_product_version_tags: false
+    has_page_references: false
+    held_out_locked: true
+    excluded_from_knowledge_index: true
+  redbooks_eval_v1:
+    suite_id: redbooks_eval_v1
+    dataset_id: ibm_redbooks_pdfs
+    knowledge_corpus_id: ibm_redbooks_pdfs
+    manifest_path: configs/benchmarks/redbooks_eval.v1.json
+    eval_format: redbooks_suite
+    representative_dev_sample_size: 24
+    has_unanswerable_labels: true
+    has_product_version_tags: true
+    has_page_references: true
+    held_out_locked: true
+    excluded_from_knowledge_index: true

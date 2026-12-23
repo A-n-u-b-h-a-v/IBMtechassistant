@@ -1,0 +1,30 @@
+{
+  "task": "TASK-READY-01",
+  "gate": "gen-reliability-verify",
+  "kind": "command",
+  "attempt": "ebf62082-5eac-4b5a-8467-0ad96b7dfca5",
+  "command": "uv run python -m techassist.llm.verify_generation_reliability --report reports/generation_reliability_v1.json",
+  "started_at": "2026-12-05T20:59:29.315Z",
+  "observed_at": "2026-12-05T21:01:54.850Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "{\n  \"status\": \"verified\",\n  \"report\": \"reports/generation_reliability_v1.json\"\n}\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": null,
+    "dirty": null
+  },
+  "source_hash": "581accae795879aae508788d4c26306554194cd500efc54144f090aa8b3cefd8",
+  "before_hash": "581accae795879aae508788d4c26306554194cd500efc54144f090aa8b3cefd8",
+  "config_hash": "f8b986bd7e2af546bdf8f18403f694a65a7f3951c558e3ff05c20d2caad86b8e",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "a98bb633f5767e69dc2b782431c8a38a4999eb60ed6c670fa8ec78381bcb2707"
+}

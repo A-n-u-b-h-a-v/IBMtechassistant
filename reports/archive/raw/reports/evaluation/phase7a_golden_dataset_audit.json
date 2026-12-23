@@ -1,0 +1,174 @@
+{
+  "report_version": "phase7a_golden_dataset_audit_v1",
+  "generated_at": "2026-12-14T13:18:56Z",
+  "split_audit": {
+    "total_questions_all_suites": 1085,
+    "totals_by_split": {
+      "dev": 522,
+      "validation": 276,
+      "held_out": 287
+    },
+    "held_out_text_accessed": false,
+    "prior_validation_exposure_note": "EXP-01A previously evaluated retrieval ablations on validation split; treat validation as previously exposed.",
+    "suites": {
+      "techqa_rag_eval_v1.1": {
+        "benchmark_status": "official_approved",
+        "held_out_locked": true,
+        "excluded_from_knowledge_index": true,
+        "counts": {
+          "dev": 455,
+          "validation": 228,
+          "held_out": 227,
+          "total": 910
+        },
+        "cross_split_id_overlap": 0,
+        "leakage_audit": {
+          "cross_split_question_id_overlap": 0,
+          "cross_split_exact_question_overlap": 0,
+          "cross_split_normalized_question_overlap": 0,
+          "cross_split_near_duplicate_pairs": 0,
+          "near_duplicate_threshold": 0.85,
+          "cross_split_doc_content_hash_overlap": 0,
+          "dev_val_doc_content_hash_overlap": 0,
+          "sample_near_duplicate_cross_pairs": []
+        },
+        "split_sha256": "089073abdf4012fe7c91469b95ddd661867d1be133980c872d2137635e14f4f1"
+      },
+      "watsonx_docs_qa_v1.1": {
+        "benchmark_status": "official_approved",
+        "held_out_locked": true,
+        "excluded_from_knowledge_index": true,
+        "counts": {
+          "dev": 27,
+          "validation": 18,
+          "held_out": 30,
+          "total": 75
+        },
+        "cross_split_id_overlap": 0,
+        "leakage_audit": {
+          "cross_split_question_id_overlap": 0,
+          "cross_split_exact_question_overlap": 0,
+          "cross_split_normalized_question_overlap": 0,
+          "cross_split_near_duplicate_pairs": 0,
+          "near_duplicate_threshold": 0.85,
+          "cross_split_doc_content_hash_overlap": 3,
+          "dev_val_doc_content_hash_overlap": 0,
+          "sample_near_duplicate_cross_pairs": [],
+          "upstream_train_test_shared_doc_ids": [
+            "ABFAAF84948B090C8EA099FF44CC8CD878371073",
+            "B193A2795BDEF17A5D204CDD18188A767E2FE7B7",
+            "F003581774D3028EF53E61A002C20A6D36BA8E00"
+          ]
+        },
+        "split_sha256": "872f3707b9cf76179fa4ea15ae0acb014d9d663d6d6e42b459a0f34c1e0dcbd8"
+      },
+      "redbooks_eval_v1": {
+        "benchmark_status": "provisional_pending_independent_human_review",
+        "held_out_locked": true,
+        "excluded_from_knowledge_index": true,
+        "counts": {
+          "dev": 40,
+          "validation": 30,
+          "held_out": 30,
+          "total": 100
+        },
+        "cross_split_id_overlap": 0,
+        "suite_sha256": "60f425cf7584d0d8c39644d90daca8332d649f383180240ad9e358708d609785"
+      }
+    }
+  },
+  "dev_verification": {
+    "techqa_rag_eval_v1.1": {
+      "dev_total": 455,
+      "answerable": 306,
+      "unanswerable": 149,
+      "expected_doc_missing_count": 0,
+      "expected_page_missing_count": 0,
+      "low_reference_overlap_count": 0,
+      "short_reference_count": 13,
+      "long_query_over_512_bge_count": 3,
+      "categories": {
+        "unanswerable_control": 149,
+        "configuration_procedure": 74,
+        "troubleshooting_error": 106,
+        "factual_specification": 126
+      },
+      "difficulties": {
+        "hard": 151,
+        "medium": 294,
+        "standard": 10
+      }
+    },
+    "watsonx_docs_qa_v1.1": {
+      "dev_total": 27,
+      "answerable": 27,
+      "unanswerable": 0,
+      "expected_doc_missing_count": 0,
+      "expected_page_missing_count": 0,
+      "low_reference_overlap_count": 0,
+      "short_reference_count": 0,
+      "long_query_over_512_bge_count": 0,
+      "categories": {
+        "factual_specification": 19,
+        "configuration_procedure": 8
+      },
+      "difficulties": {
+        "standard": 26,
+        "medium": 1
+      }
+    },
+    "redbooks_eval_v1": {
+      "dev_total": 40,
+      "answerable": 33,
+      "unanswerable": 7,
+      "expected_doc_missing_count": 0,
+      "expected_page_missing_count": 0,
+      "low_reference_overlap_count": 0,
+      "short_reference_count": 1,
+      "long_query_over_512_bge_count": 0,
+      "categories": {
+        "factual_retrieval": 8,
+        "table_lookup": 6,
+        "multi_step_procedure": 6,
+        "cross_section_reasoning": 6,
+        "product_version": 7,
+        "unanswerable": 7
+      },
+      "difficulties": {
+        "standard": 15,
+        "medium": 11,
+        "hard": 14
+      }
+    }
+  },
+  "flagged_dev_count": 19,
+  "flagged_dev_flag_counts": {
+    "short_reference_under_6_words": 14,
+    "long_query_over_512_bge": 3,
+    "known_redbooks_evidence_discrepancy": 1,
+    "cross_section_single_page_anomaly": 1
+  },
+  "artifacts": {
+    "golden_dev_metadata": {
+      "path": "configs/benchmarks/golden_dev_metadata.v1.json",
+      "sha256": "8bc44281d5ff29e72c5f4703b3a2decb41abbd652c898d308744aff7e7dcad9f"
+    },
+    "judge_calibration_v2": {
+      "path": "configs/benchmarks/judge_calibration_dev_60.v2.json",
+      "sha256": "dcc3b4bc73fac9520b8f0900269a50359cac3732d20571fb51b5f297ed6114e2",
+      "total_cases": 60,
+      "counts_by_failure_mode": {
+        "faithful_exact": 14,
+        "proper_abstention": 6,
+        "false_positive_abstention": 5,
+        "incomplete_procedure": 8,
+        "hallucinated_claim": 7,
+        "version_confusion": 5,
+        "missed_abstention": 5,
+        "unsupported_claim_no_context_support": 5,
+        "misattributed_or_missing_citation": 5
+      }
+    },
+    "human_review_packet": "reports/evaluation/phase7a_human_review_packet.json"
+  }
+}

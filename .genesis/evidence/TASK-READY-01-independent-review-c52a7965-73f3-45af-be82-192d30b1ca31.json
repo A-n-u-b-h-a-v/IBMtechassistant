@@ -1,0 +1,13 @@
+{
+  "task": "TASK-READY-01",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "c52a7965-73f3-45af-be82-192d30b1ca31",
+  "human": "anubhav",
+  "reason": "Explicit human approval of TASK-READY-01: accepted refrozen v1.1 generator sensenova-6.8-flash-lite, provisional judge gemma-4-31b pending TASK-READY-04 calibration, TASK-READY-01B regression fix, citation/FP-abstention/token-accounting reconciliations, and full 67-test passing suite.",
+  "observed_at": "2026-12-05T22:22:59.326Z",
+  "source_hash": "d77aabdbcc1d1cef5a1fd45c21c7d627109435ef7cee67e74bcebc7eae4a7d46",
+  "config_hash": "0bdfd374ff05c30c92ab79e13cd0718fee9d2c6a43823bfd2a6671595c139933",
+  "reviewed_proofs": "936e55e91d51ef3f24d48a314b7c896011e96af25db36d62d4352043a19d188c",
+  "hash": "ed6099878b5dd218b6cfd21a6ba08f19adfff7d9365b726bca4ad4e03c914e13"
+}

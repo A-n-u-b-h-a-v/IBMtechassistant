@@ -1,0 +1,490 @@
+version: v1
+suite_id: redbooks_eval_v1
+split: dev
+questions:
+  RB_Q002:
+    doc_ids:
+    - IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf
+    pages:
+    - - IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf
+      - 31
+    expected_version: XI50/XS40
+    required_anchors:
+    - subsystem
+    - checks
+    - credentials
+    - access
+    - adapts
+  RB_Q004:
+    doc_ids:
+    - IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf
+    pages:
+    - - IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf
+      - 58
+    expected_version: XI50/XS40
+    required_anchors:
+    - traceroute
+    - command
+    - network
+    - first
+    - entry
+  RB_Q009:
+    doc_ids:
+    - IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf
+    pages:
+    - - IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf
+      - 48
+    expected_version: null
+    required_anchors:
+    - unlike
+    - server
+    - groups
+    - clones
+    - represent
+  RB_Q013:
+    doc_ids:
+    - IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide
+      PDF.pdf
+    pages:
+    - - IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design
+        Guide PDF.pdf
+      - 163
+    expected_version: null
+    required_anchors:
+    - supervised
+    - mode
+    - health
+    - management
+    - system
+  RB_Q015:
+    doc_ids:
+    - IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide
+      PDF.pdf
+    pages:
+    - - IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design
+        Guide PDF.pdf
+      - 380
+    expected_version: null
+    required_anchors:
+    - deployment
+    - manager
+    - profiles
+    - installed
+    - shared
+  RB_Q017:
+    doc_ids:
+    - IBM Redbooks WebSphere Application Server V8 Administration and Configuration
+      Guide PDF.pdf
+    pages:
+    - - IBM Redbooks WebSphere Application Server V8 Administration and Configuration
+        Guide PDF.pdf
+      - 960
+    expected_version: null
+    required_anchors:
+    - container
+    - prepares
+    - failover
+    - replicating
+    - stateful
+  RB_Q019:
+    doc_ids:
+    - IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration
+      Guide.pdf
+    pages:
+    - - IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration
+        Guide.pdf
+      - 420
+    expected_version: null
+    required_anchors:
+    - convention
+    - register
+    - connection
+    - factory
+    - jndi
+  RB_Q020:
+    doc_ids:
+    - IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration
+      Guide.pdf
+    pages:
+    - - IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration
+        Guide.pdf
+      - 850
+    expected_version: null
+    required_anchors:
+    - bindings
+    - module
+  RB_Q021:
+    doc_ids:
+    - IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf
+    pages:
+    - - IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf
+      - 88
+    expected_version: XI50/XS40
+    required_anchors:
+    - table
+    - export
+    - directory
+    - exported
+    - configurations
+  RB_Q022:
+    doc_ids:
+    - IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf
+    pages:
+    - - IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf
+      - 89
+    expected_version: XI50/XS40
+    required_anchors:
+    - pubcert
+    - common
+    - browser
+    - certificates
+    - default
+  RB_Q025:
+    doc_ids:
+    - IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf
+    pages:
+    - - IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf
+      - 37
+    expected_version: DB2_UDB_V8_WAS_V5
+    required_anchors:
+    - table
+    - summarizes
+    - topology
+    - selection
+    - criteria
+  RB_Q026:
+    doc_ids:
+    - IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf
+    pages:
+    - - IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf
+      - 108
+    expected_version: DB2_UDB_V8_WAS_V5
+    required_anchors:
+    - table
+    - isolation
+    - level
+  RB_Q028:
+    doc_ids:
+    - IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide
+      PDF.pdf
+    pages:
+    - - IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design
+        Guide PDF.pdf
+      - 33
+    expected_version: null
+    required_anchors:
+    - table
+    - capabilities
+    - across
+    - websphere
+    - application
+  RB_Q030:
+    doc_ids:
+    - IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration
+      Guide.pdf
+    pages:
+    - - IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration
+        Guide.pdf
+      - 54
+    expected_version: V8.5
+    required_anchors:
+    - table
+    - independent
+    - administration
+    - centralized
+    - control
+  RB_Q039:
+    doc_ids:
+    - IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf
+    pages:
+    - - IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf
+      - 95
+    expected_version: XI50/XS40
+    required_anchors:
+    - migrate
+    - copy
+    - domain
+    - contents
+    - newly
+  RB_Q042:
+    doc_ids:
+    - IBM Redbooks WebSphere Application Server V8 Administration and Configuration
+      Guide PDF.pdf
+    pages:
+    - - IBM Redbooks WebSphere Application Server V8 Administration and Configuration
+        Guide PDF.pdf
+      - 131
+    expected_version: V8.0
+    required_anchors:
+    - errors
+    - appear
+    - click
+    - finish
+    - open
+  RB_Q048:
+    doc_ids:
+    - IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration
+      Guide.pdf
+    pages:
+    - - IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration
+        Guide.pdf
+      - 620
+    expected_version: null
+    required_anchors:
+    - data
+    - collector
+    - open
+    - server
+    - click
+  RB_Q049:
+    doc_ids:
+    - IBM Redbooks WebSphere Application Server V8 Administration and Configuration
+      Guide PDF.pdf
+    pages:
+    - - IBM Redbooks WebSphere Application Server V8 Administration and Configuration
+        Guide PDF.pdf
+      - 845
+    expected_version: V8.0
+    required_anchors:
+    - either
+    - reference
+    - enterprise
+    - bean
+    - select
+  RB_Q051:
+    doc_ids:
+    - IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration
+      Guide.pdf
+    pages:
+    - - IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration
+        Guide.pdf
+      - 280
+    expected_version: V8.5
+    required_anchors:
+    - generate
+    - unique
+    - ports
+    - application
+    - server
+  RB_Q052:
+    doc_ids:
+    - IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf
+    pages:
+    - - IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf
+      - 212
+    expected_version: V8.5
+    required_anchors:
+    - choose
+    - servlet
+    - service
+    - write
+    - frequency
+  RB_Q053:
+    doc_ids:
+    - IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf
+    pages:
+    - - IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf
+      - 89
+    - - IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf
+      - 238
+    expected_version: XI50/XS40
+    required_anchors:
+    - cert
+    - during
+    - temporary
+    - data
+    - restart
+  RB_Q058:
+    doc_ids:
+    - IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf
+    pages:
+    - - IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf
+      - 72
+    - - IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf
+      - 212
+    expected_version: null
+    required_anchors:
+    - sessions
+    - until
+    - default
+    - expiry
+    - websphere
+  RB_Q061:
+    doc_ids:
+    - IBM Redbooks WebSphere Application Server V8 Administration and Configuration
+      Guide PDF.pdf
+    - IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration
+      Guide.pdf
+    pages:
+    - - IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration
+        Guide.pdf
+      - 575
+    - - IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration
+        Guide.pdf
+      - 690
+    - - IBM Redbooks WebSphere Application Server V8 Administration and Configuration
+        Guide PDF.pdf
+      - 700
+    expected_version: null
+    required_anchors:
+    - core
+    - group
+    - coordinator
+    - policies
+    - defaultcoregroup
+  RB_Q063:
+    doc_ids:
+    - IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration
+      Guide.pdf
+    pages:
+    - - IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration
+        Guide.pdf
+      - 54
+    - - IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration
+        Guide.pdf
+      - 165
+    expected_version: null
+    required_anchors:
+    - administrative
+    - agent
+    - centralized
+    - control
+    - point
+  RB_Q065:
+    doc_ids:
+    - IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide
+      PDF.pdf
+    pages:
+    - - IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design
+        Guide PDF.pdf
+      - 480
+    expected_version: null
+    required_anchors:
+    - websphere
+    - foreign
+    - member
+    - server
+    - directly
+  RB_Q068:
+    doc_ids:
+    - IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide
+      PDF.pdf
+    - IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration
+      Guide.pdf
+    pages:
+    - - IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design
+        Guide PDF.pdf
+      - 290
+    - - IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration
+        Guide.pdf
+      - 54
+    expected_version: null
+    required_anchors:
+    - stand-alone
+    - profiles
+    - single
+    - installation
+    - share
+  RB_Q070:
+    doc_ids:
+    - IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration
+      Guide.pdf
+    pages:
+    - - IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration
+        Guide.pdf
+      - 115
+    expected_version: V8.5
+    required_anchors:
+    - deprecated
+    - websphere
+    - application
+    - server
+    - v8.5
+  RB_Q072:
+    doc_ids:
+    - IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide
+      PDF.pdf
+    pages:
+    - - IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design
+        Guide PDF.pdf
+      - 35
+    expected_version: null
+    required_anchors:
+    - websphere
+    - application
+    - server
+    - optional
+    - support
+  RB_Q077:
+    doc_ids:
+    - IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide
+      PDF.pdf
+    pages:
+    - - IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design
+        Guide PDF.pdf
+      - 33
+    expected_version: null
+    required_anchors:
+    - development
+    - environments
+    - liberty
+    - profile
+    - supports
+  RB_Q078:
+    doc_ids:
+    - IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf
+    pages:
+    - - IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf
+      - 268
+    expected_version: XI50/XS40
+    required_anchors:
+    - datapower
+    - websphere
+    - application
+    - server
+    - network
+  RB_Q080:
+    doc_ids:
+    - IBM Redbooks WebSphere Application Server V8 Administration and Configuration
+      Guide PDF.pdf
+    - IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration
+      Guide.pdf
+    pages:
+    - - IBM Redbooks WebSphere Application Server V8 Administration and Configuration
+        Guide PDF.pdf
+      - 179
+    - - IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration
+        Guide.pdf
+      - 144
+    expected_version: V8.5
+    required_anchors:
+    - installation
+    - manager
+    - upgrade
+    - iimzosv1
+    - subset
+  RB_Q081:
+    doc_ids:
+    - IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration
+      Guide.pdf
+    pages:
+    - - IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration
+        Guide.pdf
+      - 85
+    expected_version: V8.5
+    required_anchors:
+    - v8.5
+    - http
+    - //pic.dhe.ibm.com/infocenter/wasinfo/v8r5/topic/
+  RB_Q082:
+    doc_ids:
+    - IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration
+      Guide.pdf
+    pages:
+    - - IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration
+        Guide.pdf
+      - 165
+    expected_version: V8.0
+    required_anchors:
+    - z/os
+    - name

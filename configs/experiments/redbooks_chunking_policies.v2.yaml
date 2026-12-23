@@ -1,0 +1,53 @@
+policy_version: v2.0
+prose_overlap_tokens: 36
+logical_element_overlap_tokens: 0
+max_breadcrumb_tokens: 48
+hard_max_bge_tokens: 512
+parent_window_min_tokens: 900
+parent_window_max_tokens: 1200
+
+documents:
+  "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf":
+    strategy: command_config_aware
+    min_target_tokens: 300
+    max_target_tokens: 380
+    product: DataPower
+    version: "XI50/XS40"
+    platform: appliance
+    profile: admin_deployment
+
+  "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf":
+    strategy: troubleshooting_parent_child
+    min_target_tokens: 280
+    max_target_tokens: 380
+    product: DB2_UDB_WAS
+    version: "DB2_UDB_V8_WAS_V5"
+    platform: distributed
+    profile: performance_tuning
+
+  "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf":
+    strategy: procedure_table_aware
+    min_target_tokens: 340
+    max_target_tokens: 420
+    product: WebSphere_Application_Server
+    version: "V8.0"
+    platform: distributed
+    profile: administration
+
+  "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf":
+    strategy: hierarchical_procedure_version_aware
+    min_target_tokens: 340
+    max_target_tokens: 420
+    product: WebSphere_Application_Server
+    version: "V8.5"
+    platform: distributed
+    profile: administration
+
+  "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf":
+    strategy: conceptual_hierarchy_aware
+    min_target_tokens: 360
+    max_target_tokens: 448
+    product: WebSphere_Application_Server
+    version: "V8.5/V8.5.5"
+    platform: distributed
+    profile: concepts_planning

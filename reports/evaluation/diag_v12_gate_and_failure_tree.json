@@ -1,0 +1,646 @@
+{
+  "experiment": "diag_v12_gate_and_failure_tree",
+  "cost_usd": 0.0,
+  "freellmapi_calls": 0,
+  "judge_calls": 0,
+  "held_out_accessed": false,
+  "experiment_1_v1_2_plus_gate_val60": {
+    "v1_2_gate_calls": {
+      "live": 60,
+      "cache": 0,
+      "errors": 0
+    },
+    "v1_2_gate_auroc": 0.7388,
+    "v1_2_gate_mean_p_ans": 0.5328,
+    "v1_2_gate_mean_p_unans": 0.2781,
+    "v1_2_mean_packed_tokens": 2244.4,
+    "wholedoc_val60_auroc_ref": 0.7875,
+    "wholedoc_val60_mean_packed_tokens_ref": 5034.0,
+    "v1_2_no_gate": {
+      "tp": 11,
+      "fp": 10,
+      "fn": 9,
+      "tn": 30,
+      "precision": 0.5238,
+      "recall": 0.55,
+      "f1": 0.5366,
+      "answerable_keep_rate": 0.75,
+      "mean_token_f1_ans_n40": 0.2451,
+      "newly_gated_unans": 0,
+      "newly_gated_ans": 0
+    },
+    "v1_2_pure_gate_0_35": {
+      "tp": 14,
+      "fp": 17,
+      "fn": 6,
+      "tn": 23,
+      "precision": 0.4516,
+      "recall": 0.7,
+      "f1": 0.549,
+      "answerable_keep_rate": 0.575,
+      "mean_token_f1_ans_n40": 0.2344,
+      "newly_gated_unans": 14,
+      "newly_gated_ans": 17
+    },
+    "v1_2_plus_gate_0_35": {
+      "tp": 14,
+      "fp": 18,
+      "fn": 6,
+      "tn": 22,
+      "precision": 0.4375,
+      "recall": 0.7,
+      "f1": 0.5385,
+      "answerable_keep_rate": 0.55,
+      "mean_token_f1_ans_n40": 0.2299,
+      "newly_gated_unans": 3,
+      "newly_gated_ans": 8
+    },
+    "wholedoc_plus_gate_0_35_ref": {
+      "tp": 16,
+      "fp": 9,
+      "fn": 4,
+      "tn": 31,
+      "f1": 0.7111,
+      "answerable_keep_rate": 0.775,
+      "mean_token_f1_ans_n40": 0.2775
+    }
+  },
+  "experiment_2_failure_tree_wholedoc_n120": {
+    "retrieval_miss_count": 13,
+    "retrieval_miss_causes": {
+      "not_in_rrf48_retrieval_miss": 10,
+      "in_rrf48_but_cut_at_top24": 3
+    },
+    "retrieval_misses": [
+      {
+        "split": "dev60",
+        "question_id": "DEV_Q067",
+        "gold_docs": [
+          "swg21615427.txt"
+        ],
+        "is_swg1": false,
+        "rrf48_rank": null,
+        "rrf24_rank": null,
+        "rerank_rank": null,
+        "cause": "not_in_rrf48_retrieval_miss",
+        "q_len_chars": 1729,
+        "q_preview": "BPM AppTarget startup hangs during startup    During startup of the apptarget, JVM hangs with the following messages  [9/8/14 14:11:01:709 CDT] 0000001f wle W c"
+      },
+      {
+        "split": "dev60",
+        "question_id": "DEV_Q149",
+        "gold_docs": [
+          "swg21974106.txt"
+        ],
+        "is_swg1": false,
+        "rrf48_rank": 29,
+        "rrf24_rank": null,
+        "rerank_rank": null,
+        "cause": "in_rrf48_but_cut_at_top24",
+        "q_len_chars": 159,
+        "q_preview": "Why SSH connections fail after upgrade to v7.5.2 and above?  Why SSH connections fail after upgrade to v7.5.2 and above? The same configuration works on v7.2. "
+      },
+      {
+        "split": "dev60",
+        "question_id": "TRAIN_Q017",
+        "gold_docs": [
+          "swg27019359.txt"
+        ],
+        "is_swg1": false,
+        "rrf48_rank": 34,
+        "rrf24_rank": null,
+        "rerank_rank": null,
+        "cause": "in_rrf48_but_cut_at_top24",
+        "q_len_chars": 249,
+        "q_preview": "Does Portal 6.1.x support Oracle 12c?    We are running Portal Server v6.1.0.6 and I need to know what the newest version of Oracle that is supported with the W"
+      },
+      {
+        "split": "dev60",
+        "question_id": "TRAIN_Q033",
+        "gold_docs": [
+          "swg21591076.txt"
+        ],
+        "is_swg1": false,
+        "rrf48_rank": null,
+        "rrf24_rank": null,
+        "rerank_rank": null,
+        "cause": "not_in_rrf48_retrieval_miss",
+        "q_len_chars": 94,
+        "q_preview": "Scheduled reports fail after changing password  Scheduled reports fail after changing password"
+      },
+      {
+        "split": "dev60",
+        "question_id": "TRAIN_Q121",
+        "gold_docs": [
+          "swg21514810.txt"
+        ],
+        "is_swg1": false,
+        "rrf48_rank": null,
+        "rrf24_rank": null,
+        "rerank_rank": null,
+        "cause": "not_in_rrf48_retrieval_miss",
+        "q_len_chars": 493,
+        "q_preview": "ncp_poller failed with Out-of-memory in ITNM 3.9 FP4+IF1. What went wrong?.    ncp_poller is failed with out-fo-memory even if we have ITNM 3.9 FP4+IF1 latest F"
+      },
+      {
+        "split": "dev60",
+        "question_id": "TRAIN_Q199",
+        "gold_docs": [
+          "swg21397335.txt"
+        ],
+        "is_swg1": false,
+        "rrf48_rank": 27,
+        "rrf24_rank": null,
+        "rerank_rank": null,
+        "cause": "in_rrf48_but_cut_at_top24",
+        "q_len_chars": 718,
+        "q_preview": "How to start PC DMgr as a Windows service?   hi all. I just installed BPM 8.5.0.1 Process Center on a Windows 2008 R2 cloud server. The default BPM85 typical in"
+      },
+      {
+        "split": "dev60",
+        "question_id": "TRAIN_Q352",
+        "gold_docs": [
+          "swg21425772.txt"
+        ],
+        "is_swg1": false,
+        "rrf48_rank": null,
+        "rrf24_rank": null,
+        "rerank_rank": null,
+        "cause": "not_in_rrf48_retrieval_miss",
+        "q_len_chars": 195,
+        "q_preview": "How to Create an Application with the the Websphere Adapter for Flat File using Hex05 delimeter?  How to Create an Application with the the Websphere Adapter fo"
+      },
+      {
+        "split": "dev60",
+        "question_id": "TRAIN_Q478",
+        "gold_docs": [
+          "swg21634612.txt"
+        ],
+        "is_swg1": false,
+        "rrf48_rank": null,
+        "rrf24_rank": null,
+        "rerank_rank": null,
+        "cause": "not_in_rrf48_retrieval_miss",
+        "q_len_chars": 329,
+        "q_preview": "How to define shared libraries for ODM ruleApps on WAS traditional?  What is the proper way to define a shared lib for RuleApps without giving up the isolated m"
+      },
+      {
+        "split": "val60",
+        "question_id": "DEV_Q000",
+        "gold_docs": [
+          "swg24042191.txt"
+        ],
+        "is_swg1": false,
+        "rrf48_rank": null,
+        "rrf24_rank": null,
+        "rerank_rank": null,
+        "cause": "not_in_rrf48_retrieval_miss",
+        "q_len_chars": 306,
+        "q_preview": "Web GUI 8.1 FP7 requires DASH 3.1.2.1 or later    You wanted to install Web GUI 8.1 FP7, but your DASH version does not meet the required version.  IM 1.8 displ"
+      },
+      {
+        "split": "val60",
+        "question_id": "TRAIN_Q082",
+        "gold_docs": [
+          "swg21902778.txt"
+        ],
+        "is_swg1": false,
+        "rrf48_rank": null,
+        "rrf24_rank": null,
+        "rerank_rank": null,
+        "cause": "not_in_rrf48_retrieval_miss",
+        "q_len_chars": 179,
+        "q_preview": "XGS 5.3.0.6: Is there a way to replicate an inspection object under the same policy repository?  Is there a way to replicate an inspection object under the same"
+      },
+      {
+        "split": "val60",
+        "question_id": "TRAIN_Q141",
+        "gold_docs": [
+          "swg21244384.txt"
+        ],
+        "is_swg1": false,
+        "rrf48_rank": null,
+        "rrf24_rank": null,
+        "rerank_rank": null,
+        "cause": "not_in_rrf48_retrieval_miss",
+        "q_len_chars": 208,
+        "q_preview": "How do I downgrade an IBM Gateway, DataPower, appliance to a lower major firmware release?  I would like to know the proper, and supported, method to downgrade "
+      },
+      {
+        "split": "val60",
+        "question_id": "TRAIN_Q368",
+        "gold_docs": [
+          "swg21318303.txt"
+        ],
+        "is_swg1": false,
+        "rrf48_rank": null,
+        "rrf24_rank": null,
+        "rerank_rank": null,
+        "cause": "not_in_rrf48_retrieval_miss",
+        "q_len_chars": 725,
+        "q_preview": "Does ITCAM for MQ monitoring agent (kmq) use SYSTEM.MQXR.COMMAND.QUEUE causing Unknown Object Name [2085] event?    Using the ITCAM MQ Monitoring agent, we have"
+      },
+      {
+        "split": "val60",
+        "question_id": "TRAIN_Q543",
+        "gold_docs": [
+          "swg21681093.txt"
+        ],
+        "is_swg1": false,
+        "rrf48_rank": null,
+        "rrf24_rank": null,
+        "rerank_rank": null,
+        "cause": "not_in_rrf48_retrieval_miss",
+        "q_len_chars": 927,
+        "q_preview": "RHEL7.2: CF servers crashed when db2cluster -cm -list -alert command issued  Environment: DB2 11.1 GA / RHEL7.2  Whenever I execute \"db2cluster -cm -list -alert"
+      }
+    ],
+    "packed_hit_section_breakdown": {
+      "has_target_sec": 43,
+      "other_sec_only": 24
+    },
+    "gate_fp_on_retrieved_ans": {
+      "count": 12,
+      "mean_gold_rank_FP": 1.83,
+      "mean_gold_rank_TN": 1.38,
+      "mean_packed_tokens_FP": 5017.3,
+      "mean_packed_tokens_TN": 5039.8,
+      "fp_gold_at_rank_1_to_3": 11,
+      "fp_gold_at_rank_4_plus": 1,
+      "tn_gold_at_rank_1_to_3": 52,
+      "tn_gold_at_rank_4_plus": 3,
+      "rows": [
+        {
+          "split": "dev60",
+          "question_id": "DEV_Q088",
+          "gold_rank_packed": 8,
+          "packed_docs_count": 8,
+          "packed_tokens": 5868,
+          "has_target_answer_sec": true,
+          "gate_p": 0.243,
+          "gold_docs": [
+            "swg21320206.txt"
+          ],
+          "q_preview": "CQWEB  can\\'t retrieve repository dropdown list options in RedHat Linux, how to deal with it ?  I setup a cq demo env in redhat linux with o"
+        },
+        {
+          "split": "dev60",
+          "question_id": "DEV_Q141",
+          "gold_rank_packed": 1,
+          "packed_docs_count": 8,
+          "packed_tokens": 4643,
+          "has_target_answer_sec": true,
+          "gate_p": 0.2815,
+          "gold_docs": [
+            "swg21701910.txt"
+          ],
+          "q_preview": "Why is OCR is putting multiple lines on one line?  I am running an APT application, and multiple detail lines are getting put on a single li"
+        },
+        {
+          "split": "dev60",
+          "question_id": "TRAIN_Q064",
+          "gold_rank_packed": 1,
+          "packed_docs_count": 6,
+          "packed_tokens": 4983,
+          "has_target_answer_sec": false,
+          "gate_p": 0.2351,
+          "gold_docs": [
+            "swg27045339.txt"
+          ],
+          "q_preview": "Support of RHEL 5.8 and Liberty 8.5.5.11 with JAVA 8.0  We are running RHEL 5.8 and 5.11 with Liberty 8.5.5.11 and want to run JAVA 8.0 . Is"
+        },
+        {
+          "split": "dev60",
+          "question_id": "TRAIN_Q328",
+          "gold_rank_packed": 1,
+          "packed_docs_count": 8,
+          "packed_tokens": 4478,
+          "has_target_answer_sec": true,
+          "gate_p": 0.1685,
+          "gold_docs": [
+            "swg21449103.txt"
+          ],
+          "q_preview": "Rules view statistics shows no statistics    We converted the single RulesMgrSvr in a cluster and added a second RulesMgrSvr member on anoth"
+        },
+        {
+          "split": "dev60",
+          "question_id": "TRAIN_Q473",
+          "gold_rank_packed": 1,
+          "packed_docs_count": 5,
+          "packed_tokens": 5757,
+          "has_target_answer_sec": true,
+          "gate_p": 0.1658,
+          "gold_docs": [
+            "swg21684365.txt"
+          ],
+          "q_preview": "Why Summarization and pruning are failing with SQL Error Code = -4220 on AIX_LPAR table?  Summarization and pruning are failing with SQL Err"
+        },
+        {
+          "split": "dev60",
+          "question_id": "TRAIN_Q562",
+          "gold_rank_packed": 1,
+          "packed_docs_count": 8,
+          "packed_tokens": 4463,
+          "has_target_answer_sec": false,
+          "gate_p": 0.3111,
+          "gold_docs": [
+            "swg27019359.txt"
+          ],
+          "q_preview": "Does Portal 6.1.x support Oracle 11g?    We are running Portal Server v6.1.0.6 and I need to know what the newest version of Oracle that is "
+        },
+        {
+          "split": "dev60",
+          "question_id": "TRAIN_Q576",
+          "gold_rank_packed": 1,
+          "packed_docs_count": 8,
+          "packed_tokens": 4255,
+          "has_target_answer_sec": false,
+          "gate_p": 0.1021,
+          "gold_docs": [
+            "swg27021012.txt"
+          ],
+          "q_preview": "JD Edwards Adapter supported in BPM 8.5.6?    Hi experts, I have a question about the support for the JD Edwards Adapter in BPM 8.5.6, becau"
+        },
+        {
+          "split": "val60",
+          "question_id": "DEV_Q007",
+          "gold_rank_packed": 1,
+          "packed_docs_count": 8,
+          "packed_tokens": 5763,
+          "has_target_answer_sec": false,
+          "gate_p": 0.1188,
+          "gold_docs": [
+            "swg21625776.txt"
+          ],
+          "q_preview": "Which Socket Gateway should I be using with Netcool Omnibus (NOI) ?  Which Socket Gateway should I be using with Netcool Omnibus (NOI) ?  Th"
+        },
+        {
+          "split": "val60",
+          "question_id": "DEV_Q306",
+          "gold_rank_packed": 1,
+          "packed_docs_count": 8,
+          "packed_tokens": 4134,
+          "has_target_answer_sec": true,
+          "gate_p": 0.2278,
+          "gold_docs": [
+            "swg21642839.txt"
+          ],
+          "q_preview": "Unable to view batches in DotEdit    Hi all,  Is there any limitation to view batches in Dot Edit client application, because I am unable to"
+        },
+        {
+          "split": "val60",
+          "question_id": "TRAIN_Q010",
+          "gold_rank_packed": 2,
+          "packed_docs_count": 7,
+          "packed_tokens": 4562,
+          "has_target_answer_sec": true,
+          "gate_p": 0.2032,
+          "gold_docs": [
+            "swg21515420.txt"
+          ],
+          "q_preview": "managesdk.sh -listEnabledProfileAll fails with error: Couldn't get file lock.    I am installing WebGUI FP13 and it is failing with the symp"
+        },
+        {
+          "split": "val60",
+          "question_id": "TRAIN_Q337",
+          "gold_rank_packed": 3,
+          "packed_docs_count": 6,
+          "packed_tokens": 5777,
+          "has_target_answer_sec": true,
+          "gate_p": 0.2756,
+          "gold_docs": [
+            "swg21192546.txt"
+          ],
+          "q_preview": "Why does the other instance of my multi-instance qmgr seem to hang after a failover?  Queue manager will not start after failover."
+        },
+        {
+          "split": "val60",
+          "question_id": "TRAIN_Q453",
+          "gold_rank_packed": 1,
+          "packed_docs_count": 8,
+          "packed_tokens": 5525,
+          "has_target_answer_sec": false,
+          "gate_p": 0.1938,
+          "gold_docs": [
+            "swg2C1000132.txt"
+          ],
+          "q_preview": "ICO's Roadmap of supporting next OpenStack versions    Hello,  ICO 2.5.0.2 is compatible with OpenStack kilo, is there a plan making it work"
+        }
+      ]
+    },
+    "gate_fn_on_unanswerables": {
+      "count": 16,
+      "rows": [
+        {
+          "split": "dev60",
+          "question_id": "DEV_Q076",
+          "packed_docs_count": 7,
+          "packed_tokens": 5218,
+          "gate_p": 0.405,
+          "top3_docs": [
+            "swg21689503.txt",
+            "swg21455093.txt",
+            "swg21681555.txt"
+          ],
+          "q_preview": "Why is Oracle agent (rz) reporting listeners and services as 'Inactive' even when those are active?  On Unix/Linux, the Extended Oracle agen"
+        },
+        {
+          "split": "dev60",
+          "question_id": "DEV_Q147",
+          "packed_docs_count": 7,
+          "packed_tokens": 5559,
+          "gate_p": 0.6555,
+          "top3_docs": [
+            "swg21672459.txt",
+            "swg21623007.txt",
+            "swg1IV89128.txt"
+          ],
+          "q_preview": "TEP to TEPS communication issues with different Java versions  Recent Java updates have caused connection problems when logging into the TEP"
+        },
+        {
+          "split": "dev60",
+          "question_id": "DEV_Q189",
+          "packed_docs_count": 8,
+          "packed_tokens": 4819,
+          "gate_p": 0.8494,
+          "top3_docs": [
+            "swg22007765.txt",
+            "swg21673316.txt",
+            "swg21884051.txt"
+          ],
+          "q_preview": "How to wrap table column text in list tab for a specific table?  I would like to wrap the text of table column into new a line. "
+        },
+        {
+          "split": "dev60",
+          "question_id": "TRAIN_Q022",
+          "packed_docs_count": 7,
+          "packed_tokens": 5829,
+          "gate_p": 0.533,
+          "top3_docs": [
+            "swg21319595.txt",
+            "swg1IY42925.txt",
+            "swg21452574.txt"
+          ],
+          "q_preview": "Why is an error seen while running run-svrssl-config?  Following error is seen while running run-svrssl-config ConfigEngine task:  action-ru"
+        },
+        {
+          "split": "dev60",
+          "question_id": "TRAIN_Q035",
+          "packed_docs_count": 7,
+          "packed_tokens": 4979,
+          "gate_p": 0.4711,
+          "top3_docs": [
+            "swg21977295.txt",
+            "swg1IT09552.txt",
+            "swg21502873.txt"
+          ],
+          "q_preview": "DataPower remote log targets, tracking efficieny  How can I track the efficiency of my log target (remote endpoint)? "
+        },
+        {
+          "split": "dev60",
+          "question_id": "TRAIN_Q078",
+          "packed_docs_count": 6,
+          "packed_tokens": 5498,
+          "gate_p": 0.4664,
+          "top3_docs": [
+            "swg21109779.txt",
+            "swg21379964.txt",
+            "swg21047521.txt"
+          ],
+          "q_preview": "Daylight Saving Time changes effect on CICS TS  How does the Daylight Saving Time (DST) time change affect CICS Transaction Server for z/OS "
+        },
+        {
+          "split": "dev60",
+          "question_id": "TRAIN_Q238",
+          "packed_docs_count": 5,
+          "packed_tokens": 5503,
+          "gate_p": 0.94,
+          "top3_docs": [
+            "swg22011695.txt",
+            "swg22012039.txt",
+            "swg22005382.txt"
+          ],
+          "q_preview": "Help with Security Bulletin: IIB is affected by Web UI security vulnerability (CVE-2017-1694)  I need to understand details regarding Securi"
+        },
+        {
+          "split": "dev60",
+          "question_id": "TRAIN_Q249",
+          "packed_docs_count": 4,
+          "packed_tokens": 5374,
+          "gate_p": 0.9561,
+          "top3_docs": [
+            "swg21958984.txt",
+            "swg21959903.txt",
+            "swg21961072.txt"
+          ],
+          "q_preview": "Help with Security Bulletin: Vulnerability in Diffie-Hellman ciphers affects IBM WebSphere MQ Telemetry (CVE-2015-4000)  I need to understan"
+        },
+        {
+          "split": "dev60",
+          "question_id": "TRAIN_Q282",
+          "packed_docs_count": 5,
+          "packed_tokens": 4664,
+          "gate_p": 0.9371,
+          "top3_docs": [
+            "swg22006580.txt",
+            "swg22006790.txt",
+            "swg27041821.txt"
+          ],
+          "q_preview": "Security Bulletin: Non-configured connections could cause denial of service in IBM WebSphere MQ Internet Pass-Thru (CVE-2017-1118)  I need t"
+        },
+        {
+          "split": "dev60",
+          "question_id": "TRAIN_Q290",
+          "packed_docs_count": 8,
+          "packed_tokens": 4817,
+          "gate_p": 0.4429,
+          "top3_docs": [
+            "swg21985888.txt",
+            "swg21989792.txt",
+            "swg22011329.txt"
+          ],
+          "q_preview": "Hey, how can I transfer my spss 24 licence from my old macbook to the new one?    I made the backup from my laptop to my new one, but SPSS d"
+        },
+        {
+          "split": "dev60",
+          "question_id": "TRAIN_Q315",
+          "packed_docs_count": 6,
+          "packed_tokens": 5607,
+          "gate_p": 0.368,
+          "top3_docs": [
+            "swg21421977.txt",
+            "swg1IC93894.txt",
+            "swg1PK89833.txt"
+          ],
+          "q_preview": "Can CMS certificates be created with a keysize greater than 1024?  We are trying to determine if a keysize can be greater than 1024. Any ins"
+        },
+        {
+          "split": "dev60",
+          "question_id": "TRAIN_Q405",
+          "packed_docs_count": 6,
+          "packed_tokens": 5200,
+          "gate_p": 0.6829,
+          "top3_docs": [
+            "swg21614256.txt",
+            "swg21225121.txt",
+            "swg27023212.txt"
+          ],
+          "q_preview": "How do I define JMS objects for MQ?  Where and how do I defined JMS objects used by an MQ JMS application? "
+        },
+        {
+          "split": "val60",
+          "question_id": "DEV_Q073",
+          "packed_docs_count": 5,
+          "packed_tokens": 5999,
+          "gate_p": 0.6309,
+          "top3_docs": [
+            "swg21237907.txt",
+            "swg1IT12103.txt",
+            "swg1IZ38484.txt"
+          ],
+          "q_preview": "What should I do if I observed \"ghost queue building up\" issue?  There are lots of ghost queues in the system, which have already took up mo"
+        },
+        {
+          "split": "val60",
+          "question_id": "DEV_Q125",
+          "packed_docs_count": 6,
+          "packed_tokens": 5261,
+          "gate_p": 0.8626,
+          "top3_docs": [
+            "swg1JR51714.txt",
+            "swg1JR47785.txt",
+            "swg1JR53173.txt"
+          ],
+          "q_preview": "Error when using profilePath parameter with BPMConfig to create a profile  When creating a profile using the BPMConfig command and the -prof"
+        },
+        {
+          "split": "val60",
+          "question_id": "TRAIN_Q192",
+          "packed_docs_count": 6,
+          "packed_tokens": 5251,
+          "gate_p": 0.8293,
+          "top3_docs": [
+            "swg21624179.txt",
+            "swg21576966.txt",
+            "swg21685755.txt"
+          ],
+          "q_preview": "What are the recommended configuration settings (best practices) for a TSAMP controlled DB2 HA / HADR cluster?  When using TSAMP to control "
+        },
+        {
+          "split": "val60",
+          "question_id": "TRAIN_Q292",
+          "packed_docs_count": 7,
+          "packed_tokens": 5306,
+          "gate_p": 0.8018,
+          "top3_docs": [
+            "swg21678244.txt",
+            "swg21679681.txt",
+            "swg21441414.txt"
+          ],
+          "q_preview": "Cannot access Decision Center or Rule Execution Server console (ODM)  After installing Decision Center and Decision Server, I try to access "
+        }
+      ]
+    }
+  },
+  "total_wall_s": 392.43
+}

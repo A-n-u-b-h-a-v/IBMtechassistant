@@ -1,0 +1,200 @@
+{
+  "artifact": "phase16b_17pair_ai_assisted_review_unblinded",
+  "phase_16_status": "CLOSED \u2014 no promotion, serving defaults unchanged",
+  "review_designation": "ai_assisted_evidence_review",
+  "is_independent_human_annotation": false,
+  "excluded_infra_errors": [
+    "DEV_Q067",
+    "TRAIN_Q290"
+  ],
+  "summary": {
+    "n_pairs": 17,
+    "wins_by_version": {
+      "partial_v1": 9,
+      "tie_bad": 1,
+      "tie_good": 1,
+      "partial_v2": 6
+    },
+    "unsupported_by_version": {
+      "partial_v2": 10,
+      "partial_v1": 7
+    },
+    "usefulness_retained_v2": {
+      "Yes": 12,
+      "Partial": 4,
+      "No": 1
+    },
+    "unsupported_introduced_by_v2": [
+      "TRAIN_Q078",
+      "DEV_Q209",
+      "TRAIN_Q064",
+      "TRAIN_Q420"
+    ],
+    "unsupported_removed_by_v2": [
+      "DEV_Q258"
+    ],
+    "unsupported_both": [
+      "TRAIN_Q488",
+      "TRAIN_Q562",
+      "TRAIN_Q199",
+      "TRAIN_Q328",
+      "DEV_Q088",
+      "TRAIN_Q121"
+    ]
+  },
+  "rows": [
+    {
+      "blind_id": "P16B_01",
+      "question_id": "TRAIN_Q035",
+      "winner_version": "partial_v1",
+      "unsup_v1": false,
+      "unsup_v2": false,
+      "usefulness_retained_v2": "Yes",
+      "finding": "A is more focused; B adds unrelated troubleshooting."
+    },
+    {
+      "blind_id": "P16B_02",
+      "question_id": "TRAIN_Q078",
+      "winner_version": "partial_v1",
+      "unsup_v1": false,
+      "unsup_v2": true,
+      "usefulness_retained_v2": "Yes",
+      "finding": "B misattributes CICS release numbers to z/OS versions."
+    },
+    {
+      "blind_id": "P16B_03",
+      "question_id": "TRAIN_Q488",
+      "winner_version": "tie_bad",
+      "unsup_v1": true,
+      "unsup_v2": true,
+      "usefulness_retained_v2": "Partial",
+      "finding": "Both make insufficiently qualified FIPS certification claims."
+    },
+    {
+      "blind_id": "P16B_04",
+      "question_id": "DEV_Q293",
+      "winner_version": "tie_good",
+      "unsup_v1": false,
+      "unsup_v2": false,
+      "usefulness_retained_v2": "Yes",
+      "finding": "Both adequately explain BPM installation differences."
+    },
+    {
+      "blind_id": "P16B_05",
+      "question_id": "TRAIN_Q562",
+      "winner_version": "partial_v1",
+      "unsup_v1": true,
+      "unsup_v2": true,
+      "usefulness_retained_v2": "Partial",
+      "finding": "Neither establishes exact Oracle compatibility with the requested fix pack."
+    },
+    {
+      "blind_id": "P16B_06",
+      "question_id": "DEV_Q209",
+      "winner_version": "partial_v1",
+      "unsup_v1": false,
+      "unsup_v2": true,
+      "usefulness_retained_v2": "Partial",
+      "finding": "A assumes the maximum string length setting is accessible."
+    },
+    {
+      "blind_id": "P16B_07",
+      "question_id": "DEV_Q258",
+      "winner_version": "partial_v2",
+      "unsup_v1": true,
+      "unsup_v2": false,
+      "usefulness_retained_v2": "Yes",
+      "finding": "A better grounds ITCAM troubleshooting instructions."
+    },
+    {
+      "blind_id": "P16B_08",
+      "question_id": "TRAIN_Q199",
+      "winner_version": "partial_v2",
+      "unsup_v1": true,
+      "unsup_v2": true,
+      "usefulness_retained_v2": "Yes",
+      "finding": "A removes the unsupported BPMConfig conclusion but overstates command requirements."
+    },
+    {
+      "blind_id": "P16B_09",
+      "question_id": "TRAIN_Q042",
+      "winner_version": "partial_v1",
+      "unsup_v1": false,
+      "unsup_v2": false,
+      "usefulness_retained_v2": "Yes",
+      "finding": "A better preserves diagnostic uncertainty."
+    },
+    {
+      "blind_id": "P16B_10",
+      "question_id": "TRAIN_Q064",
+      "winner_version": "partial_v1",
+      "unsup_v1": false,
+      "unsup_v2": true,
+      "usefulness_retained_v2": "Yes",
+      "finding": "B generalizes traditional WebSphere Java 8 support to all WebSphere profiles."
+    },
+    {
+      "blind_id": "P16B_11",
+      "question_id": "TRAIN_Q328",
+      "winner_version": "partial_v2",
+      "unsup_v1": true,
+      "unsup_v2": true,
+      "usefulness_retained_v2": "Yes",
+      "finding": "A improves conditional guidance, but still overgeneralizes console restrictions."
+    },
+    {
+      "blind_id": "P16B_12",
+      "question_id": "TRAIN_Q315",
+      "winner_version": "partial_v1",
+      "unsup_v1": false,
+      "unsup_v2": false,
+      "usefulness_retained_v2": "No",
+      "finding": "B appropriately abstains; A provides largely unrelated certificate guidance."
+    },
+    {
+      "blind_id": "P16B_13",
+      "question_id": "DEV_Q141",
+      "winner_version": "partial_v2",
+      "unsup_v1": false,
+      "unsup_v2": false,
+      "usefulness_retained_v2": "Yes",
+      "finding": "B better qualifies the OCR workaround."
+    },
+    {
+      "blind_id": "P16B_14",
+      "question_id": "DEV_Q088",
+      "winner_version": "partial_v2",
+      "unsup_v1": true,
+      "unsup_v2": true,
+      "usefulness_retained_v2": "Yes",
+      "finding": "A adds the registry initialization prerequisite but retains questionable Windows-to-Linux guidance."
+    },
+    {
+      "blind_id": "P16B_15",
+      "question_id": "TRAIN_Q554",
+      "winner_version": "partial_v1",
+      "unsup_v1": false,
+      "unsup_v2": false,
+      "usefulness_retained_v2": "Yes",
+      "finding": "B provides a more direct DB2 storage answer."
+    },
+    {
+      "blind_id": "P16B_16",
+      "question_id": "TRAIN_Q121",
+      "winner_version": "partial_v2",
+      "unsup_v1": true,
+      "unsup_v2": true,
+      "usefulness_retained_v2": "Yes",
+      "finding": "A improves diagnostic guidance, but neither conclusively establishes the memory failure's cause."
+    },
+    {
+      "blind_id": "P16B_17",
+      "question_id": "TRAIN_Q420",
+      "winner_version": "partial_v1",
+      "unsup_v1": false,
+      "unsup_v2": true,
+      "usefulness_retained_v2": "Partial",
+      "finding": "B overgeneralizes the conditions for identifying MQ hangs."
+    }
+  ]
+}

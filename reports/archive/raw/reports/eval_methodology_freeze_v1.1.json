@@ -1,0 +1,83 @@
+{
+  "freeze_version": "v1.1",
+  "frozen_at": "2026-12-07T12:49:54Z",
+  "eval_version": "v1.1",
+  "dataset_version": "v1.1",
+  "frozen": true,
+  "held_out_policy": {
+    "locked_until_task": "TASK-FINAL-01",
+    "allow_held_out_access": false
+  },
+  "primary_retrieval_metrics": [
+    "hit_rate@k",
+    "recall@k",
+    "mrr@k",
+    "ndcg@k"
+  ],
+  "retrieval_ks": [
+    1,
+    3,
+    5,
+    8
+  ],
+  "deterministic_generation_metrics": [
+    "token_f1",
+    "exact_match",
+    "citation_precision",
+    "citation_evidence_coverage",
+    "abstention_precision",
+    "abstention_recall",
+    "abstention_f1",
+    "product_version_accuracy",
+    "completion_rate"
+  ],
+  "complementary_ragas": {
+    "enabled": true,
+    "version": "0.4.4",
+    "metrics": [
+      "faithfulness",
+      "answer_relevancy",
+      "context_precision",
+      "context_recall"
+    ]
+  },
+  "judge_pin": {
+    "generator_model_id": "sensenova-6.8-flash-lite",
+    "judge_model_id": "gemma-4-31b",
+    "calibration_status": "provisional_pending_independent_human_review",
+    "calibrated_cases": 48,
+    "total_cases": 50,
+    "range_agreement_rate": 0.7917,
+    "correctness_cohens_kappa": 0.9129,
+    "faithfulness_cohens_kappa": 0.7865,
+    "structured_output_valid_rate": 0.96
+  },
+  "redbooks_benchmark": {
+    "suite_id": "redbooks_eval_v1",
+    "total_questions": 100,
+    "benchmark_review_status": "provisional_pending_independent_human_review",
+    "human_reviewed_count": 0,
+    "pending_human_review_count": 100,
+    "pdf_anchors_verified": true,
+    "docling_v1_blank_benchmark_pages_count": 0
+  },
+  "geval_feasibility": {
+    "deepeval_installed": false,
+    "native_geval_cot_evaluated": true,
+    "recommended_architecture": "Keep deterministic retrieval metrics (HitRate@K, Recall@K, MRR@K, nDCG@K) as primary retrieval measurements, preserve pinned Ragas 0.4.4 + PinnedLLMJudge as the core evaluation stack without installing deepeval, and retain lightweight native 3-criterion G-Eval CoT rubric solely as an optional diagnostic lens on product-version and procedural-completeness subsets."
+  },
+  "cost_usd": 0.0,
+  "artifact_sha256s": {
+    "configs/eval.v1.yaml": "069cacd1c7653e7f7c2fcbcb1dcbb97f622b179b8d9b8755ea13dd874a798ca4",
+    "configs/llm_pin.yaml": "ae479cb9667a1bea015b3a7830b24839bdbd15afeec931f9d4096bd3f99ca240",
+    "configs/judge_pin.yaml": "71a2e5caa1cc0d8475cbe71664f7a666376cc594eb01af6d5479979a03fe0d45",
+    "configs/v0_naive.yaml": "d0d23aaf976b18c20c4ba10ae97f1b4349de42765adf32634e5a5e462e9bd9f7",
+    "configs/v1_baseline.yaml": "3bf158f825416c2c609dbd319ed810f97dbf64d8c137d88f9d976c11e15d759f",
+    "configs/benchmarks/judge_calibration_dev_50.v1.json": "17e7d2a6d9b3cd63fb81ee057738cdbf59801cc5ad09ebf645490e74989a0d1f",
+    "configs/benchmarks/redbooks_eval.v1.json": "0b35fd34eff9f85c01ba2ede684e0608181a35d0604e4fc6dad51b856be3026c",
+    "reports/judge_calibration_gemma4_50_v1.json": "0f4854b8986b07509fc7ba13133f2c9affc900cbd69c730db6d19d8619a4f4e8",
+    "reports/redbooks_benchmark_audit_v1.json": "5808818f25424ccca20c1587a387a8d20244c1f63a49fedafa0ff2b4291cb4cb",
+    "reports/geval_feasibility_v1.json": "5fc3a15f0e27abdcacba6a1bfdf0b6715f88985dd1f31627695a908eb82ce239"
+  },
+  "freeze_manifest_sha256": "792faccf498cb84eb279efdb6258161ee85b1e28decfafb3f287ed01a7f41ef8"
+}

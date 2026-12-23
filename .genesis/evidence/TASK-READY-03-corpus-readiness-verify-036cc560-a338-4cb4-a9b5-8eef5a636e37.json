@@ -1,0 +1,30 @@
+{
+  "task": "TASK-READY-03",
+  "gate": "corpus-readiness-verify",
+  "kind": "command",
+  "attempt": "036cc560-a338-4cb4-a9b5-8eef5a636e37",
+  "command": "uv run python -m techassist.indexing.verify_corpus_readiness --report reports/full_corpus_index_readiness.json",
+  "started_at": "2026-12-07T05:28:45.451Z",
+  "observed_at": "2026-12-07T05:30:48.573Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "{\n  \"passed\": true,\n  \"error_count\": 0,\n  \"errors\": []\n}\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": null,
+    "dirty": null
+  },
+  "source_hash": "fa02a7e970cc4938068cc4b700a0415cdce65b6b2a70f091207a4dd3134c1c39",
+  "before_hash": "fa02a7e970cc4938068cc4b700a0415cdce65b6b2a70f091207a4dd3134c1c39",
+  "config_hash": "22d601aae5a4037735c1baf84709634d4347f02d4790a3a21f94a387729f791d",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "de9f1a6ee07662fcaa10f3046f430d498a1eea37b66d07221d41ddc07399d4cf"
+}

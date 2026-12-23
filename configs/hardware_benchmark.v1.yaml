@@ -1,0 +1,66 @@
+benchmark_version: v1
+host_ram_limit_mib: 7270
+safe_worker_rss_ceiling_mib: 2500
+
+cache_dirs:
+  hf_home: .cache/huggingface
+  fastembed_cache: .cache/fastembed
+  torch_home: .cache/torch
+  xdg_cache_home: .cache/xdg
+
+components:
+  pymupdf:
+    pdfs:
+      - "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf"
+      - "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf"
+    pages_per_pdf: 25
+    timeout_s: 120
+
+  docling_no_ocr:
+    pdf: "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf"
+    page_range: [1, 10]
+    do_ocr: false
+    do_table_structure: true
+    timeout_s: 300
+
+  docling_ocr:
+    pdf: "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf"
+    page_range: [1, 2]
+    do_ocr: true
+    do_table_structure: true
+    timeout_s: 240
+
+  fastembed_bge_small:
+    model_name: "BAAI/bge-small-en-v1.5"
+    num_chunks: 200
+    batch_size: 32
+    timeout_s: 300
+
+  fastembed_bge_base:
+    model_name: "BAAI/bge-base-en-v1.5"
+    num_chunks: 200
+    batch_size: 16
+    timeout_s: 300
+
+  qdrant_hybrid:
+    qdrant_url: "http://localhost:6333"
+    num_points: 1000
+    upsert_batch_size: 100
+    num_queries: 50
+    dims: [384, 768]
+    timeout_s: 180
+
+  langfuse_sdk:
+    self_hosted_min_ram_mib: 4096
+    timeout_s: 60
+
+ingestion_strategy:
+  pdf_page_batch_size: 10
+  corpus_doc_batch_size: 250
+  embedding_batch_size: 16
+  qdrant_upsert_batch_size: 100
+  artifact_root: ".cache/artifacts"
+  checkpoint_ledger_path: ".cache/artifacts/ingestion_checkpoint.sqlite3"
+  checkpoint_key_fields: ["doc_id", "file_sha256", "stage"]
+  resumable: true
+  persistent_intermediate_artifacts: true

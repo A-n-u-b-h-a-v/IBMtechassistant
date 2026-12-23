@@ -1,0 +1,204 @@
+{
+  "report_version": "v1",
+  "generated_at": "2026-12-05T23:55:10Z",
+  "model_name": "BAAI/bge-small-en-v1.5",
+  "sample_chunks_count": 128,
+  "prior_64chunk_thread_probe": {
+    "threads_default": 3.76,
+    "threads_6": 4.04,
+    "threads_4": 4.41
+  },
+  "benchmarks": [
+    {
+      "stage": "baseline_default",
+      "threads": null,
+      "batch_size": 32,
+      "sort_by_length": false,
+      "sample_chunks": 128,
+      "wall_time_s": 27.532,
+      "chunks_per_sec": 4.649
+    },
+    {
+      "stage": "thread_sweep",
+      "threads": 2,
+      "batch_size": 32,
+      "sort_by_length": false,
+      "sample_chunks": 128,
+      "wall_time_s": 30.844,
+      "chunks_per_sec": 4.15
+    },
+    {
+      "stage": "thread_sweep",
+      "threads": 4,
+      "batch_size": 32,
+      "sort_by_length": false,
+      "sample_chunks": 128,
+      "wall_time_s": 24.628,
+      "chunks_per_sec": 5.197
+    },
+    {
+      "stage": "thread_sweep",
+      "threads": 6,
+      "batch_size": 32,
+      "sort_by_length": false,
+      "sample_chunks": 128,
+      "wall_time_s": 23.766,
+      "chunks_per_sec": 5.386
+    },
+    {
+      "stage": "thread_sweep",
+      "threads": 8,
+      "batch_size": 32,
+      "sort_by_length": false,
+      "sample_chunks": 128,
+      "wall_time_s": 24.767,
+      "chunks_per_sec": 5.168
+    },
+    {
+      "stage": "thread_sweep",
+      "threads": 12,
+      "batch_size": 32,
+      "sort_by_length": false,
+      "sample_chunks": 128,
+      "wall_time_s": 24.935,
+      "chunks_per_sec": 5.133
+    },
+    {
+      "stage": "batch_size_sweep",
+      "threads": 6,
+      "batch_size": 16,
+      "sort_by_length": false,
+      "sample_chunks": 128,
+      "wall_time_s": 21.878,
+      "chunks_per_sec": 5.851
+    },
+    {
+      "stage": "batch_size_sweep",
+      "threads": 6,
+      "batch_size": 64,
+      "sort_by_length": false,
+      "sample_chunks": 128,
+      "wall_time_s": 23.905,
+      "chunks_per_sec": 5.354
+    },
+    {
+      "stage": "batch_size_sweep",
+      "threads": 6,
+      "batch_size": 128,
+      "sort_by_length": false,
+      "sample_chunks": 128,
+      "wall_time_s": 23.496,
+      "chunks_per_sec": 5.448
+    },
+    {
+      "stage": "batch_size_sweep",
+      "threads": 4,
+      "batch_size": 64,
+      "sort_by_length": false,
+      "sample_chunks": 128,
+      "wall_time_s": 24.158,
+      "chunks_per_sec": 5.298
+    },
+    {
+      "stage": "batch_size_sweep",
+      "threads": 4,
+      "batch_size": 128,
+      "sort_by_length": false,
+      "sample_chunks": 128,
+      "wall_time_s": 23.779,
+      "chunks_per_sec": 5.383
+    },
+    {
+      "stage": "length_sorted_batch",
+      "threads": 6,
+      "batch_size": 16,
+      "sort_by_length": true,
+      "sample_chunks": 128,
+      "wall_time_s": 14.484,
+      "chunks_per_sec": 8.837
+    }
+  ],
+  "selected_threads": 6,
+  "selected_batch_size": 16,
+  "selected_sort_by_length": true,
+  "selected_chunks_per_sec": 8.837,
+  "speedup_vs_default_ratio": 1.901,
+  "equivalence_min_cosine_sim": 1.0,
+  "equivalence_max_abs_diff": 0.0,
+  "equivalence_passed": true,
+  "qdrant_upsert_benchmark": [
+    {
+      "upsert_batch_size": 64,
+      "num_points": 256,
+      "wall_time_s": 0.1692,
+      "points_per_sec": 1512.9
+    },
+    {
+      "upsert_batch_size": 128,
+      "num_points": 256,
+      "wall_time_s": 0.165,
+      "points_per_sec": 1551.39
+    },
+    {
+      "upsert_batch_size": 256,
+      "num_points": 256,
+      "wall_time_s": 0.1385,
+      "points_per_sec": 1848.67
+    }
+  ],
+  "v0_v1_overlap": [
+    {
+      "corpus_id": "ibm_watsonx_docs_qa_corpus",
+      "v0_total_chunks": 2955,
+      "v0_unique_hashes": 2945,
+      "v1_total_chunks": 6877,
+      "v1_unique_hashes": 6337,
+      "shared_v0_v1_hashes": 0,
+      "v1_reuse_from_v0_pct": 0.0,
+      "already_cached_v0": 2945,
+      "already_cached_v1": 0,
+      "uncached_v0_needed": 0,
+      "uncached_v1_needed_after_v0": 6337,
+      "hash_scan_wall_time_s": 31.09
+    },
+    {
+      "corpus_id": "nvidia_techqa_rag_eval_corpus",
+      "v0_total_chunks": 126279,
+      "v0_unique_hashes": 122531,
+      "v1_total_chunks": 141525,
+      "v1_unique_hashes": 136113,
+      "shared_v0_v1_hashes": 38360,
+      "v1_reuse_from_v0_pct": 28.18,
+      "already_cached_v0": 494,
+      "already_cached_v1": 514,
+      "uncached_v0_needed": 122037,
+      "uncached_v1_needed_after_v0": 97390,
+      "hash_scan_wall_time_s": 631.46
+    },
+    {
+      "corpus_id": "ibm_redbooks_pdfs",
+      "v0_total_chunks": 5190,
+      "v0_unique_hashes": 5186,
+      "v1_total_chunks": null,
+      "v1_unique_hashes": null,
+      "shared_v0_v1_hashes": null,
+      "v1_reuse_from_v0_pct": null,
+      "already_cached_v0": 23,
+      "already_cached_v1": 0,
+      "uncached_v0_needed": 5163,
+      "uncached_v1_needed_after_v0": null,
+      "hash_scan_wall_time_s": 15.9
+    }
+  ],
+  "revised_projections_min": {
+    "watsonx_v1_embed_min": 12.0,
+    "techqa_v0_embed_min": 230.2,
+    "techqa_v1_embed_min": 183.7,
+    "redbooks_v0_embed_min": 9.7,
+    "redbooks_v1_docling_ingest_min": 240.0,
+    "redbooks_v1_embed_est_min": 12.3,
+    "total_remaining_est_min": 687.9,
+    "total_remaining_est_hours": 11.46
+  },
+  "peak_rss_mib": 2570.97
+}

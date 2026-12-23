@@ -1,0 +1,30 @@
+{
+  "task": "TASK-EVAL-01",
+  "gate": "eval-freeze-check",
+  "kind": "command",
+  "attempt": "2ec4870a-2af7-4195-950b-0973060a0d35",
+  "command": "uv run python -m techassist.evaluation.verify_eval_config configs/eval.v1.yaml",
+  "started_at": "2026-12-05T19:49:54.131Z",
+  "observed_at": "2026-12-05T19:51:59.883Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "{\n  \"status\": \"verified\",\n  \"eval_version\": \"v1\",\n  \"dataset_version\": \"v1.1\",\n  \"generator_model_id\": \"command-a-2\",\n  \"judge_model_id\": \"sensenova-6.8-flash-lite\",\n  \"ragas_version\": \"0.4.4\",\n  \"conditions\": [\n    \"closed_book\",\n    \"oracle_context\",\n    \"v0_naive\",\n    \"v1_baseline\"\n  ],\n  \"baseline_configs_verified\": [\n    \"v0_naive\",\n    \"v1_baseline\"\n  ],\n  \"suites\": {\n    \"techqa_rag_eval_v1.1\": {\n      \"counts\": {\n        \"dev\": 455,\n        \"validation\": 228,\n        \"held_out\": 227,\n        \"total\": 910\n      },\n      \"split_sha256\": \"089073abdf4012fe7c91469b95ddd661867d1be133980c872d2137635e14f4f1\"\n    },\n    \"watsonx_docs_qa_v1.1\": {\n      \"counts\": {\n        \"dev\": 27,\n        \"validation\": 18,\n        \"held_out\": 30,\n        \"total\": 75\n      },\n      \"split_sha256\": \"872f3707b9cf76179fa4ea15ae0acb014d9d663d6d6e42b459a0f34c1e0dcbd8\"\n    },\n    \"redbooks_eval_v1\": {\n      \"total_questions\": 100,\n      \"splits\": {\n        \"held_out\": 30,\n        \"dev\": 40,\n        \"validation\": 30\n      },\n      \"categories\": {\n        \"factual_retrieval\": 20,\n        \"table_lookup\": 16,\n        \"multi_step_procedure\": 16,\n        \"cross_section_reasoning\": 16,\n        \"product_version\": 16,\n        \"unanswerable\": 16\n      },\n      \"suite_sha256\": \"60f425cf7584d0d8c39644d90daca8332d649f383180240ad9e358708d609785\"\n    }\n  }\n}\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": null,
+    "dirty": null
+  },
+  "source_hash": "801a8825f932ccbc44dbd970fa48674990b125f1120f7b586cfdba2181e137df",
+  "before_hash": "801a8825f932ccbc44dbd970fa48674990b125f1120f7b586cfdba2181e137df",
+  "config_hash": "5587725c05365a9c17deed227f409fdc9e9abe6d41a5cd6d40710e7098b41552",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "ca2d3cbf5fa31e66f2d7ae1455a916da64690d9ff41643a582ae51af12412a7f"
+}

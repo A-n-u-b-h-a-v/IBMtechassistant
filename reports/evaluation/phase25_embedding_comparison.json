@@ -1,0 +1,755 @@
+{
+  "experiment": "phase25_embedding_comparison",
+  "cache_only": false,
+  "voyage_api_ops": {
+    "api_calls": 2,
+    "tokens_reported": 977,
+    "fetched_unique": 60
+  },
+  "techqa_parity_vs_phase21": true,
+  "corpora": {
+    "techqa": {
+      "suite_id": "techqa_rag_eval_v1.1",
+      "n_answerable": 306,
+      "eval_level": "document",
+      "provisional": false,
+      "arms": {
+        "nano_doc__nano_q": {
+          "summary": {
+            "n_answerable": 306,
+            "dense_r8": 0.7092,
+            "dense_r8_hits": 217,
+            "dense_r24": 0.8105,
+            "dense_r24_hits": 248,
+            "rrf_r24": 0.8301,
+            "rrf_r24_hits": 254,
+            "hit@1": 0.5196,
+            "hit@1_hits": 159,
+            "hit@8": 0.7418,
+            "hit@8_hits": 227,
+            "mrr@8": 0.5974
+          }
+        },
+        "nano_doc__large_q": {
+          "summary": {
+            "n_answerable": 306,
+            "dense_r8": 0.7549,
+            "dense_r8_hits": 231,
+            "dense_r24": 0.8464,
+            "dense_r24_hits": 259,
+            "rrf_r24": 0.8595,
+            "rrf_r24_hits": 263,
+            "hit@1": 0.5261,
+            "hit@1_hits": 161,
+            "hit@8": 0.7516,
+            "hit@8_hits": 230,
+            "mrr@8": 0.601
+          }
+        },
+        "large_doc__nano_q": {
+          "summary": {
+            "n_answerable": 306,
+            "dense_r8": 0.7222,
+            "dense_r8_hits": 221,
+            "dense_r24": 0.8268,
+            "dense_r24_hits": 253,
+            "rrf_r24": 0.8301,
+            "rrf_r24_hits": 254,
+            "hit@1": 0.5229,
+            "hit@1_hits": 160,
+            "hit@8": 0.7484,
+            "hit@8_hits": 229,
+            "mrr@8": 0.5955
+          }
+        },
+        "large_doc__large_q": {
+          "summary": {
+            "n_answerable": 306,
+            "dense_r8": 0.7745,
+            "dense_r8_hits": 237,
+            "dense_r24": 0.8725,
+            "dense_r24_hits": 267,
+            "rrf_r24": 0.8693,
+            "rrf_r24_hits": 266,
+            "hit@1": 0.549,
+            "hit@1_hits": 168,
+            "hit@8": 0.781,
+            "hit@8_hits": 239,
+            "mrr@8": 0.6254
+          }
+        }
+      },
+      "paired_vs_nano_nano": {
+        "nano_doc__large_q": {
+          "dense_r24": {
+            "gained": 15,
+            "lost": 4,
+            "net": 11,
+            "gained_ids": [
+              "DEV_Q013",
+              "DEV_Q132",
+              "DEV_Q253",
+              "DEV_Q258",
+              "TRAIN_Q048",
+              "TRAIN_Q083",
+              "TRAIN_Q085",
+              "TRAIN_Q209",
+              "TRAIN_Q283",
+              "TRAIN_Q291",
+              "TRAIN_Q333",
+              "TRAIN_Q366",
+              "TRAIN_Q411",
+              "TRAIN_Q465",
+              "TRAIN_Q469"
+            ],
+            "lost_ids": [
+              "TRAIN_Q042",
+              "TRAIN_Q125",
+              "TRAIN_Q260",
+              "TRAIN_Q402"
+            ]
+          },
+          "rrf_r24": {
+            "gained": 11,
+            "lost": 2,
+            "net": 9,
+            "gained_ids": [
+              "DEV_Q013",
+              "DEV_Q149",
+              "TRAIN_Q017",
+              "TRAIN_Q083",
+              "TRAIN_Q085",
+              "TRAIN_Q209",
+              "TRAIN_Q291",
+              "TRAIN_Q366",
+              "TRAIN_Q450",
+              "TRAIN_Q465",
+              "TRAIN_Q469"
+            ],
+            "lost_ids": [
+              "DEV_Q210",
+              "TRAIN_Q402"
+            ]
+          },
+          "hit@8": {
+            "gained": 9,
+            "lost": 6,
+            "net": 3,
+            "gained_ids": [
+              "TRAIN_Q015",
+              "TRAIN_Q048",
+              "TRAIN_Q083",
+              "TRAIN_Q154",
+              "TRAIN_Q209",
+              "TRAIN_Q319",
+              "TRAIN_Q372",
+              "TRAIN_Q373",
+              "TRAIN_Q433"
+            ],
+            "lost_ids": [
+              "DEV_Q210",
+              "TRAIN_Q042",
+              "TRAIN_Q097",
+              "TRAIN_Q260",
+              "TRAIN_Q339",
+              "TRAIN_Q402"
+            ]
+          }
+        },
+        "large_doc__nano_q": {
+          "dense_r24": {
+            "gained": 10,
+            "lost": 5,
+            "net": 5,
+            "gained_ids": [
+              "DEV_Q066",
+              "DEV_Q253",
+              "TRAIN_Q049",
+              "TRAIN_Q083",
+              "TRAIN_Q112",
+              "TRAIN_Q291",
+              "TRAIN_Q411",
+              "TRAIN_Q465",
+              "TRAIN_Q469",
+              "TRAIN_Q555"
+            ],
+            "lost_ids": [
+              "DEV_Q210",
+              "TRAIN_Q097",
+              "TRAIN_Q125",
+              "TRAIN_Q241",
+              "TRAIN_Q341"
+            ]
+          },
+          "rrf_r24": {
+            "gained": 5,
+            "lost": 5,
+            "net": 0,
+            "gained_ids": [
+              "DEV_Q066",
+              "TRAIN_Q083",
+              "TRAIN_Q199",
+              "TRAIN_Q450",
+              "TRAIN_Q469"
+            ],
+            "lost_ids": [
+              "DEV_Q068",
+              "DEV_Q210",
+              "TRAIN_Q097",
+              "TRAIN_Q372",
+              "TRAIN_Q526"
+            ]
+          },
+          "hit@8": {
+            "gained": 5,
+            "lost": 3,
+            "net": 2,
+            "gained_ids": [
+              "TRAIN_Q015",
+              "TRAIN_Q083",
+              "TRAIN_Q125",
+              "TRAIN_Q154",
+              "TRAIN_Q555"
+            ],
+            "lost_ids": [
+              "DEV_Q210",
+              "TRAIN_Q097",
+              "TRAIN_Q234"
+            ]
+          }
+        },
+        "large_doc__large_q": {
+          "dense_r24": {
+            "gained": 21,
+            "lost": 2,
+            "net": 19,
+            "gained_ids": [
+              "DEV_Q013",
+              "DEV_Q027",
+              "DEV_Q066",
+              "DEV_Q132",
+              "DEV_Q253",
+              "DEV_Q258",
+              "TRAIN_Q048",
+              "TRAIN_Q049",
+              "TRAIN_Q083",
+              "TRAIN_Q085",
+              "TRAIN_Q112",
+              "TRAIN_Q209",
+              "TRAIN_Q221",
+              "TRAIN_Q291",
+              "TRAIN_Q305",
+              "TRAIN_Q333",
+              "TRAIN_Q366",
+              "TRAIN_Q411",
+              "TRAIN_Q465",
+              "TRAIN_Q469",
+              "TRAIN_Q555"
+            ],
+            "lost_ids": [
+              "DEV_Q210",
+              "TRAIN_Q125"
+            ]
+          },
+          "rrf_r24": {
+            "gained": 16,
+            "lost": 4,
+            "net": 12,
+            "gained_ids": [
+              "DEV_Q013",
+              "DEV_Q027",
+              "DEV_Q066",
+              "DEV_Q149",
+              "TRAIN_Q017",
+              "TRAIN_Q083",
+              "TRAIN_Q085",
+              "TRAIN_Q199",
+              "TRAIN_Q209",
+              "TRAIN_Q221",
+              "TRAIN_Q291",
+              "TRAIN_Q366",
+              "TRAIN_Q411",
+              "TRAIN_Q450",
+              "TRAIN_Q465",
+              "TRAIN_Q469"
+            ],
+            "lost_ids": [
+              "DEV_Q068",
+              "DEV_Q210",
+              "TRAIN_Q097",
+              "TRAIN_Q306"
+            ]
+          },
+          "hit@8": {
+            "gained": 16,
+            "lost": 4,
+            "net": 12,
+            "gained_ids": [
+              "DEV_Q141",
+              "DEV_Q253",
+              "TRAIN_Q015",
+              "TRAIN_Q017",
+              "TRAIN_Q048",
+              "TRAIN_Q083",
+              "TRAIN_Q125",
+              "TRAIN_Q154",
+              "TRAIN_Q272",
+              "TRAIN_Q305",
+              "TRAIN_Q372",
+              "TRAIN_Q373",
+              "TRAIN_Q411",
+              "TRAIN_Q469",
+              "TRAIN_Q516",
+              "TRAIN_Q555"
+            ],
+            "lost_ids": [
+              "DEV_Q210",
+              "TRAIN_Q097",
+              "TRAIN_Q339",
+              "TRAIN_Q367"
+            ]
+          }
+        }
+      },
+      "missing_large_queries": 0,
+      "dev60_five_misses": [
+        {
+          "question_id": "DEV_Q067",
+          "nano_doc__nano_q": {
+            "dense_rank": null,
+            "rrf24_rank": null,
+            "top8_rank": null
+          },
+          "nano_doc__large_q": {
+            "dense_rank": null,
+            "rrf24_rank": null,
+            "top8_rank": null
+          },
+          "large_doc__nano_q": {
+            "dense_rank": null,
+            "rrf24_rank": null,
+            "top8_rank": null
+          },
+          "large_doc__large_q": {
+            "dense_rank": null,
+            "rrf24_rank": null,
+            "top8_rank": null
+          }
+        },
+        {
+          "question_id": "TRAIN_Q033",
+          "nano_doc__nano_q": {
+            "dense_rank": null,
+            "rrf24_rank": null,
+            "top8_rank": null
+          },
+          "nano_doc__large_q": {
+            "dense_rank": null,
+            "rrf24_rank": null,
+            "top8_rank": null
+          },
+          "large_doc__nano_q": {
+            "dense_rank": null,
+            "rrf24_rank": null,
+            "top8_rank": null
+          },
+          "large_doc__large_q": {
+            "dense_rank": null,
+            "rrf24_rank": null,
+            "top8_rank": null
+          }
+        },
+        {
+          "question_id": "TRAIN_Q121",
+          "nano_doc__nano_q": {
+            "dense_rank": null,
+            "rrf24_rank": null,
+            "top8_rank": null
+          },
+          "nano_doc__large_q": {
+            "dense_rank": null,
+            "rrf24_rank": null,
+            "top8_rank": null
+          },
+          "large_doc__nano_q": {
+            "dense_rank": null,
+            "rrf24_rank": null,
+            "top8_rank": null
+          },
+          "large_doc__large_q": {
+            "dense_rank": null,
+            "rrf24_rank": null,
+            "top8_rank": null
+          }
+        },
+        {
+          "question_id": "TRAIN_Q352",
+          "nano_doc__nano_q": {
+            "dense_rank": null,
+            "rrf24_rank": null,
+            "top8_rank": null
+          },
+          "nano_doc__large_q": {
+            "dense_rank": null,
+            "rrf24_rank": null,
+            "top8_rank": null
+          },
+          "large_doc__nano_q": {
+            "dense_rank": null,
+            "rrf24_rank": null,
+            "top8_rank": null
+          },
+          "large_doc__large_q": {
+            "dense_rank": null,
+            "rrf24_rank": null,
+            "top8_rank": null
+          }
+        },
+        {
+          "question_id": "TRAIN_Q478",
+          "nano_doc__nano_q": {
+            "dense_rank": null,
+            "rrf24_rank": null,
+            "top8_rank": null
+          },
+          "nano_doc__large_q": {
+            "dense_rank": null,
+            "rrf24_rank": null,
+            "top8_rank": null
+          },
+          "large_doc__nano_q": {
+            "dense_rank": null,
+            "rrf24_rank": null,
+            "top8_rank": null
+          },
+          "large_doc__large_q": {
+            "dense_rank": null,
+            "rrf24_rank": null,
+            "top8_rank": null
+          }
+        }
+      ]
+    },
+    "watsonx": {
+      "suite_id": "watsonx_docs_qa_v1.1",
+      "n_answerable": 27,
+      "eval_level": "document",
+      "provisional": false,
+      "arms": {
+        "nano_doc__nano_q": {
+          "summary": {
+            "n_answerable": 27,
+            "dense_r8": 0.963,
+            "dense_r8_hits": 26,
+            "dense_r24": 1.0,
+            "dense_r24_hits": 27,
+            "rrf_r24": 0.963,
+            "rrf_r24_hits": 26,
+            "hit@1": 0.6296,
+            "hit@1_hits": 17,
+            "hit@8": 0.9259,
+            "hit@8_hits": 25,
+            "mrr@8": 0.7432
+          }
+        },
+        "nano_doc__large_q": {
+          "summary": {
+            "n_answerable": 27,
+            "dense_r8": 0.963,
+            "dense_r8_hits": 26,
+            "dense_r24": 1.0,
+            "dense_r24_hits": 27,
+            "rrf_r24": 1.0,
+            "rrf_r24_hits": 27,
+            "hit@1": 0.7037,
+            "hit@1_hits": 19,
+            "hit@8": 0.963,
+            "hit@8_hits": 26,
+            "mrr@8": 0.7852
+          }
+        },
+        "large_doc__nano_q": {
+          "summary": {
+            "n_answerable": 27,
+            "dense_r8": 0.963,
+            "dense_r8_hits": 26,
+            "dense_r24": 1.0,
+            "dense_r24_hits": 27,
+            "rrf_r24": 0.963,
+            "rrf_r24_hits": 26,
+            "hit@1": 0.6667,
+            "hit@1_hits": 18,
+            "hit@8": 0.9259,
+            "hit@8_hits": 25,
+            "mrr@8": 0.779
+          }
+        },
+        "large_doc__large_q": {
+          "summary": {
+            "n_answerable": 27,
+            "dense_r8": 0.963,
+            "dense_r8_hits": 26,
+            "dense_r24": 1.0,
+            "dense_r24_hits": 27,
+            "rrf_r24": 1.0,
+            "rrf_r24_hits": 27,
+            "hit@1": 0.7037,
+            "hit@1_hits": 19,
+            "hit@8": 0.963,
+            "hit@8_hits": 26,
+            "mrr@8": 0.7898
+          }
+        }
+      },
+      "paired_vs_nano_nano": {
+        "nano_doc__large_q": {
+          "dense_r24": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "gained_ids": [],
+            "lost_ids": []
+          },
+          "rrf_r24": {
+            "gained": 1,
+            "lost": 0,
+            "net": 1,
+            "gained_ids": [
+              "train_20"
+            ],
+            "lost_ids": []
+          },
+          "hit@8": {
+            "gained": 1,
+            "lost": 0,
+            "net": 1,
+            "gained_ids": [
+              "train_29"
+            ],
+            "lost_ids": []
+          }
+        },
+        "large_doc__nano_q": {
+          "dense_r24": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "gained_ids": [],
+            "lost_ids": []
+          },
+          "rrf_r24": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "gained_ids": [],
+            "lost_ids": []
+          },
+          "hit@8": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "gained_ids": [],
+            "lost_ids": []
+          }
+        },
+        "large_doc__large_q": {
+          "dense_r24": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "gained_ids": [],
+            "lost_ids": []
+          },
+          "rrf_r24": {
+            "gained": 1,
+            "lost": 0,
+            "net": 1,
+            "gained_ids": [
+              "train_20"
+            ],
+            "lost_ids": []
+          },
+          "hit@8": {
+            "gained": 1,
+            "lost": 0,
+            "net": 1,
+            "gained_ids": [
+              "train_29"
+            ],
+            "lost_ids": []
+          }
+        }
+      },
+      "missing_large_queries": 0,
+      "dev60_five_misses": null
+    },
+    "redbooks": {
+      "suite_id": "redbooks_eval_v1",
+      "n_answerable": 33,
+      "eval_level": "page_span_intersection",
+      "provisional": true,
+      "arms": {
+        "nano_doc__nano_q": {
+          "summary": {
+            "n_answerable": 33,
+            "dense_r8": 0.8788,
+            "dense_r8_hits": 29,
+            "dense_r24": 0.9394,
+            "dense_r24_hits": 31,
+            "rrf_r24": 0.9394,
+            "rrf_r24_hits": 31,
+            "hit@1": 0.4848,
+            "hit@1_hits": 16,
+            "hit@8": 0.9091,
+            "hit@8_hits": 30,
+            "mrr@8": 0.6415
+          }
+        },
+        "nano_doc__large_q": {
+          "summary": {
+            "n_answerable": 33,
+            "dense_r8": 0.8788,
+            "dense_r8_hits": 29,
+            "dense_r24": 0.9697,
+            "dense_r24_hits": 32,
+            "rrf_r24": 0.9697,
+            "rrf_r24_hits": 32,
+            "hit@1": 0.4848,
+            "hit@1_hits": 16,
+            "hit@8": 0.9394,
+            "hit@8_hits": 31,
+            "mrr@8": 0.6523
+          }
+        },
+        "large_doc__nano_q": {
+          "summary": {
+            "n_answerable": 33,
+            "dense_r8": 0.8485,
+            "dense_r8_hits": 28,
+            "dense_r24": 0.9394,
+            "dense_r24_hits": 31,
+            "rrf_r24": 0.9394,
+            "rrf_r24_hits": 31,
+            "hit@1": 0.4848,
+            "hit@1_hits": 16,
+            "hit@8": 0.9091,
+            "hit@8_hits": 30,
+            "mrr@8": 0.6396
+          }
+        },
+        "large_doc__large_q": {
+          "summary": {
+            "n_answerable": 33,
+            "dense_r8": 0.8788,
+            "dense_r8_hits": 29,
+            "dense_r24": 0.9697,
+            "dense_r24_hits": 32,
+            "rrf_r24": 0.9697,
+            "rrf_r24_hits": 32,
+            "hit@1": 0.4545,
+            "hit@1_hits": 15,
+            "hit@8": 0.8788,
+            "hit@8_hits": 29,
+            "mrr@8": 0.6348
+          }
+        }
+      },
+      "paired_vs_nano_nano": {
+        "nano_doc__large_q": {
+          "dense_r24": {
+            "gained": 1,
+            "lost": 0,
+            "net": 1,
+            "gained_ids": [
+              "RB_Q081"
+            ],
+            "lost_ids": []
+          },
+          "rrf_r24": {
+            "gained": 1,
+            "lost": 0,
+            "net": 1,
+            "gained_ids": [
+              "RB_Q081"
+            ],
+            "lost_ids": []
+          },
+          "hit@8": {
+            "gained": 1,
+            "lost": 0,
+            "net": 1,
+            "gained_ids": [
+              "RB_Q081"
+            ],
+            "lost_ids": []
+          }
+        },
+        "large_doc__nano_q": {
+          "dense_r24": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "gained_ids": [],
+            "lost_ids": []
+          },
+          "rrf_r24": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "gained_ids": [],
+            "lost_ids": []
+          },
+          "hit@8": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "gained_ids": [],
+            "lost_ids": []
+          }
+        },
+        "large_doc__large_q": {
+          "dense_r24": {
+            "gained": 1,
+            "lost": 0,
+            "net": 1,
+            "gained_ids": [
+              "RB_Q081"
+            ],
+            "lost_ids": []
+          },
+          "rrf_r24": {
+            "gained": 1,
+            "lost": 0,
+            "net": 1,
+            "gained_ids": [
+              "RB_Q081"
+            ],
+            "lost_ids": []
+          },
+          "hit@8": {
+            "gained": 1,
+            "lost": 2,
+            "net": -1,
+            "gained_ids": [
+              "RB_Q081"
+            ],
+            "lost_ids": [
+              "RB_Q048",
+              "RB_Q063"
+            ]
+          }
+        }
+      },
+      "missing_large_queries": 0,
+      "dev60_five_misses": null
+    }
+  },
+  "guardrails": {
+    "pooled_metrics": false,
+    "promoted_config": false,
+    "validation_tuned": false,
+    "held_out_accessed": false,
+    "downstream_generation_run": false,
+    "production_changed": false
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "task": "TASK-V2-PHASE6-01",
+  "gate": "ruff",
+  "kind": "command",
+  "attempt": "bac05d8e-4a39-4b2a-9c24-298df54347c8",
+  "command": "uv run ruff check src tests",
+  "started_at": "2026-12-14T11:20:01.499Z",
+  "observed_at": "2026-12-14T11:23:01.423Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "All checks passed!\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": null,
+    "dirty": null
+  },
+  "source_hash": "fdaf2079eabf11126fba8dbb5879af1caa9d3a9c03f4a1bc4fc9ccb06c258cd3",
+  "before_hash": "fdaf2079eabf11126fba8dbb5879af1caa9d3a9c03f4a1bc4fc9ccb06c258cd3",
+  "config_hash": "847bfc4a51448b6979ff5d14cb31811ed1d127595e48715bae362309406c3261",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "ab0150a8985db2b99b0d44335d02db89bacd8ebfc3e8a9678b0c576be81848b7"
+}

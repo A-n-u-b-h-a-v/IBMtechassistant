@@ -1,0 +1,840 @@
+{
+  "report_version": "v1",
+  "generated_at": "2026-12-07T14:00:17Z",
+  "corpus_id": "ibm_redbooks_pdfs",
+  "dataset_version": "v1.1",
+  "v0_documents_path": ".cache/ingestion/ibm_redbooks_pdfs/v0_control/272bb1fc8afe1c86bae5d3a06ed06db52b2da9bf3c74dacfb33c118e1101a088/documents.jsonl",
+  "v1_documents_path": ".cache/ingestion/ibm_redbooks_pdfs/v1_baseline/6ce61fd513e302077a372511d4d85c230975432fe2bd4fd8571df8dcff80a40f/documents.jsonl",
+  "total_pages": 3554,
+  "v0_blank_count": 12,
+  "v1_blank_count": 79,
+  "both_blank_count": 12,
+  "v1_only_blank_count": 67,
+  "v0_only_blank_count": 0,
+  "missing_in_v1_count": 0,
+  "classification_counts": {
+    "running_header_only_blank_verso": 67,
+    "short_non_header_fragment": 0,
+    "substantive_text_loss": 0
+  },
+  "v0_char_length_stats_on_v1_only_blank": {
+    "min": 48,
+    "p25": 76,
+    "median": 77,
+    "p75": 99,
+    "max": 100,
+    "mean": 80.07
+  },
+  "counts_by_document": {
+    "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf": 9,
+    "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf": 10,
+    "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf": 16,
+    "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf": 12,
+    "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf": 20
+  },
+  "benchmark_reference_pages_checked": 59,
+  "benchmark_page_overlap": 0,
+  "benchmark_overlap_v0_blank": 0,
+  "selective_ocr_candidates_overlap": 0,
+  "meaningful_evidence_lost": false,
+  "index_rebuild_required": false,
+  "root_cause": "Docling V1 layout analysis strips single-line running page headers on intentionally blank verso/chapter-divider pages, whereas V0 PyMuPDF extracts those running headers ('<page_num> <Book Title>', 48-100 chars) as standalone page text.",
+  "representative_samples_by_document": [
+    {
+      "doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+      "page": 14,
+      "v0_char_len": 48,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "xii   DB2 UDB/WebSphere Application Tuning Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+      "page": 6,
+      "v0_char_len": 76,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "iv    DataPower SOA Appliance Administration, Deployment, and Best Practices"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+      "page": 18,
+      "v0_char_len": 77,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "xvi   WebSphere Application Server V8: Administration and Configuration Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+      "page": 18,
+      "v0_char_len": 76,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "xvi   WebSphere Application Server V8.5 Concepts, Planning, and Design Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+      "page": 28,
+      "v0_char_len": 100,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "xxvi   WebSphere Application Server V8.5 Administration and Configuration Guide for the Full Profile"
+    }
+  ],
+  "discrepancy_pages": [
+    {
+      "doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+      "page": 14,
+      "v0_char_len": 48,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "xii   DB2 UDB/WebSphere Application Tuning Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+      "page": 16,
+      "v0_char_len": 48,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "xiv   DB2 UDB/WebSphere Application Tuning Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+      "page": 24,
+      "v0_char_len": 49,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "xxii   DB2 UDB/WebSphere Application Tuning Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+      "page": 26,
+      "v0_char_len": 49,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "xxiv   DB2 UDB/WebSphere Application Tuning Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+      "page": 172,
+      "v0_char_len": 48,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "146   DB2 UDB/WebSphere Application Tuning Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+      "page": 370,
+      "v0_char_len": 48,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "344   DB2 UDB/WebSphere Application Tuning Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+      "page": 372,
+      "v0_char_len": 48,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "346   DB2 UDB/WebSphere Application Tuning Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+      "page": 376,
+      "v0_char_len": 89,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "350350   DB2DB2 UDB/WebSphereUDB/WebSphere ApplicationApplication TuningTuning GuideGuide"
+    },
+    {
+      "doc_id": "IBM Redbooks DB2 UDB WebSphere Performance Tuning Guide.pdf",
+      "page": 384,
+      "v0_char_len": 48,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "358   DB2 UDB/WebSphere Application Tuning Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+      "page": 6,
+      "v0_char_len": 76,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "iv    DataPower SOA Appliance Administration, Deployment, and Best Practices"
+    },
+    {
+      "doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+      "page": 14,
+      "v0_char_len": 77,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "xii    DataPower SOA Appliance Administration, Deployment, and Best Practices"
+    },
+    {
+      "doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+      "page": 22,
+      "v0_char_len": 76,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "xx    DataPower SOA Appliance Administration, Deployment, and Best Practices"
+    },
+    {
+      "doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+      "page": 82,
+      "v0_char_len": 76,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "60    DataPower SOA Appliance Administration, Deployment, and Best Practices"
+    },
+    {
+      "doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+      "page": 102,
+      "v0_char_len": 76,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "80    DataPower SOA Appliance Administration, Deployment, and Best Practices"
+    },
+    {
+      "doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+      "page": 184,
+      "v0_char_len": 77,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "162    DataPower SOA Appliance Administration, Deployment, and Best Practices"
+    },
+    {
+      "doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+      "page": 198,
+      "v0_char_len": 77,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "176    DataPower SOA Appliance Administration, Deployment, and Best Practices"
+    },
+    {
+      "doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+      "page": 222,
+      "v0_char_len": 77,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "200    DataPower SOA Appliance Administration, Deployment, and Best Practices"
+    },
+    {
+      "doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+      "page": 280,
+      "v0_char_len": 77,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "258    DataPower SOA Appliance Administration, Deployment, and Best Practices"
+    },
+    {
+      "doc_id": "IBM Redbooks DataPower SOA Appliance Administration Deployment and Best Practices.pdf",
+      "page": 288,
+      "v0_char_len": 76,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "266   DataPower SOA Appliance Administration, Deployment, and Best Practices"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+      "page": 18,
+      "v0_char_len": 77,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "xvi   WebSphere Application Server V8: Administration and Configuration Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+      "page": 26,
+      "v0_char_len": 75,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "2   WebSphere Application Server V8: Administration and Configuration Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+      "page": 182,
+      "v0_char_len": 77,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "158   WebSphere Application Server V8: Administration and Configuration Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+      "page": 246,
+      "v0_char_len": 77,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "222   WebSphere Application Server V8: Administration and Configuration Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+      "page": 288,
+      "v0_char_len": 77,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "264   WebSphere Application Server V8: Administration and Configuration Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+      "page": 366,
+      "v0_char_len": 77,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "342   WebSphere Application Server V8: Administration and Configuration Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+      "page": 436,
+      "v0_char_len": 77,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "412   WebSphere Application Server V8: Administration and Configuration Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+      "page": 518,
+      "v0_char_len": 77,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "494   WebSphere Application Server V8: Administration and Configuration Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+      "page": 624,
+      "v0_char_len": 77,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "600   WebSphere Application Server V8: Administration and Configuration Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+      "page": 670,
+      "v0_char_len": 77,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "646   WebSphere Application Server V8: Administration and Configuration Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+      "page": 728,
+      "v0_char_len": 77,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "704   WebSphere Application Server V8: Administration and Configuration Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+      "page": 758,
+      "v0_char_len": 77,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "734   WebSphere Application Server V8: Administration and Configuration Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+      "page": 760,
+      "v0_char_len": 77,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "736   WebSphere Application Server V8: Administration and Configuration Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+      "page": 964,
+      "v0_char_len": 77,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "940   WebSphere Application Server V8: Administration and Configuration Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+      "page": 1034,
+      "v0_char_len": 78,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "1010   WebSphere Application Server V8: Administration and Configuration Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8 Administration and Configuration Guide PDF.pdf",
+      "page": 1038,
+      "v0_char_len": 78,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "1014   WebSphere Application Server V8: Administration and Configuration Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+      "page": 18,
+      "v0_char_len": 76,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "xvi   WebSphere Application Server V8.5 Concepts, Planning, and Design Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+      "page": 26,
+      "v0_char_len": 77,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "xxiv   WebSphere Application Server V8.5 Concepts, Planning, and Design Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+      "page": 72,
+      "v0_char_len": 75,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "46   WebSphere Application Server V8.5 Concepts, Planning, and Design Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+      "page": 174,
+      "v0_char_len": 76,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "148   WebSphere Application Server V8.5 Concepts, Planning, and Design Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+      "page": 198,
+      "v0_char_len": 76,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "172   WebSphere Application Server V8.5 Concepts, Planning, and Design Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+      "page": 328,
+      "v0_char_len": 76,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "302   WebSphere Application Server V8.5 Concepts, Planning, and Design Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+      "page": 384,
+      "v0_char_len": 76,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "358   WebSphere Application Server V8.5 Concepts, Planning, and Design Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+      "page": 602,
+      "v0_char_len": 76,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "576   WebSphere Application Server V8.5 Concepts, Planning, and Design Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+      "page": 630,
+      "v0_char_len": 76,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "604   WebSphere Application Server V8.5 Concepts, Planning, and Design Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+      "page": 644,
+      "v0_char_len": 76,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "618   WebSphere Application Server V8.5 Concepts, Planning, and Design Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+      "page": 656,
+      "v0_char_len": 76,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "630   WebSphere Application Server V8.5 Concepts, Planning, and Design Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8 Concepts Planning and Design Guide PDF.pdf",
+      "page": 664,
+      "v0_char_len": 76,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "638   WebSphere Application Server V8.5 Concepts, Planning, and Design Guide"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+      "page": 28,
+      "v0_char_len": 100,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "xxvi   WebSphere Application Server V8.5 Administration and Configuration Guide for the Full Profile"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+      "page": 30,
+      "v0_char_len": 97,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "2   WebSphere Application Server V8.5 Administration and Configuration Guide for the Full Profile"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+      "page": 128,
+      "v0_char_len": 99,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "100   WebSphere Application Server V8.5 Administration and Configuration Guide for the Full Profile"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+      "page": 148,
+      "v0_char_len": 99,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "120   WebSphere Application Server V8.5 Administration and Configuration Guide for the Full Profile"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+      "page": 260,
+      "v0_char_len": 99,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "232   WebSphere Application Server V8.5 Administration and Configuration Guide for the Full Profile"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+      "page": 410,
+      "v0_char_len": 99,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "382   WebSphere Application Server V8.5 Administration and Configuration Guide for the Full Profile"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+      "page": 424,
+      "v0_char_len": 99,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "396   WebSphere Application Server V8.5 Administration and Configuration Guide for the Full Profile"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+      "page": 444,
+      "v0_char_len": 99,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "416   WebSphere Application Server V8.5 Administration and Configuration Guide for the Full Profile"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+      "page": 520,
+      "v0_char_len": 99,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "492   WebSphere Application Server V8.5 Administration and Configuration Guide for the Full Profile"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+      "page": 546,
+      "v0_char_len": 99,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "518   WebSphere Application Server V8.5 Administration and Configuration Guide for the Full Profile"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+      "page": 628,
+      "v0_char_len": 99,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "600   WebSphere Application Server V8.5 Administration and Configuration Guide for the Full Profile"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+      "page": 732,
+      "v0_char_len": 99,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "704   WebSphere Application Server V8.5 Administration and Configuration Guide for the Full Profile"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+      "page": 764,
+      "v0_char_len": 99,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "736   WebSphere Application Server V8.5 Administration and Configuration Guide for the Full Profile"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+      "page": 766,
+      "v0_char_len": 99,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "738   WebSphere Application Server V8.5 Administration and Configuration Guide for the Full Profile"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+      "page": 816,
+      "v0_char_len": 99,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "788   WebSphere Application Server V8.5 Administration and Configuration Guide for the Full Profile"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+      "page": 840,
+      "v0_char_len": 99,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "812   WebSphere Application Server V8.5 Administration and Configuration Guide for the Full Profile"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+      "page": 948,
+      "v0_char_len": 99,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "920   WebSphere Application Server V8.5 Administration and Configuration Guide for the Full Profile"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+      "page": 988,
+      "v0_char_len": 99,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "960   WebSphere Application Server V8.5 Administration and Configuration Guide for the Full Profile"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+      "page": 1028,
+      "v0_char_len": 100,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "1000   WebSphere Application Server V8.5 Administration and Configuration Guide for the Full Profile"
+    },
+    {
+      "doc_id": "IBM Redbooks WebSphere Application Server V8.5 Administration and Configuration Guide.pdf",
+      "page": 1142,
+      "v0_char_len": 100,
+      "v1_element_types": [
+        "blank"
+      ],
+      "v1_ocr_applied": false,
+      "classification": "running_header_only_blank_verso",
+      "v0_text_preview": "1114   WebSphere Application Server V8.5 Administration and Configuration Guide for the Full Profile"
+    }
+  ],
+  "llm_calls": 0,
+  "cost_usd": 0.0
+}

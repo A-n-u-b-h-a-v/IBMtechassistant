@@ -1,0 +1,67 @@
+{
+  "report_version": "v1",
+  "verified_at": "2026-12-05T22:28:44Z",
+  "qdrant_url": "http://localhost:6333",
+  "generator_model_id": "sensenova-6.8-flash-lite",
+  "indexed_dev_docs": 3,
+  "openapi_paths": [
+    "/ask",
+    "/configs",
+    "/corpora",
+    "/health"
+  ],
+  "live_qa_runs": [
+    {
+      "case": "v0_naive_answerable",
+      "http_status": 200,
+      "status": "ok",
+      "answer_complete": true,
+      "abstained": false,
+      "retrieval_mode": "dense",
+      "retrieved_evidence_count": 3,
+      "citation_count": 1,
+      "invalid_citation_refs": [],
+      "model_id": "sensenova-6.8-flash-lite",
+      "response_model": "sensenova/sensenova-6.8-flash-lite",
+      "finish_reason": "stop",
+      "trace_id": "46cd45fe155b4a2880d99ca79a024d29",
+      "total_latency_ms": 4534.3,
+      "cost_usd": 0.0
+    },
+    {
+      "case": "v1_baseline_answerable",
+      "http_status": 200,
+      "status": "ok",
+      "answer_complete": true,
+      "abstained": false,
+      "retrieval_mode": "hybrid_rrf",
+      "retrieved_evidence_count": 3,
+      "citation_count": 1,
+      "invalid_citation_refs": [],
+      "model_id": "sensenova-6.8-flash-lite",
+      "response_model": "sensenova/sensenova-6.8-flash-lite",
+      "finish_reason": "stop",
+      "trace_id": "a6cdaf28690a4e05b08d77f4f137246d",
+      "total_latency_ms": 3092.93,
+      "cost_usd": 0.0
+    },
+    {
+      "case": "v1_baseline_unanswerable",
+      "http_status": 200,
+      "status": "ok",
+      "answer_complete": true,
+      "abstained": true,
+      "citation_count": 0,
+      "trace_id": "a4430755554d492bb2680e00ddb6fcf8",
+      "total_latency_ms": 3631.32,
+      "cost_usd": 0.0
+    }
+  ],
+  "isolation_and_held_out_checks": {
+    "cross_corpus_status": 400,
+    "cross_corpus_error_code": "corpus_isolation_violation",
+    "held_out_status": 422
+  },
+  "all_traces_persisted_in_jsonl": true,
+  "total_cost_usd": 0.0
+}

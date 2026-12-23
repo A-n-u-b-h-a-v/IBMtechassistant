@@ -1,0 +1,251 @@
+{
+  "benchmark_version": "v1",
+  "generated_at": "2026-12-05T15:48:44Z",
+  "config_path": "configs/hardware_benchmark.v1.yaml",
+  "config_sha256": "8eb4c2ee4377356606e0f0e97083bce912db2cb97e5be1b9c8da71740d08281c",
+  "host_profile": {
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python_version": "3.12.16",
+    "cpu_count": 12,
+    "mem_total_mib": 7264.0,
+    "mem_available_mib": 2850.9,
+    "swap_total_mib": 8192.0,
+    "gpu_detected": false,
+    "gpu_info": "No NVIDIA GPU"
+  },
+  "components": [
+    {
+      "component": "pymupdf",
+      "status": "feasible",
+      "load_time_s": 0.1253,
+      "wall_time_s": 0.8735,
+      "sample_count": 50,
+      "sample_unit": "pages",
+      "throughput_per_sec": 57.24,
+      "peak_rss_mib": 71.52,
+      "failure_count": 0,
+      "errors": [],
+      "metrics": {
+        "total_chars": 113783,
+        "avg_chars_per_page": 2275.7,
+        "total_redbook_pages": 3554
+      },
+      "projected_full_corpus": {
+        "total_pages": 3554,
+        "estimated_wall_time_s": 62.09
+      },
+      "notes": []
+    },
+    {
+      "component": "docling_no_ocr",
+      "status": "feasible_with_batching",
+      "load_time_s": 0.153,
+      "wall_time_s": 40.6861,
+      "sample_count": 10,
+      "sample_unit": "pages",
+      "throughput_per_sec": 0.2458,
+      "peak_rss_mib": 1780.1,
+      "failure_count": 0,
+      "errors": [],
+      "metrics": {
+        "do_ocr": false,
+        "do_table_structure": true,
+        "markdown_chars": 37221,
+        "total_redbook_pages": 3554
+      },
+      "projected_full_corpus": {
+        "total_redbook_pages": 3554,
+        "estimated_wall_time_min": 241.0
+      },
+      "notes": [
+        "Docling without OCR uses layout + table models only; batched 10-page chunks recommended to bound RSS on 7.1 GiB host."
+      ]
+    },
+    {
+      "component": "docling_ocr",
+      "status": "feasible_with_batching",
+      "load_time_s": 0.1431,
+      "wall_time_s": 10.0609,
+      "sample_count": 2,
+      "sample_unit": "pages",
+      "throughput_per_sec": 0.1988,
+      "peak_rss_mib": 1777.76,
+      "failure_count": 0,
+      "errors": [],
+      "metrics": {
+        "do_ocr": true,
+        "do_table_structure": true,
+        "markdown_chars": 118,
+        "total_redbook_pages": 3554
+      },
+      "projected_full_corpus": {
+        "total_redbook_pages": 3554,
+        "estimated_wall_time_min": 297.97
+      },
+      "notes": [
+        "Docling with OCR enabled; reserve strictly for pages failing native-text audit."
+      ]
+    },
+    {
+      "component": "fastembed_bge_small",
+      "status": "feasible_with_batching",
+      "load_time_s": 0.2817,
+      "wall_time_s": 50.3065,
+      "sample_count": 200,
+      "sample_unit": "chunks",
+      "throughput_per_sec": 3.976,
+      "peak_rss_mib": 1303.44,
+      "failure_count": 0,
+      "errors": [],
+      "metrics": {
+        "model_name": "BAAI/bge-small-en-v1.5",
+        "vector_dim": 384,
+        "batch_size": 32,
+        "avg_chunk_chars": 1349.9
+      },
+      "projected_full_corpus": {
+        "assumed_total_chunks": 60000,
+        "estimated_wall_time_min": 251.53
+      },
+      "notes": []
+    },
+    {
+      "component": "fastembed_bge_base",
+      "status": "feasible_with_batching",
+      "load_time_s": 0.7546,
+      "wall_time_s": 108.2834,
+      "sample_count": 200,
+      "sample_unit": "chunks",
+      "throughput_per_sec": 1.847,
+      "peak_rss_mib": 1406.53,
+      "failure_count": 0,
+      "errors": [],
+      "metrics": {
+        "model_name": "BAAI/bge-base-en-v1.5",
+        "vector_dim": 768,
+        "batch_size": 16,
+        "avg_chunk_chars": 1349.9
+      },
+      "projected_full_corpus": {
+        "assumed_total_chunks": 60000,
+        "estimated_wall_time_min": 541.42
+      },
+      "notes": []
+    },
+    {
+      "component": "qdrant_hybrid",
+      "status": "feasible",
+      "load_time_s": 0.0119,
+      "wall_time_s": 2.0293,
+      "sample_count": 2200,
+      "sample_unit": "points_and_queries",
+      "throughput_per_sec": 1084.09,
+      "peak_rss_mib": 148.07,
+      "failure_count": 0,
+      "errors": [],
+      "metrics": {
+        "dims": {
+          "dim_384": {
+            "upsert_wall_s": 0.3422,
+            "upsert_points_per_sec": 2922.1,
+            "dense_p50_ms": 1.46,
+            "dense_p95_ms": 6.84,
+            "hybrid_rrf_p50_ms": 1.56,
+            "hybrid_rrf_p95_ms": 5.09
+          },
+          "dim_768": {
+            "upsert_wall_s": 0.3087,
+            "upsert_points_per_sec": 3239.7,
+            "dense_p50_ms": 1.48,
+            "dense_p95_ms": 1.68,
+            "hybrid_rrf_p50_ms": 1.5,
+            "hybrid_rrf_p95_ms": 1.73
+          }
+        },
+        "qdrant_container_mem": "techassist-qdrant-1 183.7MiB / 2GiB"
+      },
+      "projected_full_corpus": {
+        "estimated_60k_vectors_ram_mib_768d": "~350-500 MiB (plus HNSW & sparse index)"
+      },
+      "notes": []
+    },
+    {
+      "component": "langfuse_sdk",
+      "status": "infeasible",
+      "load_time_s": 0.3967,
+      "wall_time_s": 0.0001,
+      "sample_count": 1,
+      "sample_unit": "client_init",
+      "throughput_per_sec": 6724.04,
+      "peak_rss_mib": 64.54,
+      "failure_count": 0,
+      "errors": [],
+      "metrics": {
+        "sdk_import_and_disabled_init_ok": true,
+        "self_hosted_min_ram_mib": 4096.0,
+        "self_hosted_feasible_on_7_1_gib_host": false,
+        "hosted_credentials_present": false,
+        "langfuse_host_present": false
+      },
+      "projected_full_corpus": {
+        "local_trace_overhead": "negligible (<1 ms/call via JSONL)"
+      },
+      "notes": [
+        "Langfuse Python SDK import+init peak RSS=64.54 MiB (lightweight).",
+        "Self-hosted Langfuse stack requires >= 4096 MiB RAM (Postgres/ClickHouse/Redis/MinIO/Web/Worker) and is infeasible alongside Qdrant + Docling/FastEmbed on this 7.1 GiB host.",
+        "Hosted Langfuse credentials configured: False (host=False). Fallback: deterministic structured local JSONL trace logging is canonical on this host; Langfuse SDK callback remains optional when hosted keys are provided."
+      ]
+    }
+  ],
+  "ingestion_strategy": {
+    "pdf_page_batch_size": 10,
+    "corpus_doc_batch_size": 250,
+    "embedding_batch_size": 16,
+    "qdrant_upsert_batch_size": 100,
+    "artifact_root": ".cache/artifacts",
+    "checkpoint_ledger_path": ".cache/artifacts/ingestion_checkpoint.sqlite3",
+    "checkpoint_key_fields": [
+      "doc_id",
+      "file_sha256",
+      "stage"
+    ],
+    "resumable": true,
+    "persistent_intermediate_artifacts": true
+  },
+  "fallback_decisions": [
+    {
+      "component": "docling_no_ocr",
+      "trigger_condition": "peak_rss=1780.1 MiB, projected_5pdfs=241.0 min",
+      "decision": "Use Docling (do_ocr=False) in batched 10-page chunks with persistent intermediate JSONL artifacts and resumable checkpointing; OCR gated by audit.",
+      "rationale": "Bounded batching keeps RSS safely inside 7.1 GiB host RAM while preserving Docling layout/table fidelity for V1."
+    },
+    {
+      "component": "docling_ocr",
+      "trigger_condition": "status=feasible_with_batching, throughput=0.1988 pages/s, peak_rss=1777.76 MiB",
+      "decision": "Keep OCR strictly disabled on verified native-text pages; invoke selective OCR only on pages failing native-text audit.",
+      "rationale": "CPU OCR throughput is substantially slower than native layout parsing and unnecessary on digital IBM Redbooks pages."
+    },
+    {
+      "component": "fastembed_bge_small",
+      "trigger_condition": "peak_rss=1303.44 MiB, projected_60k_chunks=251.53 min (batch_size=32)",
+      "decision": "Run BAAI/bge-small-en-v1.5 (384d ONNX via FastEmbed) in resumable batches of 250 docs with persistent intermediate vectors; preferred fast CPU default when bge-base indexing time (~9h for 60k chunks) is prohibitive.",
+      "rationale": "2.15x faster than bge-base on CPU with lower RSS (~1.30 GiB) and resumable checkpoints preventing re-embedding loss."
+    },
+    {
+      "component": "fastembed_bge_base",
+      "trigger_condition": "Projected full-corpus CPU embedding time=541.42 min (batch_size=16) vs bge-small=251.53 min",
+      "decision": "If indexing budget permits, run bge-base-en-v1.5 in resumable batches of 250 docs with persistent vectors; otherwise fall back to bge-small-en-v1.5 recorded at TASK-BASE-01 freeze.",
+      "rationale": "CPU-only embedding of ~60k chunks requires resumable batched execution to protect against interruption and memory spikes."
+    },
+    {
+      "component": "langfuse_sdk",
+      "trigger_condition": "Self-hosted Langfuse v3 requires >= 4096 MiB RAM across multiple containers and hosted LANGFUSE_PUBLIC_KEY/SECRET_KEY are not configured",
+      "decision": "Do not deploy self-hosted Langfuse on this 7.1 GiB host. Use deterministic structured local JSONL trace logging as canonical baseline telemetry in TASK-OBS-01, with Langfuse SDK callback enabled optionally only if hosted free-tier credentials are provisioned.",
+      "rationale": "Running Langfuse self-hosted stack (Postgres + ClickHouse + Redis + MinIO + Web/Worker) alongside Qdrant and FastEmbed/Docling risks OOM on 7.1 GiB RAM."
+    }
+  ],
+  "summary_notes": [
+    "All component benchmarks executed in isolated subprocesses with Linux ru_maxrss tracking.",
+    "All model downloads and caches redirected to .cache/ to preserve workspace cleanliness."
+  ]
+}

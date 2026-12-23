@@ -1,0 +1,30 @@
+{
+  "task": "TASK-SETUP-01",
+  "gate": "pyproject",
+  "kind": "command",
+  "attempt": "46b045c6-93ae-4932-8077-2c5e56711bbb",
+  "command": "uv lock --check",
+  "started_at": "2026-12-05T13:29:58.508Z",
+  "observed_at": "2026-12-05T13:30:17.981Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "",
+  "stderr": "Resolved 32 packages in 1ms\n",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": null,
+    "dirty": null
+  },
+  "source_hash": "e6716cc41eb718bebee16691b49706d41ad5c2a2bfa321a9d23bfd6d17db68b3",
+  "before_hash": "e6716cc41eb718bebee16691b49706d41ad5c2a2bfa321a9d23bfd6d17db68b3",
+  "config_hash": "de2b8e5974339c4f5e28ace2a1b71b41d2b3800889bd5e4acc15b797860cd2e0",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "linux",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "0ec1722bac3556ad62eb40cff7c67e8d0b14ded9ae38d8d3c05a962a40ec74c0"
+}
