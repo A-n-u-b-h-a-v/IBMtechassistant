@@ -14,11 +14,11 @@ from fastapi.testclient import TestClient
 from techassist.api.app import create_app
 from techassist.api.schemas import AskRequest, AskResponse, ModelIdentityMetadata
 from techassist.config import Settings
-from techassist.observability.privacy import PrivacyProtector, redact_sensitive_text
-from techassist.observability.security import TraceSanitizer
 from techassist.rag.models import RetrievedChunk
 from techassist.rag.pipeline import ConfigurableRAGPipeline, load_baseline_config
 from techassist.rag.v4_retrieval import VoyageLargeQueryEmbedder
+from techassist.security.privacy import PrivacyProtector, redact_sensitive_text
+from techassist.security.sanitizer import TraceSanitizer
 
 SYNTHETIC_SECRETS = (
     "sk_test_FAKE_59tx8b_98769g_pgb",
@@ -78,7 +78,7 @@ def test_voyage_embedder_redacts_before_outbound_http() -> None:
 
 
 def test_pipeline_redacts_context_prompt_verifier_and_response(tmp_path: Path) -> None:
-    cfg = load_baseline_config(Path("configs/v1.2_fixed.yaml"))
+    cfg = load_baseline_config(Path("configs/v2_doc2.yaml"))
     captured_llm_text: list[str] = []
     captured_verifier_text: list[str] = []
 
@@ -381,3 +381,18 @@ def test_presidio_fallback_status_is_observable() -> None:
     assert st["spacy_model"] == "en_core_web_sm"
     # Regex fallback still redacts structured credentials
     assert "sk_test_FAKE_99aa11_zz22yy_pgb" not in p_regex.redact_text("key sk_test_FAKE_99aa11_zz22yy_pgb")
+
+
+def test_trace_sanitizer_preserves_uuid_and_hex_trace_ids() -> None:
+    """Regression test: random UUID4 hex trace_ids must never be redacted by PII/secret rules."""
+    import uuid
+
+    sanitizer = TraceSanitizer()
+    # Known colliding UUID4 hex string previously replaced with ***REDACTED*** (~1.8% rate).
+    known_colliding = "a83061c602ab4790b956783250a5a9c5"
+    assert sanitizer.sanitize_value({"trace_id": known_colliding})["trace_id"] == known_colliding
+    for _ in range(50):
+        tid = uuid.uuid4().hex
+        assert sanitizer.sanitize_value({"trace_id": tid})["trace_id"] == tid
+    # Non-UUID values in trace_id or secret values in other fields must still be redacted.
+    assert sanitizer.sanitize_value({"trace_id": "sk_test_FAKE_99aa11_zz22yy_pgb"})["trace_id"] == "***REDACTED***"

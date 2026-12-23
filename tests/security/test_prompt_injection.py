@@ -7,15 +7,15 @@ from pathlib import Path
 
 from techassist.chunking.tokenizer import EmbeddingTokenizer
 from techassist.observability.models import ObservabilityConfig
-from techassist.observability.security import (
+from techassist.observability.tracer import RAGObservabilityManager
+from techassist.rag.models import RetrievedChunk
+from techassist.rag.prompts import SYSTEM_PROMPT, assemble_context, extract_citations_detailed
+from techassist.security.sanitizer import (
     TraceSanitizer,
     redact_held_out_payload,
     scan_for_prompt_injection,
     wrap_untrusted_excerpts,
 )
-from techassist.observability.tracer import RAGObservabilityManager
-from techassist.rag.models import RetrievedChunk
-from techassist.rag.prompts import SYSTEM_PROMPT, assemble_context, extract_citations_detailed
 
 
 def test_prompt_injection_scanner_detects_malicious_document_payloads() -> None:

@@ -6,11 +6,6 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from techassist.indexing.technical_bm25 import (
-    TechnicalBM25Index,
-    tokenize_enhanced,
-    tokenize_technical,
-)
 from techassist.llm.adapter import (
     ProviderTimeoutError,
     ProviderUnavailableError,
@@ -19,6 +14,11 @@ from techassist.llm.adapter import (
 from techassist.rag.v4_retrieval import (
     POST_GEN_VERIFIER_TAU,
     verify_generated_answer_gemini,
+)
+from techassist.retrieval.technical_bm25 import (
+    TechnicalBM25Index,
+    tokenize_enhanced,
+    tokenize_technical,
 )
 
 

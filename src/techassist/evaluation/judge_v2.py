@@ -13,7 +13,7 @@ from typing import Any, Literal
 import yaml
 from pydantic import BaseModel, Field
 
-from techassist.experiments.gemini_decisions import (
+from techassist.llm.gemini_decisions import (
     PINNED_DECISION_MODEL,
     DecisionResponseCache,
     GeminiDecisionsClient,

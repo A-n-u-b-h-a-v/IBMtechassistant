@@ -10,8 +10,8 @@ from typing import Any
 from langchain_core.prompts import ChatPromptTemplate
 
 from techassist.chunking.tokenizer import EmbeddingTokenizer
-from techassist.observability.security import wrap_untrusted_excerpts
 from techassist.rag.models import Citation, RetrievedChunk
+from techassist.security.sanitizer import wrap_untrusted_excerpts
 
 PROMPT_VERSION = "grounded_qa_v1"
 

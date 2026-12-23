@@ -109,12 +109,21 @@ def test_traced_rag_emits_canonical_jsonl_and_isolates_langfuse_failures(tmp_pat
 
     client = QdrantClient(":memory:")
     pipe = ConfigurableRAGPipeline.from_yaml(
-        "configs/v1_baseline.yaml",
+        "configs/v2_doc2.yaml",
         corpus_id="ibm_redbooks_pdfs",
         qdrant_client=client,
         chat_model=_FakePinnedModelWithCallbacks(),
         observability=mgr,
     )
+    # Allow in-memory indexing with 384-d dummy embeddings (v2_doc2 anchor is 1024-d query-only).
+    pipe.config = pipe.config.model_copy(
+        update={
+            "pipeline_id": "v4_large",
+            "embedding": pipe.config.embedding.model_copy(update={"dimension": 384}),
+        }
+    )
+    pipe.indexer.config = pipe.config
+    pipe.indexer.dense_embeddings.expected_dimension = 384
     pipe.indexer.dense_embeddings._model = _DummyDense()
     pipe.indexer.dense_embeddings.cache = None
     assert pipe.indexer.sparse_embeddings is not None
@@ -151,7 +160,7 @@ def test_traced_rag_emits_canonical_jsonl_and_isolates_langfuse_failures(tmp_pat
     assert len(lines) == 1
     rec = lines[0]
     assert rec["trace_id"] == ans.trace_id
-    assert rec["pipeline_id"] == "v1_baseline"
+    assert rec["pipeline_id"] == "v4_large"
     assert rec["dataset_version"] == "v1.1"
     assert rec["completion_status"] == "complete"
     assert rec["finish_reason"] == "stop"
@@ -184,8 +193,8 @@ def test_local_trace_is_durable_before_hosted_export(tmp_path: Path) -> None:
 
 
 def test_langfuse_bridge_blocks_self_hosted_url_and_no_credentials() -> None:
-    from techassist.observability.security import TraceSanitizer
     from techassist.observability.tracer import ObservabilityEnvSettings
+    from techassist.security.sanitizer import TraceSanitizer
 
     cfg = load_observability_config(Path("configs/observability.v1.yaml"))
     sanitizer = TraceSanitizer()
@@ -271,7 +280,7 @@ def test_real_observability_config_and_durable_reports_exist() -> None:
 
 
 def test_trace_sanitizer_redacts_gemini_env_key_and_aiza_pattern(monkeypatch) -> None:
-    from techassist.observability.security import TraceSanitizer
+    from techassist.security.sanitizer import TraceSanitizer
 
     env_val = "synthetic-gemini-env-secret-987654"
     aiza_val = "AIzaSyA1234567890abcdefghijklmnopqrstu"
@@ -290,7 +299,7 @@ def test_trace_sanitizer_redacts_gemini_env_key_and_aiza_pattern(monkeypatch) ->
 
 
 def test_trace_sanitizer_redacts_voyage_and_freeaiapi_secrets(monkeypatch) -> None:
-    from techassist.observability.security import TraceSanitizer
+    from techassist.security.sanitizer import TraceSanitizer
 
     voyage_val = "pa-syntheticVoyageToken1234567890abcdef"
     freeai_val = "synthetic-freeaiapi-env-secret-123456"

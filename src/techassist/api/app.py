@@ -10,14 +10,6 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
 from techassist import __version__
-from techassist.api.guardrails import (
-    CostBudgetTracker,
-    InteractiveResponseCache,
-    PaidInferenceBlockedError,
-    SlidingWindowRateLimiter,
-    check_auth,
-    sanitize_user_question,
-)
 from techassist.api.schemas import (
     AskRequest,
     AskResponse,
@@ -43,6 +35,14 @@ from techassist.llm.adapter import (
 )
 from techassist.rag.pipeline import load_baseline_config
 from techassist.rag.prompts import config_sha256
+from techassist.security.guardrails import (
+    CostBudgetTracker,
+    InteractiveResponseCache,
+    PaidInferenceBlockedError,
+    SlidingWindowRateLimiter,
+    check_auth,
+    sanitize_user_question,
+)
 
 OPENAPI_TAGS = [
     {"name": "system", "description": "Service health and frozen baseline configuration discovery."},
@@ -224,11 +224,7 @@ def create_app(
     def list_frozen_configs() -> dict[str, Any]:
         """Inspect the active final v4_large configuration anchor and archive reference."""
         out: dict[str, Any] = {}
-        rels = (
-            ("configs/v0_naive.yaml", "configs/v1_baseline.yaml", "configs/v1.2_fixed.yaml", "configs/v2_doc2.yaml")
-            if allow_legacy_pipelines
-            else ("configs/v2_doc2.yaml",)
-        )
+        rels = ("configs/v2_doc2.yaml",)
         for rel in rels:
             p = service.repo_root / rel
             if not p.is_file():
@@ -260,7 +256,7 @@ def create_app(
     @application.get("/stats", tags=["system"])
     def runtime_stats() -> dict[str, Any]:
         """Return cache efficiency, rate-limiter, privacy mode, and daily spend counters (zero credentials)."""
-        from techassist.observability.privacy import get_privacy_status
+        from techassist.security.privacy import get_privacy_status
 
         return {
             "rate_limiter": rate_limiter.stats(),
@@ -361,7 +357,7 @@ def create_app(
                 retryable=False,
             )
         # Redact PII/credentials BEFORE cache lookup, external embedding, or LLM calls.
-        from techassist.observability.privacy import redact_sensitive_text
+        from techassist.security.privacy import redact_sensitive_text
 
         safe_q = redact_sensitive_text(cleaned_q)
         if safe_q != payload.question:

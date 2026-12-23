@@ -8,18 +8,18 @@ from techassist.observability.models import (
     StageSpanRecord,
     TraceRecord,
 )
-from techassist.observability.security import (
-    TraceSanitizer,
-    redact_held_out_payload,
-    scan_for_prompt_injection,
-    wrap_untrusted_excerpts,
-)
 from techassist.observability.tracer import (
     LangfuseBridge,
     LocalJSONLTraceSink,
     RAGObservabilityManager,
     TraceSession,
     load_observability_config,
+)
+from techassist.security.sanitizer import (
+    TraceSanitizer,
+    redact_held_out_payload,
+    scan_for_prompt_injection,
+    wrap_untrusted_excerpts,
 )
 
 __all__ = [

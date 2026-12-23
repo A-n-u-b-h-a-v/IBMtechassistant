@@ -57,9 +57,6 @@ CORPUS_CATALOG: list[CorpusDescriptor] = [
 ]
 
 PIPELINE_CONFIG_PATHS: dict[PipelineId, str] = {
-    "v0_naive": "configs/v0_naive.yaml",
-    "v1_baseline": "configs/v1_baseline.yaml",
-    "v1_2_fixed": "configs/v1.2_fixed.yaml",
     "v2_doc2": "configs/v2_doc2.yaml",
 }
 
@@ -232,8 +229,8 @@ class RAGService:
 
     def enforce_zero_paid_policy(self, *, max_daily_cost_usd: float) -> None:
         """Preventively verify the pinned LLM gateway obeys zero-paid-inference policy before HTTP I/O."""
-        from techassist.api.guardrails import assert_zero_paid_endpoint
         from techassist.rag.pipeline import load_llm_pin_config
+        from techassist.security.guardrails import assert_zero_paid_endpoint
 
         if max_daily_cost_usd > 0.0:
             return
@@ -554,7 +551,7 @@ class RAGService:
             cost_usd=float(llm_rec.get("cost_usd") or 0.0),
         )
 
-        from techassist.observability.privacy import redact_sensitive_text
+        from techassist.security.privacy import redact_sensitive_text
 
         def _redact_opt(value: str | None) -> str | None:
             return redact_sensitive_text(value) if value else value

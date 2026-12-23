@@ -12,8 +12,8 @@ from typing import Any
 
 import pymupdf
 import yaml
+from pydantic import BaseModel
 
-from techassist.datasets.models import DatasetRegistryManifest
 from techassist.ingestion.models import (
     IngestionConfig,
     PageClassification,
@@ -167,10 +167,24 @@ def audit_pdf_file(
     )
 
 
+class _RegistryFile(BaseModel):
+    path: str
+    sha256: str
+
+
+class _RegistryDataset(BaseModel):
+    dataset_id: str
+    files: list[_RegistryFile]
+
+
+class _DatasetRegistryManifest(BaseModel):
+    datasets: list[_RegistryDataset]
+
+
 def _active_redbook_pdfs(repo_root: Path, dataset_version: str) -> list[tuple[Path, str]]:
     """Resolve the active Redbooks PDF paths and expected SHA-256 digests from manifest."""
     registry_path = repo_root / "data" / "manifests" / dataset_version / "registry.json"
-    registry = DatasetRegistryManifest.model_validate(
+    registry = _DatasetRegistryManifest.model_validate(
         json.loads(registry_path.read_text(encoding="utf-8"))
     )
     for ds in registry.datasets:

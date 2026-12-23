@@ -19,15 +19,15 @@ from dotenv import load_dotenv
 from qdrant_client import QdrantClient
 
 from techassist.indexing.embeddings import SQLiteEmbeddingCache, text_sha256
-from techassist.indexing.rerankers import dedup_ranked_chunks
-from techassist.indexing.technical_bm25 import TechnicalBM25Index
 from techassist.llm.adapter import (
     ProviderTimeoutError,
     ProviderUnavailableError,
     RateLimitExhaustedError,
 )
 from techassist.rag.models import RetrievedChunk
-from techassist.rag.v2_retrieval import _raise_mapped_decision_error
+from techassist.retrieval.decision_errors import raise_mapped_decision_error
+from techassist.retrieval.dedup import dedup_ranked_chunks
+from techassist.retrieval.technical_bm25 import TechnicalBM25Index
 
 V4_LARGE_MODEL = "voyage-4-large"
 V4_LARGE_DIM = 1024
@@ -89,7 +89,7 @@ def verify_generated_answer_gemini(
     decision_client: Any,
 ) -> tuple[float, dict[str, float], bool]:
     """Run the frozen 5-check post-generation claim verifier; fails explicitly on provider errors."""
-    from techassist.experiments.gemini_decisions import extract_noul_probability, noul_question
+    from techassist.llm.gemini_decisions import extract_noul_probability, noul_question
 
     in_txt = (
         f"Question:\n{question.strip()}\n\n"
@@ -109,7 +109,7 @@ def verify_generated_answer_gemini(
         max4 = max(probs[k] for k in POST_GEN_VERIFIER_SUBCHECKS)
         from_cache = bool(res.get("from_cache") or res.get("cache_hit"))
     except Exception as exc:
-        _raise_mapped_decision_error(exc, stage="post_gen_verifier")
+        raise_mapped_decision_error(exc, stage="post_gen_verifier")
         raise
     return round(float(max4), 4), probs, from_cache
 
@@ -159,7 +159,7 @@ class VoyageLargeQueryEmbedder:
 
     def embed_query(self, query: str) -> list[float]:
         """Return validated 1024d L2-normalized query embedding after privacy redaction."""
-        from techassist.observability.privacy import redact_sensitive_text
+        from techassist.security.privacy import redact_sensitive_text
 
         safe_query = redact_sensitive_text(query)
         sha = text_sha256(safe_query)

@@ -8,7 +8,9 @@ from fastapi.testclient import TestClient
 from pydantic import SecretStr
 
 from techassist.api.app import create_app
-from techassist.api.guardrails import (
+from techassist.api.schemas import AskRequest, AskResponse, ModelIdentityMetadata
+from techassist.config import Settings
+from techassist.security.guardrails import (
     CostBudgetTracker,
     InteractiveResponseCache,
     PaidInferenceBlockedError,
@@ -18,8 +20,6 @@ from techassist.api.guardrails import (
     sanitize_user_question,
     verify_api_key,
 )
-from techassist.api.schemas import AskRequest, AskResponse, ModelIdentityMetadata
-from techassist.config import Settings
 
 
 def _fake_ask_response(req: AskRequest, *, cost_usd: float = 0.0, security_flags=None) -> AskResponse:

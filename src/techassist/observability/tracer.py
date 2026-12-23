@@ -24,7 +24,7 @@ from techassist.observability.models import (
     TraceRecord,
     TraceStage,
 )
-from techassist.observability.security import TraceSanitizer, redact_held_out_payload
+from techassist.security.sanitizer import TraceSanitizer, redact_held_out_payload
 
 
 def _utc_now() -> str:

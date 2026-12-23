@@ -19,7 +19,6 @@ from techassist.config import get_settings
 from techassist.indexing.qdrant_index import QdrantIndexer, build_collection_name
 from techassist.llm.adapter import PinnedChatModel
 from techassist.llm.models import LLMPinConfig
-from techassist.observability.security import scan_for_prompt_injection
 from techassist.rag.models import BaselinePipelineConfig, RAGAnswer, RetrievedChunk
 from techassist.rag.prompts import (
     DEFAULT_SERVING_PROMPT_VARIANT,
@@ -33,6 +32,7 @@ from techassist.rag.prompts import (
     config_sha256,
     extract_citations_detailed,
 )
+from techassist.security.sanitizer import scan_for_prompt_injection
 
 
 def load_baseline_config(path: Path | str) -> BaselinePipelineConfig:
@@ -78,6 +78,7 @@ class ConfigurableRAGPipeline:
         self.collection_name = collection_name or build_collection_name(
             config=config, corpus_id=corpus_id, cfg_sha=self.cfg_sha
         )
+        # configs/v2_doc2.yaml (v4_large anchor) names voyage-4-nano; use BGE-small strictly for local token budgeting.
         self.tokenizer = EmbeddingTokenizer(
             model_name="BAAI/bge-small-en-v1.5" if config.pipeline_id == "v2_doc2" else config.embedding.model_name,
             max_input_tokens=512 if config.pipeline_id == "v2_doc2" else config.embedding.max_input_tokens,
@@ -95,9 +96,7 @@ class ConfigurableRAGPipeline:
             ),
             tokenizer=self.tokenizer,
         )
-        from techassist.rag.v2_retrieval import V2CandidateIndexer
-        indexer_class = V2CandidateIndexer if config.pipeline_id == "v2_doc2" else QdrantIndexer
-        self.indexer = indexer_class(
+        self.indexer = QdrantIndexer(
             config,
             client=qdrant_client,
             tokenizer=self.tokenizer,
@@ -178,9 +177,8 @@ class ConfigurableRAGPipeline:
         """Chunk ingested Documents with zero-truncation enforcement and index into Qdrant."""
         if self.config.pipeline_id == "v2_doc2":
             raise ValueError(
-                "v2_doc2 is query-only via ConfigurableRAGPipeline.chunk_and_index() because "
-                "voyage-4-nano requires Ollama rather than FastEmbed. Build V2 collections with "
-                "techassist.experiments.v2_phase6_full_corpus_eval.build_v2_candidate_collections()."
+                "v2_doc2 is query-only via ConfigurableRAGPipeline.chunk_and_index(); "
+                "final v4_large collections are prebuilt (*_v4large_1024d)."
             )
         t0 = time.perf_counter()
         chunks = self.chunker.chunk_documents(documents)
@@ -216,67 +214,32 @@ class ConfigurableRAGPipeline:
 
     def _get_decision_client(self) -> Any:
         if self._decision_client is None:
-            from techassist.rag.v2_retrieval import (
-                _build_default_decision_client,
-                _raise_mapped_decision_error,
-            )
+            from techassist.llm.gemini_decisions import build_default_decision_client
+            from techassist.retrieval.decision_errors import raise_mapped_decision_error
 
             try:
-                self._decision_client = _build_default_decision_client(self.repo_root)
+                self._decision_client = build_default_decision_client(self.repo_root)
             except Exception as exc:
-                _raise_mapped_decision_error(exc, stage="decision_client")
+                raise_mapped_decision_error(exc, stage="decision_client")
                 raise
         return self._decision_client
 
     def _stage_retrieve_and_context(self, payload: dict[str, Any]) -> dict[str, Any]:
         query = str(payload["question"])
-        from techassist.observability.privacy import redact_sensitive_text
+        from techassist.security.privacy import redact_sensitive_text
 
         query = redact_sensitive_text(query)
         top_k = payload.get("top_k") or self.config.retrieval.top_k
-        v3_gated = bool(payload.get("v3_gated"))
         v4_retriever = payload.get("v4_retriever")
         v4_corpus_id = payload.get("v4_corpus_id")
         collection_name_override: str | None = None
         max_ctx_override: int | None = None
         trace_session = payload.get("trace_session")
-        siblings_added = 0
-        rerank_from_cache = False
         t0 = time.perf_counter()
         if v4_retriever is not None and v4_corpus_id is not None:
             candidates, chunks = v4_retriever.retrieve(v4_corpus_id, query, top_k=top_k)
             collection_name_override = v4_retriever.collection_label_for(v4_corpus_id)
             max_ctx_override = v4_retriever.max_context_tokens_for(v4_corpus_id)
-        elif self.config.pipeline_id == "v2_doc2":
-            if v3_gated:
-                from techassist.indexing.rerankers import dedup_ranked_chunks
-                from techassist.rag.v2_retrieval import (
-                    expand_target_section_siblings_budget,
-                    rerank_candidates_gemini,
-                )
-
-                candidates = self.indexer.fused(self.collection_name, query)
-                d_client = self._get_decision_client()
-                reranked, rerank_from_cache = rerank_candidates_gemini(
-                    query, candidates, decision_client=d_client
-                )
-                is_pdf = bool(self.config.retrieval.pdf_page_dedup) and "redbooks" in self.collection_name
-                base_sel = dedup_ranked_chunks(
-                    reranked,
-                    max_per_doc=self.config.retrieval.max_per_doc,
-                    pdf_page_dedup=is_pdf,
-                    top_k=top_k,
-                )
-                if is_pdf:
-                    chunks = base_sel
-                else:
-                    chunks, siblings_added = expand_target_section_siblings_budget(
-                        base_sel,
-                        self.indexer.get_chunks_by_doc(self.collection_name),
-                        rank_limit=2,
-                    )
-            else:
-                candidates, chunks = self.indexer.retrieve_with_candidates(self.collection_name, query, top_k=top_k)
         else:
             chunks = self.retrieve_only(query, top_k=top_k)
             candidates = chunks
@@ -292,15 +255,10 @@ class ConfigurableRAGPipeline:
                 "candidate_chunk_ids": [c.chunk_id for c in candidates],
                 "retrieved_doc_ids": [c.doc_id for c in chunks],
             }
-            if v3_gated:
-                from techassist.rag.v2_retrieval import V3_DECISION_MODEL
-
-                ret_attrs["rerank_model"] = V3_DECISION_MODEL
-                ret_attrs["siblings_added"] = siblings_added
             trace_session.add_stage_span(
                 stage="retrieval",
                 latency_ms=retrieval_ms,
-                from_cache=rerank_from_cache,
+                from_cache=False,
                 attributes=ret_attrs,
             )
 
@@ -338,33 +296,6 @@ class ConfigurableRAGPipeline:
         gate_p: float | None = None
         gate_tau: float | None = None
         gate_decision: str | None = None
-        if v3_gated and included:
-            from techassist.rag.v2_retrieval import (
-                V3_DECISION_MODEL,
-                V3_GATE_TAU,
-                evaluate_sufficiency_gate_gemini,
-            )
-
-            gate_tau = V3_GATE_TAU
-            tg0 = time.perf_counter()
-            gate_p, gate_cached = evaluate_sufficiency_gate_gemini(
-                query, ctx_text, decision_client=self._get_decision_client()
-            )
-            gate_ms = (time.perf_counter() - tg0) * 1000.0
-            gate_decision = "sufficient" if gate_p >= gate_tau else "insufficient"
-            if trace_session is not None:
-                trace_session.add_stage_span(
-                    stage="sufficiency_gate",
-                    latency_ms=gate_ms,
-                    status="ok",
-                    from_cache=gate_cached,
-                    attributes={
-                        "gate_model": V3_DECISION_MODEL,
-                        "gate_p_sufficient": gate_p,
-                        "gate_tau": gate_tau,
-                        "gate_decision": gate_decision,
-                    },
-                )
 
         return {
             "question": query,
@@ -378,7 +309,7 @@ class ConfigurableRAGPipeline:
             "retrieval_latency_ms": round(retrieval_ms, 2),
             "security_flags": security_flags,
             "prompt_variant": payload.get("prompt_variant"),
-            "v3_gated": v3_gated,
+            "v3_gated": False,
             "v4_verify": bool(payload.get("v4_verify")),
             "pipeline_id_override": payload.get("pipeline_id_override"),
             "collection_name_override": collection_name_override,
@@ -525,7 +456,7 @@ class ConfigurableRAGPipeline:
         raw_content = getattr(ai_msg, "content", ai_msg)
         answer_text = raw_content if isinstance(raw_content, str) else str(raw_content)
         # Redact PII/credentials in generated response BEFORE verifier/return/cache.
-        from techassist.observability.privacy import redact_sensitive_text
+        from techassist.security.privacy import redact_sensitive_text
 
         answer_text = redact_sensitive_text(answer_text)
 

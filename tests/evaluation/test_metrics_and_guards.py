@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+import yaml
 from langchain_core.documents import Document
 
 from techassist.evaluation.metrics import (
@@ -18,7 +19,12 @@ from techassist.evaluation.metrics import (
     compute_token_f1_em,
     evaluate_retrieval_for_question,
 )
-from techassist.evaluation.models import EvalQuestion, EvalSuiteConfig, PerQuestionResult
+from techassist.evaluation.models import (
+    EvalConfig,
+    EvalQuestion,
+    EvalSuiteConfig,
+    PerQuestionResult,
+)
 from techassist.evaluation.splits_guard import (
     CorpusIsolationError,
     HeldOutAccessError,
@@ -27,7 +33,6 @@ from techassist.evaluation.splits_guard import (
     load_suite_questions,
     sample_representative_dev,
 )
-from techassist.evaluation.verify_eval_config import load_eval_config
 
 
 def test_deterministic_retrieval_metrics_and_aggregation() -> None:
@@ -169,8 +174,12 @@ def test_annotation_gated_metrics_and_latency_cache_exclusion() -> None:
     assert cprec == 1.0 and ccov == 1.0
 
 
+def _load_eval_config(path: Path) -> EvalConfig:
+    return EvalConfig.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
+
+
 def test_held_out_lock_corpus_isolation_and_real_suite_loaders() -> None:
-    cfg = load_eval_config(Path("configs/eval.v1.yaml"))
+    cfg = _load_eval_config(Path("configs/eval.v1.yaml"))
     tq_suite: EvalSuiteConfig = cfg.suites["techqa_rag_eval_v1.1"]
 
     with pytest.raises(HeldOutAccessError, match="held_out split is locked"):
