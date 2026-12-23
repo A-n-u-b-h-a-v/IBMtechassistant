@@ -163,7 +163,7 @@ def _build_in_memory_service(
 
 def test_openapi_documents_qa_and_system_endpoints(tmp_path: Path) -> None:
     service, _ = _build_in_memory_service(tmp_path, chat_model=_StubChatModel(), seed_pipelines=False)
-    tc = TestClient(create_app(Settings(_env_file=None), rag_service=service))
+    tc = TestClient(create_app(Settings(_env_file=None), allow_legacy_pipelines=True, rag_service=service))
     resp = tc.get("/openapi.json")
     assert resp.status_code == 200
     spec = resp.json()
@@ -177,7 +177,7 @@ def test_openapi_documents_qa_and_system_endpoints(tmp_path: Path) -> None:
 
 def test_corpora_endpoint_lists_isolated_corpora_and_held_out_lock(tmp_path: Path) -> None:
     service, _ = _build_in_memory_service(tmp_path, chat_model=_StubChatModel(), seed_pipelines=False)
-    tc = TestClient(create_app(Settings(_env_file=None), rag_service=service))
+    tc = TestClient(create_app(Settings(_env_file=None), allow_legacy_pipelines=True, rag_service=service))
     resp = tc.get("/corpora")
     assert resp.status_code == 200
     data = resp.json()
@@ -197,7 +197,7 @@ def test_ask_v0_and_v1_end_to_end_grounded_citations_and_trace(
     pipeline_id: str,
 ) -> None:
     service, trace_file = _build_in_memory_service(tmp_path, chat_model=_StubChatModel())
-    tc = TestClient(create_app(Settings(_env_file=None), rag_service=service))
+    tc = TestClient(create_app(Settings(_env_file=None), allow_legacy_pipelines=True, rag_service=service))
 
     resp = tc.post(
         "/ask",
@@ -239,7 +239,7 @@ def test_ask_abstention_path(tmp_path: Path) -> None:
         reply_text="INSUFFICIENT_EVIDENCE: The provided sources do not specify kernel swap size."
     )
     service, _ = _build_in_memory_service(tmp_path, chat_model=chat)
-    tc = TestClient(create_app(Settings(_env_file=None), rag_service=service))
+    tc = TestClient(create_app(Settings(_env_file=None), allow_legacy_pipelines=True, rag_service=service))
 
     resp = tc.post(
         "/ask",
@@ -259,7 +259,7 @@ def test_ask_abstention_path(tmp_path: Path) -> None:
 
 def test_ask_enforces_corpus_isolation_validation_and_held_out_protection(tmp_path: Path) -> None:
     service, _ = _build_in_memory_service(tmp_path, chat_model=_StubChatModel())
-    tc = TestClient(create_app(Settings(_env_file=None), rag_service=service))
+    tc = TestClient(create_app(Settings(_env_file=None), allow_legacy_pipelines=True, rag_service=service))
 
     # Mismatched suite_id vs corpus_id -> HTTP 400
     r_iso = tc.post(
@@ -400,7 +400,7 @@ def test_ask_handles_rate_limit_pin_violation_empty_truncated_and_qdrant_errors(
         tmp_path / "rl",
         chat_model=_StubChatModel(raise_exc=RateLimitExhaustedError("429 exhausted")),
     )
-    r_rl = TestClient(create_app(Settings(_env_file=None), rag_service=s_rl)).post("/ask", json=req_body)
+    r_rl = TestClient(create_app(Settings(_env_file=None), allow_legacy_pipelines=True, rag_service=s_rl)).post("/ask", json=req_body)
     assert r_rl.status_code == 429
     assert r_rl.json()["error_code"] == "rate_limit_exhausted"
     assert r_rl.json()["retryable"] is True
@@ -410,7 +410,7 @@ def test_ask_handles_rate_limit_pin_violation_empty_truncated_and_qdrant_errors(
         tmp_path / "pin",
         chat_model=_StubChatModel(raise_exc=ModelPinViolationError("model substituted")),
     )
-    r_pin = TestClient(create_app(Settings(_env_file=None), rag_service=s_pin)).post("/ask", json=req_body)
+    r_pin = TestClient(create_app(Settings(_env_file=None), allow_legacy_pipelines=True, rag_service=s_pin)).post("/ask", json=req_body)
     assert r_pin.status_code == 502
     assert r_pin.json()["error_code"] == "model_pin_violation"
 
@@ -419,7 +419,7 @@ def test_ask_handles_rate_limit_pin_violation_empty_truncated_and_qdrant_errors(
         tmp_path / "emp",
         chat_model=_StubChatModel(reply_text="   ", completion_status="empty"),
     )
-    r_emp = TestClient(create_app(Settings(_env_file=None), rag_service=s_emp)).post("/ask", json=req_body)
+    r_emp = TestClient(create_app(Settings(_env_file=None), allow_legacy_pipelines=True, rag_service=s_emp)).post("/ask", json=req_body)
     assert r_emp.status_code == 502
     assert r_emp.json()["error_code"] == "empty_generation"
 
@@ -432,7 +432,7 @@ def test_ask_handles_rate_limit_pin_violation_empty_truncated_and_qdrant_errors(
             completion_status="truncated",
         ),
     )
-    r_trunc = TestClient(create_app(Settings(_env_file=None), rag_service=s_trunc)).post("/ask", json=req_body)
+    r_trunc = TestClient(create_app(Settings(_env_file=None), allow_legacy_pipelines=True, rag_service=s_trunc)).post("/ask", json=req_body)
     assert r_trunc.status_code == 200
     tb = r_trunc.json()
     assert tb["status"] == "truncated"
@@ -451,7 +451,7 @@ def test_ask_handles_rate_limit_pin_violation_empty_truncated_and_qdrant_errors(
         repo_root=s_miss.repo_root,
     )
     s_miss._pipelines[("v1_baseline", "ibm_redbooks_pdfs", pipe_miss.collection_name)] = pipe_miss
-    r_miss = TestClient(create_app(Settings(_env_file=None), rag_service=s_miss)).post("/ask", json=req_body)
+    r_miss = TestClient(create_app(Settings(_env_file=None), allow_legacy_pipelines=True, rag_service=s_miss)).post("/ask", json=req_body)
     assert r_miss.status_code == 503
     assert r_miss.json()["error_code"] == "collection_not_found"
 
@@ -470,7 +470,7 @@ def test_ask_handles_rate_limit_pin_violation_empty_truncated_and_qdrant_errors(
     )
     pipe_down.indexer.client = _DownQdrant()  # type: ignore[assignment]
     s_down._pipelines[("v1_baseline", "ibm_redbooks_pdfs", pipe_down.collection_name)] = pipe_down
-    r_down = TestClient(create_app(Settings(_env_file=None), rag_service=s_down)).post("/ask", json=req_body)
+    r_down = TestClient(create_app(Settings(_env_file=None), allow_legacy_pipelines=True, rag_service=s_down)).post("/ask", json=req_body)
     assert r_down.status_code == 503
     assert r_down.json()["error_code"] == "qdrant_unavailable"
 
@@ -558,7 +558,7 @@ def test_phase9_api_eval_parity(tmp_path, pipeline_id):
     assert offline["packed_coverage"]["passage_labels_available"] is False
     assert offline["packed_coverage"]["passage_label_hits"] is None
     assert offline["packed_coverage"]["passage_sufficiency"] == "unverified"
-    resp = TestClient(create_app(Settings(_env_file=None), rag_service=service)).post("/ask", json=req.model_dump())
+    resp = TestClient(create_app(Settings(_env_file=None), allow_legacy_pipelines=True, rag_service=service)).post("/ask", json=req.model_dump())
     assert resp.status_code == 200, resp.text
     api = resp.json()
     assert api["config_sha256"] == offline["configuration_sha256"]
@@ -593,7 +593,7 @@ def test_phase9_runtime_error_and_failed_trace(tmp_path, error_type, http_code, 
         def fail(*_args, **_kwargs):
             raise EmbeddingTruncationError("internal secret")
         pipe.indexer.retrieve = fail
-    result = TestClient(create_app(Settings(_env_file=None), rag_service=service)).post("/ask", json={
+    result = TestClient(create_app(Settings(_env_file=None), allow_legacy_pipelines=True, rag_service=service)).post("/ask", json={
         "question":"What should maxConnections be set to?", "pipeline_id":"v1_baseline",
         "corpus_id":"ibm_redbooks_pdfs",
     })
@@ -609,7 +609,7 @@ def test_phase9_empty_supplied_evidence_is_not_retrieved_fallback(tmp_path):
     service, trace_path = _build_in_memory_service(tmp_path, chat_model=model)
     pipe = service._pipelines[("v1_baseline", "ibm_redbooks_pdfs", service._lookup_trusted_entry("v1_baseline", "ibm_redbooks_pdfs").collection_name)]
     pipe.config.generation.max_context_tokens = 1
-    resp = TestClient(create_app(Settings(_env_file=None), rag_service=service)).post("/ask", json={
+    resp = TestClient(create_app(Settings(_env_file=None), allow_legacy_pipelines=True, rag_service=service)).post("/ask", json={
         "question":"What should maxConnections be set to?", "pipeline_id":"v1_baseline",
         "corpus_id":"ibm_redbooks_pdfs",
     })
@@ -641,7 +641,7 @@ def test_phase9_substantive_answer_without_supplied_evidence_fails_and_traces(tm
         )
 
     pipe.answer = _fake_ungrounded
-    resp = TestClient(create_app(Settings(_env_file=None), rag_service=service)).post("/ask", json={
+    resp = TestClient(create_app(Settings(_env_file=None), allow_legacy_pipelines=True, rag_service=service)).post("/ask", json={
         "question": "What should maxConnections be set to?", "pipeline_id": "v1_baseline",
         "corpus_id": "ibm_redbooks_pdfs",
     })
@@ -653,7 +653,7 @@ def test_pre_pipeline_failures_emit_error_traces(tmp_path):
     service, trace_path = _build_in_memory_service(
         tmp_path, chat_model=_StubChatModel(reply_text="unused")
     )
-    client = TestClient(create_app(Settings(_env_file=None), rag_service=service))
+    client = TestClient(create_app(Settings(_env_file=None), allow_legacy_pipelines=True, rag_service=service))
 
     # 1. Corpus isolation violation
     r1 = client.post("/ask", json={
@@ -779,7 +779,7 @@ def test_ask_defaults_to_v1_2_fixed_p0_en_and_supports_p0_replay(tmp_path):
     pipe.indexer.dense_embeddings.embed_query = lambda _: vec["dense"]
     pipe.indexer.sparse_embeddings.embed_query = lambda _: SimpleNamespace(indices=[1], values=[1.0])
 
-    tc = TestClient(create_app(Settings(_env_file=None), rag_service=service))
+    tc = TestClient(create_app(Settings(_env_file=None), allow_legacy_pipelines=True, rag_service=service))
     # Explicit v1_2_fixed + omitted prompt_variant still uses P0_en and matches evaluator parity
     r_default = tc.post(
         "/ask",
@@ -969,7 +969,7 @@ def test_v3_gated_short_circuits_below_tau_without_llm_call(tmp_path: Path) -> N
     model = _StubChatModel(reply_text="Should never be called [S1].")
     decision = _StubDecisionClient(prob=0.20)
     service, trace_file = _seed_v2_techqa_in_memory(tmp_path, chat_model=model, decision_client=decision)
-    tc = TestClient(create_app(Settings(_env_file=None), rag_service=service))
+    tc = TestClient(create_app(Settings(_env_file=None), allow_legacy_pipelines=True, rag_service=service))
 
     resp = tc.post(
         "/ask",
@@ -1011,7 +1011,7 @@ def test_v3_gated_provider_errors_never_treated_as_unanswerable(
         gate_exc=RuntimeError(exc_msg) if where == "gate" else None,
     )
     service, trace_file = _seed_v2_techqa_in_memory(tmp_path, chat_model=model, decision_client=decision)
-    tc = TestClient(create_app(Settings(_env_file=None), rag_service=service))
+    tc = TestClient(create_app(Settings(_env_file=None), allow_legacy_pipelines=True, rag_service=service))
 
     resp = tc.post(
         "/ask",
@@ -1050,7 +1050,7 @@ def test_v3_gated_api_eval_parity_and_shared_v2_cache(tmp_path: Path) -> None:
         reference_answer="Use maintenance.py.",
     )
     offline = evaluate_dev_question(service, q, "v3_gated", "nvidia_techqa_rag_eval_corpus")
-    resp = TestClient(create_app(Settings(_env_file=None), rag_service=service)).post(
+    resp = TestClient(create_app(Settings(_env_file=None), allow_legacy_pipelines=True, rag_service=service)).post(
         "/ask",
         json={"question": q.question, "pipeline_id": "v3_gated", "corpus_id": "nvidia_techqa_rag_eval_corpus", "suite_id": "techqa_rag_eval_v1.1", "split": "dev"},
     )

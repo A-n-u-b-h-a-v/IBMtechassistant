@@ -234,7 +234,7 @@ def test_fastapi_application_contract_citations_errors_and_trace_capture(tmp_pat
                 total_latency_ms=150.0,
             )
 
-    tc = TestClient(create_app(Settings(_env_file=None), rag_service=_MockService()))  # type: ignore[arg-type]
+    tc = TestClient(create_app(Settings(_env_file=None), allow_legacy_pipelines=True, rag_service=_MockService()))  # type: ignore[arg-type]
     resp = tc.post(
         "/ask",
         json={"question": "How do I configure maxConnections?", "pipeline_id": "v1_baseline", "corpus_id": "ibm_redbooks_pdfs"},
@@ -248,7 +248,7 @@ def test_fastapi_application_contract_citations_errors_and_trace_capture(tmp_pat
     lines = [json.loads(ln) for ln in trace_file.read_text(encoding="utf-8").splitlines() if ln.strip()]
     assert any(r["trace_id"] == body["trace_id"] for r in lines)
 
-    tc_err = TestClient(create_app(Settings(_env_file=None), rag_service=_MockService(raise_exc=RateLimitExhaustedError("429 limit"))))  # type: ignore[arg-type]
+    tc_err = TestClient(create_app(Settings(_env_file=None), allow_legacy_pipelines=True, rag_service=_MockService(raise_exc=RateLimitExhaustedError("429 limit"))))  # type: ignore[arg-type]
     err_resp = tc_err.post(
         "/ask",
         json={"question": "How do I configure maxConnections?", "pipeline_id": "v1_baseline", "corpus_id": "ibm_redbooks_pdfs"},

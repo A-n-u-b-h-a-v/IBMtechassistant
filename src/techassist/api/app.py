@@ -81,8 +81,14 @@ def create_app(
     settings: Settings | None = None,
     *,
     rag_service: RAGService | None = None,
+    allow_legacy_pipelines: bool = False,
 ) -> FastAPI:
-    """Create a configured FastAPI application instance exposing V0/V1 grounded QA."""
+    """Create the FastAPI application serving the consolidated final v4_large pipeline.
+
+    Legacy V0/V1/V1.2/V2/V3 pipelines are retired from the public API (HTTP 400
+    ``legacy_pipeline_retired``) and preserved in Git tag ``freeze/task-final-01``.
+    ``allow_legacy_pipelines=True`` is reserved strictly for historical replay tests.
+    """
     cfg = settings if settings is not None else get_settings()
     service = rag_service if rag_service is not None else RAGService()
     expected_api_key = cfg.techassist_api_key.get_secret_value().strip() if cfg.techassist_api_key else None
@@ -216,15 +222,21 @@ def create_app(
 
     @application.get("/configs", tags=["system"])
     def list_frozen_configs() -> dict[str, Any]:
-        """Inspect frozen V0/V1 baseline configurations and hashes."""
+        """Inspect the active final v4_large configuration anchor and archive reference."""
         out: dict[str, Any] = {}
-        for rel in ("configs/v0_naive.yaml", "configs/v1_baseline.yaml", "configs/v1.2_fixed.yaml", "configs/v2_doc2.yaml"):
+        rels = (
+            ("configs/v0_naive.yaml", "configs/v1_baseline.yaml", "configs/v1.2_fixed.yaml", "configs/v2_doc2.yaml")
+            if allow_legacy_pipelines
+            else ("configs/v2_doc2.yaml",)
+        )
+        for rel in rels:
             p = service.repo_root / rel
             if not p.is_file():
                 p = Path(rel)
             if p.is_file():
                 loaded = load_baseline_config(p)
-                out[loaded.pipeline_id] = {
+                key_name = loaded.pipeline_id if allow_legacy_pipelines else "v4_large"
+                out[key_name] = {
                     "config_path": rel,
                     "config_version": loaded.config_version,
                     "config_sha256": config_sha256(loaded.model_dump()),
@@ -234,7 +246,11 @@ def create_app(
                     "retrieval": loaded.retrieval.model_dump(),
                     "embedding": loaded.embedding.model_dump(),
                 }
-        return {"configs": out}
+        return {
+            "active_pipeline": "v4_large",
+            "legacy_pipelines_status": "enabled_for_replay" if allow_legacy_pipelines else "retired_archived_at_git_tag_freeze/task-final-01",
+            "configs": out,
+        }
 
     @application.get("/corpora", response_model=CorporaResponse, tags=["system"])
     def list_corpora() -> CorporaResponse:
@@ -278,7 +294,18 @@ def create_app(
         },
     )
     def ask_question(payload: AskRequest, request: Request, response: Response) -> AskResponse | JSONResponse:
-        """Execute V0/V1/V2/V3/V4 LCEL retrieval and grounded citation generation."""
+        """Execute the consolidated v4_large RAG pipeline (or legacy replay if explicitly enabled)."""
+        if not allow_legacy_pipelines and payload.pipeline_id != "v4_large":
+            return _error_json(
+                http_status=status.HTTP_400_BAD_REQUEST,
+                error_code="legacy_pipeline_retired",
+                message=(
+                    f"Pipeline '{payload.pipeline_id}' is retired from the public API. "
+                    "Use 'v4_large' (default); historical pipelines are archived at Git tag 'freeze/task-final-01'."
+                ),
+                req=payload,
+                retryable=False,
+            )
         client_ip = request.client.host if request.client else "unknown"
         allowed, retry_after = rate_limiter.allow(client_ip)
         if not allowed:

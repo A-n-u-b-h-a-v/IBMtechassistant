@@ -140,7 +140,7 @@ def test_frozen_configs_pass_verify_baseline_configs_read_only() -> None:
 
 
 def test_api_configs_endpoint_exposes_frozen_v0_and_v1() -> None:
-    tc = TestClient(create_app())
+    tc = TestClient(create_app(allow_legacy_pipelines=True))
     r = tc.get("/configs")
     assert r.status_code == 200
     data = r.json()["configs"]

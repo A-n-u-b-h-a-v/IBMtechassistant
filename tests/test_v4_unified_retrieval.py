@@ -221,3 +221,25 @@ def test_service_isolation_and_locked_defaults() -> None:
             collection_name=None,
         )
         svc.validate_request_isolation(req_ho)
+
+
+def test_public_app_retires_legacy_pipelines_and_serves_v4_large_only() -> None:
+    from pathlib import Path
+
+    from fastapi.testclient import TestClient
+
+    from techassist.api.app import create_app
+    from techassist.config import Settings
+
+    mock_svc = MagicMock()
+    mock_svc.repo_root = Path(".")
+    tc = TestClient(create_app(settings=Settings(_env_file=None), rag_service=mock_svc))
+    cfg_resp = tc.get("/configs")
+    assert cfg_resp.status_code == 200
+    assert cfg_resp.json()["active_pipeline"] == "v4_large"
+    assert list(cfg_resp.json()["configs"]) == ["v4_large"]
+
+    for old_pid in ("v0_naive", "v1_baseline", "v1_2_fixed", "v2_doc2", "v3_gated"):
+        r = tc.post("/ask", json={"question": "What is AMQ9208?", "pipeline_id": old_pid, "corpus_id": "ibm_watsonx_docs_qa_corpus"})
+        assert r.status_code == 400, f"Expected 400 for retired pipeline {old_pid}"
+        assert r.json()["error_code"] == "legacy_pipeline_retired"
