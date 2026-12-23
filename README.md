@@ -13,6 +13,12 @@ TechAssist AI is a frozen, evaluation-driven enterprise technical-support RAG ap
 
 *(See disclosures regarding judge circularity, provisional Redbooks labels, and residual PII limits in the final engineering report.)*
 
+<img width="1440" height="900" alt="image" src="https://github.com/user-attachments/assets/0e548eeb-e546-412d-af3f-6e08f9ac5d8d" />
+
+
+<img width="1440" height="900" alt="image" src="https://github.com/user-attachments/assets/43a90bad-7594-4f5b-9cd7-80aaf9e5beb3" />
+
+
 ## Local Setup
 
 Requires Python 3.12, [uv](https://docs.astral.sh/uv/), and local Qdrant (`docker-compose.yml`).
